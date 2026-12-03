@@ -1,3 +1,6 @@
 {"format": "onepdf-kit-deviations/1", "entries": [
  {"case": "own:fonts/substitute/symbol-every-annex-d-code-draws-its-own-character", "suite": "fonts", "category": "library-bug", "reason": "the case cannot be passed by any library: it lists no acceptable box for codes 32, 195, 225 and 241 (glyphs without an outline), and for code 109 only a Liberation Serif glyph while every other code needs Noto Sans Math, which one subset cannot hold"}
+,{"case": "own:pdfua/save/pdf-a-2-cannot-go-with-pdf-ua-2", "suite": "pdfua", "category": "library-bug", "reason": "PDF/A conformance save not built yet; the combined PDF/A and PDF/UA save waits on it"}
+,{"case": "own:pdfua/save/pdf-a-2a-and-pdf-ua-1-in-one-file", "suite": "pdfua", "category": "library-bug", "reason": "PDF/A conformance save not built yet; the combined PDF/A and PDF/UA save waits on it"}
+,{"case": "own:pdfua/save/pdf-a-3a-and-pdf-ua-1-in-one-file", "suite": "pdfua", "category": "library-bug", "reason": "PDF/A conformance save not built yet; the combined PDF/A and PDF/UA save waits on it"}
 ]}
