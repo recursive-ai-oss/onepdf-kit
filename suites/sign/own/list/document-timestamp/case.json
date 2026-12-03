@@ -1,0 +1,40 @@
+{
+ "id": "own:sign/list/document-timestamp",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.8.5 (document time-stamp dictionaries)"
+ ],
+ "tags": [
+  "feature:sign.list",
+  "feature:sign.verify.subfilters"
+ ],
+ "requires": [
+  "sig_read"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases.py over the fixtures of tools/gen/data/sign (tools/gen/sign_make.py)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify): signatures made with the throwaway PKI in suites/sign/pki; qpdf 12.3.2 reads the files"
+ },
+ "operation": {
+  "type": "sig_read",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "mode": "list"
+  }
+ },
+ "expect": {
+  "signatures": [
+   {
+    "kind": "signature"
+   },
+   {
+    "kind": "document_timestamp",
+    "field_name": "Timestamp1",
+    "sub_filter": "ETSI.RFC3161"
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "own:sign/certify/p2-allows-signing",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.8.2.2.2 Table 257"
+ ],
+ "tags": [
+  "feature:sign.sign.certify"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "sign",
+     "credential": {
+      "p12": "rsa",
+      "chain": [
+       "inter",
+       "root"
+      ]
+     },
+     "options": {
+      "field_name": "Second",
+      "signing_time": "2024-06-01T12:00:00Z"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "output": {
+     "sig": {
+      "field_name": "Second"
+     },
+     "all_verify": [
+      true,
+      true
+     ]
+    }
+   }
+  ]
+ }
+}

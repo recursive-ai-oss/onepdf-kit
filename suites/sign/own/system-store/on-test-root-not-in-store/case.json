@@ -1,0 +1,40 @@
+{
+ "id": "own:sign/system-store/on-test-root-not-in-store",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "docs/signatures.md (the system store only by explicit option)"
+ ],
+ "tags": [
+  "feature:sign.verify.systemstore"
+ ],
+ "requires": [
+  "sig_read"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases.py over the fixtures of tools/gen/data/sign (tools/gen/sign_make.py)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify): signatures made with the throwaway PKI in suites/sign/pki; qpdf 12.3.2 reads the files"
+ },
+ "operation": {
+  "type": "sig_read",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "mode": "verify",
+   "verify": {
+    "validation_time": "2024-06-02T00:00:00Z",
+    "system_store": true
+   }
+  }
+ },
+ "expect": {
+  "has_signatures": true,
+  "signatures": [
+   {
+    "chain": "!trusted",
+    "is_valid": false
+   }
+  ]
+ }
+}

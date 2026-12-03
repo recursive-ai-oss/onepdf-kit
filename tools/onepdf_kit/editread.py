@@ -113,33 +113,38 @@ def _pdftotext_pages(pdf: bytes) -> list[str]:
         return [" ".join(x.split()) for x in r.stdout.decode("utf-8", "replace").split("\f")][:-1] or [""]
 
 
+# Runs inside the pypdfium2 venv. API per https://pypdfium2.readthedocs.io/en/stable/python_api.html:
+# PdfDocument (len, indexing), PdfPage.get_size/get_textpage/render, PdfBitmap.to_pil,
+# PdfTextPage.get_text_range/search/get_charbox, PdfTextSearcher.get_next.
 PDFIUM_SCRIPT = r"""
 import json, sys
 import pypdfium2 as pdfium
+
 req = json.loads(sys.argv[2])
 doc = pdfium.PdfDocument(sys.argv[1])
 out = {"text": [], "samples": [], "search": []}
+
 for i in range(len(doc)):
-    tp = doc[i].get_textpage()
-    out["text"].append(tp.get_text_range())
+    out["text"].append(doc[i].get_textpage().get_text_range())
+
+# Sample points are PDF points with the origin bottom-left; the bitmap's origin is top-left,
+# and at scale 1 one bitmap pixel is one point.
 renders = {}
 for page, x, y in req.get("samples", []):
     if page not in renders:
         pg = doc[page]
-        w, h = pg.get_size()
-        renders[page] = (pg.render(scale=1).to_pil().convert("RGB"), h)
-    img, h = renders[page]
-    px = img.getpixel((min(max(int(x), 0), img.width - 1), min(max(int(round(h - y)), 0), img.height - 1)))
-    out["samples"].append(list(px))
+        renders[page] = (pg.render(scale=1).to_pil().convert("RGB"), pg.get_size()[1])
+    img, height = renders[page]
+    px = min(max(int(x), 0), img.width - 1)
+    py = min(max(int(round(height - y)), 0), img.height - 1)
+    out["samples"].append(list(img.getpixel((px, py))))
+
+# search() yields (start index, count) per match; the first match's first character box is l, b, r, t.
 for page, needle in req.get("search", []):
     tp = doc[page].get_textpage()
-    found = tp.search(needle)
-    hit = found.get_next()
-    if hit is None:
-        out["search"].append(None)
-    else:
-        l, b, r, t = tp.get_charbox(hit[0])
-        out["search"].append([l, b, r, t])
+    hit = tp.search(needle).get_next()
+    out["search"].append(None if hit is None else list(tp.get_charbox(hit[0])))
+
 print(json.dumps(out))
 """
 

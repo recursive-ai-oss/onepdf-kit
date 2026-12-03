@@ -38,6 +38,7 @@ SUITES = [
     "layout",
     "forms",
     "annotate",
+    "sign",
 ]
 
 
@@ -51,12 +52,24 @@ def all_specs(suites: list[str]) -> list:
     if "safety" in suites:
         from gen import limits_cases
         out += limits_cases.cases()
+        from gen import safety_cycles
+        out += safety_cycles.cases()
+        from gen import safety_data
+        out += safety_data.cases()
+        from gen import safety_streams
+        out += safety_streams.cases()
+        from gen import safety_fonts
+        out += safety_fonts.cases()
+        from gen import safety_files
+        out += safety_files.cases()
     if "decrypt" in suites:
         from gen import decrypt_cases
         out += decrypt_cases.cases()
     if "repair" in suites:
         from gen import repair_cases, repair_filters, repair_pages_cases, repair_syntax_cases
         out += repair_cases.cases() + repair_syntax_cases.cases() + repair_pages_cases.cases() + repair_filters.cases()
+        from gen import repair_strings
+        out += repair_strings.cases()
     if "model" in suites:
         from gen import model_pages, model_meta, model_nav, model_data
         out += model_pages.cases() + model_meta.cases() + model_nav.cases() + model_data.cases()
@@ -90,6 +103,9 @@ def all_specs(suites: list[str]) -> list:
     if "annotate" in suites:
         from gen import annotate_cases, annotate_red
         out += annotate_cases.cases() + annotate_red.cases()
+    if "sign" in suites:
+        from gen import sign_cases
+        out += sign_cases.cases()
     return out
 
 

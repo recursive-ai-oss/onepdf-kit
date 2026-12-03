@@ -1,0 +1,85 @@
+{
+ "id": "own:sign/sign/pkcs7-detached",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.8.3.3 (adbe.pkcs7.detached)",
+  "RFC 5652 11.3 (signing-time)"
+ ],
+ "tags": [
+  "feature:sign.sign.subfilter",
+  "feature:sign.sign.time"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "sign",
+     "credential": {
+      "p12": "rsa",
+      "chain": [
+       "inter",
+       "root"
+      ]
+     },
+     "options": {
+      "format": "pkcs7",
+      "field_name": "Approval",
+      "signing_time": "2024-06-01T12:00:00Z"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "output": {
+     "sig": {
+      "sub_filter": "adbe.pkcs7.detached",
+      "cms": {
+       "trusted": true,
+       "text": [
+        "signingTime",
+        "Jun  1 12:00:00 2024",
+        "messageDigest"
+       ],
+       "text_not": [
+        "signingCertificateV2"
+       ],
+       "message_digest_of": "sha256",
+       "verifies": true
+      },
+      "field_name": "Approval"
+     }
+    },
+    "readback": {
+     "options": {
+      "anchors": [
+       "root"
+      ],
+      "validation_time": "2024-06-02T00:00:00Z"
+     },
+     "expect": {
+      "is_valid": true,
+      "integrity": "valid",
+      "signature_check": "valid",
+      "chain": "trusted",
+      "byte_range": "valid"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "own:safety/images/ccitt-k-positive-mixed-mode",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9 (images): dimensions, component counts and bit depths come from the file and bound nothing by themselves",
+  "ITU-T T.6 (Group 4) and T.4 (Group 3), as ISO 32000-2 7.4.6 specifies the CCITTFaxDecode parameters",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'): every input is hostile, so no crash or hang, no page over 10 s and peak memory under 1 GiB (the family's security design)"
+ ],
+ "tags": [],
+ "requires": [
+  "survive"
+ ],
+ "provenance": {
+  "generator": "tools/gen/safety_*.py: a file built to stress one path of the read pipeline; it has no expected content",
+  "attack": "mixed one- and two-dimensional coding with random data",
+  "witness": "none: the case judges survival (time, memory and the kind of error), never content"
+ },
+ "operation": {
+  "type": "survive",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "survive": {
+   "errors": [
+    "format",
+    "limit"
+   ]
+  }
+ }
+}

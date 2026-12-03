@@ -1,0 +1,33 @@
+{
+ "id": "own:safety/images/jpeg-255-components",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9 (images): dimensions, component counts and bit depths come from the file and bound nothing by themselves",
+  "ITU-T T.81 (JPEG), B.2: frame, scan and table segments",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'): every input is hostile, so no crash or hang, no page over 10 s and peak memory under 1 GiB (the family's security design)"
+ ],
+ "tags": [],
+ "requires": [
+  "survive"
+ ],
+ "provenance": {
+  "generator": "tools/gen/safety_*.py: a file built to stress one path of the read pipeline; it has no expected content",
+  "attack": "a frame header that declares 255 components",
+  "witness": "none: the case judges survival (time, memory and the kind of error), never content"
+ },
+ "operation": {
+  "type": "survive",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "survive": {
+   "errors": [
+    "format",
+    "limit"
+   ]
+  }
+ }
+}
