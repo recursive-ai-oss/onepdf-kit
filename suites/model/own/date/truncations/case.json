@@ -1,0 +1,46 @@
+{
+ "id": "own:model/date/truncations",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional",
+  "ISO 32000-2 7.9.4: an omitted month or day is 01, an omitted time part is 00"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "D:2020Z",
+    "D:202003Z",
+    "D:20200317Z",
+    "D:2020031709Z",
+    "D:202003170930Z",
+    "D:20200317093045Z"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    "2020-01-01T00:00:00Z",
+    "2020-03-01T00:00:00Z",
+    "2020-03-17T00:00:00Z",
+    "2020-03-17T09:00:00Z",
+    "2020-03-17T09:30:00Z",
+    "2020-03-17T09:30:45Z"
+   ]
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "own:model/xmp/title-prefers-x-default",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)",
+  "ISO 16684-1: the x-default item is the default of a language alternative"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "title": "Hello",
+   "present": true,
+   "raw": {
+    "length": 630,
+    "sha256": "85b25a5ca53342baaf0fcc73176ae77709a606c66a09ff9be5b2448cca7c4ca4"
+   }
+  }
+ }
+}

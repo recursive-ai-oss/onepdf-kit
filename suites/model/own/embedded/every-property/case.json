@@ -1,0 +1,69 @@
+{
+ "id": "own:model/embedded/every-property",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11 (file specifications) and 7.11.4 (embedded file streams, Tables 43 and 46)",
+  "ISO 32000-2 7.11.3 (Table 43): /UF, /Desc, /AFRelationship; 7.11.4 (Table 46): /Subtype, /Params /Size /CheckSum /CreationDate /ModDate"
+ ],
+ "tags": [
+  "feature:model.embedded"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "embedded"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "files": [
+    {
+     "name": "dáta.bin",
+     "has_content": true,
+     "content": {
+      "length": 768,
+      "sha256": "f3a25aa93aa2fbba28d79260535bbd6a5eb0fc1c24a8b0f04e12b484c1dfe363"
+     },
+     "page": -1,
+     "description": "A binary — file",
+     "mime_type": "application/octet-stream",
+     "size": 768,
+     "checksum": "e6899eaaf06fd702f3ed3f988eb19362",
+     "created": "2022-05-06T05:08:09Z",
+     "modified": "2023-01-02T03:04:05Z",
+     "relationship": "Data"
+    }
+   ],
+   "all": [
+    {
+     "name": "dáta.bin",
+     "has_content": true,
+     "content": {
+      "length": 768,
+      "sha256": "f3a25aa93aa2fbba28d79260535bbd6a5eb0fc1c24a8b0f04e12b484c1dfe363"
+     },
+     "page": -1,
+     "description": "A binary — file",
+     "mime_type": "application/octet-stream",
+     "size": 768,
+     "checksum": "e6899eaaf06fd702f3ed3f988eb19362",
+     "created": "2022-05-06T05:08:09Z",
+     "modified": "2023-01-02T03:04:05Z",
+     "relationship": "Data"
+    }
+   ]
+  }
+ }
+}

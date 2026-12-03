@@ -11,6 +11,7 @@ from __future__ import annotations
 def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
     from . import dump
+    from . import model
     from . import open_read
     from . import open_summary
     from . import resolve
@@ -20,6 +21,7 @@ def handlers() -> dict:
 
     return {
         "dump": dump,
+        "model": model,
         "open_read": open_read,
         "open_summary": open_summary,
         "resolve": resolve,

@@ -1,0 +1,71 @@
+{
+ "id": "own:model/geometry/userunit/rotate-270-swaps-too",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3.3 (Table 31): /UserUnit is the size of one default user space unit in 1/72 inch"
+ ],
+ "tags": [
+  "feature:model.geometry.userunit"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "pages",
+   "display": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "display": {
+      "media/plain/plain": {
+       "width": 300,
+       "height": 100,
+       "width_in": 4.166666666666667,
+       "height_in": 1.3888888888888888,
+       "width_mm": 105.83333333333333,
+       "height_mm": 35.27777777777777
+      },
+      "media/plain/unit": {
+       "width": 300,
+       "height": 100,
+       "width_in": 4.166666666666667,
+       "height_in": 1.3888888888888888,
+       "width_mm": 105.83333333333333,
+       "height_mm": 35.27777777777777
+      },
+      "media/rotate/plain": {
+       "width": 100,
+       "height": 300,
+       "width_in": 1.3888888888888888,
+       "height_in": 4.166666666666667,
+       "width_mm": 35.27777777777777,
+       "height_mm": 105.83333333333333
+      },
+      "media/rotate/unit": {
+       "width": 100,
+       "height": 300,
+       "width_in": 1.3888888888888888,
+       "height_in": 4.166666666666667,
+       "width_mm": 35.27777777777777,
+       "height_mm": 105.83333333333333
+      }
+     }
+    }
+   ]
+  }
+ }
+}

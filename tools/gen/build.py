@@ -26,6 +26,9 @@ def all_specs(suites: list[str]) -> list:
     if "syntax" in suites:
         from gen import open_cases, syntax_structure, syntax_lexical, syntax_streams
         out += syntax_structure.cases() + syntax_lexical.cases() + syntax_streams.cases() + open_cases.cases()
+    if "model" in suites:
+        from gen import model_pages, model_meta, model_nav, model_data
+        out += model_pages.cases() + model_meta.cases() + model_nav.cases() + model_data.cases()
     if "filters" in suites:
         from gen import filter_cases, filter_ccitt
         out += filter_cases.cases() + filter_ccitt.cases()
@@ -34,12 +37,12 @@ def all_specs(suites: list[str]) -> list:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", action="append", choices=["syntax", "filters"])
+    ap.add_argument("--suite", action="append", choices=["syntax", "filters", "model"])
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--witness", action="store_true")
     a = ap.parse_args()
-    suites = a.suite or ["syntax", "filters"]
+    suites = a.suite or ["syntax", "filters", "model"]
     specs = all_specs(suites)
     print(f"{len(specs)} generated cases")
     rc = 0
@@ -83,6 +86,24 @@ def main() -> int:
                     print(f"PDFIUM DISAGREES {s.id}: pages {pages}, truth {w['pages']}")
             print(f"pdfium witness: {n} files opened, page counts compared, {bad3} disagree")
             bad += bad3
+        if "model" in suites:
+            from gen import model_witness
+            n = bad4 = 0
+            for s in specs:
+                if s.suite != "model" or "input.pdf" not in s.files:
+                    continue
+                n += 1
+                try:
+                    probs = model_witness.check(s.files["input.pdf"], s.args["view"], s.expect["model"], s.id)
+                except Exception as e:  # noqa: BLE001
+                    probs = [f"witness failed: {e}"]
+                if probs:
+                    bad4 += 1
+                    print(f"MODEL WITNESS DISAGREES {s.id}")
+                    for p in probs[:4]:
+                        print("   ", p)
+            print(f"model witness: {n} files read by qpdf and pdfium, {bad4} disagree")
+            bad += bad4
         if "filters" in suites:
             try:
                 from gen import ccitt_witness, filter_ccitt

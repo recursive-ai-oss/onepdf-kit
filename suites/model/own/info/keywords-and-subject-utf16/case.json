@@ -1,0 +1,34 @@
+{
+ "id": "own:model/info/keywords-and-subject-utf16",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.3 (Table 349): the document information dictionary"
+ ],
+ "tags": [
+  "feature:model.info"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "info"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "subject": "主题",
+   "keywords": "а, б"
+  }
+ }
+}
