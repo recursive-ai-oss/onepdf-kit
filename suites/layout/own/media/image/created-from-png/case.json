@@ -1,0 +1,129 @@
+{
+ "id": "own:layout/media/image/created-from-png",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Rows, columns, layers, lists, images: Image(bytes | path) for JPEG and PNG, with FitWidth (the default), FitHeight, Contain, Cover, Stretch, Dpi and Align",
+  "Slot.Image(PdfCreatedImage): a picture created by a document writer is placed like bytes; its size and samples are those it was created with"
+ ],
+ "tags": [
+  "feature:layoutmedia.image"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "img": {
+    "file": "rgb.png"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "width",
+            64
+           ]
+          ],
+          "image": {
+           "created": {
+            "kind": "png",
+            "input": "img"
+           },
+           "calls": []
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "images": {
+     "images": [
+      {
+       "width": 16,
+       "height": 8,
+       "rgb_b64": "AwUHEwUHIwUHMwUHQwUHUwUHYwUHcwUHgwUHkwUHowUHswUHwwUH0wUH4wUH8wUHAyUHEyULIyUPMyUTQyUXUyUbYyUfcyUjgyUnkyUroyUvsyUzwyU30yU74yU/8yVDA0UHE0UPI0UXM0UfQ0UnU0UvY0U3c0U/g0VHk0VPo0VXs0Vfw0Vn00Vv40V380V/A2UHE2UTI2UfM2UrQ2U3U2VDY2VPc2Vbg2Vnk2Vzo2V/s2WLw2WX02Wj42Wv82W7A4UHE4UXI4UnM4U3Q4VHU4VXY4Vnc4V3g4WHk4WXo4Wns4W3w4XH04XX44Xn84X3A6UHE6UbI6UvM6VDQ6VXU6VrY6V/c6WTg6Wnk6W7o6XPs6Xjw6X306UL46Uf86UzA8UHE8UfI8U3M8VPQ8VnU8V/Y8WXc8Wvg8XHk8Xfo8X3s8UPw8Un08U/48VX88VvA+UHE+UjI+U/M+VbQ+V3U+WTY+Wvc+XLg+Xnk+UDo+Ufs+U7w+VX0+Vz4+WP8+Wr"
+      }
+     ]
+    }
+   },
+   {
+    "image": {
+     "bbox": [
+      0,
+      0,
+      64,
+      32
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

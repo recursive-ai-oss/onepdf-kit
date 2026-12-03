@@ -1,0 +1,129 @@
+{
+ "id": "own:layout/media/style/element-properties",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Barcodes: Colors(foreground, background): bars and text, and an optional fill for the whole box"
+ ],
+ "tags": [
+  "feature:layoutmedia.barcode.style"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       300,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "element": {
+           "class": "Barcode",
+           "props": {
+            "symbology": "code128",
+            "value": "HELLO-42",
+            "module_size": 1.5,
+            "bar_height": 30,
+            "human_readable_text": true,
+            "foreground": "#aa3300",
+            "background": "#eeeeee",
+            "text_size": 8,
+            "font_name": "Kit Mono",
+            "weight": 700
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "barcode": {
+     "sym": "code128",
+     "value": "HELLO-42",
+     "module": 1.5,
+     "fg": "#aa3300",
+     "bg": "#eeeeee",
+     "bar_height": 30.0,
+     "hr": {
+      "digits": "HELLO-42",
+      "size": 8.0,
+      "color": "#aa3300"
+     },
+     "witness": false
+    }
+   },
+   {
+    "text": {
+     "text": "HELLO-42",
+     "font_contains": "Bold",
+     "run": true
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

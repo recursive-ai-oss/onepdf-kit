@@ -1,3 +1,5 @@
+# Suite `layout` (boxes, flow, dynamic content, images, SVG and barcodes; text and tables are in progress)
+
 # Suite `layout` (boxes, flow, text and tables)
 
 A document is described as data and laid out by the library under test; the kit reads the PDF back with its own
@@ -45,6 +47,27 @@ box arithmetic the library's public documentation states; glyph advances and off
 `unembedded_fonts`, `subset_fonts`, `count`, `glyph_origins` (every glyph of a font as x and offset from the baseline), `pdftotext` (poppler's text of a page contains the tokens, so right-to-left text comes back in logical order), `th_scope`. Standing invariants (unless `invariants: false`): output byte-identical across two layouts;
 text inside the page; no two glyph boxes overlap (`overlap_ok` to allow). Tolerance: `docs/tolerance.md`.
 
+## Cases (673: `box/` 128, `flow/` 111, `dyn/` 143, `media/` 291)
+
+`box/` 128 (padding, margin, borders, background, 21 gradient cases, rounded, opacity, sizes, aspect, expand, alignment, direction, rotate,
+scale, translate, scale-to-fit, shrink, unconstrained, name, show-if/once), `flow/` 111 (column, row, layers, spacer, page break, keep rules,
+ensure space, lists, multi-column, canvas, aside/footnote, pagination with seeded random trees), `dyn/` (page numbers and totals, page-number and
+dynamic text, page values, accounts, markers, contents with levels and leaders, bookmarks, links and anchors) and `media/` (images by bytes,
+path and created image, fit, shared objects, SVG and every `SvgLimits` bound, QR Code, Code 128, GS1-128, EAN, UPC-A, Code 39, barcode size
+and style, errors, alternate text and artifacts).
+
+The `layout_media` operation takes the `layout` operation's request and answer. It adds the element kinds `rich_text`, `page_number_text`,
+`dynamic_text`, `toc`, `image` (`input` bytes, `path`, or `created`: a picture made by the document writer, kind `png`, `jpeg` or `raw`),
+`svg` (`text` or `input`, optional `limits` parsed first), `qr` and `barcode` (`symbology`, `value`, `calls`); a created picture is
+placed by rendering the document into the same writer.
+
+Checks added for these rows (`tools/onepdf_kit/ops/layout_media.py`): `outline` (the outline read back: title, level, page), `link_to` (links by
+rectangle, URI or destination page, and where a destination points), `images` (image objects in order of first use: size, filter, colour space,
+decoded RGB samples, soft-mask samples, the stored bytes' SHA-256, the distinct count), `figures` (`/Alt` strings of `Figure` elements and images
+painted as artifacts), `barcode` (a symbol read back from the page: the modules the standard dictates, and the text ZXing-C++ decodes from a
+pdfium render), `toc` (each entry's title, leader and page label read from the page text), `struct_count` (structure elements by type) and
+`dest_names` (named destinations), plus `error_category` with `status: error`.
+
 ## Cases (630: 629 pass on the C# adapter, 1 recorded deviation)
 
 `box/` and `flow/` as before (239) plus the compact-row and structure cases. `text/` (basic, alignment, indent, decoration, script, spans, span and block style,
@@ -54,6 +77,15 @@ justification, Knuth-Plass), `engine/` (normalisation, content widths, line boxe
 Test fonts: `tools/record/layout_fonts.py` (Kit Locl adds a `locl` substitution under the German language system); Noto Bengali and Tamil subsets join the others.
 
 ## Not covered
+
+- Rows `layoutdyn.*` (10) and `layoutmedia.*` (16): none. `layoutmedia.svg.limits.scan` (`SvgLimits.MaxRootTagScanBytes`) is api-shape-only:
+  the window applies to a size-only read that `SvgImage.Parse` and `Slot.Svg` never make, so no public call observes it.
+
+- `layouttext.*` (30 rows) and `layouttable.*` (11 rows): `tools/gen/layout_text.py` is written but not registered (about 40 of its 97 cases
+  fail on expectation mistakes still being fixed); no table cases yet.
+- `layoutflow.row`: `Row.Compact` has no fluent path and no documented behaviour. `layoutbox.showif`: "writes no structure" is not read back.
+  `layoutbox.showonce`: table header/footer rows wait for the table cases.
+- The default marker gap of lists, the default line height of `Text`, `TextFontRegistry.Shared`, `UseSystemFonts(provider)`.
 
 - Knuth-Plass: `PreTolerance` alone, `ExplicitHyphenPenalty` 0 and `EmergencyStretch` 0 found no paragraph that the reference solves in its first three passes and
   whose breaks they change, so they are judged together with the options beside them. The reference's last pass (a paragraph no earlier pass can set) is not

@@ -1,0 +1,126 @@
+{
+ "id": "own:layout/media/ean/upca-03600029145-check-added",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Barcodes: EAN-13, EAN-8, UPC-A (ISO/IEC 15420); the check digit is added or verified; guard bars run lower",
+  "ISO/IEC 15420: UPC-A is EAN-13 with a leading zero; the number system and check digits stand outside the bars"
+ ],
+ "tags": [
+  "feature:layoutmedia.ean"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       300,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "barcode": {
+           "symbology": "upca",
+           "value": "03600029145",
+           "calls": [
+            [
+             "module_size",
+             1.5
+            ],
+            [
+             "bar_height",
+             40
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "barcode": {
+     "sym": "upca",
+     "value": "03600029145",
+     "module": 1.5,
+     "modules": 95,
+     "pattern": "10100011010111101010111100011010001101000110101010110110011101001100110101110010011101101100101",
+     "quiet": [
+      9,
+      9
+     ],
+     "bar_height": 40.0,
+     "guards": "upc",
+     "decoded": "0036000291452",
+     "hr": {
+      "digits": "036000291452",
+      "size": 9.0
+     }
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

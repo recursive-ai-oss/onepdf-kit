@@ -1,0 +1,115 @@
+{
+ "id": "own:layout/media/qr/masks/sample-03-l",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Barcodes: QR Code (ISO/IEC 18004), versions 1 to 40, levels L, M, Q and H, the smallest version that holds the data",
+  "ISO/IEC 18004 7.8.3: all eight masks are scored and the lowest penalty wins (the first on a tie)"
+ ],
+ "tags": [
+  "feature:layoutmedia.qr"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       400,
+       400
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "qr": {
+           "value": "The quick brown fox jumps over the lazy dog",
+           "calls": [
+            [
+             "error_correction",
+             "low"
+            ],
+            [
+             "module_size",
+             2
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "barcode": {
+     "sym": "qr",
+     "value": "The quick brown fox jumps over the lazy dog",
+     "module": 2.0,
+     "ec": "L",
+     "mask_score": true,
+     "format": "QRCode"
+    }
+   }
+  ],
+  "pages": 1
+ }
+}
