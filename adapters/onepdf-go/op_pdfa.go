@@ -217,7 +217,7 @@ func pdfaStep(c *call, doc *onepdf.Document, act string, step map[string]json.Ra
 			so = append(so, onepdf.WithPDFA(pdfaOptions(step)))
 		}
 		if raw, ok := step["pdfua"]; ok && string(raw) == "true" {
-			return errUnsupportedStep("pdfua")
+			so = append(so, onepdf.WithPDFUA(onepdf.PDFUAOptions{Part: onepdf.PDFUA1}))
 		}
 		switch pdfaStr(step, "encryption") {
 		case "remove":

@@ -99,7 +99,10 @@ var errUAUnsupported = errors.New("unsupported")
 func uaError(err error) map[string]any {
 	e := map[string]any{"message": truncate(err.Error(), 400)}
 	var ue *onepdf.PDFUAError
+	var pe *onepdf.PDFAError
 	switch {
+	case errors.As(err, &pe):
+		e["type"] = "PdfAException"
 	case errors.As(err, &ue):
 		e["type"] = "PdfUAException"
 		e["violations"] = uaViolations(ue.Violations)
@@ -283,10 +286,10 @@ func (s *uaScript) save(res result) result {
 	if sv.Mode == "none" {
 		return nil
 	}
-	if len(sv.Options.PDFA) > 0 && string(sv.Options.PDFA) != "null" {
-		return unsupported("PDF/A saves are not built yet")
-	}
 	var opts []onepdf.SaveOption
+	if len(sv.Options.PDFA) > 0 && string(sv.Options.PDFA) != "null" {
+		opts = append(opts, onepdf.WithPDFA(pdfaOptions(map[string]json.RawMessage{"options": sv.Options.PDFA})))
+	}
 	if u := sv.Options.PDFUA; u != nil {
 		opts = append(opts, onepdf.WithPDFUA(onepdf.PDFUAOptions{Part: uaPart(u.Part), Language: u.Language,
 			LeaveStandardFontsUnembedded: u.EmbedLibraryFonts != nil && !*u.EmbedLibraryFonts,
