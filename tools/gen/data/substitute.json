@@ -4571,7 +4571,19 @@
 0.5435,
 0.459
 ],
-"NotoSansMath-Regular": null
+"LiberationSerif-Regular@U+03BC": [
+0.0811,
+-0.2139,
+0.4951,
+0.459
+],
+"NotoSansMath-Regular": null,
+"NotoSansMath-Regular@U+03BC": [
+0.085,
+-0.24,
+0.538,
+0.536
+]
 },
 "chain": [
 null,
