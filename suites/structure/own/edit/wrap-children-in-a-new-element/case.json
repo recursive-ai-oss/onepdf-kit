@@ -1,0 +1,171 @@
+{
+ "id": "own:structure/edit/wrap-children-in-a-new-element",
+ "suite": "structure",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content), 14.7.5 (parent tree), 14.7.6 (attributes)",
+  "structure doc: each edit keeps /K, /P, the parent tree and /StructParents consistent"
+ ],
+ "tags": [
+  "feature:structure.edit.wrap"
+ ],
+ "requires": [
+  "struct_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "struct_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "wrap",
+     "path": [
+      0
+     ],
+     "type": "Div",
+     "first": 1,
+     "count": 2
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "visible": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "H1",
+        "id": "h1",
+        "title": "Heading title",
+        "lang": "en",
+        "k": [
+         "0|Harbor tide tables"
+        ]
+       },
+       {
+        "t": "Div",
+        "k": [
+         {
+          "t": "Para",
+          "actual": "A paragraph",
+          "k": [
+           "0|First paragraph line",
+           "0|second paragraph line"
+          ]
+         },
+         {
+          "t": "L",
+          "list": "Decimal",
+          "k": [
+           {
+            "t": "LI",
+            "k": [
+             {
+              "t": "Lbl",
+              "k": [
+               "0|1."
+              ]
+             },
+             {
+              "t": "LBody",
+              "k": [
+               "0|Item body"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "Table",
+        "k": [
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TH",
+            "id": "c1",
+            "scope": "Column",
+            "k": [
+             "0|Name"
+            ]
+           },
+           {
+            "t": "TH",
+            "scope": "Column",
+            "k": [
+             "0|Age"
+            ]
+           }
+          ]
+         },
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TD",
+            "colspan": 1,
+            "rowspan": 1,
+            "headers": [
+             "c1"
+            ],
+            "k": [
+             "0|Bob"
+            ]
+           },
+           {
+            "t": "TD",
+            "k": [
+             "0|42"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "Figure",
+        "alt": "A chart of tides",
+        "k": [
+         "0|<gfx>"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Read the HTML page",
+         {
+          "t": "Link",
+          "k": [
+           "objr:0:0"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

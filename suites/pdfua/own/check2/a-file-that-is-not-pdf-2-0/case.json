@@ -1,0 +1,50 @@
+{
+ "id": "own:pdfua/check2/a-file-that-is-not-pdf-2-0",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-2 (PDF/UA-2)",
+  "ISO 14289-2: the file is a PDF 2.0 file; pdfua doc: a part-2 check of any other file says so",
+  "Matterhorn Protocol 1.1"
+ ],
+ "tags": [
+  "feature:pdfua.check.part2"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "check_ua",
+     "part": 2
+    }
+   ],
+   "open": {
+    "editing": false
+   },
+   "save": {
+    "mode": "none"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "clauses_include": [
+     "-"
+    ]
+   }
+  ]
+ }
+}

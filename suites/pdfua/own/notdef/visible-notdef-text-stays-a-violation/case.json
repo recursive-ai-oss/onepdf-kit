@@ -1,0 +1,46 @@
+{
+ "id": "own:pdfua/notdef/visible-notdef-text-stays-a-violation",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-1 (PDF/UA-1)",
+  "pdfua doc: a visible .notdef is never removed"
+ ],
+ "tags": [
+  "feature:pdfua.notdef"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "pdfua": {
+      "remove_invisible_notdef": true
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [],
+  "save_error": {
+   "type": "PdfUAException",
+   "clauses_include": [
+    "7.21.8"
+   ]
+  }
+ }
+}

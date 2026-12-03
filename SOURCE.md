@@ -124,3 +124,7 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
 - **veraPDF 1.28.2** (greenfield, https://software.verapdf.org/rel/1.28/verapdf-greenfield-1.28.2-installer.zip, SHA-256
   `d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89`), installed by `tools/fetch-tools.sh` (needs a Java runtime) and read through
   `tools/onepdf_kit/verapdf.py`. GPL-3.0-or-later or MPL-2.0; run as a black box, never linked or vendored.
+- `suites/pdfua/own/`, `suites/tagging/own/` and `suites/structure/own/`: written by `tools/gen/pdfua_cases*.py`, `tagging_cases*.py` and `structure_cases*.py`
+  (CC0) with the document writer `tagging_pdf.py` (a monospaced CC0 TrueType font from `extract_ttf.py`). Every input byte is chosen by the generator; each
+  broken input breaks one named clause of ISO 14289-1 or -2, witnessed on the input by veraPDF 1.28.2 where it has a rule. Expected trees are read from the
+  saved bytes with qpdf 12.4.2 and compared by the content each marked-content reference shows; the unchanged-page check uses the kit's own display-list recorder.

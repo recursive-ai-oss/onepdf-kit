@@ -1,0 +1,178 @@
+{
+ "id": "own:pdfua/fonts-substitute/couriernew-gets-a-library-subset-with-the-documents-widths",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-1 (PDF/UA-1)",
+  "ISO 14289-1 7.21.4.1, 7.21.5; pdfua doc: EmbedSubstituteFonts"
+ ],
+ "tags": [
+  "feature:pdfua.fonts.substitute"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "pdfua": {
+      "embed_substitute_fonts": true
+     }
+    }
+   },
+   "register_fonts_package": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [],
+  "output": {
+   "vera": {
+    "ua1": true
+   },
+   "fonts": {
+    "all_embedded": true,
+    "widths_of": {
+     "CourierNew": [
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600
+     ]
+    }
+   },
+   "text_same_as_input": true
+  },
+  "input_vera": {
+   "ua1": [
+    "7.21.4.1"
+   ]
+  }
+ },
+ "isolate": true
+}
