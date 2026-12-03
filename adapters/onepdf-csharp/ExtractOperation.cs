@@ -127,6 +127,7 @@ internal sealed class ExtractOperation : IOperation
             w.WriteStartObject();
             w.WriteNumber("glyphCount", p.Glyphs.Count);
             w.WriteString("text", p.Text);
+            w.WriteNumber("wordCount", System.Linq.Enumerable.Count(p.Words));
             w.WriteStartArray("glyphs");
             foreach (PdfTextGlyph g in p.Glyphs)
             {

@@ -11,6 +11,16 @@
   - `pdf20examples/*` (7 files): the PDF Association's PDF 2.0 examples, https://github.com/pdf-association/pdf20examples, CC BY-SA 4.0, unmodified, attribution: PDF Association. Licence text: https://creativecommons.org/licenses/by-sa/4.0/ (the upstream `LICENSE.md` is in the source project's `testdata/pdf20examples/`).
   - `verapdf/*` (23 files): the veraPDF corpus, https://github.com/veraPDF/veraPDF-corpus at commit bb75f4f0073d9350dfd058c0162a367e6fadf25e, CC BY 4.0, unmodified, attribution: veraPDF Consortium, https://creativecommons.org/licenses/by/4.0/. Each file's upstream URL and SHA-256 are in the source project's `testdata/MANIFEST.csv`; the SHA-256 of each copy is in its `case.json`.
 
+- `suites/extract/own/`: written by `tools/gen/extract_*.py` (CC0). Truth is the construction: a recorder follows each text
+  operator through ISO 32000-2 9.3 and 9.4. Data the generator reads, all checked in:
+  - `tools/gen/data/glyphlist.txt`: the Adobe Glyph List, https://github.com/adobe-type-tools/agl-aglfn (glyphlist.txt), BSD-3-Clause,
+    (c) Adobe; the licence text is the file's own header.
+  - `tools/gen/data/encodings.json`: the encoding tables of ISO 32000-1 Annex D (D.2, D.4, D.5, D.6) read by `tools/gen/extract_tables.py`
+    from the text of the PDF published at https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf (tables of names and codes only).
+  - `extract_ttf.py` writes a small TrueType file (square glyphs); fontTools and fontconfig read it back without complaint.
+  Independent witnesses for 37 cases: pdftotext 26.01.0 (poppler) and pdfium via pypdfium2 5.9.0, run as black boxes by
+  `python3 tools/gen/build.py --suite extract --witness` with `$KIT_CACHE/venv/bin/python`.
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |

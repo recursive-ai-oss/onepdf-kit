@@ -50,7 +50,7 @@ matching cases and a row marked `unmapped` has none.
 | decrypt | 15 | 0 | 0 | 15 | 0 |
 | limits | 11 | 0 | 0 | 11 | 0 |
 | model | 35 | 0 | 0 | 34 | 1 |
-| extract | 36 | 0 | 0 | 35 | 1 |
+| extract | 36 | 35 | 0 | 0 | 1 |
 | interpret | 70 | 0 | 0 | 70 | 0 |
 | write | 33 | 0 | 0 | 32 | 1 |
 | pages | 23 | 0 | 0 | 23 | 0 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 715 | 21 | 27 | 654 | 13 |
+| **total** | 715 | 56 | 27 | 619 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -85,7 +85,7 @@ matching cases and a row marked `unmapped` has none.
 | model | 36 | 0 | 0 | 36 | 0 |
 | - | 13 | 0 | 0 | 0 | 13 |
 | filters | 15 | 9 | 6 | 0 | 0 |
-| extract | 35 | 0 | 0 | 35 | 0 |
+| extract | 35 | 35 | 0 | 0 | 0 |
 | interpret | 69 | 0 | 0 | 69 | 0 |
 | pages | 23 | 0 | 0 | 23 | 0 |
 | forms | 20 | 0 | 0 | 20 | 0 |
@@ -101,7 +101,7 @@ matching cases and a row marked `unmapped` has none.
 | layout | 132 | 0 | 0 | 132 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 715 | 21 | 27 | 654 | 13 |
+| **total** | 715 | 56 | 27 | 619 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -289,42 +289,42 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| extract.page | Extract one page: text, width, height, glyphs, words, lines, blocks, diagnostics | `PdfPage.ExtractText`, `PdfPageText.Text`, `PdfPageText.Width`, `PdfPageText.Height`, `PdfPageText.PageIndex`, `PdfPageText.Glyphs`, `PdfPageText.Words`, `PdfPageText.Blocks`, `PdfPageText.Diagnostics`, `PdfPageText.UsedStructureTree` | extract | construction+pdftotext | unmapped | |
-| extract.document | Extract every page; whole-document extraction drops each page's glyph list by default and still gives words, lines, blocks and plain text | `PdfDocument.ExtractText`, `PdfPageText.ReadGlyphs` | extract | construction | unmapped | |
-| extract.extractor | An extractor bound to a document: one page, the document, `TryCreate` for a document that cannot be extracted | `PdfTextExtractor.Create`, `PdfTextExtractor.TryCreate`, `PdfTextExtractor.ExtractPage`, `PdfTextExtractor.ExtractDocument`, `PdfTextExtractor.PageCount` | extract | construction | unmapped | |
-| extract.analyze | Layout analysis of caller-supplied glyphs gives the same words, lines and blocks as extraction | `PdfTextExtractor.Analyze`, `PdfPageGlyphs.*` | extract | construction | unmapped | |
-| extract.glyph | A glyph's Unicode text, actual text and span, font name and id, size, matrix, origin, advance, ascent, descent, bounds, quad, fill colour, render mode, marked-content id, visible, clipped, vertical | `PdfTextGlyph.*`, `PdfQuad.*`, `PdfTextMatrix.*` | extract | construction | unmapped | |
-| extract.word | Words: text, bounds, glyph indices, visibility | `PdfTextWord.*` | extract | construction | unmapped | |
-| extract.line | Lines: text, words, bounds, direction, vertical writing, table cell starts | `PdfTextLine.*`, `PdfTextDirection.*` | extract | construction | unmapped | |
-| extract.block | Blocks: lines, bounds, role (body, header, footer), table detection | `PdfTextBlock.*`, `PdfTextRole.*` | extract | construction | unmapped | |
-| extract.mode.reading | Plain text in reading order (the default) | `PdfTextOptions.Mode`, `PdfPageText.GetText`, `PdfTextMode.*` | extract | construction+pdftotext | unmapped | |
-| extract.mode.content | Plain text in content-stream order | `PdfTextOptions.Mode`, `PdfPageText.GetText` | extract | construction | unmapped | |
-| extract.mode.layout | Plain text with spatial layout on a monospace grid | `PdfTextOptions.Mode`, `PdfPageText.GetText` | extract | construction+pdftotext | unmapped | |
-| extract.option.collapse | `CollapseDuplicates`: fake-bold text drawn twice collapses to one | `PdfTextOptions.CollapseDuplicates` | extract | construction | unmapped | |
-| extract.option.ligatures | `DecomposeLigatures` | `PdfTextOptions.DecomposeLigatures` | extract | construction | unmapped | |
-| extract.option.folding | `FoldCompatibilityForms`: Kangxi radicals, CJK compatibility ideographs, Hebrew and Arabic presentation forms | `PdfTextOptions.FoldCompatibilityForms` | extract | construction | unmapped | |
-| extract.option.headers | `DetectHeadersAndFooters` flags repeated page furniture and `ExcludeHeadersAndFooters` leaves it out; the helper flags a set of pages | `PdfTextOptions.DetectHeadersAndFooters`, `PdfTextOptions.ExcludeHeadersAndFooters`, `PdfTextExtractor.FlagHeadersAndFooters` | extract | construction | unmapped | |
-| extract.option.clipped | `IncludeClippedAndOffPage` | `PdfTextOptions.IncludeClippedAndOffPage` | extract | construction | unmapped | |
-| extract.option.hyphens | `JoinHyphenatedWords` joins line-end hyphenation; off by default | `PdfTextOptions.JoinHyphenatedWords` | extract | construction | unmapped | |
-| extract.option.bidi | `RemoveBidiControls` removes explicit directional controls and never ZWJ or ZWNJ | `PdfTextOptions.RemoveBidiControls` | extract | construction | unmapped | |
-| extract.option.structure | `UseStructureTree`: tagged files read in structure order, with the fallback when the tree misses visible glyphs | `PdfTextOptions.UseStructureTree`, `PdfPageText.UsedStructureTree` | extract | construction | unmapped | |
-| extract.option.retain | `RetainGlyphs` null, true and false, for a page and for a document | `PdfTextOptions.RetainGlyphs` | extract | construction | unmapped | |
+| extract.page | Extract one page: text, width, height, glyphs, words, lines, blocks, diagnostics | `PdfPage.ExtractText`, `PdfPageText.Text`, `PdfPageText.Width`, `PdfPageText.Height`, `PdfPageText.PageIndex`, `PdfPageText.Glyphs`, `PdfPageText.Words`, `PdfPageText.Blocks`, `PdfPageText.Diagnostics`, `PdfPageText.UsedStructureTree` | extract | construction+pdftotext | covered | own:extract/annotations/*, own:extract/api/document, own:extract/api/extractor, own:extract/api/extractor-document, own:extract/api/not-a-pdf-page, own:extract/api/page-each, own:extract/api/page-selected, own:extract/api/try-create, own:extract/basic/no-text, own:extract/basic/one-line, own:extract/json/compact, own:extract/option/headers-flag-helper, own:extract/option/headers-single-page-not-flagged, own:extract/option/retain-page-default, own:extract/option/retain-page-false, own:extract/option/retain-page-true, own:extract/structure/falls-back-when-tree-misses-text |
+| extract.document | Extract every page; whole-document extraction drops each page's glyph list by default and still gives words, lines, blocks and plain text | `PdfDocument.ExtractText`, `PdfPageText.ReadGlyphs` | extract | construction | covered | own:extract/api/document, own:extract/api/extractor-document, own:extract/api/not-a-pdf-document, own:extract/option/headers-detect-off, own:extract/option/headers-document-default, own:extract/option/headers-exclude, own:extract/option/retain-document-default, own:extract/option/retain-document-false, own:extract/option/retain-document-true |
+| extract.extractor | An extractor bound to a document: one page, the document, `TryCreate` for a document that cannot be extracted | `PdfTextExtractor.Create`, `PdfTextExtractor.TryCreate`, `PdfTextExtractor.ExtractPage`, `PdfTextExtractor.ExtractDocument`, `PdfTextExtractor.PageCount` | extract | construction | covered | own:extract/api/extractor, own:extract/api/extractor-document, own:extract/api/not-a-pdf-extractor, own:extract/api/try-create |
+| extract.analyze | Layout analysis of caller-supplied glyphs gives the same words, lines and blocks as extraction | `PdfTextExtractor.Analyze`, `PdfPageGlyphs.*` | extract | construction | covered | own:extract/analyze/* |
+| extract.glyph | A glyph's Unicode text, actual text and span, font name and id, size, matrix, origin, advance, ascent, descent, bounds, quad, fill colour, render mode, marked-content id, visible, clipped, vertical | `PdfTextGlyph.*`, `PdfQuad.*`, `PdfTextMatrix.*` | extract | construction | covered | own:extract/actualtext/*, own:extract/analyze/clean-up-default, own:extract/analyze/clean-up-kept, own:extract/basic/heading-and-body, own:extract/basic/one-line, own:extract/basic/two-sizes-one-line, own:extract/cmap/*, own:extract/encodings/*, own:extract/fallback/*, own:extract/glyph/*, own:extract/invisible/opacity, own:extract/invisible/render-modes, own:extract/names/*, own:extract/option/bidi-controls-default, own:extract/option/bidi-controls-removed, own:extract/option/clipped-default, own:extract/option/clipped-included, own:extract/option/collapse-default, own:extract/option/collapse-far-copy-kept, own:extract/option/collapse-off, own:extract/option/folding-default, own:extract/option/folding-off, own:extract/option/ligatures-default, own:extract/option/ligatures-off, own:extract/rotated/compensated-270, own:extract/rotated/compensated-90, own:extract/rotated/crop-box-origin, own:extract/rotated/page-rotate-0, own:extract/rotated/page-rotate-180, own:extract/rotated/page-rotate-270, own:extract/rotated/page-rotate-90, own:extract/tounicode/bfarray, own:extract/tounicode/bfchar, own:extract/tounicode/bfrange, own:extract/tounicode/bfrange-consecutive, own:extract/tounicode/multi-and-surrogates, own:extract/tounicode/type0-two-byte, own:extract/tounicode/unpaired-surrogate, own:extract/type3/*, own:extract/vertical/two-columns |
+| extract.word | Words: text, bounds, glyph indices, visibility | `PdfTextWord.*` | extract | construction | covered | own:extract/actualtext/encodings, own:extract/actualtext/nested-and-adjacent, own:extract/actualtext/replaces-span, own:extract/analyze/two-paragraphs, own:extract/basic/one-line, own:extract/basic/two-paragraphs, own:extract/basic/two-sizes-one-line, own:extract/basic/word-breaks, own:extract/invisible/*, own:extract/option/bidi-controls-default, own:extract/option/bidi-controls-removed, own:extract/option/ligatures-default, own:extract/option/ligatures-off, own:extract/rtl/*, own:extract/structure/inline-elements-share-a-group, own:extract/tounicode/bfarray, own:extract/tounicode/bfchar, own:extract/tounicode/bfrange, own:extract/tounicode/multi-and-surrogates, own:extract/type3/* |
+| extract.line | Lines: text, words, bounds, direction, vertical writing, table cell starts | `PdfTextLine.*`, `PdfTextDirection.*` | extract | construction | covered | own:extract/basic/heading-and-body, own:extract/basic/one-line, own:extract/basic/two-paragraphs, own:extract/basic/two-sizes-one-line, own:extract/basic/word-breaks, own:extract/rotated/skewed-lines, own:extract/rtl/*, own:extract/structure/inline-elements-share-a-group, own:extract/tables/*, own:extract/vertical/* |
+| extract.block | Blocks: lines, bounds, role (body, header, footer), table detection | `PdfTextBlock.*`, `PdfTextRole.*` | extract | construction | covered | own:extract/analyze/two-paragraphs, own:extract/basic/heading-and-body, own:extract/basic/no-text, own:extract/basic/one-line, own:extract/basic/stream-order-differs, own:extract/basic/two-paragraphs, own:extract/columns/*, own:extract/invisible/ocr-layer, own:extract/option/headers-document-default, own:extract/rotated/compensated-270, own:extract/rotated/compensated-90, own:extract/rotated/page-rotate-0, own:extract/rotated/page-rotate-180, own:extract/rotated/page-rotate-270, own:extract/rotated/page-rotate-90, own:extract/rotated/skewed-lines, own:extract/structure/nested-sections-and-mcr, own:extract/structure/order-default, own:extract/structure/order-off, own:extract/structure/order-on, own:extract/structure/untagged-head-and-foot, own:extract/tables/* |
+| extract.mode.reading | Plain text in reading order (the default) | `PdfTextOptions.Mode`, `PdfPageText.GetText`, `PdfTextMode.*` | extract | construction+pdftotext | covered | own:extract/basic/one-line, own:extract/basic/stream-order-differs, own:extract/basic/two-paragraphs, own:extract/modes/option-mode-default-is-reading, own:extract/modes/option-mode-reading |
+| extract.mode.content | Plain text in content-stream order | `PdfTextOptions.Mode`, `PdfPageText.GetText` | extract | construction | covered | own:extract/basic/stream-order-differs, own:extract/modes/content-lines-and-spaces, own:extract/modes/option-mode-content |
+| extract.mode.layout | Plain text with spatial layout on a monospace grid | `PdfTextOptions.Mode`, `PdfPageText.GetText` | extract | construction+pdftotext | covered | own:extract/modes/layout-blank-lines, own:extract/modes/layout-grid, own:extract/modes/option-mode-layout |
+| extract.option.collapse | `CollapseDuplicates`: fake-bold text drawn twice collapses to one | `PdfTextOptions.CollapseDuplicates` | extract | construction | covered | own:extract/option/collapse-default, own:extract/option/collapse-far-copy-kept, own:extract/option/collapse-off |
+| extract.option.ligatures | `DecomposeLigatures` | `PdfTextOptions.DecomposeLigatures` | extract | construction | covered | own:extract/actualtext/then-ligature-rule, own:extract/analyze/clean-up-default, own:extract/analyze/clean-up-kept, own:extract/option/ligatures-default, own:extract/option/ligatures-off |
+| extract.option.folding | `FoldCompatibilityForms`: Kangxi radicals, CJK compatibility ideographs, Hebrew and Arabic presentation forms | `PdfTextOptions.FoldCompatibilityForms` | extract | construction | covered | own:extract/option/folding-default, own:extract/option/folding-off |
+| extract.option.headers | `DetectHeadersAndFooters` flags repeated page furniture and `ExcludeHeadersAndFooters` leaves it out; the helper flags a set of pages | `PdfTextOptions.DetectHeadersAndFooters`, `PdfTextOptions.ExcludeHeadersAndFooters`, `PdfTextExtractor.FlagHeadersAndFooters` | extract | construction | covered | own:extract/option/headers-detect-off, own:extract/option/headers-document-default, own:extract/option/headers-exclude, own:extract/option/headers-flag-helper, own:extract/option/headers-single-page-not-flagged |
+| extract.option.clipped | `IncludeClippedAndOffPage` | `PdfTextOptions.IncludeClippedAndOffPage` | extract | construction | covered | own:extract/analyze/clean-up-default, own:extract/analyze/clean-up-kept, own:extract/option/clipped-default, own:extract/option/clipped-included, own:extract/rotated/crop-box-origin |
+| extract.option.hyphens | `JoinHyphenatedWords` joins line-end hyphenation; off by default | `PdfTextOptions.JoinHyphenatedWords` | extract | construction | covered | own:extract/option/hyphens-join-hyphen, own:extract/option/hyphens-join-hyphen-U2010, own:extract/option/hyphens-join-soft-hyphen, own:extract/option/hyphens-off-hyphen, own:extract/option/hyphens-off-hyphen-U2010, own:extract/option/hyphens-off-soft-hyphen |
+| extract.option.bidi | `RemoveBidiControls` removes explicit directional controls and never ZWJ or ZWNJ | `PdfTextOptions.RemoveBidiControls` | extract | construction | covered | own:extract/option/bidi-controls-default, own:extract/option/bidi-controls-removed |
+| extract.option.structure | `UseStructureTree`: tagged files read in structure order, with the fallback when the tree misses visible glyphs | `PdfTextOptions.UseStructureTree`, `PdfPageText.UsedStructureTree` | extract | construction | covered | own:extract/structure/* |
+| extract.option.retain | `RetainGlyphs` null, true and false, for a page and for a document | `PdfTextOptions.RetainGlyphs` | extract | construction | covered | own:extract/api/document, own:extract/option/retain-document-default, own:extract/option/retain-document-false, own:extract/option/retain-document-true, own:extract/option/retain-page-default, own:extract/option/retain-page-false, own:extract/option/retain-page-true |
 | extract.option.parallel | `MaxDegreeOfParallelism` never changes the result | `PdfTextOptions.MaxDegreeOfParallelism` | - | - | api-shape-only | A scheduling bound; results are identical for every value, so no case can distinguish it from the default. |
-| extract.json | The extraction JSON form, versioned, at its fixed precision, with and without glyphs and indented | `PdfExtractionJson.Version`, `PdfExtractionJson.Format`, `PdfExtractionJson.ToJson`, `PdfExtractionJson.Write`, `PdfExtractionJsonOptions.*` | extract | construction | unmapped | |
-| extract.unicode.tounicode | The Unicode chain starts at `/ToUnicode` CMaps: bfchar, bfrange with arrays, multi-code strings, surrogates | `PdfTextGlyph.Text` | extract | construction | unmapped | |
-| extract.unicode.names | Glyph names through the Adobe Glyph List, `uniXXXX`, `uXXXX`, suffixes and ligature names | `PdfTextGlyph.Text` | extract | construction | unmapped | |
-| extract.unicode.encodings | Simple-font encodings: Standard, WinAnsi, MacRoman, MacExpert, symbolic fonts, `/Differences` | `PdfTextGlyph.Text` | extract | construction+pdftotext | unmapped | |
-| extract.unicode.cmap | Embedded font cmaps and predefined CMaps (Identity, Adobe Japan1, GB1, CNS1, Korea1 families) | `PdfTextGlyph.Text` | extract | construction+pdftotext | unmapped | |
-| extract.unicode.fallback | A code with no mapping becomes U+FFFD with the glyph id kept | `PdfTextGlyph.Text`, `PdfTextGlyph.FontId` | extract | construction | unmapped | |
-| extract.actualtext | `/ActualText` replaces its marked-content span, with the span index on the glyphs | `PdfTextGlyph.ActualText`, `PdfTextGlyph.ActualTextSpan`, `PdfTextGlyph.WithText` | extract | construction | unmapped | |
-| extract.invisible | Invisible text (render mode 3, OCR layers) is included and flagged | `PdfTextGlyph.IsVisible`, `PdfTextWord.IsVisible`, `PdfTextGlyph.RenderMode` | extract | construction | unmapped | |
-| extract.order.columns | Reading order on multi-column pages, narrow gutters, gutters crossed by a few glyphs, column continuation | `PdfPageText.Blocks`, `PdfPageText.Text` | extract | construction+pdftotext | unmapped | |
-| extract.order.rtl | Right-to-left and mixed-direction text: logical order output, base direction | `PdfTextLine.Direction`, `PdfPageText.Text` | extract | construction | unmapped | |
-| extract.order.vertical | Vertical CJK from the writing mode | `PdfTextLine.IsVertical`, `PdfTextGlyph.IsVertical` | extract | construction | unmapped | |
-| extract.order.rotated | Rotated pages and skewed text laid out in the rotated frame | `PdfTextGlyph.Matrix`, `PdfPageText.Text` | extract | construction | unmapped | |
-| extract.tables | Table-like blocks flagged with cell starts on their lines | `PdfTextBlock.IsTable`, `PdfTextLine.CellStarts` | extract | construction | unmapped | |
-| extract.type3 | Text drawn by Type 3 fonts, with names or `/ToUnicode` | `PdfTextGlyph.Text` | extract | construction | unmapped | |
-| extract.annotations | Extraction interprets pages without annotation appearances | `PdfPage.ExtractText` | extract | construction | unmapped | |
+| extract.json | The extraction JSON form, versioned, at its fixed precision, with and without glyphs and indented | `PdfExtractionJson.Version`, `PdfExtractionJson.Format`, `PdfExtractionJson.ToJson`, `PdfExtractionJson.Write`, `PdfExtractionJsonOptions.*` | extract | construction | covered | own:extract/json/* |
+| extract.unicode.tounicode | The Unicode chain starts at `/ToUnicode` CMaps: bfchar, bfrange with arrays, multi-code strings, surrogates | `PdfTextGlyph.Text` | extract | construction | covered | own:extract/tounicode/* |
+| extract.unicode.names | Glyph names through the Adobe Glyph List, `uniXXXX`, `uXXXX`, suffixes and ligature names | `PdfTextGlyph.Text` | extract | construction | covered | own:extract/names/* |
+| extract.unicode.encodings | Simple-font encodings: Standard, WinAnsi, MacRoman, MacExpert, symbolic fonts, `/Differences` | `PdfTextGlyph.Text` | extract | construction+pdftotext | covered | own:extract/encodings/*, own:extract/names/differences-over-winansi |
+| extract.unicode.cmap | Embedded font cmaps and predefined CMaps (Identity, Adobe Japan1, GB1, CNS1, Korea1 families) | `PdfTextGlyph.Text` | extract | construction+pdftotext | covered | own:extract/cmap/* |
+| extract.unicode.fallback | A code with no mapping becomes U+FFFD with the glyph id kept | `PdfTextGlyph.Text`, `PdfTextGlyph.FontId` | extract | construction | covered | own:extract/fallback/* |
+| extract.actualtext | `/ActualText` replaces its marked-content span, with the span index on the glyphs | `PdfTextGlyph.ActualText`, `PdfTextGlyph.ActualTextSpan`, `PdfTextGlyph.WithText` | extract | construction | covered | own:extract/actualtext/*, own:extract/analyze/clean-up-default, own:extract/analyze/clean-up-kept, own:extract/glyph/copy-with-text |
+| extract.invisible | Invisible text (render mode 3, OCR layers) is included and flagged | `PdfTextGlyph.IsVisible`, `PdfTextWord.IsVisible`, `PdfTextGlyph.RenderMode` | extract | construction | covered | own:extract/invisible/* |
+| extract.order.columns | Reading order on multi-column pages, narrow gutters, gutters crossed by a few glyphs, column continuation | `PdfPageText.Blocks`, `PdfPageText.Text` | extract | construction+pdftotext | covered | own:extract/columns/* |
+| extract.order.rtl | Right-to-left and mixed-direction text: logical order output, base direction | `PdfTextLine.Direction`, `PdfPageText.Text` | extract | construction | covered | own:extract/rtl/* |
+| extract.order.vertical | Vertical CJK from the writing mode | `PdfTextLine.IsVertical`, `PdfTextGlyph.IsVertical` | extract | construction | covered | own:extract/vertical/* |
+| extract.order.rotated | Rotated pages and skewed text laid out in the rotated frame | `PdfTextGlyph.Matrix`, `PdfPageText.Text` | extract | construction | covered | own:extract/rotated/* |
+| extract.tables | Table-like blocks flagged with cell starts on their lines | `PdfTextBlock.IsTable`, `PdfTextLine.CellStarts` | extract | construction | covered | own:extract/tables/* |
+| extract.type3 | Text drawn by Type 3 fonts, with names or `/ToUnicode` | `PdfTextGlyph.Text` | extract | construction | covered | own:extract/type3/* |
+| extract.annotations | Extraction interprets pages without annotation appearances | `PdfPage.ExtractText` | extract | construction | covered | own:extract/annotations/* |
 
 ## interpret: content streams into a device
 

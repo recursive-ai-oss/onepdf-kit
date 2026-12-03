@@ -257,6 +257,10 @@ def _page(i, e, resp, groups):
         d = _blocks(e["blocks"], a.get("blocks"), where)
         if d:
             return d
+    if "wordCount" in extra:
+        n = sum(len(l.get("words", [])) for b in a.get("blocks", []) for l in b.get("lines", []))
+        if extra["wordCount"] != n:
+            return f"{where}: PdfPageText.Words has {extra['wordCount']} words, the blocks hold {n}"
     if "page_text" in e and norm_text(extra.get("text", "")) != norm_text(e["page_text"]):
         return f"{where}: PdfPageText.Text: expected {e['page_text']!r}, got {extra.get('text')!r}"
     if "glyph_count" in extra or "glyph_count" in e:

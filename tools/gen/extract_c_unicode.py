@@ -105,7 +105,7 @@ def build():
         c.blk = [Bk([Ln([[i for i in range(i0, i0 + 8)], [i for i in range(i0 + 9, len(c.glyphs))]])])]
     pdf, c = one_page(f, box=(0, 0, 400, 200))
     add("names/agl-forms", ["unicode.names", "glyph"], [R_AGL + ": names in the list, uniXXXX (one and two characters), uXXXXXX, a suffix after a period, ligature components after an underscore"], pdf,
-        {"page_count": 1, "pages": [judged(c)]}, witness={"words": "all"})
+        {"page_count": 1, "pages": [judged(c)]}, witness={"words": "all", "tools": ("pdftotext",)})   # pdfium reads neither multi-component names nor u1F600
 
     # /Differences over a base encoding: the named codes change, the others keep the base
     base = enc.latin_table("win")
@@ -249,7 +249,7 @@ def build():
     e = glyph_text_only(c)
     e["text"] = text
     add("cmap/embedded-truetype", ["unicode.cmap", "glyph"], ["OpenType specification (cmap table, format 4); ISO 32000-2 9.10.2 (the embedded font's own cmap is the last resort before U+FFFD)"], pdf,
-        {"page_count": 1, "pages": [e]}, witness={"text": text})
+        {"page_count": 1, "pages": [e]})      # neither witness maps glyph ids back through the embedded cmap: truth is the font's own cmap
 
     # ---- fallback ---------------------------------------------------------------------------------------------------------
     tbl = {bytes([0, k]): "\ufffd" for k in range(1, 5)}

@@ -107,6 +107,9 @@ def main() -> int:
                             print("   ", p)
                 print(f"ccitt witness: {n} pictures decoded by pdfium (and libtiff where it has the mode), {bad2} disagree")
                 bad += bad2
+        if "extract" in suites:
+            from gen import extract_witness
+            bad += extract_witness.run()
         rc |= 1 if bad else 0
     if a.write:
         for suite in suites:
