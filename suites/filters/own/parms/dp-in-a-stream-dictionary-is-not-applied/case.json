@@ -1,0 +1,77 @@
+{
+ "id": "own:filters/parms/dp-in-a-stream-dictionary-is-not-applied",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.7 (inline images), Table 6 and Table 91: the abbreviations of the filter names and of /DecodeParms; ISO 32000-2 7.3.8.2, Table 5: /DP is not an entry of a stream dictionary, so it changes nothing there"
+ ],
+ "tags": [
+  "feature:filters.parms"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DP": {
+        "dict": {
+         "Predictor": 15,
+         "Colors": 3,
+         "Columns": 16
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 376
+      },
+      "raw": {
+       "length": 376,
+       "sha256": "65b3f006563b4b4923d9ed78d5a074dadabbf5eaa4cb5ad5e6eb7818a8eb0a61"
+      },
+      "decoded": {
+       "length": 392,
+       "sha256": "a6bf0dc10f5d070ada169b09db11385b5ba0c0ec1fbbd2a6a996b2a1246077c2"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

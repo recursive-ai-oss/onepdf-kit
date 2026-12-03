@@ -1,0 +1,116 @@
+{
+ "id": "own:syntax/access/dictionary-bool",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "the object model's contract: a typed getter follows references and answers its default for an absent value or a value of another type; a real is truncated toward zero when an integer is asked for; raw access leaves references alone",
+  "ISO 32000-2 7.3.10 (indirect objects): a reference is replaced by the object it names, null when there is none"
+ ],
+ "tags": [
+  "feature:cos.dict.read",
+  "feature:cos.boolean"
+ ],
+ "requires": [
+  "access"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "Mid",
+     "default": false
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "Bool",
+     "default": true
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "Missing",
+     "default": true
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "Missing",
+     "default": false
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "Int",
+     "default": false
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "Int",
+     "default": true
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "BoolRef",
+     "default": false
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "NullVal",
+     "default": true
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "bool",
+     "key": "Str",
+     "default": true
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "id": "own:syntax/objstm/entry-index-wrong-found-by-number",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.8.3 (object streams in cross-reference streams): a type 2 entry gives the stream and the index of the object in it; the object stream lists the object numbers it holds, so an object whose index is wrong is found by its number"
+ ],
+ "tags": [
+  "feature:xref.objstm"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    9
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.5",
+  "trailer": {
+   "Size": 8,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "ObjStm"
+       },
+       "N": 4,
+       "First": 21,
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 147
+      },
+      "raw": {
+       "length": 147,
+       "sha256": "80809b2dd06d3f782bc0510a83e03308232c7796d3039ae4e360673210921c23"
+      },
+      "decoded": {
+       "length": 204,
+       "sha256": "dea2295ef76d8cc545b58127c835807dfb065079d9f94090949aed12776b7bb8"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Title": {
+       "string": "7468697264206d656d626572"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Title": {
+       "string": "666f75727468206d656d626572"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

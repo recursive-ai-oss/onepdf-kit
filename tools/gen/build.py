@@ -24,14 +24,16 @@ KIT = casegen.KIT
 def all_specs(suites: list[str]) -> list:
     out = []
     if "syntax" in suites:
-        from gen import open_cases, syntax_structure, syntax_lexical, syntax_streams
+        from gen import access_cases, open_cases, syntax_structure, syntax_lexical, syntax_streams
         out += syntax_structure.cases() + syntax_lexical.cases() + syntax_streams.cases() + open_cases.cases()
+        from gen import syntax_gaps
+        out += access_cases.cases() + syntax_gaps.cases()
     if "model" in suites:
         from gen import model_pages, model_meta, model_nav, model_data
         out += model_pages.cases() + model_meta.cases() + model_nav.cases() + model_data.cases()
     if "filters" in suites:
-        from gen import filter_cases, filter_ccitt
-        out += filter_cases.cases() + filter_ccitt.cases()
+        from gen import filter_cases, filter_ccitt, filter_gaps
+        out += filter_cases.cases() + filter_ccitt.cases() + filter_gaps.cases()
     return out
 
 

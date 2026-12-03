@@ -62,6 +62,11 @@ def judge(case, resp) -> str | None:
             return f"opened: expected {exp['opened']}, got {resp.get('opened')} ({resp.get('error')})"
         if not exp["opened"] and exp.get("category") != (resp.get("error") or {}).get("category"):
             return f"error category: expected {exp.get('category')!r}, got {(resp.get('error') or {}).get('category')!r}"
+        # Where the error was found: -1 when the library does not know (the damage is in no object, or at no offset).
+        for key in ("object_number", "offset"):
+            got = (resp.get("error") or {}).get(key)
+            if not exp["opened"] and key in exp and exp[key] != got:
+                return f"error {key}: expected {exp[key]!r}, got {got!r}"
     elif op == "open_read":
         for key in ("length", "sha256"):
             if exp[key] != resp.get(key):

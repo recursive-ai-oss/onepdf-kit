@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/parms/abbreviated-fl",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.7 (inline images), Table 6 and Table 91: the abbreviations of the filter names and of /DecodeParms"
+ ],
+ "tags": [
+  "feature:filters.parms"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "Fl"
+       },
+       "Length": 70
+      },
+      "raw": {
+       "length": 70,
+       "sha256": "2f728490b77b01b1fcd391505cc03a4930ae72f2ddf494d3ff5184ea2a8e6a6d"
+      },
+      "decoded": {
+       "length": 672,
+       "sha256": "648db97f4af1ed32d9821c4aee5aacd4a5deedcae8ae2d1676f98e5faacbf736"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

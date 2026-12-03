@@ -1,0 +1,174 @@
+{
+ "id": "own:syntax/access/identity",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 and 7.5.7 (object streams): an object has the number and generation of its header, or of its slot in an object stream"
+ ],
+ "tags": [
+  "feature:cos.reference"
+ ],
+ "requires": [
+  "access"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      5
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      12
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      "DictRef"
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      "Dic"
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      "Arr"
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      "Nm"
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      "Strm"
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      {
+       "dictionary": "Strm"
+      }
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      "Ref"
+     ],
+     "call": "identity"
+    },
+    {
+     "at": [
+      5,
+      "NameRef"
+     ],
+     "call": "identity"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   {
+    "ref": [
+     5,
+     0
+    ],
+    "container": -1,
+    "offset": 263
+   },
+   {
+    "ref": [
+     12,
+     0
+    ],
+    "container": -1,
+    "offset": 741
+   },
+   {
+    "ref": [
+     11,
+     0
+    ],
+    "container": -1,
+    "offset": 716
+   },
+   {
+    "ref": null,
+    "container": -1,
+    "offset": -1
+   },
+   {
+    "ref": null,
+    "container": -1,
+    "offset": -1
+   },
+   {
+    "ref": null,
+    "container": -1,
+    "offset": -1
+   },
+   {
+    "ref": [
+     12,
+     0
+    ],
+    "container": -1,
+    "offset": 741
+   },
+   {
+    "ref": [
+     12,
+     0
+    ],
+    "container": -1,
+    "offset": 741
+   },
+   {
+    "ref": [
+     6,
+     0
+    ],
+    "container": -1,
+    "offset": 567
+   },
+   {
+    "ref": [
+     8,
+     0
+    ],
+    "container": -1,
+    "offset": 604
+   }
+  ]
+ }
+}
