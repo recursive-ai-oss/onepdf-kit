@@ -29,17 +29,20 @@ def all_specs(suites: list[str]) -> list:
     if "filters" in suites:
         from gen import filter_cases, filter_ccitt
         out += filter_cases.cases() + filter_ccitt.cases()
+    if "layout" in suites:
+        from gen import layout_all
+        out += layout_all.cases()
     return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", action="append", choices=["syntax", "filters"])
+    ap.add_argument("--suite", action="append", choices=["syntax", "filters", "layout"])
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--witness", action="store_true")
     a = ap.parse_args()
-    suites = a.suite or ["syntax", "filters"]
+    suites = a.suite or ["syntax", "filters", "layout"]
     specs = all_specs(suites)
     print(f"{len(specs)} generated cases")
     rc = 0

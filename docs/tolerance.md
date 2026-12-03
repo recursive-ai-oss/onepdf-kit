@@ -21,3 +21,10 @@ Written once per suite, the same for every adapter. A case may state a tighter b
 ## Filters
 
 Decoded bytes are exact. There is no tolerance for a filter's output.
+
+## Layout (`layout`)
+
+- Positions and sizes of painted items and text: 0.02 pt (`TOL` in `ops/layout.py`); a case may state a tighter `tol`, never a looser one.
+- Gradient axes and radii: 0.01 pt; gradient colours are compared as ramps at 41 sample positions, 2e-3 per component.
+- Alpha: 1e-4. Painted area of curved shapes: 0.5 % relative. Ink regions: 0.05 pt^2 of symmetric difference.
+- Output bytes of two layouts of one description: exact (document ID fixed by the adapter).
