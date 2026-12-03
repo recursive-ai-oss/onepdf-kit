@@ -1,0 +1,37 @@
+{
+ "id": "own:interpret/annotation/generated-off",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "GenerateAppearances = false: such annotations draw nothing"
+ ],
+ "tags": [
+  "feature:interpret.option.appearances"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "generate_appearances": false
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "annot_empty": true
+ }
+}

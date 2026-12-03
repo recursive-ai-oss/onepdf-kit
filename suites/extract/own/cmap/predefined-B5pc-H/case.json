@@ -1,0 +1,45 @@
+{
+ "id": "own:extract/cmap/predefined-B5pc-H",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.7.5 (CMaps) and Table 118 (predefined CMaps); Adobe Technote 5014, 5094; the legacy code page of each CMap (B5pc-H, Adobe-CNS1, code page big5)"
+ ],
+ "tags": [
+  "feature:extract.unicode.cmap",
+  "feature:extract.glyph"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 120,
+    "used_structure_tree": false,
+    "text": "漢字文本提取",
+    "glyph_texts": [
+     "漢",
+     "字",
+     "文",
+     "本",
+     "提",
+     "取"
+    ]
+   }
+  ]
+ }
+}

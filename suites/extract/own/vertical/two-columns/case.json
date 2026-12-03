@@ -1,0 +1,340 @@
+{
+ "id": "own:extract/vertical/two-columns",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.7.4 (vertical writing: WMode 1, origin 1, the vertical advance); docs/text-layout.md (Reading direction: vertical columns run right to left)"
+ ],
+ "tags": [
+  "feature:extract.order.vertical",
+  "feature:extract.glyph",
+  "feature:extract.line"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "日本語のテ\nキスト抽出",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       227.0,
+       120.0,
+       256.0,
+       180.0
+      ],
+      "lines": [
+       {
+        "text": "日本語のテ",
+        "vertical": true,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         244.0,
+         120.0,
+         256.0,
+         180.0
+        ]
+       },
+       {
+        "text": "キスト抽出",
+        "vertical": true,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         227.0,
+         120.0,
+         239.0,
+         180.0
+        ]
+       }
+      ]
+     }
+    ],
+    "glyphs": [
+     {
+      "text": "日",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       250.0,
+       180.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       244.0,
+       168.0,
+       256.0,
+       180.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "本",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       250.0,
+       168.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       244.0,
+       156.0,
+       256.0,
+       168.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "語",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       250.0,
+       156.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       244.0,
+       144.0,
+       256.0,
+       156.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "の",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       250.0,
+       144.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       244.0,
+       132.0,
+       256.0,
+       144.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "テ",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       250.0,
+       132.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       244.0,
+       120.0,
+       256.0,
+       132.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "キ",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       233.0,
+       180.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       227.0,
+       168.0,
+       239.0,
+       180.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "ス",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       233.0,
+       168.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       227.0,
+       156.0,
+       239.0,
+       168.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "ト",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       233.0,
+       156.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       227.0,
+       144.0,
+       239.0,
+       156.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "抽",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       233.0,
+       144.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       227.0,
+       132.0,
+       239.0,
+       144.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "出",
+      "font": "KitMincho",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       233.0,
+       132.0
+      ],
+      "advance": 1.0,
+      "bounds": [
+       227.0,
+       120.0,
+       239.0,
+       132.0
+      ],
+      "vertical": true,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     }
+    ]
+   }
+  ]
+ }
+}

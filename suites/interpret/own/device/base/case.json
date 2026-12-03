@@ -1,0 +1,38 @@
+{
+ "id": "own:interpret/device/base",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "a device overriding only FillPath and ShowGlyphRun sees fill, fill-and-stroke (as a fill and a stroke) and text runs"
+ ],
+ "tags": [
+  "feature:interpret.device.base"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "base_device": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ],
+  "base_device": {
+   "fills": 5,
+   "text_runs": 2
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "own:pages/viewerprefs/refused-num-copies-zero",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.2 (viewer preferences: Table 147)"
+ ],
+ "tags": [
+  "feature:pages.viewerprefs",
+  "feature:pages.errors"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "viewer_prefs",
+     "num_copies": 0
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "failures": [
+   {
+    "step": 0,
+    "kind": "argument"
+   }
+  ],
+  "outputs": [
+   {
+    "same_graph_as_input": true,
+    "at": [
+     {
+      "path": "Root/ViewerPreferences",
+      "absent": true
+     }
+    ]
+   }
+  ]
+ }
+}

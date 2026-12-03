@@ -1,0 +1,41 @@
+{
+ "id": "own:extract/modes/layout-grid",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Plain text modes) (Layout: words on a grid whose cell is 0.5 times the median glyph size; column = round((x - left margin) / cell))"
+ ],
+ "tags": [
+  "feature:extract.mode.layout"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "texts": [
+    "layout"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {}
+  ],
+  "texts": [
+   {
+    "layout": "Name                Qty       Price\nApples              12        3.40\nPears               7         2.95\n    indented by four cells\nback at the margin"
+   }
+  ]
+ }
+}

@@ -18,12 +18,31 @@
   vendored under `suites/syntax/seed/` (no second copy; their sources and licences are listed above). The expectation of each is
   read from qpdf 12.4.2 (`--json=2`) and pypdfium2 5.9.0 and from the raw objects, never from a library under test.
 
+- `suites/interpret/own/`: written by `tools/gen/build.py` from the ISO 32000-2 clauses each case cites. The PDFs are
+  written by `tools/gen/interpret_*.py`; the expected display list of each is recorded by `tools/record/record_interpret.py`
+  from the operator semantics of the standard (`record_interpret.py --check` reports 0 differ) and never from a library's
+  output. CC0.
+- `suites/interpret/fonts/`: five fonts made by `tools/gen/interpret_fonts_make.py` (fontTools 4.55.3 builds the TrueType and
+  OpenType files, the Type 1 program is written by the script itself). Every glyph is a rectangle or triangle listed in
+  `tools/gen/interpret_font_data.py`, so each outline is known by construction. CC0.
+
+- `suites/extract/own/`: written by `tools/gen/extract_*.py` (CC0). Truth is the construction: a recorder follows each text
+  operator through ISO 32000-2 9.3 and 9.4. Data the generator reads, all checked in:
+  - `tools/gen/data/glyphlist.txt`: the Adobe Glyph List, https://github.com/adobe-type-tools/agl-aglfn (glyphlist.txt), BSD-3-Clause,
+    (c) Adobe; the licence text is the file's own header.
+  - `tools/gen/data/encodings.json`: the encoding tables of ISO 32000-1 Annex D (D.2, D.4, D.5, D.6) read by `tools/gen/extract_tables.py`
+    from the text of the PDF published at https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf (tables of names and codes only).
+  - `extract_ttf.py` writes a small TrueType file (square glyphs); fontTools and fontconfig read it back without complaint.
+  Independent witnesses for 37 cases: pdftotext 26.01.0 (poppler) and pdfium via pypdfium2 5.9.0, run as black boxes by
+  `python3 tools/gen/build.py --suite extract --witness` with `$KIT_CACHE/venv/bin/python`.
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |
 |---|---|---|---|
 | qpdf | 12.4.2 release zip (`qpdf --version` prints 12.3.2) | https://github.com/qpdf/qpdf/releases/tag/v12.4.2, SHA-256 `db367d897829f22c4198ce1094143c9d467bd6ee7dfabc44ba6f02056b24f8b1` | `--json=2 --json-stream-data=inline` with `--decode-level=none` and `all`: objects, stored and decoded stream bytes |
 | pypdfium2 | 5.9.0 (PyPI) | https://pypi.org/project/pypdfium2/5.9.0/ | standing second witness: opens every generated file and compares the page count; renders every CCITT picture |
+| fontTools | 4.55.3 (PyPI) | https://pypi.org/project/fonttools/4.55.3/ | builds the interpretation suite's test fonts (`tools/gen/interpret_fonts_make.py`); a build tool, not a witness |
 | Pillow (libtiff 4.7.0) | 11.3.0 (PyPI) | https://pypi.org/project/pillow/11.3.0/ | decodes the CCITT data in a TIFF wrapper where libtiff has the mode |
 
 qpdf is run as a black box only. Where qpdf and the generator disagree and the standard decides, the case is marked
@@ -32,3 +51,13 @@ unwitnessed in the generator and named in its suite page.
 ## Library under test
 
 `adapters/onepdf-csharp`: `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout`, `.Layout.Core` 1.25.2 from nuget.org.
+
+## write and pages suites
+
+- `suites/write/own/` and `suites/pages/own/`: written by `tools/gen/write_cases*.py` and `pages_cases*.py`. Inputs are built byte by byte
+  (`tools/gen/write_docs.py`; encrypted ones by `tools/gen/pdfcrypt.py`, our own RC4 and AES); expectations come from the clauses each
+  case cites. CC0.
+- `tools/gen/data/signer-cert.pem`, `signer-key.pem`: a self-signed test certificate and key, generated once with `openssl req -x509`,
+  used only to sign the test input of `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing.
+- Witnesses at run time: qpdf (`--check`, `--json=2`, `--show-xref`; pin above), `openssl cms -verify` for signatures, `pdftotext`
+  (poppler) where installed.

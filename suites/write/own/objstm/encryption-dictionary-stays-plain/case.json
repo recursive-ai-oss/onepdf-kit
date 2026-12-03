@@ -1,0 +1,74 @@
+{
+ "id": "own:write/objstm/encryption-dictionary-stays-plain",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.7 (object streams)",
+  "ISO 32000-2 7.5.8 (cross-reference streams)",
+  "ISO 32000-2 7.6.1 (encryption)"
+ ],
+ "tags": [
+  "feature:write.save.objstm",
+  "feature:write.encrypt.set.cipher"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "xref": "stream",
+     "encryption": "set",
+     "new_encryption": {
+      "cipher": "aes256",
+      "user": "pw",
+      "owner": "own"
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "password": "pw",
+    "same_graph_as_input": true,
+    "xref": "stream",
+    "objstm": "some",
+    "pages": [
+     {
+      "text": "Page 1"
+     },
+     {
+      "text": "Page 2"
+     },
+     {
+      "text": "Page 3"
+     },
+     {
+      "text": "Page 4"
+     },
+     {
+      "text": "Page 5"
+     }
+    ],
+    "encrypt": {
+     "R": 6,
+     "V": 5
+    }
+   }
+  ]
+ }
+}

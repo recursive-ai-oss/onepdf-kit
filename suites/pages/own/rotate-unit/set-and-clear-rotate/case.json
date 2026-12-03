@@ -1,0 +1,78 @@
+{
+ "id": "own:pages/rotate-unit/set-and-clear-rotate",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3.3 (page objects: boxes, rotation, user unit)"
+ ],
+ "tags": [
+  "feature:pages.box.rotate"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "page_rotate",
+     "index": 0,
+     "degrees": 90
+    },
+    {
+     "do": "page_rotate",
+     "index": 1,
+     "degrees": 270
+    },
+    {
+     "do": "page_rotate",
+     "index": 1
+    },
+    {
+     "do": "report_pages"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": {
+   "3": {
+    "pages": [
+     {
+      "rotate": 90
+     },
+     {
+      "rotate": 0
+     }
+    ]
+   }
+  },
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 1",
+      "rotate": 90
+     },
+     {
+      "text": "Page 2",
+      "rotate": 0
+     }
+    ]
+   }
+  ]
+ }
+}

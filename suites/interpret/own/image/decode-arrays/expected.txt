@@ -1,0 +1,17 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[40 0 0 -30 10 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D1 bytes=6 fnv=bd9e4530342d12c4 data=decoded:3x2:gray:ad0ffa977e76b452 dict=<</BitsPerComponent 8 /ColorSpace /DeviceGray /Decode [1 0] /Height 2 /Length 6 /Subtype /Image /Type /XObject /Width 3>>
+  gs ctm=[40 0 0 -30 58 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D2 bytes=12 fnv=add135621f0fa0fa data=decoded:2x2:rgb:7f0e427e7ff11b1a dict=<</BitsPerComponent 8 /ColorSpace /DeviceRGB /Decode [1 0 0 1 1 0] /Height 2 /Length 12 /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 106 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D3 bytes=8 fnv=a9749af8cc0eea87 data=decoded:2x1:cmyk:83c99f1b33fe1707 dict=<</BitsPerComponent 8 /ColorSpace /DeviceCMYK /Decode [1 0 1 0 1 0 1 0] /Height 1 /Length 8 /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 154 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D4 bytes=1 fnv=af63d64c8601e25a data=decoded:4x1:rgb:ec2c2bec5e3b6248 dict=<</BitsPerComponent 2 /ColorSpace [/Indexed /DeviceRGB 3 <ff000000ff000000ff102030>] /Decode [3 0] /Height 1 /Length 1 /Subtype /Image /Type /XObject /Width 4>>
+  gs ctm=[40 0 0 -30 10 150] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D5 bytes=1 fnv=af64294c86026f63 data=decoded:8x1:gray:cf28b70c527bc585 dict=<</BitsPerComponent 1 /ColorSpace /DeviceGray /Decode [1 0] /Height 1 /Length 1 /Subtype /Image /Type /XObject /Width 8>>
+  gs ctm=[40 0 0 -30 58 150] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D6 bytes=2 fnv=0831c907b4ea2b60 data=decoded:2x1:gray:0831c907b4ea2b60 dict=<</BitsPerComponent 8 /ColorSpace /DeviceGray /Decode [0 1] /Height 1 /Length 2 /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 106 150] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D7 bytes=6 fnv=c35f25f402e44123 data=decoded:2x1:lab:c35f25f402e44123 dict=<</BitsPerComponent 8 /ColorSpace [/Lab <</Range [-128 127 -128 127] /WhitePoint [0.9642 1 0.8249]>>] /Decode [0 100 -128 127 -128 127] /Height 1 /Length 6 /Subtype /Image /Type /XObject /Width 2>>
+end-page

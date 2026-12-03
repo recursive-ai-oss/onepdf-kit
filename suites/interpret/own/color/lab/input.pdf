@@ -1,0 +1,33 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /ColorSpace << /L1 [/Lab << /WhitePoint [0.9642 1 0.8249] /Range [-128 127 -128 127] >>] /L2 [/Lab << /WhitePoint [0.9642 1 0.8249] /Range [-60 60 -80 80] >>] >> >>  >>
+endobj
+4 0 obj
+<< /Length 289 >>
+stream
+/L1 cs 50 20 -30 sc 0 0 20 20 re f 100 -100 100 sc 30 0 20 20 re f 150 -150 150 sc 60 0 20 20 re f -10 0 0 sc 90 0 20 20 re f
+/L2 cs 70 100 -100 sc 0 30 20 20 re f 30 -100 100 sc 30 30 20 20 re f 40 10 10 sc 60 30 20 20 re f
+/L2 cs 0 60 20 20 re f
+/L1 CS 30 -20 20 SC 3 w 90 30 20 20 re S
+
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000389 00000 n 
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+729
+%%EOF

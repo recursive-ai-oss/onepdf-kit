@@ -1,0 +1,74 @@
+{
+ "id": "own:write/edit-stream/set-data-plain",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.8 (stream objects)"
+ ],
+ "tags": [
+  "feature:write.edit.stream"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "stream_set_data",
+     "target": {
+      "page": 0,
+      "path": [
+       "Contents"
+      ]
+     },
+     "data": "QlQgL0YxIDEyIFRmIDIwIDEwMCBUZCAoUmVwbGFjZWQpIFRqIEVU",
+     "compress": false
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Replaced"
+     },
+     {
+      "text": "Page 2"
+     },
+     {
+      "text": "Page 3"
+     },
+     {
+      "text": "Page 4"
+     },
+     {
+      "text": "Page 5"
+     }
+    ],
+    "at": [
+     {
+      "path": "Root/Pages/Kids/0/Contents",
+      "stream_decoded": "QlQgL0YxIDEyIFRmIDIwIDEwMCBUZCAoUmVwbGFjZWQpIFRqIEVU",
+      "stream_filter": []
+     }
+    ]
+   }
+  ]
+ }
+}

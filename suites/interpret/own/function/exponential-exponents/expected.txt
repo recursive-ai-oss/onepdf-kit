@@ -1,0 +1,32 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 10 0 L 30 0 L 30 20 L 10 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.3 0.15 0.075) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 35 0 L 55 0 L 55 20 L 35 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.5 0.25 0.125) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 60 0 L 80 0 L 80 20 L 60 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(1 0.5 0.25) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 85 0 L 105 0 L 105 20 L 85 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0 0 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 10 30 L 30 30 L 30 50 L 10 50 Z
+  fill nonzero M 35 30 L 55 30 L 55 50 L 35 50 Z
+  fill nonzero M 60 30 L 80 30 L 80 50 L 60 50 Z
+  fill nonzero M 85 30 L 105 30 L 105 50 L 85 50 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 10 60 L 30 60 L 30 80 L 10 80 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.5477 0.5477 0.5477) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 35 60 L 55 60 L 55 80 L 35 80 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.7071 0.7071 0.7071) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 60 60 L 80 60 L 80 80 L 60 80 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(1 1 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 85 60 L 105 60 L 105 80 L 85 80 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 10 90 L 30 90 L 30 110 L 10 110 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.027 0.027) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 35 90 L 55 90 L 55 110 L 35 110 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.125 0.125) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 60 90 L 80 90 L 80 110 L 60 110 Z
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.8 1 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 85 90 L 105 90 L 105 110 L 85 110 Z
+end-page

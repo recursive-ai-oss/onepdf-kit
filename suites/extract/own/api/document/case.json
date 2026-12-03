@@ -1,0 +1,316 @@
+{
+ "id": "own:extract/api/document",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.10 (extraction of text content)",
+  "docs/text-layout.md (Glyph retention)"
+ ],
+ "tags": [
+  "feature:extract.document",
+  "feature:extract.page",
+  "feature:extract.option.retain"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "via": "document",
+   "readGlyphs": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 3,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "Page one first\npage one second",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       132.6,
+       104.0,
+       160.8
+      ],
+      "lines": [
+       {
+        "text": "Page one first",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         147.6,
+         98.0,
+         160.8
+        ],
+        "words": [
+         {
+          "text": "Page",
+          "bounds": [
+           20.0,
+           147.6,
+           44.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "one",
+          "bounds": [
+           47.0,
+           147.6,
+           65.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "first",
+          "bounds": [
+           68.0,
+           147.6,
+           98.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         }
+        ]
+       },
+       {
+        "text": "page one second",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         132.6,
+         104.0,
+         145.8
+        ],
+        "words": [
+         {
+          "text": "page",
+          "bounds": [
+           20.0,
+           132.6,
+           44.0,
+           145.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "one",
+          "bounds": [
+           47.0,
+           132.6,
+           65.0,
+           145.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "second",
+          "bounds": [
+           68.0,
+           132.6,
+           104.0,
+           145.8
+          ],
+          "visible": true,
+          "glyphs": []
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "index": 0,
+    "glyph_count": 0,
+    "json_glyph_count": 0
+   },
+   {
+    "width": 320,
+    "height": 210,
+    "used_structure_tree": false,
+    "text": "Page two only",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       147.6,
+       92.0,
+       160.8
+      ],
+      "lines": [
+       {
+        "text": "Page two only",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         147.6,
+         92.0,
+         160.8
+        ],
+        "words": [
+         {
+          "text": "Page",
+          "bounds": [
+           20.0,
+           147.6,
+           44.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "two",
+          "bounds": [
+           47.0,
+           147.6,
+           65.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "only",
+          "bounds": [
+           68.0,
+           147.6,
+           92.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "index": 1,
+    "glyph_count": 0,
+    "json_glyph_count": 0
+   },
+   {
+    "width": 340,
+    "height": 220,
+    "used_structure_tree": false,
+    "text": "Third page here",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       147.6,
+       104.0,
+       160.8
+      ],
+      "lines": [
+       {
+        "text": "Third page here",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         147.6,
+         104.0,
+         160.8
+        ],
+        "words": [
+         {
+          "text": "Third",
+          "bounds": [
+           20.0,
+           147.6,
+           50.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "page",
+          "bounds": [
+           53.0,
+           147.6,
+           77.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         },
+         {
+          "text": "here",
+          "bounds": [
+           80.0,
+           147.6,
+           104.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": []
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "index": 2,
+    "glyph_count": 0,
+    "json_glyph_count": 0
+   }
+  ],
+  "read_glyphs": [
+   {
+    "count": 29,
+    "text": "Page one firstpage one second"
+   },
+   {
+    "count": 13,
+    "text": "Page two only"
+   },
+   {
+    "count": 15,
+    "text": "Third page here"
+   }
+  ]
+ }
+}

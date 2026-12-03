@@ -1,0 +1,443 @@
+{
+ "id": "own:extract/tables/multi-word-cells",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (cells: the first word of each fragment after the first starts a cell; the line's text separates cells by a tab)"
+ ],
+ "tags": [
+  "feature:extract.tables",
+  "feature:extract.block",
+  "feature:extract.line"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 360,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "New York\tUnited States\t8.3\nLos Angeles\tUnited States\t3.9\nBuenos Aires\tArgentina\t3.1\nRio de Janeiro\tBrazil\t6.7",
+    "blocks": [
+     {
+      "role": "body",
+      "table": true,
+      "bounds": [
+       20.0,
+       122.6,
+       258.0,
+       180.8
+      ],
+      "lines": [
+       {
+        "text": "New York\tUnited States\t8.3",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0,
+         2,
+         4
+        ],
+        "bounds": [
+         20.0,
+         167.6,
+         258.0,
+         180.8
+        ],
+        "words": [
+         {
+          "text": "New",
+          "bounds": [
+           20.0,
+           167.6,
+           38.0,
+           180.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2
+          ]
+         },
+         {
+          "text": "York",
+          "bounds": [
+           41.0,
+           167.6,
+           65.0,
+           180.8
+          ],
+          "visible": true,
+          "glyphs": [
+           4,
+           5,
+           6,
+           7
+          ]
+         },
+         {
+          "text": "United",
+          "bounds": [
+           130.0,
+           167.6,
+           166.0,
+           180.8
+          ],
+          "visible": true,
+          "glyphs": [
+           8,
+           9,
+           10,
+           11,
+           12,
+           13
+          ]
+         },
+         {
+          "text": "States",
+          "bounds": [
+           169.0,
+           167.6,
+           205.0,
+           180.8
+          ],
+          "visible": true,
+          "glyphs": [
+           15,
+           16,
+           17,
+           18,
+           19,
+           20
+          ]
+         },
+         {
+          "text": "8.3",
+          "bounds": [
+           240.0,
+           167.6,
+           258.0,
+           180.8
+          ],
+          "visible": true,
+          "glyphs": [
+           21,
+           22,
+           23
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Los Angeles\tUnited States\t3.9",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0,
+         2,
+         4
+        ],
+        "bounds": [
+         20.0,
+         152.6,
+         258.0,
+         165.8
+        ],
+        "words": [
+         {
+          "text": "Los",
+          "bounds": [
+           20.0,
+           152.6,
+           38.0,
+           165.8
+          ],
+          "visible": true,
+          "glyphs": [
+           24,
+           25,
+           26
+          ]
+         },
+         {
+          "text": "Angeles",
+          "bounds": [
+           41.0,
+           152.6,
+           83.0,
+           165.8
+          ],
+          "visible": true,
+          "glyphs": [
+           28,
+           29,
+           30,
+           31,
+           32,
+           33,
+           34
+          ]
+         },
+         {
+          "text": "United",
+          "bounds": [
+           130.0,
+           152.6,
+           166.0,
+           165.8
+          ],
+          "visible": true,
+          "glyphs": [
+           35,
+           36,
+           37,
+           38,
+           39,
+           40
+          ]
+         },
+         {
+          "text": "States",
+          "bounds": [
+           169.0,
+           152.6,
+           205.0,
+           165.8
+          ],
+          "visible": true,
+          "glyphs": [
+           42,
+           43,
+           44,
+           45,
+           46,
+           47
+          ]
+         },
+         {
+          "text": "3.9",
+          "bounds": [
+           240.0,
+           152.6,
+           258.0,
+           165.8
+          ],
+          "visible": true,
+          "glyphs": [
+           48,
+           49,
+           50
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Buenos Aires\tArgentina\t3.1",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0,
+         2,
+         3
+        ],
+        "bounds": [
+         20.0,
+         137.6,
+         258.0,
+         150.8
+        ],
+        "words": [
+         {
+          "text": "Buenos",
+          "bounds": [
+           20.0,
+           137.6,
+           56.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           51,
+           52,
+           53,
+           54,
+           55,
+           56
+          ]
+         },
+         {
+          "text": "Aires",
+          "bounds": [
+           59.0,
+           137.6,
+           89.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           58,
+           59,
+           60,
+           61,
+           62
+          ]
+         },
+         {
+          "text": "Argentina",
+          "bounds": [
+           130.0,
+           137.6,
+           184.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           63,
+           64,
+           65,
+           66,
+           67,
+           68,
+           69,
+           70,
+           71
+          ]
+         },
+         {
+          "text": "3.1",
+          "bounds": [
+           240.0,
+           137.6,
+           258.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           72,
+           73,
+           74
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Rio de Janeiro\tBrazil\t6.7",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0,
+         3,
+         4
+        ],
+        "bounds": [
+         20.0,
+         122.6,
+         258.0,
+         135.8
+        ],
+        "words": [
+         {
+          "text": "Rio",
+          "bounds": [
+           20.0,
+           122.6,
+           38.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           75,
+           76,
+           77
+          ]
+         },
+         {
+          "text": "de",
+          "bounds": [
+           41.0,
+           122.6,
+           53.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           79,
+           80
+          ]
+         },
+         {
+          "text": "Janeiro",
+          "bounds": [
+           56.0,
+           122.6,
+           98.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           82,
+           83,
+           84,
+           85,
+           86,
+           87,
+           88
+          ]
+         },
+         {
+          "text": "Brazil",
+          "bounds": [
+           130.0,
+           122.6,
+           166.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           89,
+           90,
+           91,
+           92,
+           93,
+           94
+          ]
+         },
+         {
+          "text": "6.7",
+          "bounds": [
+           240.0,
+           122.6,
+           258.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           95,
+           96,
+           97
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

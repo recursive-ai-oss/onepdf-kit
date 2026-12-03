@@ -1,0 +1,32 @@
+{
+ "id": "own:interpret/displaylist/replay-all",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "a replay into another recording device reproduces the list"
+ ],
+ "tags": [
+  "feature:interpret.displaylist.replay"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "replay": {}
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "replay": {}
+ }
+}
