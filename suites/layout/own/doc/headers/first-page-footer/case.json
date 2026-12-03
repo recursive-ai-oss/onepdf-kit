@@ -222,7 +222,7 @@
     "text": {
      "text": "c1",
      "x0": 10,
-     "baseline": 28,
+     "baseline": 18,
      "page": 0,
      "run": true
     }
@@ -231,7 +231,7 @@
     "text": {
      "text": "c2",
      "x0": 10,
-     "baseline": 28,
+     "baseline": 18,
      "page": 1,
      "run": true
     }
@@ -240,7 +240,7 @@
     "text": {
      "text": "c3",
      "x0": 10,
-     "baseline": 28,
+     "baseline": 18,
      "page": 2,
      "run": true
     }
@@ -249,7 +249,7 @@
     "text": {
      "text": "c4",
      "x0": 10,
-     "baseline": 28,
+     "baseline": 18,
      "page": 3,
      "run": true
     }

@@ -68,7 +68,7 @@
      {
       "size": [
        200,
-       100
+       120
       ],
       "margin": 10,
       "content": {
@@ -76,7 +76,7 @@
         "items": [
          {
           "text": {
-           "content": "Hello",
+           "content": "Hello world",
            "format": [
             [
              "font_size",
@@ -91,7 +91,97 @@
          },
          {
           "text": {
-           "content": "world",
+           "content": "Hello world",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "Hello world",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "Hello world",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "Hello world",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "Hello world",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "Hello world",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "Hello world",
            "format": [
             [
              "font_size",
@@ -120,7 +210,7 @@
   "checks": [
    {
     "text": {
-     "text": "Hello",
+     "text": "Hello world",
      "x0": 10,
      "baseline": 18,
      "run": true
@@ -128,9 +218,57 @@
    },
    {
     "text": {
-     "text": "world",
+     "text": "Hello world",
      "x0": 10,
      "baseline": 28,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "Hello world",
+     "x0": 10,
+     "baseline": 38,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "Hello world",
+     "x0": 10,
+     "baseline": 48,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "Hello world",
+     "x0": 10,
+     "baseline": 58,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "Hello world",
+     "x0": 10,
+     "baseline": 68,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "Hello world",
+     "x0": 10,
+     "baseline": 78,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "Hello world",
+     "x0": 10,
+     "baseline": 88,
      "run": true
     }
    }

@@ -146,8 +146,15 @@
   "password": "open",
   "encryption": {
    "R": 4,
-   "print_allowed": true,
-   "modify_allowed": false
+   "P": -3900,
+   "capabilities": {
+    "printlow": true,
+    "printhigh": false,
+    "modifyother": false,
+    "extract": false,
+    "modifyannotations": false,
+    "modifyforms": false
+   }
   }
  }
 }

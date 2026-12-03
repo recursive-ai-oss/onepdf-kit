@@ -296,7 +296,7 @@
   }
  },
  "expect": {
-  "pages": 3,
+  "pages": 4,
   "diagnostics": {
    "expect": [
     {

@@ -40,12 +40,24 @@ def option_cases():
                      {"pages": 1, "model": {"options": {"tagged": True, "max_pages": 100000, "widows": 2, "orphans": 2, "line_break_mode": "Greedy", "debug": False, "table_of_contents": None}}}))
     out.append(dcase("options/every-member-set", "layoutdoc.options", r, one(options={"tagged": False, "max_pages": 9, "widows": 3, "orphans": 4, "line_break_mode": "knuth_plass", "debug": True, "table_of_contents": True}),
                      {"pages": 1, "invariants": False, "model": {"options": {"tagged": False, "max_pages": 9, "widows": 3, "orphans": 4, "line_break_mode": "KnuthPlass", "debug": True, "table_of_contents": True}}}))
-    out.append(dcase("options/tagged-false", "layoutdoc.options", r, one(options={"tagged": False}), {"pages": 1, "doc": {"struct": False}}))
-    out.append(dcase("options/max-pages", "layoutdoc.options", r, doc([pg(COL(T("a"), N(page_break={}), T("b"), N(page_break={}), T("c")), 100, 100, 0)], options={"max_pages": 2}),
-                     {"refused": {"kind": "layout", "message_contains": ["2"]}}))
-    out.append(dcase("options/line-break-mode-knuth-plass", "layoutdoc.options", r, KP_DOC(options={"line_break_mode": "knuth_plass"}),
+    out.append(dcase("options/tagged-false", ["layoutdoc.options", "layoutdoc.tagged"], r, one(options={"tagged": False}), {"pages": 1, "doc": {"struct": False}}))
+    rt = [f"{XD}: DocumentComposer.Tagged: tagging is on by default; Tagged(false) writes no structure tree and no marked content"]
+    out.append(dcase("tagged/composer-false-writes-no-structure", "layoutdoc.tagged", rt, one(tagged=False), {"pages": 1, "doc": {"struct": False}}))
+    out.append(dcase("tagged/on-by-default", "layoutdoc.tagged", rt, one(T("x", 10, 1.0)), {"pages": 1, "doc": {"catalog": {"MarkInfo": {"Marked": True}}, "struct": {"has": [{"S": "P"}]}}}))
+    out.append(dcase("tagged/composer-true-is-the-default", "layoutdoc.tagged", rt, one(T("x", 10, 1.0), tagged=True), {"pages": 1, "doc": {"catalog": {"MarkInfo": {"Marked": True}}, "struct": {"has": [{"S": "P"}]}}}))
+    three = lambda **kw: doc([pg(COL(T("a"), N(page_break={}), T("b"), N(page_break={}), T("c")), 100, 100, 0)], **kw)
+    rm = [f"{XD}: DocumentComposer.MaxPages: a document that would need more pages than the limit is refused with a layout error that names the limit (default 100000)"]
+    out.append(dcase("options/max-pages", ["layoutdoc.options", "layoutdoc.maxpages"], r + rm, three(options={"max_pages": 2}), {"refused": {"kind": "layout", "message_contains": ["2"]}}))
+    out.append(dcase("maxpages/composer-limit-refuses-a-longer-document", "layoutdoc.maxpages", rm, three(max_pages=2), {"refused": {"kind": "layout", "message_contains": ["2"]}}))
+    out.append(dcase("maxpages/a-document-of-exactly-the-limit-is-laid-out", "layoutdoc.maxpages", rm, three(max_pages=3), {"pages": 3, "checks": [text("c", 0, 8, page=2)]}))
+    out.append(dcase("maxpages/limit-one", "layoutdoc.maxpages", rm, three(max_pages=1), {"refused": {"kind": "layout", "message_contains": ["1"]}}))
+    out.append(dcase("options/line-break-mode-knuth-plass", ["layoutdoc.options", "layoutdoc.linebreaking"], r, KP_DOC(options={"line_break_mode": "knuth_plass"}),
                      {"pages": 1, "checks": lines84(KP_LINES)}))
-    out.append(dcase("options/line-break-mode-greedy", "layoutdoc.options", r, KP_DOC(options={"line_break_mode": "greedy"}), {"pages": 1, "checks": lines84(GREEDY_LINES)}))
+    rl = [f"{XD}: DocumentComposer.LineBreaking and LineBreakMode: Greedy (default) fills each line; KnuthPlass breaks the whole paragraph for the best total fit"]
+    out.append(dcase("linebreaking/composer-knuth-plass", "layoutdoc.linebreaking", rl, KP_DOC(line_breaking="knuth_plass"), {"pages": 1, "checks": lines84(KP_LINES)}))
+    out.append(dcase("linebreaking/composer-greedy", "layoutdoc.linebreaking", rl, KP_DOC(line_breaking="greedy"), {"pages": 1, "checks": lines84(GREEDY_LINES)}))
+    out.append(dcase("linebreaking/greedy-is-the-default", "layoutdoc.linebreaking", rl, KP_DOC(), {"pages": 1, "checks": lines84(GREEDY_LINES)}))
+    out.append(dcase("options/line-break-mode-greedy", ["layoutdoc.options", "layoutdoc.linebreaking"], r, KP_DOC(options={"line_break_mode": "greedy"}), {"pages": 1, "checks": lines84(GREEDY_LINES)}))
     out.append(dcase("options/knuth-plass-knobs-reach-the-breaker", "layoutdoc.options", r + [f"{XD}: KnuthPlassOptions: the knobs of KnuthPlass for text elements that give none; Looseness asks for that many lines more than the optimum (Knuth and Plass 1981, section 3)"],
                      KP2_DOC(options={"line_break_mode": "knuth_plass", "knuth_plass": {"looseness": 1}}),
                      {"pages": 1, "checks": lines78(["a aa aa a a", "a aaaa aaaaa", "aa"])}))

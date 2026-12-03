@@ -1,12 +1,13 @@
 {
- "id": "own:layout/doc/save/compression-off",
+ "id": "own:layout/doc/access/alt/language-is-written-where-it-differs",
  "suite": "layout",
  "origin": "own",
  "refs": [
-  "package XML documentation of OnePdf.Layout: Save(stream, PdfSaveOptions) lays the document out and saves it through the core library, for encryption, PDF/A and object streams, which the streaming writer does not offer; PdfDocumentWriterOptions set compression, the document id, the cross-reference format and the version"
+  "package XML documentation of OnePdf.Layout: Slot.AltText describes the content, which becomes one figure with that description; Slot.Artifact keeps content out of the structure tree; Slot.Language sets a BCP 47 language; onepdf-csharp docs/layout.md, Tagging and direction",
+  "/Lang is written where it differs from the surrounding content"
  ],
  "tags": [
-  "feature:layoutdoc.output.save"
+  "feature:layoutaccess.alt"
  ],
  "requires": [
   "layout_doc"
@@ -62,13 +63,13 @@
      ],
      "default_family": "Kit Mono"
     },
-    "title": "Archive copy",
+    "title": "Kit report",
     "language": "en",
     "pages": [
      {
       "size": [
        200,
-       100
+       200
       ],
       "margin": 10,
       "content": {
@@ -76,7 +77,7 @@
         "items": [
          {
           "text": {
-           "content": "Hello",
+           "content": "hello",
            "format": [
             [
              "font_size",
@@ -90,8 +91,14 @@
           }
          },
          {
+          "decorate": [
+           [
+            "language",
+            "en"
+           ]
+          ],
           "text": {
-           "content": "world",
+           "content": "same",
            "format": [
             [
              "font_size",
@@ -109,34 +116,26 @@
       }
      }
     ]
-   },
-   "save": {
-    "compress_streams": false
    }
   }
  },
  "expect": {
   "pages": 1,
-  "checks": [
-   {
-    "text": {
-     "text": "Hello",
-     "x0": 10,
-     "baseline": 18,
-     "run": true
-    }
-   },
-   {
-    "text": {
-     "text": "world",
-     "x0": 10,
-     "baseline": 28,
-     "run": true
-    }
-   }
-  ],
   "doc": {
-   "stream_filter": "none"
+   "struct": {
+    "chains": [
+     {
+      "S": [
+       "P"
+      ],
+      "text": "same",
+      "eff_lang": "en"
+     }
+    ],
+    "no_lang_on": [
+     "same"
+    ]
+   }
   }
  }
 }

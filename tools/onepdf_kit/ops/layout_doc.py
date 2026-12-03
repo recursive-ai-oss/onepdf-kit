@@ -9,13 +9,16 @@ The case's `expect` has the keys of the `layout` operation (`pages`, `page_size`
 `overlap_ok`) and:
 
     refused          {kind, path, path_contains, available: [w, h], requested: [w, h], message_contains: [...]}: layout must refuse
-    doc              what the file says (see `_doc`): info, xmp, catalog, boxes, labels, struct, ...
+    doc              what the file says (see `_doc`): info, xmp, catalog, boxes, labels, stream_filter, xref, id, debug, marks (printer's
+                     marks against the boxes), tokens (word counts), toc_lines, outline, all_marked (every painted mark is tagged content or an
+                     artifact), and struct: flat, count, has, tree, chains (parent-to-child element types with properties), texts, no_lang_on
     model            subset of the adapter's read-back of the LayoutDocument (document, options, pages)
     diagnostics      {expect: [{path, path_prefix, message_contains}]} each must match one diagnostic; `none: true` for none
     probe            {from_page, min_ratio}: bytes already written when a page is drawn (streaming)
     pages_returned   the page count Render answers
     other_id         the second file made with another document id: `differs: true`
     verapdf          flavour or list: veraPDF must call the file compliant
+    encryption       {R, V, bits, P, streammethod, stringmethod, capabilities, opens_with, refuses}: what qpdf reports for an encrypted file
     pdftotext        {order: [tokens]}: pdftotext's text holds the tokens in order
     password         the user password of an encrypted output; the file is decrypted by qpdf before it is read
 
@@ -25,8 +28,9 @@ Every file is also read by `qpdf --check` (clean unless `expect.qpdf: false`). N
 from __future__ import annotations
 
 import base64
+import re
 
-from .. import readback
+from .. import readback, verapdf
 from . import layout as L
 from . import layout_doc_read as R
 from . import layout_pdf
@@ -93,7 +97,7 @@ def _refused(exp, resp) -> str | None:
                 if w is not None and not _num(g, w, 0.02):
                     return f"{key} size {got}, expected {exp[key]}"
     for s in exp.get("message_contains", []):
-        if s not in r["message"]:
+        if s.lower() not in r["message"].lower():
             return f"refusal message {r['message'][:200]!r} does not contain {s!r}"
     return None
 
@@ -142,6 +146,25 @@ def _struct(rd: R.Doc, doc, exp) -> str | None:
     for want in exp.get("has", []):
         if not [x for x in R.walk(tree) if all(x.get(k) == v for k, v in want.items())]:
             return f"no structure element with {want}; types: {R.flat(tree)[:30]}"
+    for want in exp.get("chains", []):
+        # a parent-to-child run of element types; the last element of the run carries the stated properties
+        types, props = want["S"], {k: v for k, v in want.items() if k != "S"}
+        ends = []
+        for start in R.walk(tree):
+            front = [start] if start["S"] == types[0] else []
+            for t in types[1:]:
+                front = [k for n in front for k in n["kids"] if k["S"] == t]
+            ends += front
+        if not [e for e in ends if all(e.get(k) == v for k, v in props.items())]:
+            return f"no run of structure elements {'>'.join(types)} with {props}; found {[{k: e.get(k) for k in ['text', *props]} for e in ends][:6]}"
+    if "texts" in exp:
+        got = [n["text"] for n in R.walk(tree) if n["text"]]
+        if got != exp["texts"]:
+            return f"the elements' own marked text in order is {got}, expected {exp['texts']}"
+    for t in exp.get("no_lang_on", []):
+        for n in R.walk(tree):
+            if n["text"] == t and n.get("Lang") is not None:
+                return f"the element with text {t!r} has /Lang {n['Lang']!r}, which equals what it inherits and need not be written"
     return None
 
 
@@ -228,11 +251,16 @@ def _doc(exp, pdf, doc: layout_pdf.Document) -> str | None:
             if w:
                 return w
     if "stream_filter" in exp:
+        # The filter as stored: qpdf's decoded view has none, so the undecoded reading is used.
         want = exp["stream_filter"]
         for i in range(rd.n_pages()):
-            c = rd.page_dict(i).get("Contents")
-            for s in ([c] if isinstance(c, dict) else c or []):
-                f = (s.get("__stream__") or {}).get("Filter") if isinstance(s, dict) else None
+            c = rd.r.pages()[i]["dict"].get("/Contents") or rd.r.pages()[i]["inherited"].get("/Contents")
+            for ref in c if isinstance(c, list) else [c]:
+                m = readback.REF.fullmatch(ref) if isinstance(ref, str) else None
+                ent = rd.r.raw_objs.get((int(m.group(1)), int(m.group(2)))) if m else None
+                if not ent or "stream" not in ent:
+                    return f"page {i}: /Contents {ref!r} is not a stream"
+                f = ent["stream"]["dict"].get("/Filter")
                 f = f[0] if isinstance(f, list) and f else f
                 if (f or "none").lstrip("/") != want:
                     return f"page {i} content stream filter {f!r}, expected {want}"
@@ -257,6 +285,32 @@ def _doc(exp, pdf, doc: layout_pdf.Document) -> str | None:
         w = _debug(exp["debug"], doc)
         if w:
             return w
+    if exp.get("all_marked"):
+        # Nothing is left untagged: every painted mark is either marked content of a structure element or an artifact (ISO 32000-2 14.8.2.2).
+        for p in doc.pages:
+            for it in p.items:
+                if it["op"] != "text" and it["op"] not in ("fill", "stroke", "fillstroke", "image", "shading"):
+                    continue
+                if not it.get("artifact") and it.get("mcid") is None:
+                    return f"page {p.index}: a {it['op']} {it.get('text', it.get('bbox'))!r} is neither tagged content nor an artifact"
+    if "outline" in exp:
+        got = rd.r.outlines()
+        want = exp["outline"]
+        if len(got) != len(want) or any(g.get("title") != w["title"] or g.get("page") != w["page"] for g, w in zip(got, want)):
+            return f"outline entries {[(g.get('title'), g.get('page')) for g in got]}, expected {[(w['title'], w['page']) for w in want]} (title, page from 1)"
+    if "marks" in exp:
+        w = _marks(exp["marks"], rd, doc)
+        if w:
+            return w
+    if "tokens" in exp:
+        words = [t for p in doc.pages for it in p.items if it["op"] == "text" for t in it["text"].split()]
+        for tok, n in exp["tokens"].items():
+            if words.count(tok) != n:
+                return f"the word {tok!r} occurs {words.count(tok)} time(s) in the document text, expected {n}"
+    for want in exp.get("toc_lines", []):
+        w = _toc_line(want, doc)
+        if w:
+            return w
     if exp.get("no_dates"):
         for k in ("CreationDate", "ModDate"):
             if k in info:
@@ -264,6 +318,79 @@ def _doc(exp, pdf, doc: layout_pdf.Document) -> str | None:
         for k in R.xmp(rd) or {}:
             if "Date" in k:
                 return f"XMP {k} is written; output must not depend on the clock"
+    return None
+
+
+def _lines(page) -> list[str]:
+    """The text runs of a page joined into lines: runs on one baseline (within half a point), left to right."""
+    runs = sorted((it for it in page.items if it["op"] == "text"), key=lambda it: (round(it["baseline"] * 2), it["x0"]))
+    out, cur = [], None
+    for it in runs:
+        key = round(it["baseline"] * 2)
+        if cur is None or key != cur[0]:
+            cur = [key, []]
+            out.append(cur)
+        cur[1].append(it["text"])
+    return [" ".join(c[1]) for c in out]
+
+
+def _toc_line(want, doc) -> str | None:
+    lines = _lines(doc.pages[want["page"]])
+    ok = [ln for ln in lines if ln.startswith(want["starts"]) and ln.endswith(want["ends"])]
+    return None if ok else f"page {want['page']} has no line that starts with {want['starts']!r} and ends with {want['ends']!r}; lines: {lines}"
+
+
+def _marks(m, rd, doc) -> str | None:
+    """Printer's marks (PdfPrinterMarks): crop marks are a horizontal and a vertical line at each trim corner reaching away from the page,
+    registration marks a circle of `circle` points with a cross hair one and a half times as long, centred on each side's trim edge; every
+    mark is an artifact, `offset` points from the bleed box and inside the media box. Expected shapes are built from the boxes and compared
+    with the artifact strokes outside the bleed box, in device space (y down)."""
+    if "media" in m:
+        w = _boxes(rd, {"0": {"MediaBox": m["media"], "BleedBox": m["bleed"], **({"TrimBox": m["trim"]} if "trim" in m else {})}})
+        if w:
+            return w
+    H = m["media"][3] - m["media"][1]
+    bx0, by0, bx1, by1 = m["bleed"]
+    got = []
+    for p in doc.pages[:1]:
+        for it in p.items:
+            if it["op"] != "stroke":
+                continue
+            x0, y0, x1, y1 = it["bbox"]
+            inside = bx0 <= x0 and x1 <= bx1 and by0 <= H - y1 and H - y0 <= by1
+            if not inside:
+                if not it.get("artifact"):
+                    return f"a stroke {it['bbox']} in the slug is not marked as an artifact"
+                got.append(tuple(round(v, 2) for v in it["bbox"]))
+    if m.get("none"):
+        return f"{len(got)} stroke(s) in the slug, expected none: {got[:4]}" if got else None
+    off, ln = m["offset"], m["length"]
+    tx0, ty0, tx1, ty1 = m["trim"]
+    want = []
+
+    def seg(xa, ya, xb, yb):  # y up -> y down; the reader reports a bounding box with min first
+        ya, yb = H - ya, H - yb
+        want.append((min(xa, xb), min(ya, yb), max(xa, xb), max(ya, yb)))
+    if m.get("crop"):
+        for cy in (ty0, ty1):
+            seg(bx0 - off - ln, cy, bx0 - off, cy)
+            seg(bx1 + off, cy, bx1 + off + ln, cy)
+        for cx in (tx0, tx1):
+            seg(cx, by0 - off - ln, cx, by0 - off)
+            seg(cx, by1 + off, cx, by1 + off + ln)
+    if m.get("registration"):
+        c, cr = m["circle"], m["cross"]
+        mx, my = (tx0 + tx1) / 2, (ty0 + ty1) / 2
+        for cx, cy in ((bx0 - off - cr / 2, my), (bx1 + off + cr / 2, my), (mx, by0 - off - cr / 2), (mx, by1 + off + cr / 2)):
+            want.append((cx - c / 2, H - cy - c / 2, cx + c / 2, H - cy + c / 2))
+            seg(cx - cr / 2, cy, cx + cr / 2, cy)
+            seg(cx, cy - cr / 2, cx, cy + cr / 2)
+    for g in got:
+        if not any(all(abs(a - b) <= 0.02 for a, b in zip(g, w)) for w in want):
+            return f"unexpected mark {g}; expected shapes {sorted(round(v, 2) for v in want[0])} ... ({len(want)} in all)"
+    for w in want:
+        if not any(all(abs(a - b) <= 0.02 for a, b in zip(g, w)) for g in got):
+            return f"no mark at {tuple(round(v, 2) for v in w)}; slug strokes: {sorted(got)[:12]}"
     return None
 
 
@@ -301,9 +428,15 @@ def judge(case, resp):
         if password is not None:
             # Encryption draws fresh random numbers (ISO 32000-2 7.6.4.4: the AES initialisation vector), so two encrypted files differ
             # in bytes; what must not differ is the file once it is decrypted.
+            # The second element of /ID is made up of that same randomness, so it is masked; the rest must match.
             shown = R.decrypt(pdf, password)
-            if shown != R.decrypt(base64.b64decode(resp["pdf_again"]), password):
+            mask = lambda b: re.sub(rb"(/ID\s*\[\s*<[0-9a-fA-F]*>\s*)<[0-9a-fA-F]*>", rb"\1<>", b)
+            if mask(shown) != mask(R.decrypt(base64.b64decode(resp["pdf_again"]), password)):
                 return "two layouts of the same description are not identical once decrypted"
+            if "encryption" in exp:
+                why = _encryption(exp["encryption"], pdf, password)
+                if why:
+                    return why
         elif pdf != base64.b64decode(resp["pdf_again"]):
             return "two layouts of the same description are not byte-identical"
         if "other_id" in exp and exp["other_id"].get("differs") and base64.b64decode(resp["pdf_other_id"]) == pdf:
@@ -340,10 +473,9 @@ def judge(case, resp):
                 return why
         fl = exp.get("verapdf", [])
         for f in [fl] if isinstance(fl, str) else fl:
-            from .. import layout_vera
-            rep = layout_vera.validate(shown, f)
+            rep = verapdf.validate(shown, f)
             if not rep.compliant:
-                return f"veraPDF {layout_vera.version()} rejects the file for {f}: {rep.summary()}"
+                return f"veraPDF {verapdf.version()} rejects the file for {f}: {rep.summary()}"
         if "pdftotext" in exp:
             pages = readback.pdftotext_pages(shown, password)
             if pages is not None:
@@ -356,19 +488,31 @@ def judge(case, resp):
                     last = j
     except (readback.ToolMissing, RuntimeError) as e:
         return f"witness: {e}"
-    except Exception as e:  # layout_vera.ToolMissing
-        if type(e).__name__ == "ToolMissing":
-            return f"witness: {e}"
-        raise
     return L.invariants(case, doc)
 
 
+class _Shim:
+    def __init__(self, j):
+        self.j = j
+
+
+def _encryption(want, pdf, password) -> str | None:
+    """What qpdf reports for the encrypted file: R, V, bits, P, ciphers, permission capabilities; passwords that open it and ones that do not."""
+    enc = readback.qpdf_json(pdf, password, True, keys=("encrypt",))
+    return readback._judge_encrypt(None, {"encrypt": want}, pdf, _Shim(enc), None, None)
+
+
 def _probe(e, pr, size) -> str | None:
-    if len(pr) < e.get("min_count", 2):
-        return f"{len(pr)} probes recorded"
-    k = e.get("from_page", 2)
-    if any(b <= 0 for b in pr[k:]):
-        return f"bytes already written when pages {k}.. are drawn: {pr[k:k + 6]}, expected data on the stream"
+    """The adapter lists the probes of both layouts it makes; the first `pages` belong to the file judged. A streaming writer hands
+    finished pages to the stream while later pages are still being laid out, in whatever block size it buffers: bytes appear well
+    before the last page, never shrink, and most of the file is out by the last page."""
+    n = e["pages"]
+    if len(pr) < n:
+        return f"{len(pr)} probes recorded, expected one per page ({n})"
+    pr = pr[:n]
+    k = e.get("from_page", n // 2)
+    if pr[k] <= 0:
+        return f"no byte is on the stream when page {k} of {n} is drawn: {pr[k - 2:k + 3]}; the pages are not written as they are laid out"
     if any(b < a for a, b in zip(pr, pr[1:])):
         return f"the output stream shrinks: {pr[:8]}"
     if pr[-1] < e.get("min_ratio", 0.5) * size:

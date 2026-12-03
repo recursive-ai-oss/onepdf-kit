@@ -109,26 +109,49 @@
        }
       },
       "background": {
-       "decorate": [
-        [
-         "expand_height"
-        ],
-        [
-         "background",
-         "#808080"
-        ]
-       ],
-       "text": {
-        "content": "",
-        "format": [
-         [
-          "font_size",
-          10
-         ],
-         [
-          "line_height",
-          1.0
-         ]
+       "layers": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "align_bottom"
+           ],
+           [
+            "align_right"
+           ],
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {},
+          "primary": true
+         },
+         {
+          "decorate": [
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {}
+         }
         ]
        }
       },
@@ -147,19 +170,7 @@
          "#ff0000"
         ]
        ],
-       "text": {
-        "content": "",
-        "format": [
-         [
-          "font_size",
-          10
-         ],
-         [
-          "line_height",
-          1.0
-         ]
-        ]
-       }
+       "box": {}
       }
      }
     ]
@@ -174,6 +185,19 @@
      "bbox": [
       0,
       0,
+      10,
+      10
+     ],
+     "color": "#808080",
+     "artifact": true,
+     "page": 0
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      90,
+      90,
       100,
       100
      ],
@@ -187,6 +211,19 @@
      "bbox": [
       0,
       0,
+      10,
+      10
+     ],
+     "color": "#808080",
+     "artifact": true,
+     "page": 1
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      90,
+      90,
       100,
       100
      ],
@@ -198,10 +235,10 @@
    {
     "fill": {
      "bbox": [
+      0,
+      0,
       10,
-      10,
-      20,
-      20
+      10
      ],
      "color": "#ff0000",
      "artifact": true,
@@ -211,10 +248,10 @@
    {
     "fill": {
      "bbox": [
+      0,
+      0,
       10,
-      10,
-      20,
-      20
+      10
      ],
      "color": "#ff0000",
      "artifact": true,

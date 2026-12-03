@@ -6,7 +6,8 @@
   "package XML documentation of OnePdf.Layout: LayoutOptions are the layout switches that apply to a whole document: Tagged (default true), MaxPages (default 100000), Widows and Orphans (default 2), LineBreakMode (default Greedy), KnuthPlass, Fonts, ColorPalette, TableOfContents (null looks for a table)"
  ],
  "tags": [
-  "feature:layoutdoc.options"
+  "feature:layoutdoc.options",
+  "feature:layoutdoc.linebreaking"
  ],
  "requires": [
   "layout_doc"

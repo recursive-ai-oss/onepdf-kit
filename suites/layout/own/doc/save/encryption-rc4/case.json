@@ -3,7 +3,8 @@
  "suite": "layout",
  "origin": "own",
  "refs": [
-  "package XML documentation of OnePdf.Layout: Save(stream, PdfSaveOptions) lays the document out and saves it through the core library, for encryption, PDF/A and object streams, which the streaming writer does not offer; PdfDocumentWriterOptions set compression, the document id, the cross-reference format and the version"
+  "package XML documentation of OnePdf.Layout: Save(stream, PdfSaveOptions) lays the document out and saves it through the core library, for encryption, PDF/A and object streams, which the streaming writer does not offer; PdfDocumentWriterOptions set compression, the document id, the cross-reference format and the version",
+  "writing.md: RC4 is not offered for new files, only by keeping an RC4 file"
  ],
  "tags": [
   "feature:layoutdoc.output.save"
@@ -142,7 +143,15 @@
   ],
   "password": "open",
   "encryption": {
-   "stream_contains": "RC4"
+   "R": 3,
+   "V": 2,
+   "bits": 128,
+   "opens_with": [
+    "open"
+   ],
+   "refuses": [
+    "wrong"
+   ]
   },
   "invariants": true
  }

@@ -3,10 +3,12 @@
  "suite": "layout",
  "origin": "own",
  "refs": [
-  "package XML documentation of OnePdf.Layout: LayoutOptions are the layout switches that apply to a whole document: Tagged (default true), MaxPages (default 100000), Widows and Orphans (default 2), LineBreakMode (default Greedy), KnuthPlass, Fonts, ColorPalette, TableOfContents (null looks for a table)"
+  "package XML documentation of OnePdf.Layout: LayoutOptions are the layout switches that apply to a whole document: Tagged (default true), MaxPages (default 100000), Widows and Orphans (default 2), LineBreakMode (default Greedy), KnuthPlass, Fonts, ColorPalette, TableOfContents (null looks for a table)",
+  "package XML documentation of OnePdf.Layout: DocumentComposer.MaxPages: a document that would need more pages than the limit is refused with a layout error that names the limit (default 100000)"
  ],
  "tags": [
-  "feature:layoutdoc.options"
+  "feature:layoutdoc.options",
+  "feature:layoutdoc.maxpages"
  ],
  "requires": [
   "layout_doc"

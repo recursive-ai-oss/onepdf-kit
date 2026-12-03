@@ -10,6 +10,12 @@ from .layout_doc import DR, MONO, XD, FB, dcase, one, pg, hello, HELLO
 from .layout_doc_opts import NT, fonts_with, SERIF
 
 MM = 72 / 25.4
+
+
+def corner_pair(color):
+    """Two 10 pt squares, one in the top-left and one in the bottom-right corner of the area the element is laid out against."""
+    sq = lambda *al: N(box={}, decorate=[*al, ("width", 10), ("height", 10), ("background", color)])
+    return N(layers={"items": [{**sq(("align_bottom",), ("align_right",)), "primary": True}, sq()]})
 BR = lambda: N(page_break={})
 
 
@@ -50,10 +56,10 @@ def size_cases():
     out.append(dcase("size/default-is-a4", "layoutdoc.page.size", r + [f"{XD}: Size, default A4"], doc([{"content": T("x")}]), {**box(*A4), "model": {"pages": [{"width": A4[0], "height": A4[1]}]}}))
     out.append(dcase("size/custom-points", "layoutdoc.page.size", r, doc([pg(T("x"), 300, 200, 0)]), box(300, 200)))
     out.append(dcase("size/landscape-swaps-the-sides", "layoutdoc.page.size", r, doc([named_page("a4", T("x"), landscape=True)]),
-                     {**box(A4[1], A4[0]), "model": {"pages": [{"width": A4[1], "height": A4[0], "orientation": "Landscape"}]}}))
+                     {**box(A4[1], A4[0]), "model": {"pages": [{"orientation": "Landscape"}]}}))
     out.append(dcase("size/landscape-keeps-a-landscape-size", "layoutdoc.page.size", r, doc([pg(T("x"), 300, 200, 0, landscape=True)]), box(300, 200)))
     out.append(dcase("size/portrait-turns-a-landscape-size", "layoutdoc.page.size", r, doc([pg(T("x"), 300, 200, 0, portrait=True)]),
-                     {**box(200, 300), "model": {"pages": [{"width": 200, "height": 300, "orientation": "Portrait"}]}}))
+                     {**box(200, 300), "model": {"pages": [{"orientation": "Portrait"}]}}))
     out.append(dcase("size/without-orientation-the-size-is-used-as-given", "layoutdoc.page.size", r + [f"{DR}: Size(1260, 810) is a landscape page"], doc([pg(T("x"), 1260, 810, 0)]), box(1260, 810)))
     out.append(dcase("size/landscape-then-portrait-last-wins", "layoutdoc.page.size", r, doc([pg(T("x"), 300, 200, 0, landscape=True, portrait=True)]), box(200, 300)))
     out.append(dcase("size/each-section-has-its-own-size", "layoutdoc.page.size", r, doc([named_page("a5", T("one")), named_page("letter", T("two"), landscape=True)]),
@@ -96,6 +102,7 @@ def header_cases():
     hdr = lambda *names: [text(n, 10, 18, page=i) for i, n in enumerate(names)]
     ftr = lambda *names: [text(n, 10, 88, page=i) for i, n in enumerate(names)]
     cont = [text(f"c{i + 1}", 10, 28, page=i) for i in range(4)]
+    cont18 = [text(f"c{i + 1}", 10, 18, page=i) for i in range(4)]    # no header: the content starts at the margin
     out.append(dcase("headers/header-and-footer-on-every-page", "layoutdoc.page.headers", r, doc([P(header=H("H"), footer=H("F"))]),
                      {"pages": 4, "checks": hdr("H", "H", "H", "H") + ftr("F", "F", "F", "F") + cont,
                       "model": {"pages": [{"header": True, "footer": True, "first_header": False, "even_header": False}]}}))
@@ -106,18 +113,19 @@ def header_cases():
     out.append(dcase("headers/first-and-even-headers", "layoutdoc.page.headers", r, doc([P(header=H("H"), first_page_header=H("FH"), even_page_header=H("EH"))]),
                      {"pages": 4, "checks": hdr("FH", "EH", "H", "EH") + cont}))
     out.append(dcase("headers/first-page-footer", "layoutdoc.page.headers", r, doc([P(footer=H("F"), first_page_footer=H("FF"))]),
-                     {"pages": 4, "checks": ftr("FF", "F", "F", "F") + cont, "model": {"pages": [{"first_footer": True, "even_footer": False}]}}))
+                     {"pages": 4, "checks": ftr("FF", "F", "F", "F") + cont18, "model": {"pages": [{"first_footer": True, "even_footer": False}]}}))
     out.append(dcase("headers/even-page-footer", "layoutdoc.page.headers", r, doc([P(footer=H("F"), even_page_footer=H("EF"))]),
-                     {"pages": 4, "checks": ftr("F", "EF", "F", "EF") + cont, "model": {"pages": [{"even_footer": True}]}}))
+                     {"pages": 4, "checks": ftr("F", "EF", "F", "EF") + cont18, "model": {"pages": [{"even_footer": True}]}}))
     out.append(dcase("headers/first-and-even-footers", "layoutdoc.page.headers", r, doc([P(footer=H("F"), first_page_footer=H("FF"), even_page_footer=H("EF"))]),
-                     {"pages": 4, "checks": ftr("FF", "EF", "F", "EF") + cont}))
+                     {"pages": 4, "checks": ftr("FF", "EF", "F", "EF") + cont18}))
     out.append(dcase("headers/even-variants-without-an-ordinary-one", "layoutdoc.page.headers", r, doc([P(even_page_header=H("EH"), even_page_footer=H("EF"))]),
                      {"pages": 4, "checks": [text("EH", 10, 18, page=1), text("EH", 10, 18, page=3), text("EF", 10, 88, page=1), text("c1", 10, 18, page=0), text("c3", 10, 18, page=2)]}))
     out.append(dcase("headers/empty-spacer-gives-no-first-page-header", "layoutdoc.page.headers", r, doc([P(header=H("H"), first_page_header=N(spacer={"height": 0}))]),
                      {"pages": 4, "checks": [text("c1", 10, 18, page=0), text("H", 10, 18, page=1), text("c2", 10, 28, page=1), text("c3", 10, 28, page=2)]}))
+    # Page 100, margin 10: a header of two lines (20) and a footer of one (10) leave 50 for the content, five lines a page.
     out.append(dcase("headers/header-height-comes-off-the-content", "layoutdoc.page.headers", r,
                      doc([pg(COL(*[T(f"c{i}") for i in range(1, 8)]), 100, 100, 10, header=COL(T("h1"), T("h2")), footer=T("F"))]),
-                     {"pages": 2, "checks": [text("c1", 10, 38, page=0), text("c5", 10, 38, page=0) if False else text("c5", 10, 28 + 20 - 10, page=1) if False else text("c6", 10, 38, page=1)] if False else [text("c1", 10, 38, page=0), text("c5", 10, 38, page=1)]}))
+                     {"pages": 2, "checks": [text("c1", 10, 38, page=0), text("c5", 10, 78, page=0), text("c6", 10, 38, page=1)]}))
     # Displayed numbers: a section starting at 5 has the pages 5 (its first), 6 (even) and 7.
     sec2 = pg(COL(T("d1"), BR(), T("d2"), BR(), T("d3")), 100, 100, 10, header=H("H"), even_page_header=H("EH"), start_number=5)
     out.append(dcase("headers/even-means-the-displayed-number", "layoutdoc.page.headers", r, doc([pg(T("s1"), 100, 100, 10), sec2]),
@@ -126,12 +134,13 @@ def header_cases():
                      doc([pg(COL(T("a1"), BR(), T("a2")), 100, 100, 10, header=H("H"), first_page_header=H("FH")), pg(COL(T("b1"), BR(), T("b2")), 100, 100, 10, header=H("H"), first_page_header=H("FH"))]),
                      {"pages": 4, "checks": hdr("FH", "H", "FH", "H")}))
     GREY, RED = "#808080", "#ff0000"
-    bg = T("", 10, 1.0, decorate=[("expand_height",), ("background", GREY)])
-    fg = T("", 10, 1.0, decorate=[("width", 10), ("height", 10), ("background", RED)])
+    bg = corner_pair(GREY)
+    fg = N(box={}, decorate=[("width", 10), ("height", 10), ("background", RED)])
     out.append(dcase("headers/background-and-foreground", "layoutdoc.page.headers", r,
                      doc([pg(COL(T("body"), BR(), T("more")), 100, 100, 10, background=bg, foreground=fg)]),
-                     {"pages": 2, "checks": [{"fill": {"bbox": [0, 0, 100, 100], "color": GREY, "artifact": True, "page": 0}}, {"fill": {"bbox": [0, 0, 100, 100], "color": GREY, "artifact": True, "page": 1}},
-                                             {"fill": {"bbox": [10, 10, 20, 20], "color": RED, "artifact": True, "page": 0}}, {"fill": {"bbox": [10, 10, 20, 20], "color": RED, "artifact": True, "page": 1}},
+                     {"pages": 2, "checks": [{"fill": {"bbox": [0, 0, 10, 10], "color": GREY, "artifact": True, "page": 0}}, {"fill": {"bbox": [90, 90, 100, 100], "color": GREY, "artifact": True, "page": 0}},
+                                             {"fill": {"bbox": [0, 0, 10, 10], "color": GREY, "artifact": True, "page": 1}}, {"fill": {"bbox": [90, 90, 100, 100], "color": GREY, "artifact": True, "page": 1}},
+                                             {"fill": {"bbox": [0, 0, 10, 10], "color": RED, "artifact": True, "page": 0}}, {"fill": {"bbox": [0, 0, 10, 10], "color": RED, "artifact": True, "page": 1}},
                                              {"sequence": {"page": 0, "items": [{"op": "fill", "color": GREY}, {"text": "body"}, {"op": "fill", "color": RED}]}}],
                       "model": {"pages": [{"background": True, "foreground": True}]}, "overlap_ok": True}))
     return out
@@ -156,8 +165,8 @@ def section_cases():
     for style, labs in (("lower_letters", ["a", "b", "c"]), ("upper_letters", ["A", "B", "C"]), ("lower_roman", ["i", "ii", "iii"]), ("upper_roman", ["I", "II", "III"])):
         out.append(dcase(f"sections/style-{style.replace('_', '-')}", "layoutdoc.page.sections", r, doc([s(3, number_style=style, start_number=1)]), {"pages": 3, "doc": {"label_strings": labs}}))
     out.append(dcase("sections/arabic-style-is-the-default", "layoutdoc.page.sections", r, doc([s(2, number_style="arabic", start_number=1)]), {"pages": 2, "doc": {"label_strings": ["1", "2"]}, "model": {"pages": [{"number_style": "Arabic"}]}}))
-    out.append(dcase("sections/letters-run-on-after-z", "layoutdoc.page.sections", r + [f"{XD}: a, b, ..., z, aa, ab, ..."], doc([s(28, number_style="lower_letters", start_number=1)]),
-                     {"pages": 28, "doc": {"label_strings": [chr(97 + i) for i in range(26)] + ["aa", "ab"]}}))
+    out.append(dcase("sections/letters-run-on-after-z", "layoutdoc.page.sections", r + ["ISO 32000-2 12.4.2 Table 159: a to z for the first 26 pages, then aa to zz for the next 26, and so on (the letter repeats)"], doc([s(28, number_style="lower_letters", start_number=1)]),
+                     {"pages": 28, "doc": {"label_strings": [chr(97 + i) for i in range(26)] + ["aa", "bb"]}}))
     out.append(dcase("sections/each-section-has-its-own-header-and-size", "layoutdoc.page.sections", r,
                      doc([pg(T("one"), 100, 60, 10, header=T("S1")), pg(T("two"), 150, 80, 10, header=T("S2"))]),
                      {"pages": 2, "checks": [text("S1", 10, 18, page=0), text("S2", 10, 18, page=1)], "doc": {"boxes": {"0": {"MediaBox": [0, 0, 100, 60]}, "1": {"MediaBox": [0, 0, 150, 80]}}}}))
@@ -218,15 +227,18 @@ def print_cases():
                      extra={"doc": {"page_dicts": {"0": {"BoxColorInfo": {"TrimBox": {"C": [0, 0, 1]}}}}}}))
     # Bleed backgrounds run into the bleed.
     GREY = "#808080"
-    bgnode = T("", 10, 1.0, decorate=[("expand_height",), ("background", GREY)])
+    # A Box with no child has no height of its own, so the area a background is laid out against is shown by two 10 pt squares: one in the
+    # top-left corner and one in the bottom-right corner (a primary layer takes the whole area and aligns its child).
+    bgnode = corner_pair(GREY)
 
     def bgcase(path, setup, box):
+        x0, y0, x1, y1 = box
         return dcase(f"print/{path}", "layoutdoc.page.print", r, doc([pg(content(), W, H, m, background=bgnode, print=setup)]),
-                     {"pages": 1, "checks": [{"fill": {"bbox": box, "color": GREY, "artifact": True}}], "overlap_ok": True})
-    out.append(bgcase("background-bleeds-by-default", {"bleed": 9, "slug": 18}, [18, 18, 136, 116] if False else [18, 18, 136, 116]))
+                     {"pages": 1, "checks": [{"fill": {"bbox": [x0, y0, x0 + 10, y0 + 10], "color": GREY, "artifact": True}}, {"fill": {"bbox": [x1 - 10, y1 - 10, x1, y1], "color": GREY, "artifact": True}}], "overlap_ok": True})
+    out.append(bgcase("background-bleeds-by-default", {"bleed": 9, "slug": 18}, [18, 18, 136, 116]))
     out.append(bgcase("background-stays-on-the-trim-size-when-asked", {"bleed": 9, "slug": 18, "bleed_background": False}, [27, 27, 127, 107]))
     out.append(bgcase("background-without-bleed-covers-the-trim-size", {"slug": 18}, [18, 18, 118, 98]))
-    out.append(bgcase("background-bleeds-per-side", {"bleed_sides": [1, 2, 3, 4], "slug_sides": [5, 6, 7, 8]}, [5, 6, 5 + 1 + W + 3 - 0 + 0, 6 + 2 + H + 4 - 0 + 0] if False else [5, 6, 109, 92]))
+    out.append(bgcase("background-bleeds-per-side", {"bleed_sides": [1, 2, 3, 4], "slug_sides": [5, 6, 7, 8]}, [5, 8, 109, 94]))
     # Printer's marks lie in the slug, outside the bleed box.
     mk = {"crop_marks": True, "registration_marks": True}
     marks = lambda tag, **kw: {"trim": [27, 27, 127, 107], "bleed": [18, 18, 136, 116], "media": [0, 0, 154, 134], "offset": 3, "length": 14, "registration_size": 10, **kw}
@@ -250,6 +262,16 @@ def print_cases():
                      {"pages": 1, "invariants": False, "checks": [text("ab", 55, 63)], "doc": {"marks": {"none": True, "bleed": [36, 36, 154, 134], "media": [0, 0, 190, 170]}}}))
     out.append(dcase("print/marks-need-a-slug", "layoutdoc.page.print", r + [f"{XD}: A slug smaller than MinimumSlug on any side is refused with an ArgumentException when the document is laid out"],
                      doc([pg(content(), W, H, m, print={"bleed": 9, "slug": 4, "marks": mk})]), {"refused": {"kind": "argument"}}))
+    # MinimumSlug = gap + the longest mark + half the line width = 3 + 15 + 0.125 = 18.125 with the defaults; exactly that much is accepted.
+    ms = 18.125
+    t0 = 9 + ms
+    exact = {"trim": [t0, t0, t0 + 100, t0 + 80], "bleed": [ms, ms, t0 + 109, t0 + 89], "media": [0, 0, 2 * ms + 118, 2 * ms + 98], "offset": 3, "length": 14, "cross": 15, "circle": 10, "crop": True, "registration": True}
+    out.append(dcase("print/marks-fit-the-minimum-slug-exactly", "layoutdoc.page.print", r + [f"{XD}: PdfPrinterMarks.MinimumSlug is the gap, the longest mark and half the line width, 18.125 pt with the defaults"],
+                     doc([pg(content(), W, H, m, print={"bleed": 9, "slug": ms, "marks": mk})]), {"pages": 1, "invariants": False, "checks": [], "doc": {"marks": exact}}))
+    out.append(dcase("print/marks-just-below-the-minimum-slug-are-refused", "layoutdoc.page.print", r, doc([pg(content(), W, H, m, print={"bleed": 9, "slug": 18.12, "marks": mk})]), {"refused": {"kind": "argument"}}))
+    out.append(dcase("print/crop-marks-need-less-slug", "layoutdoc.page.print", r + [f"{XD}: a mark kind that is switched off needs no room: crop marks alone need the gap, the crop mark length and half the line width, 17.125 pt"],
+                     doc([pg(content(), W, H, m, print={"bleed": 9, "slug": 17.125, "marks": {"crop_marks": True, "registration_marks": False}})]),
+                     {"pages": 1, "invariants": False, "checks": [], "doc": {"marks": {**exact, "trim": [9 + 17.125] * 2 + [9 + 17.125 + 100, 9 + 17.125 + 80], "bleed": [17.125, 17.125, 9 + 17.125 + 109, 9 + 17.125 + 89], "media": [0, 0, 2 * 17.125 + 118, 2 * 17.125 + 98], "registration": False}}}))
     out.append(dcase("print/marks-need-a-slug-on-every-side", "layoutdoc.page.print", r, doc([pg(content(), W, H, m, print={"bleed": 9, "slug_sides": [36, 36, 36, 2], "marks": mk})]), {"refused": {"kind": "argument"}}))
     return out
 
@@ -259,17 +281,17 @@ def print_cases():
 def unit_cases():
     out = []
     r = [f"{XD}: Units converts millimetres, centimetres and inches to points (72 points to the inch, 25.4 mm to the inch)"]
-    box = lambda w, color="#808080": T("", 10, 1.0, decorate=[("width", w), ("height", 10), ("background", color)])
+    box = lambda w, color="#808080": N(box={}, decorate=[("width", w), ("height", 10), ("background", color)])
     for name, w, v in (("mm", {"mm": 10}, 10 * MM), ("cm", {"cm": 2}, 20 * MM), ("inch", {"inch": 1}, 72), ("mm-fraction", {"mm": 2.5}, 2.5 * MM), ("inch-fraction", {"inch": 0.5}, 36),
-                       ("cm-fraction", {"cm": 0.5}, 5 * MM), ("zero", {"mm": 0}, 0), ("large", {"cm": 21}, 210 * MM - 0)):
+                       ("cm-fraction", {"cm": 0.5}, 5 * MM), ("zero", {"mm": 0}, 0), ("large", {"cm": 21}, 210 * MM)):
         if name in ("zero",):
             continue
-        out.append(dcase(f"units/{name}", "layoutdoc.units", r, one(COL(box(w)), w=300), {"pages": 1, "checks": [fill((0, 0, v, 10), "#808080")]}))
+        out.append(dcase(f"units/{name}", "layoutdoc.units", r, one(COL(box(w)), w=700), {"pages": 1, "checks": [fill((0, 0, v, 10), "#808080")]}))
     out.append(dcase("units/page-size-in-millimetres", "layoutdoc.units", r, doc([{"size": [{"mm": 100}, {"mm": 150}], "margin": 0, "content": T("x")}]),
                      {"pages": 1, "doc": {"boxes": {"0": {"MediaBox": [0, 0, 100 * MM, 150 * MM]}}}}))
     out.append(dcase("units/margin-in-centimetres", "layoutdoc.units", r, doc([{"size": [200, 100], "margin": {"cm": 1}, "content": T("ab")}]), {"pages": 1, "checks": [text("ab", 10 * MM, 10 * MM + 8)]}))
     out.append(dcase("units/a-letter-page-is-8-5-by-11-inches", "layoutdoc.units", r, doc([{"size": [{"inch": 8.5}, {"inch": 11}], "margin": 0, "content": T("x")}]), {"pages": 1, "doc": {"boxes": {"0": {"MediaBox": [0, 0, 612, 792]}}}}))
-    out.append(dcase("units/ten-millimetres-equal-one-centimetre", "layoutdoc.units", r, one(COL(box({"mm": 10}), box({"cm": 1}, "#ff0000")), w=300),
+    out.append(dcase("units/ten-millimetres-equal-one-centimetre", "layoutdoc.units", r, one(COL(box({"mm": 10}), box({"cm": 1}, "#ff0000")), w=700),
                      {"pages": 1, "checks": [fill((0, 0, 10 * MM, 10), "#808080"), fill((0, 10, 10 * MM, 20), "#ff0000")]}))
     return out
 
@@ -288,7 +310,7 @@ def color_cases():
     for n, hexv in named.items():
         out.append(dcase(f"colors/named-{n.replace('_', '-')}", "layoutdoc.colors", r, one(box(n)), {"pages": 1, "checks": [fill((0, 0, 20, 10), hexv)]}))
     out.append(dcase("colors/text-colour", "layoutdoc.colors", r, one(T("ab", 10, 1.0, ["font_color", "#336699"])), {"pages": 1, "checks": [text("ab", 0, 8, color="#336699")]}))
-    out.append(dcase("colors/border-colour", "layoutdoc.colors", r, one(T("", 10, 1.0, decorate=[("width", 20), ("height", 10), ("border", 2, {"bytes": [255, 0, 0]})])),
+    out.append(dcase("colors/border-colour", "layoutdoc.colors", r, one(N(box={}, decorate=[("width", 20), ("height", 10), ("border", 2, {"bytes": [255, 0, 0]})])),
                      {"pages": 1, "checks": [{"stroke": {"stroke_color": "#ff0000", "count": 4}} if False else {"ink": {"color": "#ff0000", "rects": [[0, 0, 20, 2], [0, 8, 20, 10], [0, 2, 2, 8], [18, 2, 20, 8]]}}]}))
     cf = fonts_with({"input": "color", "family": "Kit Color"})
     colour = lambda c1, c2: [text("A", 0, 16, run=True, color=c1), text("", 0, 16, run=True, color=c2)]
@@ -321,22 +343,29 @@ def save_cases():
     out.append(dcase("save/object-streams", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"object_streams": True, "xref": "stream"}}, save={"use_object_streams": True}))
     out.append(dcase("save/no-object-streams", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"object_streams": False, "xref": "table"}}, save={"use_object_streams": False, "xref_format": "table"}))
     out.append(dcase("save/xref-stream", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"xref": "stream"}}, save={"xref_format": "stream"}))
-    out.append(dcase("save/compression-off", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"stream_filter": "none"}}, save={"compress_streams": False}))
-    out.append(dcase("save/compression-on", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"stream_filter": "FlateDecode"}}, save={"compress_streams": True}))
+    # CompressStreams leaves a stream alone when Flate would not shrink it (writing.md), so the page needs enough repeated drawing to shrink.
+    longer = doc([pg(COL(*[T("Hello world") for _ in range(8)]), 200, 120, 10)], title="Archive copy", language="en")
+    out.append(dcase("save/compression-on", "layoutdoc.output.save", r, longer, {"pages": 1, "checks": [text("Hello world", 10, 18 + 10 * i) for i in range(8)], "doc": {"stream_filter": "FlateDecode"}}, save={"compress_streams": True}))
     out.append(dcase("save/document-id", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"id": "0f0e0d0c0b0a09080706050403020100"}}, save={"document_id": "0f0e0d0c0b0a09080706050403020100"}))
     out.append(dcase("save/minimum-version", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"version": "1.7"}}, save={"minimum_version": "1.7"}))
-    for cipher, R, meth in (("rc4", None, "RC4"), ("aes128", 4, "AESv2"), ("aes256", 6, "AESv3")):
-        enc = {"R": R, "stream": meth} if R else {"stream_contains": meth}
-        out.append(dcase(f"save/encryption-{cipher}", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "password": "open", "encryption": enc, "invariants": True},
+    # ISO 32000-2 7.6.3 (Table 21) and 7.6.4: the revision, key length and stream cipher each cipher names; qpdf reports them.
+    for cipher, enc in (("rc4", {"R": 3, "V": 2, "bits": 128}), ("aes128", {"R": 4, "V": 4, "bits": 128, "streammethod": "AESv2", "stringmethod": "AESv2"}),
+                        ("aes256", {"R": 6, "V": 5, "bits": 256, "streammethod": "AESv3", "stringmethod": "AESv3"})):
+        out.append(dcase(f"save/encryption-{cipher}", "layoutdoc.output.save", r + (["writing.md: RC4 is not offered for new files, only by keeping an RC4 file"] if cipher == "rc4" else []), titled(),
+                         {"pages": 1, "checks": chk, "password": "open", "encryption": {**enc, "opens_with": ["open"], "refuses": ["wrong"]}, "invariants": True},
                          save={"encryption": "set", "new_encryption": {"user_password": "open", "owner_password": "owner", "cipher": cipher}}))
-    out.append(dcase("save/encryption-needs-the-password", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "password": "open", "encryption": {"wrong_password_fails": "nope"}},
+    out.append(dcase("save/encryption-needs-the-password", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "password": "open", "encryption": {"opens_with": ["open"], "refuses": ["nope", ""]}},
                      save={"encryption": "set", "new_encryption": {"user_password": "open", "cipher": "aes128"}}))
-    out.append(dcase("save/encryption-permissions", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "password": "open", "encryption": {"R": 4, "print_allowed": True, "modify_allowed": False}},
+    # Table 22: bit 3 is printing; with only that permission /P is the reserved bits (7, 8 and 13 to 32) plus bit 3, and the other rights stay off.
+    perm_p = (0xFFFFF0C0 | 0x4) - 2**32
+    out.append(dcase("save/encryption-permissions", "layoutdoc.output.save", r, titled(),
+                     {"pages": 1, "checks": chk, "password": "open", "encryption": {"R": 4, "P": perm_p, "capabilities": {"printlow": True, "printhigh": False, "modifyother": False, "extract": False, "modifyannotations": False, "modifyforms": False}}},
                      save={"encryption": "set", "new_encryption": {"user_password": "open", "owner_password": "o", "cipher": "aes128", "permissions": ["print"]}}))
     out.append(dcase("save/to-a-pdf-document-then-save", "layoutdoc.output.save", r + [f"{XD}: ToPdfDocument returns the file as an editable PdfDocument (encryption, PDF/A, object streams, signing and page operations)"], titled(),
                      {"pages": 1, "checks": chk, "verapdf": "2b"}, output="pdf_document_save", save={"pdf_a": {"part": "part2", "conformance": "b"}}))
     out.append(dcase("save/pdfa-and-object-streams", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "verapdf": "2b", "doc": {"object_streams": True}}, save={"pdf_a": {"part": "part2", "conformance": "b"}, "use_object_streams": True}))
     # Writer options of the streaming route.
+    out.append(dcase("save/writer-compression-on", "layoutdoc.output.save", r, longer, {"pages": 1, "checks": [text("Hello world", 10, 18 + 10 * i) for i in range(8)], "doc": {"stream_filter": "FlateDecode"}}, writer={"compress_streams": True}))
     out.append(dcase("save/writer-compression-off", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"stream_filter": "none"}}, writer={"compress_streams": False}))
     out.append(dcase("save/writer-document-id", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"id": "0102030405060708090a0b0c0d0e0f10"}}, writer={"document_id": "0102030405060708090a0b0c0d0e0f10"}))
     out.append(dcase("save/writer-xref-table", "layoutdoc.output.save", r, titled(), {"pages": 1, "checks": chk, "doc": {"xref": "table"}}, writer={"xref_format": "table"}))
@@ -368,13 +397,17 @@ def determinism_cases():
 def stream_cases():
     out = []
     r = [f"{XD}: Render(PdfDocumentWriter) lays the document out and writes each page to the writer as soon as it is laid out, so memory does not grow with the page count beyond the writer's own bookkeeping; {DR}, Output: each page is committed when laid out"]
+    # Each page holds a probe and a dozen distinct lines, so a page is a few hundred bytes and the whole file well over a megabyte of
+    # writes at 300 pages: a writer that kept everything until the end would show zero bytes on the stream at every page.
     n = 300
+    # The default size and line height are used (a dozen lines fit a 400 pt page whatever they are), which keeps the case file small.
+    page = lambda i: COL(N(probe={"height": 10}), *[N(text={"content": f"p{i} line {j} " + "abcdefghij"[(i + j) % 10] * 7}) for j in range(12)])
     items = []
     for i in range(n):
-        items += [N(probe={"height": 10})] + ([BR()] if i < n - 1 else [])
-    big = doc([pg(COL(*items), 100, 40, 5)], options={"tagged": False})
-    out.append(dcase("streaming/pages-are-written-as-they-are-laid-out", "layoutdoc.output.streaming", r, big, {"pages": n, "probe": {"from_page": 5, "min_ratio": 0.5, "min_count": n}, "invariants": False}, output="stream"))
-    out.append(dcase("streaming/pages-are-written-as-they-are-laid-out-tagged", "layoutdoc.output.streaming", r, doc([pg(COL(*items), 100, 40, 5)]), {"pages": n, "probe": {"from_page": 5, "min_ratio": 0.3, "min_count": n}, "invariants": False}, output="stream"))
+        items += [page(i)] + ([BR()] if i < n - 1 else [])
+    big = doc([pg(COL(*items), 200, 400, 5)], options={"tagged": False})
+    out.append(dcase("streaming/pages-are-written-as-they-are-laid-out", "layoutdoc.output.streaming", r, big, {"pages": n, "probe": {"pages": n, "from_page": n * 9 // 10, "min_ratio": 0.5}, "invariants": False}, output="stream"))
+    out.append(dcase("streaming/pages-are-written-as-they-are-laid-out-tagged", "layoutdoc.output.streaming", r, doc([pg(COL(*items), 200, 400, 5)]), {"pages": n, "probe": {"pages": n, "from_page": n * 9 // 10, "min_ratio": 0.3}, "invariants": False}, output="stream"))
     return out
 
 
@@ -384,12 +417,14 @@ def diag_cases():
     out = []
     r = [f"{XD}: LayoutDiagnostic is a note recorded while laying out: the element path where it happened and what happened; {DR}, Pagination core: KeepTogether moves a child that would split to the next page, a child taller than a page splits anyway and a LayoutDiagnostic is recorded"]
     lines = lambda n: COL(*[T(f"l{i}") for i in range(1, n + 1)], decorate=[("keep_together",)])
+    # Page 60 with margin 10 holds four 10 pt lines. "a" takes page 0; the 14-line column is moved to page 1 and then splits: 4 + 4 + 4 + 2 lines.
     out.append(dcase("diagnostics/keep-together-taller-than-a-page", "layoutdoc.diagnostics", r, doc([pg(COL(T("a"), lines(14)), 100, 60, 10)]),
-                     {"pages": 4, "diagnostics": {"expect": [{"path_prefix": "Page[1] > Content > Column > Item 1"}]}, "invariants": False}))
+                     {"pages": 5, "diagnostics": {"expect": [{"path_prefix": "Page[1] > Content > Column > Item 1"}]}, "invariants": False}))
     out.append(dcase("diagnostics/none-when-keep-together-fits", "layoutdoc.diagnostics", r, doc([pg(COL(T("a"), lines(3)), 100, 60, 10)]), {"pages": 1, "diagnostics": {"none": True}}))
     out.append(dcase("diagnostics/none-for-a-plain-document", "layoutdoc.diagnostics", r, hello(), {"pages": 1, "diagnostics": {"none": True}}))
+    # Fourteen lines on its own: 4 + 4 + 4 + 2 over four pages.
     out.append(dcase("diagnostics/the-path-names-the-page-and-the-slot", "layoutdoc.diagnostics", r, doc([pg(lines(14), 100, 60, 10)]),
-                     {"pages": 3, "diagnostics": {"expect": [{"path_prefix": "Page[0] > Content"}]}, "invariants": False}))
+                     {"pages": 4, "diagnostics": {"expect": [{"path_prefix": "Page[0] > Content"}]}, "invariants": False}))
     out.append(dcase("diagnostics/a-settled-table-of-contents-adds-none", "layoutdoc.diagnostics", r + [f"{DR}, Table of contents: at most six runs, with a note if they do not settle"], doc([pg(COL(T("Contents"), N(toc_doc={}), BR(), T("One", 10, 1.0, decorate=[("heading", 1)])), 100, 100, 10)], options={}),
                      {"pages": 2, "diagnostics": {"none": True}, "invariants": False}))
     return out

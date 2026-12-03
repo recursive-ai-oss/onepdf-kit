@@ -1,4 +1,4 @@
-# Suite `layout` (boxes and flow; text and tables are in progress)
+# Suite `layout` (boxes, flow, documents and tagging; text and tables are in progress)
 
 A document is described as data and laid out by the library under test; the kit reads the PDF back with its own
 reader (`tools/onepdf_kit/ops/layout_pdf.py`) and judges it. Expectations come from construction: the test fonts' metrics
@@ -40,11 +40,24 @@ box arithmetic the library's public documentation states. Always set `line_heigh
 `unembedded_fonts`, `subset_fonts`, `count`. Standing invariants (unless `invariants: false`): output byte-identical across two layouts;
 text inside the page; no two glyph boxes overlap (`overlap_ok` to allow). Tolerance: `docs/tolerance.md`.
 
-## Cases (239, all pass on the C# adapter)
+- `layout_doc`: a whole document judged as a file (`tools/onepdf_kit/ops/layout_doc.py`, readers in `layout_doc_read.py`). `args.document` is
+  the document, `args.output` the route (`bytes`, `stream`, `path`, `pdf_document`, `render_document`, `render_writer`, `save_options`,
+  `pdf_document_save`), `args.save` the core save options, `args.writer` the writer options. Answer: both layouts, diagnostics, a model
+  read-back, the refusal as data. The file is read by qpdf (`--check`, JSON, `--show-encryption` through the shared reader), the kit's own
+  recorder, `pdftotext` and, where a case says so, veraPDF through `tools/onepdf_kit/verapdf.py`. Encrypted output differs between layouts
+  in its random vectors and the second `/ID` string, so it is compared once decrypted with that string masked.
+
+## Cases (all pass or are recorded deviations on the C# adapter)
 
 `box/` 128 (padding, margin, borders, background, 21 gradient cases, rounded, opacity, sizes, aspect, expand, alignment, direction, rotate,
 scale, translate, scale-to-fit, shrink, unconstrained, name, show-if/once), `flow/` 111 (column, row, layers, spacer, page break, keep rules,
 ensure space, lists, multi-column, canvas, aside/footnote, pagination with seeded random trees).
+
+`doc/` (426, 81 of them in `doc/access/`): page sizes, margins, headers and footers, sections and page labels, print geometry with printer's marks, units, colours, the
+save routes and options (PDF/A, PDF/UA, encryption, object streams, writer options), determinism, streaming (bytes on the stream before the last
+page is laid out), diagnostics and errors, options, default text style, fonts, debug, widows, table of contents, viewer preferences, and
+`doc/access/`: the structure tree written from the element tree, headings, alternate text, artifacts and language, structure groups,
+PDF/UA-1, PDF/UA-2 and PDF/A level A saves judged by veraPDF, and the round trip.
 
 ## Not covered yet
 
@@ -52,4 +65,6 @@ ensure space, lists, multi-column, canvas, aside/footnote, pagination with seede
   fail on expectation mistakes still being fixed); no table cases yet.
 - `layoutflow.row`: `Row.Compact` has no fluent path and no documented behaviour. `layoutbox.showif`: "writes no structure" is not read back.
   `layoutbox.showonce`: table header/footer rows wait for the table cases.
+- `layoutdoc.error.fontnotregistered`: only the full package is under test, where the typed error does not exist (a recorded deviation), so
+  `RequestedFamilies` and `DefaultFamily` are not read. `layoutaccess.structure`: the table of contents and page numbers are in the dynamic-content cases.
 - The default marker gap of lists, the default line height of `Text`, `TextFontRegistry.Shared`, `UseSystemFonts(provider)`.

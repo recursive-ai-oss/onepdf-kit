@@ -158,6 +158,10 @@ internal static class LayoutBuild
                 case "default_text_style":
                     d.DefaultTextStyle(s => LayoutCall.Apply(s, p.Value));
                     break;
+                case "tagged":
+                    // A false value must reach the call: ApplyOne would read it as "do not call".
+                    d.Tagged(p.Value.GetBoolean());
+                    break;
                 case "pages":
                     foreach (JsonElement page in p.Value.EnumerateArray())
                     {
@@ -187,7 +191,7 @@ internal static class LayoutBuild
             }
             else if (p.Name == "size" && p.Value.ValueKind == JsonValueKind.Array)
             {
-                pc.Size(p.Value[0].GetDouble(), p.Value[1].GetDouble());
+                pc.Size((double)LayoutConvert.To(p.Value[0], typeof(double))!, (double)LayoutConvert.To(p.Value[1], typeof(double))!);
             }
             else if (p.Name == "direction")
             {
