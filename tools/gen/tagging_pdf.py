@@ -37,6 +37,9 @@ def xmp(title: str | None, ua: int = 1, extra_ns: str = "", extra: str = "") -> 
     return body.encode("utf-8")
 
 
+LEGACY_TYPES = {"TOC", "TOCI", "Reference", "Art", "BlockQuote", "Code", "Index", "Quote", "BibEntry", "Private"}
+
+
 class Elem:
     def __init__(self, doc, type_: str, parent, props: dict):
         self.doc, self.type, self.parent, self.props = doc, type_, parent, dict(props)
@@ -64,8 +67,10 @@ class Page:
         self.annots: list[int] = []
         self.xobjects: dict[str, int] = {}
         self.extra: dict = {}
+        self.resources: dict[str, dict] = {}     # more resource categories (patterns, graphics states, fonts) by name
         self.struct_key: int | None = None
         self.mc_owner: dict[int, Elem] = {}     # MCID -> element
+        self.share_contents_with: int | None = None   # use another page's content stream object
 
     # -- cursor ------------------------------------------------------------------------------------------
     def gap(self, extra: float = BLOCK_GAP) -> "Page":
@@ -180,6 +185,10 @@ class TaggedDoc:
         self.extra_xmp_ns = ""
         self.font_name = "KitMono"
         self.font_dict_extra: dict = {}
+        self.ns17 = False                            # PDF 2.0 documents using types only the PDF 1.7 namespace defines (TOC, TOCI, ...)
+        self.ns_extra: dict[str, str] = {}          # more namespaces by key; an element names its key with nskey=
+        self.ns_extra_refs: dict[str, int] = {}
+        self.font_dict_full: dict | None = None     # replaces the simple TrueType font dictionary (a Type 0 font, say)
         self.outline_items: list = []
 
     # -- model -------------------------------------------------------------------------------------------
@@ -217,6 +226,8 @@ class TaggedDoc:
         fdict = {"Type": Name("Font"), "Subtype": Name("TrueType"), "BaseFont": Name(self.font_name), "FirstChar": 32, "LastChar": 149,
                  "Widths": [600] * (149 - 32 + 1), "FontDescriptor": Ref(fdesc), "Encoding": Name("WinAnsiEncoding")}
         fdict.update(self.font_dict_extra)
+        if self.font_dict_full is not None:
+            fdict = dict(self.font_dict_full)
         pdf.set(font, fdict)
         # forms
         for n, ops in self.forms:
@@ -227,14 +238,18 @@ class TaggedDoc:
         # pages
         page_refs = []
         parent_nums: dict[int, list] = {}
+        content_refs: dict[int, int] = {}
         for p in self.pages:
             ref = pdf.reserve()
             page_refs.append(ref)
         for i, p in enumerate(self.pages):
-            content = pdf.stream({}, "\n".join(p.ops).encode("latin-1"))
+            content = content_refs[p.share_contents_with] if p.share_contents_with is not None else pdf.stream({}, "\n".join(p.ops).encode("latin-1"))
+            content_refs[i] = content
             res = {"Font": {"F1": Ref(font)}}
             if p.xobjects:
                 res["XObject"] = {k: Ref(v) for k, v in p.xobjects.items()}
+            for category, ents in p.resources.items():
+                res.setdefault(category, {}).update(ents)
             d = {"Type": Name("Page"), "Parent": Ref(pages_root), "MediaBox": [0, 0, p.size[0], p.size[1]],
                  "Resources": res, "Contents": Ref(content)}
             if p.annots:
@@ -248,8 +263,7 @@ class TaggedDoc:
             d.update(self.page_extra.get(i, {}))
             pdf.set(page_refs[i], d)
         for n, d in self.annot_dicts.items():
-            d = dict(d)
-            pdf.set(n, d)
+            pdf.set(n, _resolve(dict(d), page_refs))
         pdf.set(pages_root, {"Type": Name("Pages"), "Kids": [Ref(r) for r in page_refs], "Count": len(page_refs)})
         # the structure tree
         struct_root = None
@@ -267,7 +281,7 @@ class TaggedDoc:
         if self.ua:
             m = pdf.stream({"Type": Name("Metadata"), "Subtype": Name("XML")}, xmp(self.title, self.ua, self.extra_xmp_ns, self.extra_xmp))
             catd["Metadata"] = Ref(m)
-        catd.update(self.catalog_extra)
+        catd.update(_resolve(self.catalog_extra, page_refs))
         pdf.set(cat, catd)
         extra = {}
         if self.title and self.info_title:
@@ -278,8 +292,10 @@ class TaggedDoc:
     def _elem_dict(self, e: Elem, parent_ref, page_refs) -> dict:
         d: dict = {"Type": Name("StructElem"), "S": Name(e.type), "P": Ref(parent_ref)}
         if self.ns:
-            d["NS"] = Ref(self.ns_ref)
+            d["NS"] = Ref(self.ns17_ref if self.ns17 and e.type in LEGACY_TYPES else self.ns_ref)
         props = dict(e.props)
+        if "nskey" in props:
+            d["NS"] = Ref(self.ns_extra_refs[props.pop("nskey")])
         attrs = props.pop("attrs", None)
         for k, v in props.items():
             if isinstance(v, str) and not isinstance(v, Name):
@@ -319,6 +335,10 @@ class TaggedDoc:
         root = pdf.reserve()
         if self.ns:
             self.ns_ref = pdf.add({"Type": Name("Namespace"), "NS": Raw(lit("http://iso.org/pdf2/ssn"))})
+            for key, uri in self.ns_extra.items():
+                self.ns_extra_refs[key] = pdf.add({"Type": Name("Namespace"), "NS": Raw(lit(uri))})
+            if self.ns17:
+                self.ns17_ref = pdf.add({"Type": Name("Namespace"), "NS": Raw(lit("http://iso.org/pdf/ssn"))})
         # element dictionaries, depth first, parent before children
         dicts: dict[int, dict] = {}
         order: list[Elem] = []
@@ -346,11 +366,12 @@ class TaggedDoc:
         if self.role_map:
             sd["RoleMap"] = {k: Name(v) for k, v in self.role_map.items()}
         if self.ns:
-            sd["Namespaces"] = [Ref(self.ns_ref)]
+            sd["Namespaces"] = [Ref(self.ns_ref)] + ([Ref(self.ns17_ref)] if self.ns17 else []) + [Ref(x) for x in self.ns_extra_refs.values()]
         sd.update(self.struct_extra)
         ctx = type("Ctx", (), {})()
         ctx.dicts, ctx.root_dict, ctx.root, ctx.nums, ctx.parent_tree = dicts, sd, root, nums, pt_ref
         ctx.doc = self
+        ctx.page_refs = page_refs
         if tweak:
             tweak(ctx)
         pdf.set(root, sd)
@@ -362,6 +383,17 @@ class TaggedDoc:
         for ref, d in dicts.items():
             pdf.set(ref, d)
         return root
+
+
+def _resolve(v, page_refs):
+    """Values that need an object number only known while writing (a page's) are given as functions of the page references."""
+    if callable(v):
+        return v(page_refs)
+    if isinstance(v, dict):
+        return {k: _resolve(x, page_refs) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_resolve(x, page_refs) for x in v]
+    return v
 
 
 def untagged(blocks: list, title: str | None = "Kit document", lang: str | None = "en-US", ua: int = 0, size=(612, 792), **kw) -> TaggedDoc:

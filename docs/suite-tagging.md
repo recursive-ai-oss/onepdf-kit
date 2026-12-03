@@ -25,12 +25,15 @@ two must be equal); `text_same_as_input` (pdftotext); `sequences` (marked-conten
 for typed artifacts) with every sequence opening and closing in the same `q` level and text object (ISO 32000-2 14.6).
 Refusal cases leave the document as it was (`no_structure`). veraPDF judges the PDF/UA saves.
 
+## Also judged
+
+Every count of a result (`elements_written` against the elements qpdf reads in the saved file, `pages_changed`, `warnings` for an empty element,
+a link over an artifact and a signed document), the limits (`PdfLimitException` from the nesting depth, the element count and the operator
+count, through `open.limits`), cancellation (`apply` with `cancel`), a plan made by another document (`plan_new` with `on`), the text an
+annotation appearance shows becoming `/Contents`, pages that share one content stream, and forms with several text objects and one owner.
+
 ## Not covered
 
-- The `PdfTaggingResult` counts other than content and artifact sequences, forms copied, annotations tagged and made indirect.
-- Limits: a tree deeper than `MaxNestingDepth`, too many elements, and a page over the operator limit.
-- `Annot` elements for annotations whose appearance shows text, and the `Page header or footer` text of a `HeaderFooter` annotation.
-- Cancellation and a plan applied to another document (`ArgumentException`).
-- Content wrapped inside Type 3 glyph procedures, patterns and soft masks; tagging pages that share a content stream.
-- A form with several text objects owned by one element is copied for the use although the library's documentation says a form
-  with one owner is wrapped whole; only single-text-object forms are asserted wrapped.
+- The `Page header or footer` text of a `HeaderFooter` annotation: the documentation does not say what makes an annotation one.
+- Content wrapped inside Type 3 glyph procedures, patterns and soft masks: `tagging.md` defines no behaviour for them (only forms, inline images,
+  optional content and shared streams); the removal side is judged in suite `structure`.
