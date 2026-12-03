@@ -351,6 +351,8 @@ def judge_drawn(case, e: dict, pdf: bytes) -> str | None:
                 t = re.sub(r" bytes=\d+ fnv=\w+", "", t)
                 t = re.sub(r" dict=<<.*>>$", "", t, flags=re.M)
                 t = re.sub(r" smask=\S+| mask=\S+", "", t)
+            if "group_cs" in mask:
+                t = re.sub(r"(begin-group .*) cs=\S+", r"\1 cs=_", t)
             return t
         why = dl.compare(norm(expected), norm(got), set(item.get("mask", [])))
         if why:
@@ -449,6 +451,11 @@ def judge(case, resp, input_pdf=None) -> str | None:
         if d:
             return d
     outs = resp.get("_outputs", [])
+    if "form_xobjects" in exp and outs:
+        r0 = readback.Reading(outs[0])
+        n = sum(1 for ent in r0.objs.values() if ent.get("stream") and ent["stream"]["dict"].get("/Subtype") == "/Form")
+        if n != exp["form_xobjects"]:
+            return f"{n} Form XObjects in the file, expected {exp['form_xobjects']}"
     for i, pdf in enumerate(outs):
         eo = exp.get("outputs", [{}] * len(outs))[i] if exp.get("outputs") else {}
         pre = f"output {i}: " if len(outs) > 1 else ""
