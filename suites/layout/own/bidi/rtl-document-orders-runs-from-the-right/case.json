@@ -1,0 +1,139 @@
+{
+ "id": "own:layout/bidi/rtl-document-orders-runs-from-the-right",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Pipeline: runs of one bidi level (UAX #9); the base direction of a layout text is the direction of its position (document, page or element); Start and End follow it, Left and Right do not",
+  "UAX #9 L2: reorder by level"
+ ],
+ "tags": [
+  "feature:layouttext.bidi"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "sym": {
+    "path": "suites/layout/fonts/kit-sym.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      },
+      {
+       "input": "sym",
+       "family": "Kit Sym"
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "direction": "rtl",
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "width",
+         100
+        ]
+       ],
+       "text": {
+        "content": "אב cd",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "font_family",
+          "Kit Mono",
+          "Kit Sym"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "visual": {
+     "baseline": 8,
+     "chars": "cd בא",
+     "x": [
+      74,
+      80,
+      86,
+      92,
+      96
+     ]
+    }
+   },
+   {
+    "pdftotext": {
+     "tokens": [
+      "אב",
+      "cd"
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

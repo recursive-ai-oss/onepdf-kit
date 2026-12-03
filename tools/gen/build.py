@@ -39,8 +39,12 @@ SUITES = [
     "forms",
     "annotate",
     "sign",
+    "pdfua",
+    "tagging",
+    "structure",
     "pdfa",
     "convert",
+    "hyphenation",
 ]
 
 
@@ -114,6 +118,18 @@ def all_specs(suites: list[str]) -> list:
     if "sign" in suites:
         from gen import sign_cases
         out += sign_cases.cases()
+    if "pdfua" in suites:
+        from gen import pdfua_cases
+        out += pdfua_cases.cases()
+    if "tagging" in suites:
+        from gen import tagging_all
+        out += tagging_all.cases()
+    if "structure" in suites:
+        from gen import structure_cases
+        out += structure_cases.cases()
+    if "hyphenation" in suites:
+        from gen import hyph_cases
+        out += hyph_cases.cases()
     return out
 
 

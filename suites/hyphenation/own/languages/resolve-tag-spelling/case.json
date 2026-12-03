@@ -1,0 +1,60 @@
+{
+ "id": "own:hyphenation/languages/resolve-tag-spelling",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Hyphenation: Tags are case-insensitive and may use _; every other tag is matched by its primary subtag; de-CH-1996 is reformed; el is monotonic Greek"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "resolve",
+   "tags": [
+    "EN-gb",
+    "en_GB",
+    "De_ch",
+    "PT_br",
+    "FR",
+    "fr-FR",
+    "fr-CA",
+    "es-MX",
+    "nb-NO",
+    "nn-NO",
+    "pl-PL",
+    "de-CH-1996",
+    "el",
+    "el-GR",
+    "uk-UA"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "EN-gb": "en-gb",
+   "en_GB": "en-gb",
+   "De_ch": "de-ch-1901",
+   "PT_br": "pt",
+   "FR": "fr",
+   "fr-FR": "fr",
+   "fr-CA": "fr",
+   "es-MX": "es",
+   "nb-NO": "nb",
+   "nn-NO": "nn",
+   "pl-PL": "pl",
+   "de-CH-1996": "de-1996",
+   "el": "el-monoton",
+   "el-GR": "el-monoton",
+   "uk-UA": "uk"
+  }
+ }
+}

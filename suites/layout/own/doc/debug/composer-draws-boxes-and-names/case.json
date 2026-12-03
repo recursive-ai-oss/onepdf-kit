@@ -1,0 +1,185 @@
+{
+ "id": "own:layout/doc/debug/composer-draws-boxes-and-names",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: Debug draws every placed element's box and name over the page content; off by default; the debug overlay is an artifact (onepdf-csharp docs/layout.md, Tagging and direction)"
+ ],
+ "tags": [
+  "feature:layoutdoc.debug"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "debug": [
+     true
+    ],
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "name",
+            "Alpha"
+           ],
+           [
+            "background",
+            "#00ff00"
+           ]
+          ],
+          "text": {
+           "content": "ab",
+           "format": [
+            [
+             "font_size",
+             10
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "cd",
+           "format": [
+            [
+             "font_size",
+             10
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "text": {
+     "text": "ab",
+     "x0": 10,
+     "baseline": 19,
+     "x1": 22,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "cd",
+     "x0": 10,
+     "baseline": 31,
+     "x1": 22,
+     "run": true
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      10,
+      10,
+      190,
+      22
+     ],
+     "color": "#00ff00"
+    }
+   }
+  ],
+  "overlap_ok": true,
+  "doc": {
+   "debug": {
+    "boxes": [
+     [
+      10,
+      10,
+      190,
+      22
+     ],
+     [
+      10,
+      22,
+      190,
+      34
+     ],
+     [
+      10,
+      10,
+      190,
+      34
+     ]
+    ],
+    "names": [
+     "Alpha"
+    ]
+   }
+  },
+  "model": {
+   "options": {
+    "debug": true
+   }
+  }
+ }
+}

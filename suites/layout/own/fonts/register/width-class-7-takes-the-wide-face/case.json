@@ -1,0 +1,65 @@
+{
+ "id": "own:layout/fonts/register/width-class-7-takes-the-wide-face",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: a registry holds faces by family, weight, width class and italic; a style asks for families in order",
+  "onepdf-csharp docs/layout-text.md, Fonts: the face of a family is the one with the right italic flag, then the nearest width class"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.register"
+ ],
+ "requires": [
+  "layout_paragraph"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_paragraph",
+  "inputs": {
+   "w300": {
+    "path": "suites/layout/fonts/kit-weights-300.ttf"
+   },
+   "w900": {
+    "path": "suites/layout/fonts/kit-weights-900.ttf"
+   }
+  },
+  "args": {
+   "fonts": {
+    "add": [
+     {
+      "input": "w300",
+      "family": "Kit Weights",
+      "weight": 400,
+      "width": 3
+     },
+     {
+      "input": "w900",
+      "family": "Kit Weights",
+      "weight": 400,
+      "width": 7
+     }
+    ]
+   },
+   "empty_registry": true,
+   "width": 100,
+   "spans": [
+    {
+     "text": "ab",
+     "style": {
+      "families": [
+       "Kit Weights"
+      ],
+      "size": 10,
+      "width": 7
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "max_content": 18
+ }
+}

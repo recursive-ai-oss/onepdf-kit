@@ -1,0 +1,173 @@
+{
+ "id": "own:layout/fonts/default/liberation-families",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: CreateDefault registers the Liberation faces and the aliases Sans, Serif, Mono, Monospace; Liberation is metric-compatible with Arial, Times New Roman and Courier New (Adobe Core 14 AFM widths: Helvetica A 667 B 667, Times-Roman A 722 B 667, Courier 600)"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.default"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {},
+  "args": {
+   "document": {
+    "fonts": {},
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Sans"
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Serif"
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Mono"
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Monospace"
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "x1": 13.34,
+     "tol": 0.02,
+     "font_contains": "LiberationSans",
+     "run": true,
+     "count": 2
+    }
+   },
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "x1": 13.89,
+     "tol": 0.02,
+     "font_contains": "LiberationSerif",
+     "run": true,
+     "count": 1
+    }
+   },
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "x1": 12.0,
+     "tol": 0.02,
+     "font_contains": "LiberationMono",
+     "run": true,
+     "count": 2
+    }
+   }
+  ],
+  "pages": 1,
+  "overlap_ok": true
+ }
+}

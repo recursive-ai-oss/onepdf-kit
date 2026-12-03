@@ -1,0 +1,100 @@
+{
+ "id": "own:layout/fonts/register/weight-450",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: a registry holds faces by family, weight, width class and italic; a style asks for families in order",
+  "onepdf-csharp docs/layout-text.md, Fonts: nearest weight; an equally near heavier face wins for a requested weight of 500 or more"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.register"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "w300": {
+    "path": "suites/layout/fonts/kit-weights-300.ttf"
+   },
+   "w500": {
+    "path": "suites/layout/fonts/kit-weights-500.ttf"
+   },
+   "w900": {
+    "path": "suites/layout/fonts/kit-weights-900.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "w300",
+       "family": "Kit Weights",
+       "weight": 300
+      },
+      {
+       "input": "w500",
+       "family": "Kit Weights",
+       "weight": 500
+      },
+      {
+       "input": "w900",
+       "family": "Kit Weights",
+       "weight": 900
+      }
+     ],
+     "default_family": "Kit Weights"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "AB",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "weight",
+          450
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "baseline": 8,
+     "x1": 11.0,
+     "run": true
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

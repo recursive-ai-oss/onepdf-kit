@@ -1,0 +1,182 @@
+{
+ "id": "own:layout/table/columns/measured-rows-limits-the-measuring",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Tables: MeasuredRows overrides how many body rows size the automatic columns (any automatic column makes every body row count by default)"
+ ],
+ "tags": [
+  "feature:layouttable.measured"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "table": {
+        "columns": [
+         "auto"
+        ],
+        "cell_padding": 0,
+        "rows": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "ab",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "cell_background",
+              "#cccccc"
+             ]
+            ]
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "ab cd ef gh",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "cell_background",
+              "#ff0000"
+             ]
+            ]
+           }
+          ]
+         }
+        ],
+        "measured_rows": 1
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      12,
+      10
+     ],
+     "color": "#cccccc"
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      0,
+      10,
+      12,
+      50
+     ],
+     "color": "#ff0000"
+    }
+   },
+   {
+    "text": {
+     "text": "ab",
+     "x0": 0,
+     "baseline": 18,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "gh",
+     "x0": 0,
+     "baseline": 48,
+     "run": true
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

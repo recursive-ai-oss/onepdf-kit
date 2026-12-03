@@ -1,0 +1,47 @@
+{
+ "id": "own:pdfua/save/pdf-a-2-cannot-go-with-pdf-ua-2",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-2 (PDF/UA-2)",
+  "pdfua doc: PDF/A-2 and -3 are PDF 1.7 formats; PdfA with Part2 throws PdfAException"
+ ],
+ "tags": [
+  "feature:pdfua.save"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "pdfua": {
+      "part": 2
+     },
+     "pdfa": {
+      "part": 2,
+      "conformance": "A"
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [],
+  "save_error": {
+   "type": "PdfAException"
+  }
+ }
+}

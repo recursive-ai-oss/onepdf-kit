@@ -1,0 +1,128 @@
+{
+ "id": "own:layout/fonts/register/fallback-families",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: a registry holds faces by family, weight, width class and italic; a style asks for families in order",
+  "onepdf-csharp docs/layout-text.md, Fonts: characters a family lacks come from the later families of the style, then from the registry's FallbackFamilies"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.register"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "sym": {
+    "path": "suites/layout/fonts/kit-sym.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      },
+      {
+       "input": "sym",
+       "family": "Kit Sym"
+      }
+     ],
+     "default_family": "Kit Mono",
+     "fallback_families": [
+      "Kit Sym"
+     ]
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "AαB",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "AαB",
+     "x0": 0,
+     "baseline": 8,
+     "x1": 16
+    }
+   },
+   {
+    "visual": {
+     "baseline": 8,
+     "chars": "AαB",
+     "x": [
+      0,
+      6,
+      10
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

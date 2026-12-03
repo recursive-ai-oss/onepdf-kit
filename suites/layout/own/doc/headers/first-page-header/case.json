@@ -1,0 +1,267 @@
+{
+ "id": "own:layout/doc/headers/first-page-header",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: Header and Footer are laid out inside the margins on every page and their height comes off the content area; the first page's variants replace them on a section's first page, the even ones on pages whose displayed number is even (but not the first); Background and Foreground fill the whole page, margins ignored, as artifacts"
+ ],
+ "tags": [
+  "feature:layoutdoc.page.headers"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       100,
+       100
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "c1",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "text": {
+           "content": "c2",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "text": {
+           "content": "c3",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "text": {
+           "content": "c4",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "header": {
+       "text": {
+        "content": "H",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      },
+      "first_page_header": {
+       "text": {
+        "content": "FH",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 4,
+  "checks": [
+   {
+    "text": {
+     "text": "FH",
+     "x0": 10,
+     "baseline": 18,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "H",
+     "x0": 10,
+     "baseline": 18,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "H",
+     "x0": 10,
+     "baseline": 18,
+     "page": 2,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "H",
+     "x0": 10,
+     "baseline": 18,
+     "page": 3,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "c1",
+     "x0": 10,
+     "baseline": 28,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "c2",
+     "x0": 10,
+     "baseline": 28,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "c3",
+     "x0": 10,
+     "baseline": 28,
+     "page": 2,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "c4",
+     "x0": 10,
+     "baseline": 28,
+     "page": 3,
+     "run": true
+    }
+   }
+  ],
+  "model": {
+   "pages": [
+    {
+     "first_header": true,
+     "even_header": false
+    }
+   ]
+  }
+ }
+}

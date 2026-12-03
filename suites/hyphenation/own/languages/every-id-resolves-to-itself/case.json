@@ -1,0 +1,82 @@
+{
+ "id": "own:hyphenation/languages/every-id-resolves-to-itself",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Hyphenators.Languages lists the 26 bundled ids"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "resolve",
+   "tags": [
+    "en-us",
+    "en-gb",
+    "de-1996",
+    "de-1901",
+    "de-ch-1901",
+    "fr",
+    "es",
+    "it",
+    "nl",
+    "pt",
+    "pl",
+    "da",
+    "no",
+    "nb",
+    "nn",
+    "bg",
+    "sk",
+    "sl",
+    "lt",
+    "et",
+    "uk",
+    "gl",
+    "la",
+    "cy",
+    "ga",
+    "el-monoton"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "en-us": "en-us",
+   "en-gb": "en-gb",
+   "de-1996": "de-1996",
+   "de-1901": "de-1901",
+   "de-ch-1901": "de-ch-1901",
+   "fr": "fr",
+   "es": "es",
+   "it": "it",
+   "nl": "nl",
+   "pt": "pt",
+   "pl": "pl",
+   "da": "da",
+   "no": "no",
+   "nb": "nb",
+   "nn": "nn",
+   "bg": "bg",
+   "sk": "sk",
+   "sl": "sl",
+   "lt": "lt",
+   "et": "et",
+   "uk": "uk",
+   "gl": "gl",
+   "la": "la",
+   "cy": "cy",
+   "ga": "ga",
+   "el-monoton": "el-monoton"
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "own:hyphenation/custom/several-exceptions",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "The TeXbook, appendix H (\\patterns, \\hyphenation)",
+  "package XML documentation of OnePdf.Hyphenation: PatternHyphenator.FromPatterns"
+ ],
+ "tags": [
+  "feature:hyphenation.custom"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: the patterns, exceptions, words and expected break points are written by the generator",
+  "witness": "construction: tools/gen/hyph_ref.py applies Liang's algorithm; the first example is worked by hand in the reference's self test"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "custom",
+   "patterns": [],
+   "exceptions": [
+    "al-pha",
+    "be-ta",
+    "gam-ma",
+    "del-ta",
+    "ep-si-lon"
+   ],
+   "words": [
+    "alpha",
+    "beta",
+    "gamma",
+    "delta",
+    "epsilon"
+   ],
+   "options": {
+    "min_word_length": 1,
+    "left_min": 1,
+    "right_min": 1
+   }
+  }
+ },
+ "expect": {
+  "value": {
+   "breaks": {
+    "alpha": [
+     2
+    ],
+    "beta": [
+     2
+    ],
+    "gamma": [
+     3
+    ],
+    "delta": [
+     3
+    ],
+    "epsilon": [
+     2,
+     4
+    ]
+   },
+   "left_min": 1,
+   "right_min": 1
+  }
+ }
+}
