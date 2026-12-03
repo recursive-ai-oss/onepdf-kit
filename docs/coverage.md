@@ -46,7 +46,7 @@ matching cases and a row marked `unmapped` has none.
 | cos | 16 | 16 | 0 | 0 | 0 |
 | xref | 11 | 11 | 0 | 0 | 0 |
 | filters | 16 | 16 | 0 | 0 | 0 |
-| repair | 18 | 17 | 1 | 0 | 0 |
+| repair | 18 | 18 | 0 | 0 | 0 |
 | decrypt | 15 | 15 | 0 | 0 | 0 |
 | limits | 11 | 11 | 0 | 0 | 0 |
 | model | 35 | 34 | 0 | 0 | 1 |
@@ -73,13 +73,13 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 472 | 27 | 204 | 13 |
+| **total** | 716 | 473 | 26 | 204 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
 | syntax | 32 | 31 | 1 | 0 | 0 |
 | decrypt | 19 | 19 | 0 | 0 | 0 |
-| repair | 21 | 20 | 1 | 0 | 0 |
+| repair | 21 | 21 | 0 | 0 | 0 |
 | safety | 21 | 14 | 0 | 7 | 0 |
 | write | 33 | 33 | 0 | 0 | 0 |
 | model | 36 | 36 | 0 | 0 | 0 |
@@ -101,7 +101,7 @@ matching cases and a row marked `unmapped` has none.
 | layout | 132 | 42 | 3 | 87 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 472 | 27 | 204 | 13 |
+| **total** | 716 | 473 | 26 | 204 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -202,7 +202,7 @@ matching cases and a row marked `unmapped` has none.
 | repair.endobj | A missing `endobj` is a warning and reading continues | `PdfDocument.Diagnostics` | repair | construction | covered | own:repair/endobj/endobj-glued-to-the-value, own:repair/endobj/followed-by-garbage-token, own:repair/endobj/missing, own:repair/endobj/misspelled |
 | repair.containers | Unterminated arrays and dictionaries are closed at `endobj`, `stream`, `obj`, `xref`, `trailer`, `startxref` or end of data; stray `]` and `>>` ignored | `PdfArray.Items`, `PdfDictionary.Entries`, `PdfDocument.Diagnostics` | repair | construction | covered | own:repair/containers/array-in-array-unterminated, own:repair/containers/array-unterminated-at-endobj, own:repair/containers/array-unterminated-at-trailer, own:repair/containers/array-unterminated-at-xref, own:repair/containers/dictionary-unterminated-at-endobj, own:repair/containers/dictionary-unterminated-at-obj-keyword, own:repair/containers/dictionary-unterminated-at-startxref, own:repair/containers/dictionary-unterminated-at-stream, own:repair/containers/key-is-not-a-name, own:repair/containers/key-without-value, own:repair/containers/nested-unterminated-at-endobj, own:repair/containers/null-value-is-no-entry, own:repair/containers/stray-array-end-in-dictionary, own:repair/containers/stray-dictionary-end-in-array |
 | repair.numbers | `--5`, `1.2.3`, `5-3` and integers beyond 64 bits are read as the rules state | `PdfInteger.*`, `PdfReal.*` | repair | construction | covered | own:repair/numbers/* |
-| repair.strings | Unterminated strings run to the end of data; bad name escapes stay literal | `PdfString.Bytes`, `PdfName.*` | repair | construction | partial | own:repair/strings/* |
+| repair.strings | Unterminated strings run to the end of data; bad name escapes stay literal; a non-hexadecimal character in a hexadecimal string and exponential numbers have no defined reading (the file opens, the neighbouring entries keep their values) | `PdfString.Bytes`, `PdfName.*` | repair | construction | covered | own:repair/strings/* |
 | repair.objstm | Object stream with a wrong, negative or missing `/N` or `/First`, a header that stops early, or that is missing: the header is salvaged and objects read as null | `PdfDocument.GetObject`, `PdfDocument.Diagnostics` | repair | construction | covered | own:repair/object-stream/container-missing, own:repair/object-stream/first-inside-the-header, own:repair/object-stream/first-missing, own:repair/object-stream/first-negative, own:repair/object-stream/first-too-large, own:repair/object-stream/header-stops-early, own:repair/object-stream/n-missing, own:repair/object-stream/n-negative, own:repair/object-stream/n-too-large |
 | repair.references | A reference to a missing, free or null object, a chain longer than the limit, or a self-needing load | `PdfDocument.Resolve`, `PdfLimits.MaxRecursionDepth` | repair | construction | covered | own:repair/references/chain-ends-at-a-free-object, own:repair/references/chain-ends-at-a-missing-object, own:repair/references/chain-ends-at-null, own:repair/references/chain-longer-than-the-limit, own:repair/references/chain-of-five-reaches-the-value, own:repair/references/chain-of-limit-references-passes, own:repair/references/chain-one-past-the-limit, own:repair/references/length-refers-to-its-own-stream, own:repair/references/loop-of-five, own:repair/references/loop-of-two, own:repair/references/reference-to-itself |
 | repair.pagetree | Page tree: entries that are not pages dropped; a node without `/Kids` is a page by the stated rule; missing MediaBox is US Letter; CropBox clipped; bad `/Rotate` is 0 | `PdfDocument.Pages`, `PdfDocument.PageCount`, `PdfPage.MediaBox`, `PdfPage.CropBox`, `PdfPage.Rotate` | repair | qpdf+mutool | covered | own:repair/lost-pages/*, own:repair/pagetree/count-is-not-trusted, own:repair/pagetree/crop-box-clipped-to-media-box, own:repair/pagetree/dictionaries-of-other-types-are-not-pages, own:repair/pagetree/entries-that-are-not-pages-are-dropped, own:repair/pagetree/inherited-media-box-and-rotate, own:repair/pagetree/leaf-without-kids-is-a-page-by-the-stated-rule, own:repair/pagetree/missing-media-box-is-us-letter, own:repair/pagetree/rotate-not-a-multiple-of-90-is-zero, own:repair/pagetree/unusable-media-box-is-us-letter |
