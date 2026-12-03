@@ -1,0 +1,92 @@
+{
+ "id": "own:create/content/text/box-leftover-returned",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9 (text)",
+  "docs/content-creation.md: DrawTextBox returns the text that did not fit",
+  "docs/content-creation.md, Text: the box spans y to y + height; the first baseline is one ascent (Courier 629) below the top, lines size * lineSpacing apart"
+ ],
+ "tags": [
+  "feature:create.content.text"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "cr"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "cr",
+       "size": 10
+      },
+      {
+       "op": "draw_text_box",
+       "a": [
+        10,
+        110,
+        60,
+        40
+       ],
+       "text": "aaaa bbbb cccc dddd eeee ffff gggg hhhh",
+       "align": "left",
+       "line_spacing": 1.2
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt",
+      "mask": [
+       "glyph_ids"
+      ]
+     }
+    ]
+   }
+  ],
+  "report": {
+   "2": {
+    "results": [
+     null,
+     "re:^\\s*gggg hhhh\\s*$"
+    ]
+   }
+  }
+ }
+}

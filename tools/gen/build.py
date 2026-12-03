@@ -29,6 +29,8 @@ SUITES = [
     "interpret",
     "write",
     "pages",
+    "create",
+    "fonts",
 ]
 
 
@@ -54,6 +56,12 @@ def all_specs(suites: list[str]) -> list:
     if "pages" in suites:
         from gen import pages_cases3
         out += pages_cases3.cases()
+    if "create" in suites:
+        from gen import create_cases
+        out += create_cases.cases()
+    if "fonts" in suites:
+        from gen import fonts_cases
+        out += fonts_cases.cases()
     return out
 
 

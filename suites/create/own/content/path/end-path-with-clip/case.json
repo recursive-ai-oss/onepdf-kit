@@ -1,0 +1,84 @@
+{
+ "id": "own:create/content/path/end-path-with-clip",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.5 (path construction and painting) 8.5.3.1 (n ends a path without painting it)"
+ ],
+ "tags": [
+  "feature:create.content.path"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        50,
+        50
+       ]
+      },
+      {
+       "op": "clip"
+      },
+      {
+       "op": "end_path"
+      },
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        200,
+        200
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt"
+     }
+    ]
+   }
+  ]
+ }
+}

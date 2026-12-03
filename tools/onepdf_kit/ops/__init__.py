@@ -11,7 +11,9 @@ from __future__ import annotations
 def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
     from . import access
+    from . import create
     from . import dump
+    from . import fonts
     from . import interpret
     from . import model
     from . import open_read
@@ -25,7 +27,9 @@ def handlers() -> dict:
 
     return {
         "access": access,
+        "compose": create,
         "dump": dump,
+        "fontwork": fonts,
         "interpret": interpret,
         "model": model,
         "open_read": open_read,
