@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"runtime/debug"
 	"sort"
 )
 
@@ -121,6 +122,9 @@ func hello() map[string]any {
 func runOne(req *request) (res result) {
 	defer func() {
 		if r := recover(); r != nil {
+			if os.Getenv("ONEPDF_KIT_TRACE") != "" {
+				os.Stderr.Write(debug.Stack())
+			}
 			res = result{"status": "crash", "detail": fmt.Sprintf("panic: %v", r)}
 		}
 	}()

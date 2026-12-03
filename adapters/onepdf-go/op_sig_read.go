@@ -69,7 +69,7 @@ func sigList(doc *onepdf.Document) result {
 		m["sub_filter"] = orNull(sf, ok)
 		f, ok := s.Filter()
 		m["filter"] = orNull(f, ok)
-		m["kind"] = string(s.Kind())
+		m["kind"] = s.Kind().String()
 		if t, ok := s.SigningTime(); ok {
 			m["signing_time"] = iso(t)
 		} else {
@@ -88,7 +88,7 @@ func sigList(doc *onepdf.Document) result {
 		if fl := s.FieldLock(); fl != nil {
 			fields := []string{}
 			fields = append(fields, fl.Fields...)
-			lock := map[string]any{"action": string(fl.Action), "fields": fields, "permission": nil}
+			lock := map[string]any{"action": fl.Action.String(), "fields": fields, "permission": nil}
 			if fl.Permission > 0 {
 				lock["permission"] = fl.Permission
 			}
@@ -176,7 +176,7 @@ func sigVerify(c *call, doc *onepdf.Document) result {
 		}
 		return def
 	}
-	opts := []sign.Option{
+	opts := []sign.VerifyOption{
 		sign.WithTrustAnchors(certsNamed(c, v, "anchors")...),
 		sign.WithExtraCertificates(certsNamed(c, v, "extra")...),
 		sign.WithKeyUsageRequired(boolArg("require_key_usage", true)),
@@ -218,11 +218,17 @@ func sigVerify(c *call, doc *onepdf.Document) result {
 			return fallback
 		}))
 	}
-	rep := sign.Verify(doc, opts...)
+	rep, err := sign.Verify(doc, opts...)
+	if err != nil {
+		return fromError(err)
+	}
 	out := []any{}
 	for _, r := range rep.Signatures {
 		if argString(v, "via") == "signature" {
-			r = r.Signature.Verify(opts...)
+			var verr error
+			if r, verr = r.Signature.Verify(opts...); verr != nil {
+				return fromError(verr)
+			}
 		}
 		out = append(out, verificationJSON(r))
 	}
@@ -261,22 +267,22 @@ func timeOrNull(t time.Time) any {
 func verificationJSON(r *sign.Verification) map[string]any {
 	m := map[string]any{
 		"field_name":             r.Signature.FieldName(),
-		"kind":                   string(r.Signature.Kind()),
-		"byte_range":             string(r.ByteRange),
-		"integrity":              string(r.Integrity),
-		"signature_check":        string(r.SignatureCheck),
-		"chain":                  string(r.Chain),
-		"key_usage":              string(r.KeyUsage),
-		"revocation":             string(r.Revocation),
+		"kind":                   r.Signature.Kind().String(),
+		"byte_range":             r.ByteRange.String(),
+		"integrity":              r.Integrity.String(),
+		"signature_check":        r.SignatureCheck.String(),
+		"chain":                  r.Chain.String(),
+		"key_usage":              r.KeyUsage.String(),
+		"revocation":             r.Revocation.String(),
 		"is_valid":               r.IsValid,
 		"uses_weak_algorithm":    r.UsesWeakAlgorithm,
-		"coverage":               string(r.Coverage),
+		"coverage":               r.Coverage.String(),
 		"covered_revision":       r.Signature.CoveredRevision(),
 		"has_later_revisions":    r.Signature.HasLaterRevisions(),
 		"digest_algorithm":       r.DigestAlgorithm,
 		"signature_algorithm":    r.SignatureAlgorithm,
 		"validation_time":        iso(r.ValidationTime),
-		"validation_time_source": string(r.ValidationTimeSource),
+		"validation_time_source": r.ValidationTimeSource.String(),
 		"claimed_signing_time":   timeOrNull(r.ClaimedSigningTime),
 		"signer":                 nil,
 		"warnings":               strs(r.Warnings),
@@ -292,12 +298,12 @@ func verificationJSON(r *sign.Verification) map[string]any {
 	}
 	changes := []any{}
 	for _, ch := range r.Changes {
-		changes = append(changes, map[string]any{"object": ch.Object, "category": string(ch.Category), "allowed": ch.Allowed, "description": ch.Description})
+		changes = append(changes, map[string]any{"object": ch.Object, "category": ch.Category.String(), "allowed": ch.Allowed, "description": ch.Description})
 	}
 	m["changes"] = changes
 	if t := r.Timestamp; t != nil {
 		tm := map[string]any{
-			"imprint": string(t.Imprint), "signature": string(t.Signature), "chain": string(t.Chain),
+			"imprint": t.Imprint.String(), "signature": t.Signature.String(), "chain": t.Chain.String(),
 			"is_valid": t.IsValid, "time": timeOrNull(t.Time), "signer": nil,
 			"warnings": strs(t.Warnings), "chain_elements": elementsJSON(t.ChainElements),
 		}

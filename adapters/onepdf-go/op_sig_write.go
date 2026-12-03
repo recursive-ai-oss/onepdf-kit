@@ -221,7 +221,14 @@ func (s *sigwState) run(index int, step *sigwStep, src []byte, rep map[string]an
 		if step.Reserve != nil {
 			reserve = *step.Reserve
 		}
-		p, err := sign.AddPlaceholder(doc, &buf, reserve, opts...)
+		popts := make([]sign.PlaceholderOption, 0, len(opts)+1)
+		for _, o := range opts {
+			popts = append(popts, o)
+		}
+		if step.Options.SubFilter != "" {
+			popts = append(popts, sign.WithSubFilter(step.Options.SubFilter))
+		}
+		p, err := sign.AddPlaceholder(doc, &buf, reserve, popts...)
 		if err != nil {
 			return nil, err
 		}
@@ -231,7 +238,7 @@ func (s *sigwState) run(index int, step *sigwStep, src []byte, rep map[string]an
 		rep["contents_reserve"] = p.ContentsReserve
 		rep["signed_length"] = p.SignedLength
 		rep["hash_algorithm"] = sigwHashName(p.Hash)
-		rep["digest"] = hex.EncodeToString(p.Digest)
+		rep["digest"] = hex.EncodeToString(p.ByteRangeDigest)
 		return buf.Bytes(), nil
 	}
 	return nil, fmt.Errorf("%w: step %q", onepdf.ErrUnsupported, step.Do)
@@ -294,9 +301,6 @@ func (s *sigwState) options(doc *onepdf.Document, o *sigwOptions, tsa sign.Times
 	}
 	if o.Format == "pkcs7" {
 		opts = append(opts, sign.WithFormat(sign.FormatPKCS7))
-	}
-	if o.SubFilter != "" {
-		opts = append(opts, sign.WithSubFilter(o.SubFilter))
 	}
 	opts = append(opts, sign.WithHash(sigwHash(o.Hash)))
 	if o.RSAPadding == "pss" {
@@ -620,14 +624,14 @@ func (s *sigwState) fill(step *sigwStep, rep map[string]any) ([]byte, error) {
 	default:
 		return nil, fmt.Errorf("%w: cms spec", onepdf.ErrUnsupported)
 	}
-	hd, err := sign.ComputeDigest(file, int64(len(file)), p.HoleStart, p.HoleEnd, p.Hash)
+	hd, err := p.Digest(file, int64(len(file)))
 	if err != nil {
 		return nil, err
 	}
 	rep["hole_digest"] = hex.EncodeToString(hd)
 	rep["cms_length"] = len(cmsDER)
 	if step.Via == "hole" {
-		err = sign.Fill(file, int64(len(file)), p.HoleStart+step.StartDelta, p.HoleEnd+step.EndDelta, cmsDER)
+		err = sign.FillHole(file, int64(len(file)), p.HoleStart+step.StartDelta, p.HoleEnd+step.EndDelta, cmsDER)
 	} else {
 		err = p.Fill(file, int64(len(file)), cmsDER)
 	}
