@@ -69,7 +69,7 @@ func opSurvive(c *call) result {
 		}
 		_, _ = doc.NamedDestination(name)
 	}
-	for ef := range doc.AllEmbeddedFiles() {
+	for ef := range doc.Attachments() {
 		if !node() {
 			break
 		}
@@ -88,7 +88,7 @@ func opSurvive(c *call) result {
 	}
 
 	// Pages.
-	pages := doc.NumPages()
+	pages := doc.PageCount()
 	maxPages := int(argInt(c.req.Args, "max_pages", 100))
 	run := 0
 	maxMs := 0.0

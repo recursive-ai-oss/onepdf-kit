@@ -29,31 +29,31 @@ func convertOptions(o map[string]json.RawMessage) []onepdf.ConvertOption {
 	case "A":
 		lvl = onepdf.PDFAConformanceA
 	}
-	out = append(out, onepdf.ConvertTo(onepdf.PDFAPart(part), lvl))
+	out = append(out, onepdf.WithConvertTo(onepdf.PDFAPart(part), lvl))
 	var b bool
 	if json.Unmarshal(o["substitute_fonts"], &b) == nil && o["substitute_fonts"] != nil {
-		out = append(out, onepdf.ConvertSubstituteFonts(b))
+		out = append(out, onepdf.WithConvertSubstituteFonts(b))
 	}
 	if json.Unmarshal(o["unknown_fonts"], &b) == nil && o["unknown_fonts"] != nil {
-		out = append(out, onepdf.ConvertUnknownFonts(b))
+		out = append(out, onepdf.WithConvertUnknownFonts(b))
 	}
 	if json.Unmarshal(o["remove_forbidden"], &b) == nil && o["remove_forbidden"] != nil {
-		out = append(out, onepdf.ConvertRemoveForbidden(b))
+		out = append(out, onepdf.WithConvertRemoveForbidden(b))
 	}
 	var s string
 	if json.Unmarshal(o["document_id"], &s) == nil && s != "" {
 		if id, err := hex.DecodeString(s); err == nil {
-			out = append(out, onepdf.ConvertDocumentID(id))
+			out = append(out, onepdf.WithConvertDocumentID(id))
 		}
 	}
 	if json.Unmarshal(o["language"], &s) == nil && s != "" {
-		out = append(out, onepdf.ConvertLanguage(s))
+		out = append(out, onepdf.WithConvertLanguage(s))
 	}
 	if json.Unmarshal(o["password"], &s) == nil && o["password"] != nil {
-		out = append(out, onepdf.ConvertPassword(s))
+		out = append(out, onepdf.WithConvertPassword(s))
 	}
 	if json.Unmarshal(o["provider"], &s) == nil && s == "package" {
-		out = append(out, onepdf.ConvertFontProvider(fonts.Provider()))
+		out = append(out, onepdf.WithConvertFontProvider(fonts.Provider()))
 	}
 	return out
 }

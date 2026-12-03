@@ -210,7 +210,7 @@ type lcError struct{ err error }
 // lcWrite lays the document out and returns the PDF bytes.
 func (d *lcDoc) write() ([]byte, []layout.Diagnostic, error) {
 	var buf bytes.Buffer
-	opts := append([]layout.PDFOption{layout.WithWriterOptions(onepdf.WithWriterDocumentID(lcDocumentID))}, d.opts...)
+	opts := append([]layout.PDFOption{layout.WithWriterOptions(onepdf.WithDocumentID(lcDocumentID))}, d.opts...)
 	diags, err := d.doc.WritePDF(&buf, opts...)
 	return buf.Bytes(), diags, err
 }
@@ -295,7 +295,7 @@ func lcPrint(v any) *layout.Print {
 	}
 	box := func(x any) *onepdf.Rect {
 		a := lcArr(x)
-		r := onepdf.Rect{Left: lcLen(a[0]), Bottom: lcLen(a[1]), Right: lcLen(a[2]), Top: lcLen(a[3])}
+		r := onepdf.Rect{X0: lcLen(a[0]), Y0: lcLen(a[1]), X1: lcLen(a[2]), Y1: lcLen(a[3])}
 		return &r
 	}
 	marks := func(x any) *onepdf.PrinterMarks {

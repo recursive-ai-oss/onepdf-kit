@@ -17,7 +17,7 @@ func init() {
 }
 
 // pdfaOptions reads the options of a step (docs/suite-pdfa.md).
-func pdfaOptions(step map[string]json.RawMessage) onepdf.PDFAOptions {
+func pdfaOptions(step map[string]json.RawMessage) []onepdf.PDFAOption {
 	var o struct {
 		Part         int    `json:"part"`
 		Conformance  string `json:"conformance"`
@@ -26,15 +26,18 @@ func pdfaOptions(step map[string]json.RawMessage) onepdf.PDFAOptions {
 		Language     string `json:"language"`
 	}
 	json.Unmarshal(step["options"], &o)
-	opts := onepdf.PDFAOptions{Part: onepdf.PDFAPart(o.Part), EmbedSubstituteFonts: o.Substitute, Language: o.Language}
+	opts := []onepdf.PDFAOption{onepdf.WithPDFAPart(onepdf.PDFAPart(o.Part)), onepdf.WithPDFALanguage(o.Language)}
+	if o.Substitute {
+		opts = append(opts, onepdf.WithPDFASubstituteFonts())
+	}
 	switch o.Conformance {
 	case "U":
-		opts.Conformance = onepdf.PDFAConformanceU
+		opts = append(opts, onepdf.WithPDFAConformance(onepdf.PDFAConformanceU))
 	case "A":
-		opts.Conformance = onepdf.PDFAConformanceA
+		opts = append(opts, onepdf.WithPDFAConformance(onepdf.PDFAConformanceA))
 	}
 	if o.LibraryFonts != nil && !*o.LibraryFonts {
-		opts.NoLibraryFonts = true
+		opts = append(opts, onepdf.WithPDFALibraryFonts(false))
 	}
 	return opts
 }
@@ -55,7 +58,7 @@ func pdfaKind(err error) (string, bool) {
 		return "pdfa", true
 	case errors.Is(err, onepdf.ErrArgument):
 		return "argument", true
-	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrNoFontProvider):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState), errors.Is(err, onepdf.ErrNoFontProvider):
 		return "state", true
 	case errors.Is(err, onepdf.ErrLimit):
 		return "limit", true
@@ -156,7 +159,10 @@ func pdfaStep(c *call, doc *onepdf.Document, act string, step map[string]json.Ra
 		var f onepdf.CreatedFont
 		var err error
 		if act == "std_text" {
-			f, err = doc.AddStandardFont(pdfaStr(step, "font"))
+			var sf onepdf.StandardFont
+			if sf, err = onepdf.ParseStandardFont(pdfaStr(step, "font")); err == nil {
+				f, err = doc.AddStandardFont(sf)
+			}
 		} else {
 			data, derr := base64.StdEncoding.DecodeString(c.req.Inputs[pdfaStr(step, "file")])
 			if derr != nil {
@@ -183,15 +189,15 @@ func pdfaStep(c *call, doc *onepdf.Document, act string, step map[string]json.Ra
 		pc.Close()
 		return nil
 	case "check":
-		rep["violations"] = violationsJSON(doc.CheckPDFA(pdfaOptions(step)))
+		rep["violations"] = violationsJSON(doc.CheckPDFA(pdfaOptions(step)...))
 	case "prepare":
-		vs, err := doc.PreparePDFA(pdfaOptions(step))
+		vs, err := doc.PreparePDFA(pdfaOptions(step)...)
 		if err != nil {
 			return err
 		}
 		rep["violations"] = violationsJSON(vs)
 	case "name":
-		rep["name"] = pdfaOptions(step).Name()
+		rep["name"] = onepdf.PDFAName(pdfaOptions(step)...)
 	case "xmp":
 		x := doc.XMP()
 		rep["present"] = x != nil
@@ -214,10 +220,10 @@ func pdfaStep(c *call, doc *onepdf.Document, act string, step map[string]json.Ra
 			off = true
 		}
 		if !off {
-			so = append(so, onepdf.WithPDFA(pdfaOptions(step)))
+			so = append(so, onepdf.WithPDFA(pdfaOptions(step)...))
 		}
 		if raw, ok := step["pdfua"]; ok && string(raw) == "true" {
-			so = append(so, onepdf.WithPDFUA(onepdf.PDFUAOptions{Part: onepdf.PDFUA1}))
+			so = append(so, onepdf.WithPDFUA(onepdf.WithPDFUAPart(onepdf.PDFUA1)))
 		}
 		switch pdfaStr(step, "encryption") {
 		case "remove":

@@ -23,7 +23,7 @@ func uaError(err error) map[string]any {
 	case errors.As(err, &ue):
 		e["type"] = "PdfUAException"
 		e["violations"] = uaViolations(ue.Violations)
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		e["type"] = "InvalidOperationException"
 	case errors.Is(err, onepdf.ErrArgument):
 		e["type"] = "ArgumentException"
@@ -68,7 +68,7 @@ func (s *tagScript) conformStep(kind string, st map[string]json.RawMessage, r ma
 	case "prepare_ua":
 		var o uaOptions
 		json.Unmarshal(st["options"], &o)
-		v, perr := s.doc.PreparePDFUA(o.library())
+		v, perr := s.doc.PreparePDFUA(o.library()...)
 		if perr != nil {
 			return true, perr
 		}
@@ -105,10 +105,18 @@ type uaOptions struct {
 	RemoveInvisibleNotdef bool   `json:"remove_invisible_notdef"`
 }
 
-func (o uaOptions) library() onepdf.PDFUAOptions {
-	return onepdf.PDFUAOptions{Part: uaPart(o.Part), Language: o.Language,
-		LeaveStandardFontsUnembedded: o.EmbedLibraryFonts != nil && !*o.EmbedLibraryFonts,
-		EmbedSubstituteFonts:         o.EmbedSubstituteFonts, RemoveInvisibleNotdef: o.RemoveInvisibleNotdef}
+func (o uaOptions) library() []onepdf.PDFUAOption {
+	opts := []onepdf.PDFUAOption{onepdf.WithPDFUAPart(uaPart(o.Part)), onepdf.WithPDFUALanguage(o.Language)}
+	if o.EmbedLibraryFonts != nil && !*o.EmbedLibraryFonts {
+		opts = append(opts, onepdf.WithPDFUALibraryFonts(false))
+	}
+	if o.EmbedSubstituteFonts {
+		opts = append(opts, onepdf.WithPDFUASubstituteFonts())
+	}
+	if o.RemoveInvisibleNotdef {
+		opts = append(opts, onepdf.WithPDFUARemoveInvisibleNotdef())
+	}
+	return opts
 }
 
 // conformSaveOptions turns the save object of a request into library options. A PDF/A save is a library option
@@ -133,10 +141,10 @@ func conformSaveOptions(raw json.RawMessage, compressByDefault bool) (opts []one
 	json.Unmarshal(raw, &sv)
 	mode = sv.Mode
 	if len(sv.Options.PDFA) > 0 && string(sv.Options.PDFA) != "null" {
-		opts = append(opts, onepdf.WithPDFA(pdfaOptions(map[string]json.RawMessage{"options": sv.Options.PDFA})))
+		opts = append(opts, onepdf.WithPDFA(pdfaOptions(map[string]json.RawMessage{"options": sv.Options.PDFA})...))
 	}
 	if u := sv.Options.PDFUA; u != nil {
-		opts = append(opts, onepdf.WithPDFUA(u.library()))
+		opts = append(opts, onepdf.WithPDFUA(u.library()...))
 	}
 	if n := sv.Options.NewEncryption; n != nil {
 		var perms onepdf.Permissions
@@ -150,7 +158,7 @@ func conformSaveOptions(raw json.RawMessage, compressByDefault bool) (opts []one
 		case "rc4":
 			cipher = onepdf.CipherRC4
 		}
-		opts = append(opts, onepdf.WithEncryption(cipher, n.User, n.Owner, onepdf.EncryptPermissions(perms)))
+		opts = append(opts, onepdf.WithEncryption(cipher, n.User, n.Owner, onepdf.WithPermissions(perms)))
 	}
 	id := sv.DocumentID
 	if id == "" {

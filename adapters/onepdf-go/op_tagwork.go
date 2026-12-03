@@ -127,7 +127,7 @@ func tagErrorAnswer(err error) map[string]any {
 		e["type"] = "OperationCanceledException"
 	case errors.Is(err, onepdf.ErrLimit):
 		e["type"] = "PdfLimitException"
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		e["type"] = "InvalidOperationException"
 	case errors.Is(err, onepdf.ErrArgument):
 		e["type"] = "ArgumentException"
@@ -319,11 +319,17 @@ func (s *tagScript) removeTags(step map[string]json.RawMessage, ans map[string]a
 		RemoveArtifactMarks bool   `json:"remove_artifact_marks"`
 	}
 	json.Unmarshal(step["options"], &o)
-	opts := onepdf.RemoveTagsOptions{DryRun: o.DryRun, RemoveArtifactMarks: o.RemoveArtifactMarks}
-	if o.MarkedContent == "ConvertToBmc" {
-		opts.MarkedContent = onepdf.ConvertSequencesToBMC
+	var opts []onepdf.RemoveTagsOption
+	if o.DryRun {
+		opts = append(opts, onepdf.WithRemoveTagsDryRun())
 	}
-	r, err := s.doc.RemoveTags(opts)
+	if o.RemoveArtifactMarks {
+		opts = append(opts, onepdf.WithRemoveArtifactMarks())
+	}
+	if o.MarkedContent == "ConvertToBmc" {
+		opts = append(opts, onepdf.WithMarkedContentRemoval(onepdf.ConvertSequencesToBMC))
+	}
+	r, err := s.doc.RemoveTags(opts...)
 	if err != nil {
 		return err
 	}
@@ -517,7 +523,7 @@ func (s *tagScript) writeTree(text bool) any {
 }
 
 func (s *tagScript) annotIndex(c onepdf.StructChild) int {
-	if c.Page < 0 || c.Page >= s.doc.NumPages() || c.Object == nil {
+	if c.Page < 0 || c.Page >= s.doc.PageCount() || c.Object == nil {
 		return -1
 	}
 	p, err := s.doc.Page(c.Page)

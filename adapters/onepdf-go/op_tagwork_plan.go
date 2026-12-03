@@ -343,7 +343,9 @@ func (s *tagScript) tagOptions(step map[string]json.RawMessage) []onepdf.TagOpti
 		opts = append(opts, onepdf.WithTagAnnotations(flag(o, "tag_annotations", true)))
 	}
 	if hasKey(o, "keep_headers_and_footers") {
-		opts = append(opts, onepdf.WithTagKeepHeadersAndFooters(flag(o, "keep_headers_and_footers", false)))
+		if flag(o, "keep_headers_and_footers", false) {
+			opts = append(opts, onepdf.WithTagKeepHeadersAndFooters())
+		}
 	}
 	if hasKey(o, "table_header_rows") {
 		opts = append(opts, onepdf.WithTagTableHeaderRows(int(argInt(o, "table_header_rows", 1))))
@@ -473,7 +475,11 @@ func (s *tagScript) overlayText(step map[string]json.RawMessage) error {
 	if err != nil {
 		return err
 	}
-	f, err := s.doc.AddStandardFont(strOr(step, "font", "Helvetica"))
+	sf, err := onepdf.ParseStandardFont(strOr(step, "font", "Helvetica"))
+	if err != nil {
+		return err
+	}
+	f, err := s.doc.AddStandardFont(sf)
 	if err != nil {
 		return err
 	}

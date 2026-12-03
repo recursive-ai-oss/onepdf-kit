@@ -409,10 +409,16 @@ func (s *fwScript) stepEmbedProgram(st fwStep, r map[string]any) error {
 	opts := []onepdf.EmbedOption{
 		onepdf.WithSubsetting(o.boolean("subset", true)),
 		onepdf.WithWidthPolicy(fwWidthPolicy(o.str("widths")), o.number("max_width_difference", 1)),
-		onepdf.WithCIDsAreGlyphIDs(o.boolean("cids_are_glyph_ids", false)),
-		onepdf.WithOverrideToUnicode(o.boolean("override_to_unicode", false)),
-		onepdf.WithReplaceProgram(o.boolean("replace", false)),
 		onepdf.WithWriteToUnicode(o.boolean("write_to_unicode", true)),
+	}
+	if o.boolean("cids_are_glyph_ids", false) {
+		opts = append(opts, onepdf.WithCIDsAreGlyphIDs())
+	}
+	if o.boolean("override_to_unicode", false) {
+		opts = append(opts, onepdf.WithOverrideToUnicode())
+	}
+	if o.boolean("replace", false) {
+		opts = append(opts, onepdf.WithReplaceProgram())
 	}
 	if o.boolean("ignore_restrictions", false) {
 		opts = append(opts, onepdf.WithIgnoreEmbeddingRestrictions())
@@ -514,12 +520,21 @@ func fwSubstitute(a *onepdf.Substitute) any {
 }
 
 func (s *fwScript) stepProviderState(st fwStep, r map[string]any) error {
-	r["use_system_fonts"] = onepdf.SystemFontsEnabled()
+	r["use_system_fonts"] = s.doc.SystemFonts()
 	r["default_is_null"] = onepdf.DefaultFontProvider() == nil
 	r["document_provider_null"] = s.doc.FontProvider() == nil
 	if st.has("set_system_fonts") {
-		onepdf.UseSystemFonts(st.boolean("set_system_fonts", true))
-		r["use_system_fonts_after"] = onepdf.SystemFontsEnabled()
+		// Installed fonts are a per-document option: report what a document opened with the
+		// requested setting says.
+		var probeOpts []onepdf.Option
+		if st.boolean("set_system_fonts", true) {
+			probeOpts = append(probeOpts, onepdf.WithSystemFonts())
+		}
+		probe, err := onepdf.OpenBytes(s.c.input, probeOpts...)
+		if err != nil {
+			return err
+		}
+		r["use_system_fonts_after"] = probe.SystemFonts()
 	}
 	if st.boolean("register_package", false) {
 		fonts.Register()
@@ -542,7 +557,7 @@ func (s *fwScript) stepProviderState(st fwStep, r map[string]any) error {
 }
 
 func (s *fwScript) stepPackage(st fwStep, r map[string]any) error {
-	r["name"] = fonts.Name
+	r["name"] = "OnePdf.Fonts"
 	faces := []any{}
 	for _, f := range fonts.Faces() {
 		d := f.Data()
@@ -576,9 +591,14 @@ func (s *fwScript) stepPackage(st fwStep, r map[string]any) error {
 		r["found"] = found
 	}
 	if st.has("remap") {
+		// The package maps Symbol's private-use code points through the substitute it returns for Symbol.
 		out := []int{}
+		sym, _ := fonts.Provider().FindFont(onepdf.FontRequest{Name: "Symbol", Family: "Symbol", Standard14: "Symbol"})
 		for _, cp := range st.ints("remap") {
-			out = append(out, fonts.RemapSymbolCodePoint(cp))
+			if sym != nil && sym.MapCodePoint != nil {
+				cp = sym.MapCodePoint(cp)
+			}
+			out = append(out, cp)
 		}
 		r["remapped"] = out
 	}

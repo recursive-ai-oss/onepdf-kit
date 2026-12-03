@@ -42,13 +42,13 @@ type formStep struct {
 func (s *formStep) fillOptions() []onepdf.FillOption {
 	var o []onepdf.FillOption
 	if s.Options.Generate != nil && !*s.Options.Generate {
-		o = append(o, onepdf.FillWithoutAppearances())
+		o = append(o, onepdf.WithFillAppearances(false))
 	}
 	if s.Options.Override {
-		o = append(o, onepdf.FillOverrideReadOnly())
+		o = append(o, onepdf.WithFillOverrideReadOnly())
 	}
 	if s.Options.Truncate {
-		o = append(o, onepdf.FillTruncate())
+		o = append(o, onepdf.WithFillTruncate())
 	}
 	return o
 }
@@ -94,7 +94,7 @@ func formErrorAnswer(err error) map[string]any {
 	switch {
 	case errors.As(err, &fe):
 		e["type"], e["reason"], e["field"] = "PdfFormValueException", fe.Reason.String(), fe.Field
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		e["type"] = "InvalidOperationException"
 	case errors.Is(err, onepdf.ErrLimit):
 		e["type"] = "PdfLimitException"
@@ -252,19 +252,21 @@ func runFormStep(doc *onepdf.Document, st *formStep, ans map[string]any) error {
 		var fopts []onepdf.FlattenOption
 		switch st.Options.Vis {
 		case "print":
-			fopts = append(fopts, onepdf.FlattenVisibility(onepdf.AnnotationsPrint))
+			fopts = append(fopts, onepdf.WithFlattenVisibility(onepdf.AnnotationsPrint))
 		case "none":
-			fopts = append(fopts, onepdf.FlattenVisibility(onepdf.AnnotationsNone))
+			fopts = append(fopts, onepdf.WithFlattenVisibility(onepdf.AnnotationsNone))
 		}
 		if st.Options.Fields != nil {
-			fopts = append(fopts, onepdf.FlattenFields(*st.Options.Fields))
+			fopts = append(fopts, onepdf.WithFlattenFields(*st.Options.Fields))
 		}
 		if st.Options.Names != nil {
-			fopts = append(fopts, onepdf.FlattenFieldNames(st.Options.Names...))
+			fopts = append(fopts, onepdf.WithFlattenFieldNames(st.Options.Names...))
 		}
-		fopts = append(fopts, onepdf.FlattenMarkup(st.Options.Markup))
+		if st.Options.Markup {
+			fopts = append(fopts, onepdf.WithFlattenMarkup())
+		}
 		if st.Options.Generate != nil {
-			fopts = append(fopts, onepdf.FlattenGeneratedAppearances(*st.Options.Generate))
+			fopts = append(fopts, onepdf.WithFlattenGeneratedAppearances(*st.Options.Generate))
 		}
 		r, err := doc.Flatten(fopts...)
 		if err != nil {

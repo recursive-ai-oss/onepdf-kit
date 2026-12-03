@@ -131,8 +131,8 @@ func opInspect(c *call) result {
 		return fromError(err)
 	}
 	res := result{"encrypted": doc.Encrypted(), "trailer": dictBody(doc.Trailer())}
-	if v := doc.Version(); v != "" {
-		res["version"] = v
+	if v := doc.Version(); v != (onepdf.Version{}) {
+		res["version"] = v.String()
 	} else {
 		res["version"] = nil
 	}
@@ -152,7 +152,7 @@ func opInspect(c *call) result {
 			if r := fail(err); r != nil {
 				return r
 			}
-			entry, ok := doc.Lookup(n)
+			entry, ok := doc.XRef(n)
 			if obj == nil || !ok || entry.Kind == onepdf.EntryFree {
 				continue
 			}
@@ -210,11 +210,11 @@ func opInspect(c *call) result {
 		list := []any{}
 		for p := range doc.Pages() {
 			m, c := p.MediaBox(), p.CropBox()
-			list = append(list, map[string]any{"media_box": []float64{m.Left, m.Bottom, m.Right, m.Top}, "crop_box": []float64{c.Left, c.Bottom, c.Right, c.Top}, "rotate": p.Rotate()})
+			list = append(list, map[string]any{"media_box": []float64{m.X0, m.Y0, m.X1, m.Y1}, "crop_box": []float64{c.X0, c.Y0, c.X1, c.Y1}, "rotate": p.Rotate()})
 		}
 		pages := list
 		if strict {
-			if err := doc.StrictErr(); err != nil {
+			if err := doc.StrictError(); err != nil {
 				return fromError(err)
 			}
 		}
@@ -276,7 +276,7 @@ func opInspect(c *call) result {
 		"print_high": p.Has(onepdf.PermPrintHighQuality),
 	}
 	if strict {
-		if err := doc.StrictErr(); err != nil {
+		if err := doc.StrictError(); err != nil {
 			return fromError(err)
 		}
 	}

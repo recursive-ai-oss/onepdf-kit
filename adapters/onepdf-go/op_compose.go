@@ -151,7 +151,11 @@ func csNewWriter(raw json.RawMessage) (*onepdf.DocumentWriter, *csSink, error) {
 		opts = append(opts, onepdf.WithWriterLanguage(o.Language))
 	}
 	if o.Version != "" {
-		opts = append(opts, onepdf.WithWriterVersion(o.Version))
+		ver, err := onepdf.ParseVersion(o.Version)
+		if err != nil {
+			return nil, nil, err
+		}
+		opts = append(opts, onepdf.WithMinimumVersion(ver))
 	}
 	if o.DisplayTitle {
 		opts = append(opts, onepdf.WithWriterDisplayTitle())
@@ -173,7 +177,7 @@ func csNewWriter(raw json.RawMessage) (*onepdf.DocumentWriter, *csSink, error) {
 		if err != nil {
 			return nil, nil, fmt.Errorf("%w: document id", onepdf.ErrArgument)
 		}
-		opts = append(opts, onepdf.WithWriterDocumentID(id))
+		opts = append(opts, onepdf.WithDocumentID(id))
 	}
 	if len(o.Prefs) > 0 && string(o.Prefs) != "null" {
 		var p struct {
@@ -200,16 +204,16 @@ func csNewWriter(raw json.RawMessage) (*onepdf.DocumentWriter, *csSink, error) {
 		}
 		switch strings.ToLower(strings.ReplaceAll(p.PrintScaling, "_", "")) {
 		case "none":
-			vp.PrintScaling = onepdf.Opt[string]{Value: "None", Valid: true}
+			vp.PrintScaling = onepdf.Opt[onepdf.PrintScaling]{Value: onepdf.PrintScalingNone, Valid: true}
 		case "appdefault":
-			vp.PrintScaling = onepdf.Opt[string]{Value: "AppDefault", Valid: true}
+			vp.PrintScaling = onepdf.Opt[onepdf.PrintScaling]{Value: onepdf.PrintScalingAppDefault, Valid: true}
 		}
 		opts = append(opts, onepdf.WithWriterViewerPreferences(vp))
 	}
 	if o.Limits != nil {
 		l := onepdf.DefaultLimits()
 		l.MaxObjects = o.Limits.MaxObjects
-		opts = append(opts, onepdf.WithWriterLimits(l))
+		opts = append(opts, onepdf.WithLimits(l))
 	}
 	sink := &csSink{}
 	return onepdf.NewDocumentWriter(sink, opts...), sink, nil
@@ -273,7 +277,7 @@ func csRect(v any) onepdf.Rect {
 	for len(n) < 4 {
 		n = append(n, 0)
 	}
-	return onepdf.Rect{Left: n[0], Bottom: n[1], Right: n[2], Top: n[3]}
+	return onepdf.Rect{X0: n[0], Y0: n[1], X1: n[2], Y1: n[3]}
 }
 
 func csEnumKey(s string) string { return strings.ToLower(strings.ReplaceAll(s, "_", "")) }
@@ -328,7 +332,7 @@ func (s *csScript) step(m map[string]any, rep map[string]any) error {
 		if err != nil {
 			return err
 		}
-		idx := d.NumPages()
+		idx := d.PageCount()
 		if csHas(m, "index") {
 			idx = csInt(m, "index")
 		}
@@ -340,12 +344,12 @@ func (s *csScript) step(m map[string]any, rep map[string]any) error {
 			return err
 		}
 		if csHas(m, "rotate") {
-			if err := pg.Dict().Put("Rotate", onepdf.Int(csInt(m, "rotate"))); err != nil {
+			if err := pg.Dict().Set("Rotate", onepdf.Int(csInt(m, "rotate"))); err != nil {
 				return err
 			}
 		}
 		if csHas(m, "user_unit") {
-			if err := pg.Dict().Put("UserUnit", onepdf.Real(csF(m, "user_unit"))); err != nil {
+			if err := pg.Dict().Set("UserUnit", onepdf.Real(csF(m, "user_unit"))); err != nil {
 				return err
 			}
 		}
@@ -355,7 +359,7 @@ func (s *csScript) step(m map[string]any, rep map[string]any) error {
 			for _, v := range r {
 				a.Append(onepdf.Real(v))
 			}
-			if err := pg.Dict().Put("CropBox", a); err != nil {
+			if err := pg.Dict().Set("CropBox", a); err != nil {
 				return err
 			}
 		}
@@ -363,11 +367,17 @@ func (s *csScript) step(m map[string]any, rep map[string]any) error {
 		var f onepdf.CreatedFont
 		var err error
 		if s.w != nil {
-			f, err = s.w.AddStandardFont(csStr(m, "name"))
+			var sf onepdf.StandardFont
+			if sf, err = onepdf.ParseStandardFont(csStr(m, "name")); err == nil {
+				f, err = s.w.AddStandardFont(sf)
+			}
 		} else {
 			var d *onepdf.Document
 			if d, err = s.doc(m); err == nil {
-				f, err = d.AddStandardFont(csStr(m, "name"))
+				var sf onepdf.StandardFont
+				if sf, err = onepdf.ParseStandardFont(csStr(m, "name")); err == nil {
+					f, err = d.AddStandardFont(sf)
+				}
 			}
 		}
 		if err != nil {
@@ -447,7 +457,7 @@ func (s *csScript) step(m map[string]any, rep map[string]any) error {
 		if err != nil {
 			return err
 		}
-		return d.AddTextStamp(csStr(m, "text"), f, csF(m, "size"), csStampOptions(m), csPages(m)...)
+		return d.AddTextStamp(csStr(m, "text"), f, csF(m, "size"), append(csStampOptions(m), onepdf.WithStampPages(csPages(m)...))...)
 	case "image_stamp":
 		d, err := s.doc(m)
 		if err != nil {
@@ -457,7 +467,7 @@ func (s *csScript) step(m map[string]any, rep map[string]any) error {
 		if !ok {
 			return fmt.Errorf("%w: no image %q", onepdf.ErrArgument, csStr(m, "image"))
 		}
-		return d.AddImageStamp(im, csF(m, "width"), csF(m, "height"), csStampOptions(m), csPages(m)...)
+		return d.AddImageStamp(im, csF(m, "width"), csF(m, "height"), append(csStampOptions(m), onepdf.WithStampPages(csPages(m)...))...)
 	case "diagnostics":
 		d, err := s.doc(m)
 		if err != nil {
@@ -520,33 +530,29 @@ func csDiagnostics(ds []onepdf.Diagnostic) []any {
 	return out
 }
 
-func csStampOptions(m map[string]any) onepdf.StampOptions {
+func csStampOptions(m map[string]any) []onepdf.StampOption {
 	o := csMap(m, "options")
-	var so onepdf.StampOptions
 	if o == nil {
-		return so
+		return nil
 	}
-	so.Opacity = csF(o, "opacity")
-	so.Rotation = csF(o, "rotation")
+	so := []onepdf.StampOption{onepdf.WithStampOpacity(csF(o, "opacity")), onepdf.WithStampRotation(csF(o, "rotation"))}
 	if csHas(o, "center_x") {
-		v := csF(o, "center_x")
-		so.CenterX = &v
+		so = append(so, onepdf.WithStampCenterX(csF(o, "center_x")))
 	}
 	if csHas(o, "center_y") {
-		v := csF(o, "center_y")
-		so.CenterY = &v
+		so = append(so, onepdf.WithStampCenterY(csF(o, "center_y")))
 	}
 	if csHas(o, "color") {
 		c := csNums(o["color"])
 		if len(c) >= 3 {
-			so.Color = [3]float64{c[0], c[1], c[2]}
+			so = append(so, onepdf.WithStampColor(c[0], c[1], c[2]))
 		}
 	}
 	if csHas(o, "blend") {
-		so.Blend = csBlend(csStr(o, "blend"))
+		so = append(so, onepdf.WithStampBlend(csBlend(csStr(o, "blend"))))
 	}
 	if csEnumKey(csStr(o, "placement")) == "underlay" || csEnumKey(csStr(o, "placement")) == "under" {
-		so.Placement = onepdf.PlaceUnder
+		so = append(so, onepdf.WithStampPlacement(onepdf.PlaceUnder))
 	}
 	return so
 }
@@ -558,7 +564,7 @@ func csBlend(name string) onepdf.BlendMode {
 			return m
 		}
 	}
-	return onepdf.BlendMode(-1)
+	return onepdf.BlendMode(255)
 }
 
 func csGradient(m map[string]any) (*onepdf.Gradient, error) {
@@ -582,7 +588,7 @@ func csGradient(m map[string]any) (*onepdf.Gradient, error) {
 		}
 		stops = append(stops, onepdf.GradientStop{Position: csF(st, "position"), Color: c})
 	}
-	ext := onepdf.GradientExtend(csBool(m, "extend_start", true), csBool(m, "extend_end", true))
+	ext := onepdf.WithGradientExtend(csBool(m, "extend_start", true), csBool(m, "extend_end", true))
 	if csStr(m, "kind") == "radial" {
 		return onepdf.NewRadialGradient(csF(m, "x0"), csF(m, "y0"), csF(m, "r0"), csF(m, "x1"), csF(m, "y1"), csF(m, "r1"), stops, ext)
 	}
@@ -769,7 +775,7 @@ func (s *csScript) draw(m map[string]any, rep map[string]any) error {
 			s.store(m, f)
 			rep["form"] = fmt.Sprint(f.Ref().Number)
 			bb := f.BoundingBox()
-			rep["bbox"] = []float64{bb.Left, bb.Bottom, bb.Right, bb.Top}
+			rep["bbox"] = []float64{bb.X0, bb.Y0, bb.X1, bb.Y1}
 			md := s.docs["main"]
 			rep["form_document_is_main"] = md != nil && tg.b.Document() == md
 		case tg.page != nil:
@@ -805,6 +811,10 @@ func (s *csScript) call(b *onepdf.ContentBuilder, c map[string]any, step map[str
 		return nil
 	}
 	eo := csBool(c, "even_odd", false)
+	rule := device.NonZero
+	if eo {
+		rule = device.EvenOdd
+	}
 	switch op {
 	case "move_to", "line_to", "translate", "scale":
 		if err := need(2); err != nil {
@@ -829,7 +839,7 @@ func (s *csScript) call(b *onepdf.ContentBuilder, c map[string]any, step map[str
 		if err := need(6); err != nil {
 			return nil, err
 		}
-		b.Transform(a[0], a[1], a[2], a[3], a[4], a[5])
+		b.Transform(device.Matrix{A: a[0], B: a[1], C: a[2], D: a[3], E: a[4], F: a[5]})
 	case "close_path":
 		b.ClosePath()
 	case "rect", "ellipse":
@@ -844,25 +854,13 @@ func (s *csScript) call(b *onepdf.ContentBuilder, c map[string]any, step map[str
 	case "end_path":
 		b.EndPath()
 	case "fill":
-		if eo {
-			b.FillEvenOdd()
-		} else {
-			b.Fill()
-		}
+		b.Fill(rule)
 	case "stroke":
 		b.Stroke()
 	case "fill_stroke":
-		if eo {
-			b.FillStrokeEvenOdd()
-		} else {
-			b.FillStroke()
-		}
+		b.FillStroke(rule)
 	case "clip":
-		if eo {
-			b.ClipEvenOdd()
-		} else {
-			b.Clip()
-		}
+		b.Clip(rule)
 	case "fill_gray", "stroke_gray", "opacity", "fill_opacity", "stroke_opacity", "line_width", "miter_limit", "char_spacing", "word_spacing", "rotate":
 		if err := need(1); err != nil {
 			return nil, err
@@ -945,7 +943,7 @@ func (s *csScript) call(b *onepdf.ContentBuilder, c map[string]any, step map[str
 		b.SetTextRenderMode(modes[csEnumKey(csStr(c, "mode"))])
 	case "draw_text":
 		if len(a) == 6 {
-			b.DrawTextMatrix(csStr(c, "text"), a[0], a[1], a[2], a[3], a[4], a[5])
+			b.DrawTextMatrix(csStr(c, "text"), device.Matrix{A: a[0], B: a[1], C: a[2], D: a[3], E: a[4], F: a[5]})
 		} else if err := need(2); err != nil {
 			return nil, err
 		} else {

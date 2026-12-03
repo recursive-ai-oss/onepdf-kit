@@ -115,7 +115,7 @@ func parseBox(name string) (onepdf.PageBox, error) {
 	if b, ok := boxNames[name]; ok {
 		return b, nil
 	}
-	return 0, fmt.Errorf("%w: box %q", onepdf.ErrArgument, name)
+	return "", fmt.Errorf("%w: box %q", onepdf.ErrArgument, name)
 }
 
 // margins reads a number or a left, bottom, right, top array.
@@ -137,16 +137,16 @@ func margins(raw json.RawMessage) onepdf.PrintMargins {
 func importOptions(o map[string]bool, at *int) []onepdf.ImportOption {
 	var opts []onepdf.ImportOption
 	if v, ok := o["outlines"]; ok {
-		opts = append(opts, onepdf.ImportOutlines(v))
+		opts = append(opts, onepdf.WithImportOutlines(v))
 	}
 	if v, ok := o["fields"]; ok {
-		opts = append(opts, onepdf.ImportFields(v))
+		opts = append(opts, onepdf.WithImportFields(v))
 	}
 	if v, ok := o["structure"]; ok {
-		opts = append(opts, onepdf.ImportStructure(v))
+		opts = append(opts, onepdf.WithImportStructure(v))
 	}
 	if at != nil {
-		opts = append(opts, onepdf.ImportAt(*at))
+		opts = append(opts, onepdf.WithImportAt(*at))
 	}
 	return opts
 }
@@ -155,7 +155,7 @@ func rectOf(v []float64) (onepdf.Rect, error) {
 	if len(v) != 4 {
 		return onepdf.Rect{}, fmt.Errorf("%w: a rectangle needs four numbers", onepdf.ErrArgument)
 	}
-	return onepdf.Rect{Left: v[0], Bottom: v[1], Right: v[2], Top: v[3]}, nil
+	return onepdf.Rect{X0: v[0], Y0: v[1], X1: v[2], Y1: v[3]}, nil
 }
 
 func (s *writeScript) pageStep(a *stepArgs, raw json.RawMessage, report map[string]any) error {
@@ -208,7 +208,11 @@ func (s *writeScript) pageStep(a *stepArgs, raw json.RawMessage, report map[stri
 		if a.Do == "rotate_page" {
 			return doc.RotatePage(i, *p.Degrees)
 		}
-		return doc.SetPageRotation(i, *p.Degrees)
+		pg, err := doc.Page(i)
+		if err != nil {
+			return err
+		}
+		return pg.SetRotate(*p.Degrees)
 	case "import":
 		src, err := s.source(p.Source)
 		if err != nil {
@@ -360,8 +364,8 @@ func (s *writeScript) viewerPrefs(raw json.RawMessage, printOnly bool) error {
 	setBool(&v.HideToolbar, a.HideToolbar)
 	setBool(&v.HideWindowUI, a.HideWindowUI)
 	setBool(&v.PickTrayByPDFSize, a.PickTray)
-	scaling := map[string]string{"none": onepdf.PrintScalingNone, "app_default": onepdf.PrintScalingAppDefault}
-	duplex := map[string]string{"simplex": onepdf.DuplexSimplex, "flip_short": onepdf.DuplexFlipShortEdge, "flip_long": onepdf.DuplexFlipLongEdge}
+	scaling := map[string]onepdf.PrintScaling{"none": onepdf.PrintScalingNone, "app_default": onepdf.PrintScalingAppDefault}
+	duplex := map[string]onepdf.Duplex{"simplex": onepdf.DuplexSimplex, "flip_short": onepdf.DuplexFlipShortEdge, "flip_long": onepdf.DuplexFlipLongEdge}
 	bad := func(what, val string) error { return fmt.Errorf("%w: %s %q", onepdf.ErrArgument, what, val) }
 	switch {
 	case a.PrintScaling != "":
@@ -369,16 +373,16 @@ func (s *writeScript) viewerPrefs(raw json.RawMessage, printOnly bool) error {
 		if !ok {
 			return bad("print scaling", a.PrintScaling)
 		}
-		v.PrintScaling = onepdf.Opt[string]{Value: n, Valid: true}
+		v.PrintScaling = onepdf.Opt[onepdf.PrintScaling]{Value: n, Valid: true}
 	case a.ForPrint:
-		v.PrintScaling = onepdf.Opt[string]{Value: onepdf.PrintScalingAppDefault, Valid: true}
+		v.PrintScaling = onepdf.Opt[onepdf.PrintScaling]{Value: onepdf.PrintScalingAppDefault, Valid: true}
 	}
 	if a.Duplex != "" {
 		n, ok := duplex[foldASCII(a.Duplex)]
 		if !ok {
 			return bad("duplex", a.Duplex)
 		}
-		v.Duplex = onepdf.Opt[string]{Value: n, Valid: true}
+		v.Duplex = onepdf.Opt[onepdf.Duplex]{Value: n, Valid: true}
 	}
 	copies := a.NumCopies
 	if copies == nil {
@@ -410,7 +414,7 @@ func (s *writeScript) reportPages(colors bool) []any {
 	var out []any
 	for pg := range s.doc.Pages() {
 		e := map[string]any{}
-		rect := func(r onepdf.Rect) []float64 { return []float64{r.Left, r.Bottom, r.Right, r.Top} }
+		rect := func(r onepdf.Rect) []float64 { return []float64{r.X0, r.Y0, r.X1, r.Y1} }
 		e["media"], e["crop"], e["bleed"], e["trim"], e["art"] = rect(pg.MediaBox()), rect(pg.CropBox()), rect(pg.BleedBox()), rect(pg.TrimBox()), rect(pg.ArtBox())
 		e["rotate"], e["user_unit"] = pg.Rotate(), pg.UserUnit()
 		explicit := []string{}
