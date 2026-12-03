@@ -1,0 +1,119 @@
+{
+ "id": "own:fonts/substitute/provider-of-the-caller-supplies-the-face",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents)",
+  "docs/pdf-fonts.md (font providers)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.provider",
+  "feature:fonts.provider"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "p": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "provider_setup",
+     "faces": {
+      "Helvetica": {
+       "file": "p"
+      }
+     }
+    },
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "script",
+      "widths": "adjust_program"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "has_tag": true,
+        "program": {
+         "has_name": false,
+         "advances_match_widths": true
+        }
+       },
+       "boxes": {
+        "65": [
+         [
+          0.03,
+          0.0,
+          0.19,
+          0.4
+         ]
+        ],
+        "66": [
+         [
+          0.03,
+          0.0,
+          0.25,
+          0.45
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "1": {
+    "provider_missing": false,
+    "embedded_count": 1,
+    "entries": [
+     {
+      "base_font": "Arial",
+      "outcome": "Embedded",
+      "substitute": "Helvetica"
+     }
+    ],
+    "seen": [
+     {
+      "font_name": "Helvetica",
+      "family": "Helvetica",
+      "standard": "Helvetica",
+      "bold": false,
+      "italic": false,
+      "serif": false,
+      "fixed": false,
+      "symbolic": false,
+      "vertical": false
+     }
+    ]
+   }
+  }
+ }
+}

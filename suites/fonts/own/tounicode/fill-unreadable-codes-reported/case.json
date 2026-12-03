@@ -1,0 +1,70 @@
+{
+ "id": "own:fonts/tounicode/fill-unreadable-codes-reported",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (Filling in /ToUnicode): nothing is guessed, a code the chain cannot read is listed with what is known of it"
+ ],
+ "tags": [
+  "feature:fonts.tounicode.fill"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_missing_tounicode"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "to_unicode": null
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "codes_added": 0,
+    "fonts_changed": 0,
+    "fonts_with_unknown_codes": 1,
+    "entries": [
+     {
+      "base_font": "KitAnon",
+      "codes_added": 0,
+      "codes_from_caller": 0,
+      "codes_without_unicode": [
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "own:create/writer/fonts-and-images-on-the-writer",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "ISO 32000-2 7.5 (file structure)"
+ ],
+ "tags": [
+  "feature:create.writer.fonts"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "f"
+    },
+    {
+     "do": "raw_image",
+     "width": 2,
+     "height": 1,
+     "color": "rgb",
+     "samples": "ff000000ff00",
+     "as": "i"
+    },
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "f",
+       "size": 12
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        10,
+        50
+       ],
+       "text": "Hi"
+      },
+      {
+       "op": "draw_image",
+       "a": [
+        100,
+        20,
+        40,
+        20
+       ],
+       "var": "i"
+      }
+     ]
+    }
+   ],
+   "writer": {},
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Hi"
+     }
+    ],
+    "images": {
+     "count": 1,
+     "items": [
+      {
+       "width": 2,
+       "height": 1,
+       "bpc": 8
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "base_font": "Courier"
+   },
+   "1": {
+    "width": 2,
+    "height": 1,
+    "has_alpha": false
+   }
+  }
+ }
+}

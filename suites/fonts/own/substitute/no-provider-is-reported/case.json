@@ -1,0 +1,70 @@
+{
+ "id": "own:fonts/substitute/no-provider-is-reported",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (with no provider, each font that names a standard face gets NoFontProvider and the report names the package and the call)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.provider"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {}
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "descriptor": {
+         "file_key": null
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "provider_missing": true,
+    "embedded_count": 0,
+    "provider_message": "re:OnePdf.Fonts",
+    "entries": [
+     {
+      "base_font": "Arial",
+      "outcome": "NoFontProvider",
+      "message": "re:OnePdf.Fonts"
+     }
+    ]
+   }
+  }
+ },
+ "isolate": true
+}

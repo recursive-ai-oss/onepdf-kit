@@ -1,0 +1,52 @@
+{
+ "id": "seed:pdfa/verapdf/2u-6-2-11-7-2-t01-fail-f",
+ "suite": "pdfa",
+ "origin": "collection",
+ "refs": [
+  "ISO 19005-2:2011 and ISO 19005-3:2012: the clause each veraPDF corpus file is built to break or to satisfy"
+ ],
+ "tags": [
+  "feature:pdfa.check",
+  "feature:pdfa.options.part",
+  "feature:pdfa.options.conformance"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_A-2u/6.2 Graphics/6.2.11 Fonts/6.2.11.7 Unicode character maps/6.2.11.7.2 Level A and Level U conformance/veraPDF test suite 6-2-11-7-2-t01-fail-f.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "f45f665922aea3e29e6d74cab78cdb8243a89922bb38151689f0ccd6f6d04333",
+  "expectation": "veraPDF 1.28.2 --flavour 2u; no library under test was consulted"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "open": {
+    "editing": false
+   },
+   "steps": [
+    {
+     "do": "check",
+     "options": {
+      "part": 2,
+      "conformance": "U"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "input_verapdf": {
+   "flavour": "2u",
+   "compliant": false,
+   "fails": [
+    "6.2.11.3.1"
+   ]
+  },
+  "reports": {}
+ }
+}

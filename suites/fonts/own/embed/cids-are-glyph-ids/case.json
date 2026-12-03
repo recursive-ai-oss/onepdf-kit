@@ -1,0 +1,98 @@
+{
+ "id": "own:fonts/embed/cids-are-glyph-ids",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (CidsAreGlyphIds: a character id is the glyph id in the program)",
+  "ISO 32000-2 9.7.4.2 (glyph selection in CIDFontType2)"
+ ],
+ "tags": [
+  "feature:fonts.embed.cids"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_program",
+     "font": {
+      "page": 0,
+      "name": "F1"
+     },
+     "file": "f",
+     "options": {
+      "codes": null,
+      "cids_are_glyph_ids": true
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "subtype": "Type0",
+        "has_tag": true,
+        "w_map": {
+         "2": 650,
+         "3": 700
+        },
+        "cid_to_gid": "stream",
+        "program": {
+         "bounds_of": {
+          "2": [
+           30,
+           0,
+           190,
+           400
+          ],
+          "3": [
+           30,
+           0,
+           250,
+           450
+          ]
+         },
+         "advances_match_widths": true
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "embedded_codes": [
+     2,
+     3
+    ]
+   }
+  }
+ }
+}

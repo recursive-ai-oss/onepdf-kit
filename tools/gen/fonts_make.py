@@ -40,13 +40,13 @@ def glyph_table():
     return names, uni, adv
 
 
-def rect(i):
-    w = 40 + (i % 5) * 60
+def rect(i, grow=0):
+    w = 40 + (i % 5) * 60 + grow
     h = 300 + (i % 9) * 50
     return [(30, 0), (30 + w, 0), (30 + w, h), (30, h)]
 
 
-def build_ttf(family="KitText", fstype=0, cmaps="unicode", weight_shift=0, names_only=False):
+def build_ttf(family="KitText", fstype=0, cmaps="unicode", weight_shift=0, names_only=False, grow=0, with_names=True):
     names, uni, adv = glyph_table()
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(names)
@@ -63,7 +63,7 @@ def build_ttf(family="KitText", fstype=0, cmaps="unicode", weight_shift=0, names
             pts = [(0, 0), (120, 0), (120, 120), (0, 120)]
             pen.moveTo(pts[0]); [pen.lineTo(p) for p in pts[1:]]; pen.closePath()
         else:
-            pts = rect(i)
+            pts = rect(i, grow)
             pen.moveTo(pts[0]); [pen.lineTo(p) for p in pts[1:]]; pen.closePath()
         glyphs[n] = pen.glyph()
     fb.setupGlyf(glyphs)
@@ -72,6 +72,8 @@ def build_ttf(family="KitText", fstype=0, cmaps="unicode", weight_shift=0, names
     fb.setupNameTable({"familyName": family, "styleName": "Regular", "psName": family})
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200, fsType=fstype)
     fb.setupPost()
+    if not with_names:
+        fb.font["post"].formatType = 3.0         # no glyph names in the file
     cm = newTable("cmap")
     cm.tableVersion = 0
     cm.tables = []
@@ -89,6 +91,8 @@ def build_ttf(family="KitText", fstype=0, cmaps="unicode", weight_shift=0, names
         cm.tables.append(t)
     if cm.tables:
         fb.font["cmap"] = cm
+    elif "cmap" in fb.font:
+        del fb.font["cmap"]            # a face with no character map at all, not an empty one
     return fb.font
 
 
@@ -128,6 +132,8 @@ def main() -> int:
     save(build_ttf(family="KitSymbolic", cmaps="symbolic"), "kit-symbolic.ttf")
     save(build_ttf(family="KitNoCmap", cmaps="none"), "kit-nocmap.ttf")
     save(build_ttf(family="KitWide", weight_shift=100), "kit-wide.ttf")
+    save(build_ttf(family="KitAnon", cmaps="none", with_names=False), "kit-anon.ttf")    # no character map and no glyph names: nothing says what a glyph is
+    save(build_ttf(family="KitAlt", grow=20), "kit-alt.ttf")      # the same advances as KitText, every glyph 20 units wider
     otf = build_otf()
     save(otf, "kit-text.otf")
     cff = otf.getTableData("CFF ")
