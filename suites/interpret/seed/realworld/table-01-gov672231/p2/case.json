@@ -1,0 +1,40 @@
+{
+ "id": "seed:interpret/realworld/table-01-gov672231/p2",
+ "suite": "interpret",
+ "origin": "collection",
+ "refs": [
+  "docs/display-list-format.md (brackets, numbers, boxes)",
+  "ISO 32000-2 8.4.2 (q and Q nest), 8.5.4 (clipping), 11.4 (groups), 14.6 (marked content)"
+ ],
+ "tags": [
+  "feature:interpret.page",
+  "feature:interpret.displaylist.record"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "source": "testdata/realworld/pdf/table-01-gov672231.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "1f135d90a802ea1e416fd6dc3c358d262a2ebf209c7d11ee91d0df9fe3f71144",
+  "expectation": "invariants only: no expected display list exists for a real file (docs/suite-interpret.md, Judged by invariants)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "path": "suites/interpret/seed/realworld/table-01-gov672231/input.pdf"
+  },
+  "args": {
+   "page": 2,
+   "items": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "invariants_only": true,
+  "invariants": {
+   "finite": true,
+   "items_sane": true,
+   "min_records": 3
+  }
+ }
+}

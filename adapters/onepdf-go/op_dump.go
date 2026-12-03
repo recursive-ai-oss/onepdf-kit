@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"encoding/json"
 
 	"recursiveai.org/go/onepdf"
@@ -69,6 +70,11 @@ func opDump(c *call) result {
 	} else {
 		res["version"] = nil
 	}
+	var dataFor []int
+	json.Unmarshal(c.req.Args["data_for"], &dataFor)
+	if len(dataFor) > 0 {
+		res["objects"] = withPartialData(doc, res["objects"].([]any), dataFor)
+	}
 	var want bool
 	json.Unmarshal(c.req.Args["revisions"], &want)
 	if want {
@@ -84,4 +90,37 @@ func opDump(c *call) result {
 		res["revisions"] = revs
 	}
 	return res
+}
+
+// withPartialData answers, for the streams named in data_for, what the filters decoded before a
+// damage stopped them: the case judges the bytes up to the damage, not the damage. Without damage
+// the decoded entry is as it was.
+func withPartialData(doc *onepdf.Document, objs []any, nums []int) []any {
+	for _, o := range objs {
+		e := o.(map[string]any)
+		n := e["number"].(int)
+		listed := false
+		for _, x := range nums {
+			listed = listed || x == n
+		}
+		if !listed {
+			continue
+		}
+		obj, _ := doc.Object(n)
+		s, ok := obj.(*onepdf.Stream)
+		if !ok {
+			continue
+		}
+		data, _, err := s.DecodePartial()
+		if err != nil && len(data) == 0 {
+			continue
+		}
+		body := e["value"].(map[string]any)["stream"].(map[string]any)
+		entry := map[string]any{"length": len(data), "sha256": sha(data)}
+		if len(data) <= 8<<20 {
+			entry["data"] = base64.StdEncoding.EncodeToString(data)
+		}
+		body["decoded"] = entry
+	}
+	return objs
 }

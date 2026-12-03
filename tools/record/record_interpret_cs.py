@@ -20,6 +20,7 @@ def fmt(x: float) -> str:
 
 DEVICE = {"DeviceGray": "gray", "G": "gray", "DeviceRGB": "rgb", "RGB": "rgb", "DeviceCMYK": "cmyk", "CMYK": "cmyk",
           "CalGray": "calgray", "CalRGB": "calrgb"}
+DEFAULTS = {"gray": "DefaultGray", "rgb": "DefaultRGB", "cmyk": "DefaultCMYK"}
 NCOMP = {"gray": 1, "rgb": 3, "cmyk": 4, "calgray": 1, "calrgb": 3, "lab": 3}
 
 
@@ -34,6 +35,13 @@ class CS:
         if isinstance(o, Name):
             if o in DEVICE and o not in ("CalGray", "CalRGB"):
                 self.kind = DEVICE[o]
+                # 8.6.5.6: a Default* entry of the resources replaces the device space it is named for, when its component count agrees.
+                dflt = pdf.res((pdf.res((res or {}).get("ColorSpace")) or {}).get(DEFAULTS[self.kind]))
+                if isinstance(dflt, list) and depth < 8:
+                    c = CS(pdf, dflt, res, depth + 1)
+                    if c.n == NCOMP[self.kind] and c.kind not in ("pattern", "indexed"):
+                        self.__dict__.update(c.__dict__)
+                        return
             elif o == "Pattern":
                 self.kind = "pattern"
             else:
@@ -68,6 +76,11 @@ class CS:
             self.profile = decode_stream(pdf, s)[0] if isinstance(s, Stream) else b""
             self.range = num_list(pdf, d.get("Range")) or [v for _ in range(self.n) for v in (0.0, 1.0)]
             if not _valid_icc(self.profile, self.n):
+                # Table 66: an unusable profile is replaced by /Alternate when it has N components, else by the device space of N.
+                alt = CS(pdf, d.get("Alternate"), res, depth + 1) if d.get("Alternate") is not None and depth < 8 else None
+                if alt is not None and alt.n == self.n and alt.kind not in ("pattern", "indexed", "icc"):
+                    self.__dict__.update(alt.__dict__)
+                    return
                 self.kind = {1: "gray", 3: "rgb", 4: "cmyk"}.get(self.n, "gray")
         elif fam in ("Indexed", "I"):
             self.kind = "indexed"

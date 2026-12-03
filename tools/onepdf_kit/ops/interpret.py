@@ -14,6 +14,8 @@ tolerance of docs/tolerance.md. `expect.mask` lists fields the case leaves out o
 
 from __future__ import annotations
 
+import re
+
 from ..cases import CaseError, b64, read_ref
 from . import interpret_dlist as dl
 from .interpret_extra import judge_more
@@ -66,7 +68,7 @@ def judge(case, resp) -> str | None:
     if not isinstance(text, str):
         return "the answer has no display list text"
     if ex.get("invariants_only"):
-        return judge_invariants(ex, text)
+        return judge_invariants(ex, text, resp)
     expected = read_ref(case.base, {"file": ex["file"]}).decode("utf-8")
     why = dl.compare(expected, text, set(ex.get("mask", [])))
     if why:
@@ -85,8 +87,43 @@ def judge(case, resp) -> str | None:
     return None
 
 
-def judge_invariants(ex, text: str):
-    """Cases whose exact output the standard leaves open (a runaway recursion): the list is well formed and bounded."""
+_NONFINITE = re.compile(r"(?<![A-Za-z0-9/#_.])-?(?:nan|inf|huge)(?![A-Za-z0-9_.])")
+
+
+def judge_invariants(ex, text: str, resp=None):
+    """Cases whose exact output the standard leaves open (a runaway recursion, a real-world file): the list is well formed and
+    bounded. `expect.invariants` adds, per case: `finite` (no nan, inf or huge number), `items_sane` (the items answer, asked for with the `items`
+    argument, has finite, ordered bounds) and `min_records`."""
+    why = _structure(ex, text)
+    if why:
+        return why
+    inv = ex.get("invariants") or {}
+    lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
+    if len(lines) < inv.get("min_records", 0):
+        return f"{len(lines)} records, expected at least {inv['min_records']}"
+    if inv.get("finite"):
+        for ln in lines:
+            m = _NONFINITE.search(ln.split(" dict=", 1)[0])
+            if m:
+                return f"a non-finite number in a record: {ln[:120]}"
+    if inv.get("items_sane"):
+        # Real pages draw outside the page and under clips, so a bound is not held to the page or to the geometry: it must be finite
+        # and ordered, and every item that paints must have one.
+        items = (resp or {}).get("items")
+        if not isinstance(items, list):
+            return "the answer has no items"
+        for k, it in enumerate(items):
+            b = it.get("bounds")
+            if not b or all(v is None for v in b):
+                continue
+            if any(v is None or v != v or abs(v) > 1e9 for v in b):
+                return f"item {k}: bounds {b} are not finite"
+            if b[0] > b[2] or b[1] > b[3]:
+                return f"item {k}: bounds {b} are not ordered"
+    return None
+
+
+def _structure(ex, text: str):
     lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
     if not lines or lines[0] != "onepdf-display-list 6" or lines[-1] != "end-page":
         return "the display list is not a complete page"

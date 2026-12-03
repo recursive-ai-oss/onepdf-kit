@@ -1,0 +1,40 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> /ExtGState << /G << /Font [5 0 R 14] >> /G2 << /Font [6 0 R 20] >> >> >>  >>
+endobj
+4 0 obj
+<< /Length 155 >>
+stream
+/G gs BT 10 150 Td (From the dictionary) Tj ET
+/G2 gs BT 10 120 Td (A second one) Tj ET
+BT /F1 8 Tf 10 90 Td (Tf later) Tj /G gs 0 -12 Td (and back) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000366 00000 n 
+0000000572 00000 n 
+0000000640 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+715
+%%EOF

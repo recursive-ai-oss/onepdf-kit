@@ -1,0 +1,32 @@
+{
+ "id": "own:interpret/text/mode-mixed-in-one-object",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.3.6 (text rendering mode), Table 106, 9.4.3",
+  "ISO 32000-2 9.3.6 (only the glyphs shown in a clipping mode join the clip)"
+ ],
+ "tags": [
+  "feature:interpret.text.state"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ]
+ }
+}

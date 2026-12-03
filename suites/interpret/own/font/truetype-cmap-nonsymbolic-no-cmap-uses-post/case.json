@@ -1,0 +1,126 @@
+{
+ "id": "own:interpret/font/truetype-cmap-nonsymbolic-no-cmap-uses-post",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.6.6.4 (encodings for TrueType fonts)",
+  "ISO 32000-2 9.6.6.4 (encodings for TrueType fonts): with no usable cmap subtable the glyph name is looked up in the post table"
+ ],
+ "tags": [
+  "feature:interpret.font.truetype"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "outlines": [
+   {
+    "code": 65,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 2
+   },
+   {
+    "code": 66,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.6,
+       0.0
+      ],
+      [
+       0.35,
+       0.8
+      ]
+     ]
+    ],
+    "gid": 3
+   },
+   {
+    "code": 233,
+    "contours": [
+     [
+      [
+       0.06,
+       0.0
+      ],
+      [
+       0.5,
+       0.0
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.06,
+       0.5
+      ]
+     ]
+    ],
+    "gid": 5
+   },
+   {
+    "code": 149,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.3,
+       0.1
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.1,
+       0.3
+      ]
+     ]
+    ],
+    "gid": 6
+   }
+  ]
+ }
+}

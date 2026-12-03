@@ -1,0 +1,14 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  begin-softmask id=1 type=luminosity bbox=0 0 100 100 bc=null tr=stream<</BitsPerSample 8 /Domain [0 1] /FunctionType 0 /Length 5 /Range [0 1] /Size [5]>> trtable=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4144474a4d505356595c5f6265686b6e7174777a7d808386898c8f9295989b9ea1a4a7aaadb0b3b6b9bcbfc2c5c8cbced1d4d7dadde0e3e6e9eceff2f5f8fbfefefbf8f5f2efece9e6e3e0dddad7d4d1cecbc8c5c2bfbcb9b6b3b0adaaa7a4a19e9b9895928f8c898683807d7a7774716e6b6865625f5c595653504d4a4744413f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100
+    gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.4 0.8) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 200] fill=gray(1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 50 0 L 50 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 200] fill=gray(0.5) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 50 0 L 100 0 L 100 100 L 50 100 Z
+    pop-clip
+  end-softmask
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.4 0.8) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=1 ais=0 op=000
+  fill nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+end-page

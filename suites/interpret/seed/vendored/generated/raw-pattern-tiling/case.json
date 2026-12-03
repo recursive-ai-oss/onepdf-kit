@@ -1,0 +1,40 @@
+{
+ "id": "seed:interpret/vendored/generated/raw-pattern-tiling",
+ "suite": "interpret",
+ "origin": "collection",
+ "refs": [
+  "docs/display-list-format.md (brackets, numbers, boxes)",
+  "ISO 32000-2 8.4.2 (q and Q nest), 8.5.4 (clipping), 11.4 (groups), 14.6 (marked content)"
+ ],
+ "tags": [
+  "feature:interpret.page",
+  "feature:interpret.displaylist.record"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-pattern-tiling/input.pdf (SOURCE.md)",
+  "sha256": "e67fc93d58b9407c2f6488bc0362f91dfbb95c296829c4efeb7f88c35eea7943",
+  "expectation": "invariants only: no expected display list exists for a real file (docs/suite-interpret.md, Judged by invariants)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-pattern-tiling/input.pdf"
+  },
+  "args": {
+   "page": 0,
+   "items": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "invariants_only": true,
+  "invariants": {
+   "finite": true,
+   "items_sane": true,
+   "min_records": 3
+  }
+ }
+}

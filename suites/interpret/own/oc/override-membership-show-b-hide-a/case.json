@@ -1,0 +1,43 @@
+{
+ "id": "own:interpret/oc/override-membership-show-b-hide-a",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.11 (optional content)",
+  "the caller's override decides a group's visibility, including inside OCMD policies and expressions"
+ ],
+ "tags": [
+  "feature:interpret.option.optionalcontent",
+  "feature:interpret.optionalcontent"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:ocoverride"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "oc_override": {
+     "show": [
+      "G1"
+     ],
+     "hide": [
+      "G0"
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

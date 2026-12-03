@@ -1,0 +1,78 @@
+{
+ "id": "own:interpret/font/truetype-cmap-nonsymbolic-31-before-30",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.6.6.4 (encodings for TrueType fonts)",
+  "ISO 32000-2 9.6.6.4 (encodings for TrueType fonts): a named MacRomanEncoding or WinAnsiEncoding, or the Nonsymbolic flag: the code gives a glyph name; a (3,1) subtable is preferred to a (3,0) one"
+ ],
+ "tags": [
+  "feature:interpret.font.truetype"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "outlines": [
+   {
+    "code": 65,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 2
+   },
+   {
+    "code": 66,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.6,
+       0.0
+      ],
+      [
+       0.35,
+       0.8
+      ]
+     ]
+    ],
+    "gid": 3
+   }
+  ]
+ }
+}

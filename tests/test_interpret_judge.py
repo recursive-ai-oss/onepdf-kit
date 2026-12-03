@@ -1,6 +1,8 @@
 import unittest
 
 import support  # noqa: F401
+from onepdf_kit.ops import interpret as interp
+from onepdf_kit.ops import interpret_dlist as dl
 from onepdf_kit.ops import interpret_extra as ex
 
 TEXT = """onepdf-display-list 6
@@ -28,6 +30,30 @@ class ArtTests(unittest.TestCase):
     def test_max_zero_means_none(self):
         self.assertIsNone(ex.judge_art([{"shapes": [{"kind": "text", "max": 0}]}], TEXT))
         self.assertIn("matching", ex.judge_art([{"shapes": [{"kind": "paint", "max": 0}]}], TEXT))
+
+
+class InvariantTests(unittest.TestCase):
+    EX = {"invariants_only": True, "invariants": {"finite": True, "items_sane": True, "min_records": 3}}
+
+    def test_a_complete_finite_page_passes(self):
+        resp = {"items": [{"bounds": None}, {"bounds": [10, 110, 90, 190]}, {"bounds": [None] * 4}]}
+        self.assertIsNone(interp.judge_invariants(self.EX, TEXT, resp))
+
+    def test_each_broken_invariant_is_reported(self):
+        ok = {"items": [{"bounds": [1, 2, 3, 4]}]}
+        self.assertIn("not a complete page", interp.judge_invariants(self.EX, TEXT.replace("end-page\n", ""), ok))
+        self.assertIn("bracket", interp.judge_invariants(self.EX, TEXT.replace("  end-annot\n", ""), ok))
+        self.assertIn("non-finite", interp.judge_invariants(self.EX, TEXT.replace("M 10 10", "M nan 10"), ok))
+        self.assertIn("non-finite", interp.judge_invariants(self.EX, TEXT.replace("M 10 10", "M -huge 10"), ok))
+        self.assertIn("not ordered", interp.judge_invariants(self.EX, TEXT, {"items": [{"bounds": [5, 2, 3, 4]}]}))
+        self.assertIn("not finite", interp.judge_invariants(self.EX, TEXT, {"items": [{"bounds": [1, None, 3, 4]}]}))
+        self.assertIn("no items", interp.judge_invariants(self.EX, TEXT, {}))
+        self.assertIn("at least", interp.judge_invariants({"invariants": {"min_records": 99}}, TEXT, ok))
+
+    def test_the_mask_for_a_graphics_state_font_name(self):
+        line = "text font=/F1 size=14 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 0 0] vert=0 adv=1 0 codes=41 glyphs=[65@0,0,0.6]"
+        self.assertEqual(dl.masked(line, {"font_name"}).split(" ")[1], "font=#")
+        self.assertEqual(dl.masked(line, set()).split(" ")[1], "font=/F1")
 
 
 if __name__ == "__main__":

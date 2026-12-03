@@ -65,6 +65,21 @@ for _c, _n in {147: "quotedblleft", 148: "quotedblright", 149: "bullet", 150: "e
 _ENC_NAMES[("StandardEncoding", 0xA4)] = "fraction"
 
 
+_MAC_NAMES = {0x8E: "eacute", 0xA5: "bullet", 0xCA: "space"}
+
+
+def _mac_code(name: str):
+    """The Mac OS Roman code of a glyph name (the cases use ASCII names, eacute and bullet)."""
+    for c, n in _MAC_NAMES.items():
+        if n == name and c != 0xCA:
+            return c
+    return _ASCII_NAMES.index(name) + 32 if name in _ASCII_NAMES else None
+
+
+# the names of the standard Macintosh glyph order (the `post` table, format 2.0) that the cases' fonts use
+_POST_STD = {0: ".notdef", 3: "space", 36: "A", 37: "B", 38: "C", 112: "eacute", 135: "bullet"}
+
+
 class Glyph:
     def __init__(self, code: int, nbytes: int, w: float, gid, uni, v=None) -> None:
         self.code, self.nbytes, self.w, self.gid, self.uni, self.v = code, nbytes, w, gid, uni, v
@@ -98,6 +113,29 @@ class Sfnt:
             for i in range(cnt):
                 pid, eid, off = struct.unpack(">HHI", data[o + 4 + 8 * i:o + 12 + 8 * i])
                 self.cmaps[(pid, eid)] = self._subtable(o + off)
+
+    def post_names(self) -> dict:
+        """glyph name -> glyph id from a format 2.0 `post` table (OpenType `post`), {} when there is none."""
+        if "post" not in self.tables:
+            return {}
+        o, ln = self.tables["post"]
+        d = self.data[o:o + ln]
+        if len(d) < 34 or struct.unpack(">I", d[:4])[0] != 0x00020000:
+            return {}
+        n = struct.unpack(">H", d[32:34])[0]
+        idx = struct.unpack(f">{n}H", d[34:34 + 2 * n])
+        pos = 34 + 2 * n
+        extra = []
+        while pos < len(d):
+            k = d[pos]
+            extra.append(d[pos + 1:pos + 1 + k].decode("latin-1"))
+            pos += 1 + k
+        out = {}
+        for gid, i in enumerate(idx):
+            nm = _POST_STD.get(i) if i < 258 else (extra[i - 258] if i - 258 < len(extra) else None)
+            if nm is not None and nm not in out:
+                out[nm] = gid
+        return out
 
     def _subtable(self, o: int) -> dict:
         d = self.data
@@ -226,6 +264,7 @@ class Font:
         enc = r(d.get("Encoding"))
         self.names: dict[int, str] = {}
         self.encname = None
+        self.enc_is_name = isinstance(enc, Name)
         if isinstance(enc, Name):
             self.encname = str(enc)
         elif isinstance(enc, dict):
@@ -263,17 +302,47 @@ class Font:
                 return chr(MAC_HI[code])
         return None
 
+    def _code_name(self, code: int) -> str | None:
+        """The glyph name the font's Encoding gives a code (ISO 32000-2 9.6.6.4): Differences, then the base encoding, then StandardEncoding."""
+        if code in self.names:
+            return self.names[code]
+        enc = self.encname if self.encname in ("WinAnsiEncoding", "MacRomanEncoding") else "StandardEncoding"
+        if enc == "WinAnsiEncoding" and (enc, code) in _ENC_NAMES:
+            return _ENC_NAMES[(enc, code)]
+        if enc == "MacRomanEncoding" and code in _MAC_NAMES:
+            return _MAC_NAMES[code]
+        if enc == "StandardEncoding" and code == 0xB7:
+            return "bullet"
+        if 32 <= code < 127:
+            if code == 39:
+                return "quoteright" if enc == "StandardEncoding" else "quotesingle"
+            if code == 96:
+                return "quoteleft" if enc == "StandardEncoding" else "grave"
+            return _ASCII_NAMES[code - 32]
+        return None
+
     def _gid_simple(self, code: int):
+        """Glyph selection in an embedded TrueType program, ISO 32000-2 9.6.6.4."""
         if self.sfnt is None:
             return None
         cm = self.sfnt.cmaps
-        symbolic = bool(self.flags & 4) and not (self.flags & 32)
-        if not symbolic and (3, 1) in cm:
-            n = self.names.get(code)
-            ch = self._uni_simple(code) if n is None else None
-            u = glyph_name_unicode(n) if n else (ord(ch) if ch else None)
-            if u is not None:
-                return cm[(3, 1)].get(u, 0)
+        nonsym = bool(self.flags & 32)
+        named = self.enc_is_name and self.encname in ("MacRomanEncoding", "WinAnsiEncoding")
+        if named or nonsym:
+            name = self._code_name(code)
+            if name is None:
+                return 0
+            if (3, 1) in cm:
+                u = glyph_name_unicode(name)
+                gid = cm[(3, 1)].get(u) if u is not None else None
+            elif (1, 0) in cm:
+                mc = _mac_code(name)
+                gid = cm[(1, 0)].get(mc) if mc is not None else None
+            else:
+                gid = None
+            if gid is None:
+                gid = self.sfnt.post_names().get(name, 0)      # "the glyph name shall be looked up in the post table"
+            return gid
         if (3, 0) in cm:
             m = cm[(3, 0)]
             for base in (0, 0xF000, 0xF100, 0xF200):
@@ -282,9 +351,6 @@ class Font:
             return 0
         if (1, 0) in cm:
             return cm[(1, 0)].get(code, 0)
-        if (3, 1) in cm:
-            u = code if 32 <= code < 127 else None
-            return cm[(3, 1)].get(u, 0) if u is not None else 0
         return 0
 
     def _w_simple(self, code: int) -> float:
