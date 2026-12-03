@@ -41,6 +41,20 @@
   reports 0 differ), CC0. `suites/layout/fonts/noto/`: Noto Sans Arabic, Devanagari, Hebrew, Thai and CJK subsets copied byte for byte from the source
   project's `testdata/fonts` (upstream https://github.com/notofonts, SIL OFL 1.1, `OFL.txt` beside them; SHA-256 in that project's `fonts/README.md`).
 
+- `suites/safety/own/` (except `limits/`): written by `tools/gen/safety_*.py` (CC0). The files are hostile on purpose and carry
+  no expected content: each case judges survival (`docs/suite-safety.md`). Every byte is chosen by the generator or is a
+  seeded mutation of a file it built (the seed and the byte positions are in each case's `provenance.attack`).
+  Data the generator reads, all checked in:
+  - `tools/gen/data/tiny-*.jpg`: four 16 by 16 JPEG pictures (RGB, grey, progressive, CMYK) written by Pillow 11.3.0 from a
+    synthetic gradient for this kit; CC0. The malformed JPEG cases cut and patch their bytes.
+  - `suites/interpret/fonts/*`: the test fonts above, cut, flipped and patched.
+  - `suites/decrypt/own/*/empty-user-password/input.pdf`: four encrypted files of this kit, cut and flipped.
+- `suites/safety/seed/repros/`: 28 cases written by `tools/record/safety_repros.py` (`--check` reports 0 differ) from the C#
+  project's `testdata/repros/`: Recursive AI's own minimised reproductions of crashes and hangs, released here under CC0. A PDF
+  is copied byte for byte; the content stream and the two font programs among them are wrapped in the smallest page that uses
+  them (the case says which). `page-tree-w9-damaged.pdf` is the IRS Form W-9 (a US government work, https://www.irs.gov/pub/irs-pdf/fw9.pdf,
+  17 U.S.C. 105) with 4,096 bytes overwritten, as the C# manifest records. No expectation comes from a library.
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |
@@ -84,6 +98,19 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
 - `tools/gen/data/images/`: PNGs written by the encoder in `tools/gen/images_make.py` and JPEGs written by Pillow 11.3.0 from pixel arrays
   defined there. CC0.
 
+## sign suite
+
+- `suites/sign/pki/`: a throwaway PKI made by `tools/gen/sign_make.py` with openssl 3.6.2 (`req`, `ca`, `pkcs12`, `ocsp`): a root, an intermediate,
+  a second root nobody trusts, and leaf certificates for each key type, key usage and extended key usage the cases need, an expired one, a
+  not-yet-valid one, a revoked one (with a CRL and OCSP answers), time-stamp authorities, a self-signed one and one whose issuer signature is
+  damaged. PKCS#12 files use the password `kit`. CC0; every key protects nothing. Keys, ECDSA nonces and RSASSA-PSS salts are random, so the
+  recipe makes a different but equally valid set each time; the committed files are the data.
+- `tools/gen/data/sign/*.pdf`: signed base documents made by `tools/gen/sign_fixtures.py` (openssl `cms -sign`, `ts -reply`, with
+  `tools/gen/fake_time.c` fixing the clock so signing and time-stamp times are chosen). CC0. The case generator derives every other input
+  from them by byte edits and unsigned incremental updates, so `build.py --check` stays deterministic.
+- `suites/sign/own/`: written by `tools/gen/sign_cases.py` and `sign_cases_write.py`; expectations come from the clauses each case cites and
+  from openssl (`cms -verify`, `ts -verify`, `ts -query -text`, `pkcs7 -print_certs`) and qpdf 12.3.2 run over the library's outputs.
+  The library under test is asked only for its report or its bytes.
 - `suites/pdfa/own/` and `suites/convert/own/`: written by `tools/gen/pdfa_*.py` and `tools/gen/convert_cases.py` (CC0). Every input byte is chosen by
   the generator (`pdfa_common.py`: the documents, a small RGB ICC profile written from ICC.1:2001-12, a CFF font with one glyph, JPEG 2000 box
   structures from ISO/IEC 15444-1 Annex I; `pdfa_defects.py`: one defect per function, each with the clause it breaks). The expectation is what the clause

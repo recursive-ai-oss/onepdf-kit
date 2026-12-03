@@ -1,0 +1,43 @@
+{
+ "id": "own:sign/subfilter/x509-rsa-sha1",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "docs/signatures.md (adbe.x509.rsa_sha1 is reported unsupported and weak)"
+ ],
+ "tags": [
+  "feature:sign.verify.subfilters"
+ ],
+ "requires": [
+  "sig_read"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases.py over the fixtures of tools/gen/data/sign (tools/gen/sign_make.py)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify): signatures made with the throwaway PKI in suites/sign/pki; qpdf 12.3.2 reads the files"
+ },
+ "operation": {
+  "type": "sig_read",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "mode": "verify",
+   "verify": {
+    "anchors": [
+     "root"
+    ],
+    "validation_time": "2024-06-02T00:00:00Z"
+   }
+  }
+ },
+ "expect": {
+  "has_signatures": true,
+  "signatures": [
+   {
+    "integrity": "not_checked",
+    "is_valid": false,
+    "uses_weak_algorithm": true
+   }
+  ]
+ }
+}

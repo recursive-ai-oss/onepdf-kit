@@ -173,6 +173,37 @@ def _interpret(exp: dict, act) -> str | None:
     return None
 
 
+def _partial(want: dict, objs) -> str | None:
+    """An object the standard defines no reading for: only what the damage cannot reach is judged. `dict` names the keys
+    that must keep their value (the other keys are free to be dropped or to hold whatever the library made of the damaged
+    token), `string_keys` the keys that, when present, must hold a string, and `array_tail` the last items of an array."""
+    n = want["number"]
+    found = [o for o in objs if o.get("number") == n] if isinstance(objs, list) else []
+    if not found:
+        return f"object {n}: missing"
+    v = found[0]["value"]
+    if "dict" in want:
+        if not isinstance(v, dict) or "dict" not in v:
+            return f"object {n}: expected a dictionary, got {canon.show(v)}"
+        for k, e in want["dict"].items():
+            if k not in v["dict"]:
+                return f"object {n}/{k}: missing, expected {canon.show(e)} (the damage is in another entry)"
+            d = canon.differ(e, v["dict"][k], f"object {n}/{k}")
+            if d:
+                return d
+        for k in want.get("string_keys", []):
+            if k in v["dict"] and not (isinstance(v["dict"][k], dict) and set(v["dict"][k]) == {"string"}):
+                return f"object {n}/{k}: expected a string, got {canon.show(v['dict'][k])}"
+    if "array_tail" in want:
+        tail = want["array_tail"]
+        if not isinstance(v, list) or len(v) < len(tail):
+            return f"object {n}: expected an array ending in {tail}, got {canon.show(v)}"
+        d = canon.differ(tail, v[len(v) - len(tail):], f"object {n} tail")
+        if d:
+            return d
+    return None
+
+
 def judge(case, resp) -> str | None:
     exp = case.expect
     if exp["status"] == "any":
@@ -201,6 +232,13 @@ def judge(case, resp) -> str | None:
         if exp.get("lenient_length") and isinstance(a_objs, list):
             # A deliberately wrong /Length is repaired in the data, not necessarily in the dictionary: compare without it.
             e_objs, a_objs = _without_length(e_objs, exp["lenient_length"]), _without_length(a_objs, exp["lenient_length"])
+        if exp.get("partial") and isinstance(a_objs, list):
+            for want in exp["partial"]:
+                d = _partial(want, a_objs)
+                if d:
+                    return d
+            gone = {w["number"] for w in exp["partial"]}
+            a_objs = [o for o in a_objs if o.get("number") not in gone]
         d = dump._objects(e_objs, a_objs, "objects")
         if d:
             return d
