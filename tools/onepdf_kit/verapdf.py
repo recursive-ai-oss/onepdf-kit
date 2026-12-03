@@ -25,14 +25,15 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import readback
 from .cases import ROOT
 
 PINNED = "1.28.2"
 FLAVOURS = {"1a", "1b", "2a", "2b", "2u", "3a", "3b", "3u", "4", "4e", "4f", "ua1", "ua2"}
 
 
-class ToolMissing(Exception):
-    pass
+# One exception for every missing witness tool, so judges catch the same type for qpdf and veraPDF.
+ToolMissing = readback.ToolMissing
 
 
 @dataclass
@@ -137,3 +138,32 @@ def parse(xml: str) -> Report:
         rep.rules.append(Rule(rule.get("clause", ""), int(rule.get("testNumber", "0")), int(rule.get("failedChecks", "0")),
                               (rule.findtext("description") or "").strip(), (msg.text or "").strip() if msg is not None else ""))
     return rep
+
+
+# -- clause checks ----------------------------------------------------------------------------------------------
+# A case may not ask whether a whole file conforms; it names clauses and says whether each must be failed or passed
+# (for example ISO 14289-1 7.21.4.1, every font program embedded, and 7.21.5, advance widths agree with /Widths).
+
+def path() -> str:
+    return launcher()
+
+
+def failed_clauses(pdf: bytes, flavour: str = "ua1") -> dict[str, int]:
+    """Clause number -> failed checks, for the validation profile `flavour` (`ua1`, `2b`, ...)."""
+    got: dict[str, int] = {}
+    for r in validate(pdf, flavour).rules:
+        got[r.clause] = got.get(r.clause, 0) + (r.failed_checks or 1)
+    return got
+
+
+def judge(spec: dict, pdf: bytes) -> str | None:
+    """`{flavour?, absent: [clause], present: [clause]}`: the clauses the file must pass and those it must fail."""
+    flavour = spec.get("flavour", "ua1")
+    got = failed_clauses(pdf, flavour)
+    for c in spec.get("absent", []):
+        if c in got:
+            return f"veraPDF ({flavour}): clause {c} fails {got[c]} check(s), expected none"
+    for c in spec.get("present", []):
+        if c not in got:
+            return f"veraPDF ({flavour}): clause {c} passes, expected it to fail"
+    return None

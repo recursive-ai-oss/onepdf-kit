@@ -46,11 +46,9 @@ metrics are checked by `measure` against AFM values.
 
 ## Not covered
 
-- `create.content.images` (extracted `PdfImage` drawn again), `create.content.forms` (`BeginForm` over a writer, reserved forms),
-  `create.font.standard` (the aliases, Symbol and ZapfDingbats encodings, the `?` fallback diagnostic).
+- `create.content.images` (an extracted `PdfImage` drawn again; needs an adapter step that captures an image through a device), `create.content.forms`
+  (`BeginForm` over a document and transparency groups; the writer's reserved and built forms are covered), `create.font.standard` (aliases, Symbol and
+  ZapfDingbats encodings, the `?` fallback diagnostic), `create.stamp.placement` for text stamps, `create.output.deterministic` for `PdfDocument.Save`,
+  `create.writer.stream` (bytes written, page index and reference) and `create.writer.diagnostics` (only the empty list is judged).
 - Text stamps are judged by their text, centring in x, colour, opacity, blend and rotation, not by an exact vertical origin.
-- `create.output.deterministic`: only the writer with a fixed `/ID`; `PdfDocument.Save` byte equality across runs is not yet a case.
-- `create.writer.info`, `.print` (printer marks, slug), `.outline` (the tree is not read back), `.structure`, `.fonts`, `.forms`, `.diagnostics`,
-  `.limits`: no case or only a smoke case; `create.stamp.placement` covers image stamps only.
-- Subset names for CFF and composite-glyph components (`fonts.items.nonempty_count` states the glyphs kept for the Latin face only).
 - `PdfDocument.Save(path)` and `CancellationToken` parameters (api-shape-only).
