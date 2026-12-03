@@ -21,6 +21,7 @@ def em(pts):
 
 def build(m) -> None:
     limits(m)
+    calculator(m)
     Pdf, add = m.Pdf, m.add
     doc = ("library docs (pdf-fonts, Tricky TrueType fonts): fonts whose composite glyphs are placed by their own instructions are recognised by the "
            "name table (family, full or PostScript name starting with mingliu, pmingliu, dfkaisb or dfkaishu, case and punctuation ignored) and run at one "
@@ -72,3 +73,22 @@ def limits(m) -> None:
         pdf.contents.append(pdf.stream("", b"n\n" * c, flate=True))
     pdf.contents.append(pdf.stream("", b"0 0 1 rg 10 10 50 50 re f\n"))
     add("limits/operator-count-at-limit", "interpret.limits", ref[:1] + ["a page with exactly 2^24 operators is within the limit"], pdf)
+
+
+def calculator(m) -> None:
+    """Type 4 functions: the operation budget (100,000 operations in one evaluation) and the operand stack (100 elements, ISO 32000-2 Annex C)."""
+    Pdf, add = m.Pdf, m.add
+    ref = ["library docs: PdfLimits.MaxType4Operations (100,000 by default) bounds one evaluation of a Type 4 function; ISO 32000-2 Annex C: the operand stack of "
+           "a PostScript calculator function holds 100 elements"]
+
+    def case(cid, prog, expect_ok, absent=None, extra_refs=()):
+        pdf = Pdf()
+        fn = pdf.stream("FunctionType 4 /Domain [0 1] /Range [0 1 0 1 0 1]", prog)
+        pdf.content = b"/P cs 0.5 scn 10 10 80 80 re f 0.25 scn 100 10 80 80 re f\n"
+        pdf.resources = f"/ColorSpace << /P [/Separation /S /DeviceRGB {fn} 0 R] >>"
+        add(cid, "interpret.function.calculator", ref + list(extra_refs), pdf, mask=None if expect_ok else ["colors"],
+            expect_extra=None if expect_ok else {"text_absent": absent})
+    case("function/calculator-within-budget", "{ " + "0 pop " * 20000 + "dup dup }", True)
+    case("function/calculator-over-budget", "{ " + "0 pop " * 250000 + "dup dup }", False, ["fill=rgb(0.5 0.5 0.5)", "fill=rgb(0.25 0.25 0.25)"])
+    case("function/calculator-stack-100", "{ " + "0 " * 99 + "pop " * 97 + "}", True)
+    case("function/calculator-stack-over-100", "{ " + "0 " * 150 + "pop " * 147 + "}", False, ["fill=rgb(0.5 0 0)", "fill=rgb(0.25 0 0)"])

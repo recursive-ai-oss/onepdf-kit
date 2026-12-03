@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 
 from . import interpret_dlist as dl
@@ -127,6 +128,9 @@ def judge_more(case, resp) -> str | None:
         divs = [g.get("patch_divisions") for g in resp.get("meshes", [])]
         if any(a < b for a, b in zip(divs, divs[1:])):
             return f"meshes: the divisions per patch side {divs} grow with the patch count"
+    for bad in ex.get("text_absent", []):
+        if bad in resp.get("text", ""):
+            return f"the display list holds `{bad}`, the value of a computation that goes past a limit"
     if "art" in ex:
         why = judge_art(ex["art"], resp.get("text", ""))
         if why:
@@ -138,18 +142,21 @@ def judge_more(case, resp) -> str | None:
 
 
 def _records(text: str):
-    """The records between each `begin-annot` and its `end-annot`, as (kind, line, gs line)."""
+    """One entry per annotation bracket: (its begin line, the records inside as (kind, line, gs line))."""
     _, items = dl.parse(text)
     out, inside = [], False
     for it in items:
         if it[0] == "begin-annot":
             inside = True
-            out.append([])
+            out.append((it[1], []))
         elif it[0] == "end-annot":
             inside = False
         elif inside:
-            out[-1].append(it)
+            out[-1][1].append(it)
     return out
+
+
+PAINT = ("fill", "stroke", "fillstroke")
 
 
 def _verts(line):
@@ -168,10 +175,18 @@ def _verts(line):
     return pts
 
 
-def _to_device(pts, state):
+def _ctm(state):
     m = re.search(r"ctm=\[([^\]]*)\]", state)
-    a, b, c, d, e, f = (float(x) for x in m.group(1).split())
+    return [float(x) for x in m.group(1).split()]
+
+
+def _to_device(pts, state):
+    a, b, c, d, e, f = _ctm(state)
     return [(x * a + y * c + e, x * b + y * d + f) for x, y in pts]
+
+
+def _box(dev):
+    return [min(p[0] for p in dev), min(p[1] for p in dev), max(p[0] for p in dev), max(p[1] for p in dev)]
 
 
 def _color(state, which):
@@ -179,7 +194,10 @@ def _color(state, which):
     return m.group(1) if m else None
 
 
-def _same_field(want: str, got: str) -> bool:
+def _same_field(want, got: str) -> bool:
+    if isinstance(want, list):
+        return any(_same_field(w, got) for w in want)
+    want = str(want)
     if want == got:
         return True
     a = re.findall(r"-?\d+(?:\.\d+)?", want)
@@ -189,52 +207,120 @@ def _same_field(want: str, got: str) -> bool:
     return all(abs(float(x) - float(y)) <= 0.002 for x, y in zip(a, b))
 
 
+def _text_geom(line, state):
+    """(device x of the start, device x of the end, size, angle in degrees counterclockwise on the page) of a `text` record."""
+    tm = [float(x) for x in re.search(r"tm=\[([^\]]*)\]", line).group(1).split()]
+    adv = [float(x) for x in re.search(r"adv=(\S+) (\S+)", line).groups()]
+    size = float(re.search(r"size=(\S+)", line).group(1))
+    a, b, c, d, e, f = _ctm(state)
+    sx = tm[4] * a + tm[5] * c + e
+    sy = tm[4] * b + tm[5] * d + f
+    dx, dy = tm[0] * a + tm[1] * c, tm[0] * b + tm[1] * d
+    ex = sx + (adv[0] * a + adv[1] * c) * 1.0
+    ey = sy + (adv[0] * b + adv[1] * d) * 1.0
+    ang = math.degrees(math.atan2(-dy, dx))
+    return sx, sy, ex, ey, size, ang
+
+
+def _shape_ok(sh, kind, line, state, bracket_rect):
+    ok = True
+    for key in ("fill", "stroke"):
+        if key in sh:
+            got = _color(state, key)
+            ok = ok and got is not None and _same_field(sh[key], got)
+    for key in ("lw", "bm", "fa", "sa", "cap", "join", "phase"):
+        if key in sh:
+            got = _color(state, key)
+            ok = ok and got is not None and _same_field(sh[key], got)
+    if "dash" in sh:
+        m = re.search(r"dash=\[([^\]]*)\]", state)
+        ok = ok and m is not None and _same_field(sh["dash"], m.group(1))
+    tol = sh.get("tol", 0.02)
+    if kind in PAINT or kind == "clip":
+        dev = _to_device(_verts(line), state)
+        if "closed" in sh:
+            ok = ok and (line.rstrip().endswith(" Z") == sh["closed"])
+        if ok and "box" in sh:
+            ok = bool(dev) and all(abs(x - y) <= tol for x, y in zip(_box(dev), sh["box"]))
+        if ok and "within" in sh:
+            w, bx = sh["within"], (_box(dev) if dev else None)
+            ok = bx is not None and bx[0] >= w[0] - tol and bx[1] >= w[1] - tol and bx[2] <= w[2] + tol and bx[3] <= w[3] + tol
+        if ok and "height" in sh:
+            ok = bool(dev) and abs((_box(dev)[3] - _box(dev)[1]) - sh["height"]) <= sh.get("size_tol", 0.5)
+        if ok and "points" in sh:
+            ok = all(any(abs(px - x) <= tol and abs(py - y) <= tol for x, y in dev) for px, py in sh["points"])
+        if ok and "near" in sh:
+            nx, ny, r = sh["near"]
+            ok = any(math.hypot(x - nx, y - ny) <= r for x, y in dev)
+        if ok and "vertical_at" in sh:
+            segs = [a[0] for a, b in zip(dev, dev[1:]) if abs(a[0] - b[0]) <= 0.01 and abs(a[1] - b[1]) > 0.01]
+            ok = all(any(abs(x - w) <= tol for x in segs) for w in sh["vertical_at"])
+        if ok and "evenodd" in sh:
+            ok = (line.split(" ")[1] == "evenodd") == sh["evenodd"]
+    elif kind != "text":
+        ok = ok and not any(k in sh for k in ("box", "within", "points", "near", "vertical_at"))
+    if kind == "text":
+        m = re.search(r"codes=([0-9a-f]*)", line)
+        shown = bytes.fromhex(m.group(1)).decode("latin-1") if m else ""
+        if "text" in sh:
+            ok = ok and sh["text"] in shown
+        sx, sy, ex, ey, size, ang = _text_geom(line, state)
+        if "size" in sh:
+            ok = ok and abs(size - sh["size"]) <= sh.get("size_tol", 0.01)
+        if "angle" in sh:
+            ok = ok and abs(((ang - sh["angle"] + 180) % 360) - 180) <= 1.0
+        if "x_within" in sh:
+            ok = ok and min(sx, ex) >= sh["x_within"][0] - 0.5 and max(sx, ex) <= sh["x_within"][1] + 0.5
+        if "align" in sh:
+            lo, hi = sh["align"]["span"]
+            q, t = sh["align"]["q"], sh["align"].get("tol", 4)
+            ok = ok and ((abs(min(sx, ex) - lo) <= t) if q == 0 else (abs((sx + ex) / 2 - (lo + hi) / 2) <= min(t, 1.5)) if q == 1 else (abs(max(sx, ex) - hi) <= t))
+        if "within" in sh:
+            w = sh["within"]
+            ok = ok and min(sx, ex) >= w[0] - 0.5 and max(sx, ex) <= w[2] + 0.5 and w[1] - 4 <= sy <= w[3] + 4
+    return ok
+
+
 def judge_art(art, text):
-    """`art` is a list, one entry per annotation bracket in order: `count` (records of each kind) and `shapes`. A shape asks that
-    at least one record of its `kind` exists whose stated fields agree: `fill` and `stroke` colours (as the format writes them),
-    `lw`, `bm`, `fa`, `sa`, `cap`, `join`, `dash`, `evenodd`, `box` (device-space bounds within `tol`, default 0.02), `points`
-    (device-space vertices that must all occur), `text` (a substring of the shown codes as Latin-1), and `min`/`max` counts of
-    matching records (default at least one)."""
+    """`art` has one entry per annotation bracket, in order. Entry keys: `kind` (the subtype), `count` ({record kind: n}, `*` for every record,
+    `paint` for fill, stroke and fillstroke), `rect` (the bracket's rectangle, exact), `rect_contains`, `all_within` (every painted record lies
+    inside a device box), and `shapes`. A shape is satisfied by records of its `kind` (`paint` is any painting record) whose state and
+    geometry agree with every key it names: `fill`, `stroke` (a string or a list of alternatives), `lw`, `bm`, `fa`, `sa`, `cap`, `join`,
+    `dash`; for paths `box`, `within`, `height`, `points`, `near` [x, y, r], `vertical_at`, `closed`, `evenodd`; for text `text`, `size`,
+    `angle`, `x_within`, `align` {q, span, tol}, `within`. `min`/`max` bound the number of matching records (default at least one).
+    Device space: y grows downward."""
     brackets = _records(text)
     if len(brackets) != len(art):
         return f"art: {len(brackets)} annotation brackets, expected {len(art)}"
-    for bi, (spec, recs) in enumerate(zip(art, brackets)):
+    for bi, (spec, (begin, recs)) in enumerate(zip(art, brackets)):
+        if "subtype" in spec and not begin.startswith(f"begin-annot /{spec['subtype']} "):
+            return f"art[{bi}]: bracket `{begin[:60]}`, expected subtype {spec['subtype']}"
+        rm = re.search(r"rect=(\S+) (\S+) (\S+) (\S+)", begin)
+        rect = [float(x) for x in rm.groups()] if rm else None
+        if "rect" in spec and (rect is None or any(abs(x - y) > 0.01 for x, y in zip(rect, spec["rect"]))):
+            return f"art[{bi}]: rect {rect}, expected {spec['rect']}"
+        if "rect_contains" in spec and (rect is None or not (rect[0] <= spec["rect_contains"][0] + 0.01 and rect[1] <= spec["rect_contains"][1] + 0.01
+                                                             and rect[2] >= spec["rect_contains"][2] - 0.01 and rect[3] >= spec["rect_contains"][3] - 0.01)):
+            return f"art[{bi}]: rect {rect} does not contain {spec['rect_contains']}"
         for kind, n in spec.get("count", {}).items():
-            have = sum(1 for r in recs if r[0] == kind)
+            have = sum(1 for r in recs if r[0] not in ("clip", "pop-clip", "begin-mc", "end-mc")) if kind == "*" else sum(1 for r in recs if (r[0] in PAINT if kind == "paint" else r[0] == kind))
             if have != n:
                 return f"art[{bi}]: {have} `{kind}` records, expected {n}"
+        if "all_within" in spec:
+            w = spec["all_within"]
+            for kind, line, state in recs:
+                if kind in PAINT:
+                    b = _box(_to_device(_verts(line), state))
+                    if b[0] < w[0] - 0.02 or b[1] < w[1] - 0.02 or b[2] > w[2] + 0.02 or b[3] > w[3] + 0.02:
+                        return f"art[{bi}]: a `{kind}` record at {[round(v, 2) for v in b]} lies outside {w}"
         for si, sh in enumerate(spec.get("shapes", [])):
-            tol = sh.get("tol", 0.02)
             found = 0
             for kind, line, state in recs:
-                if kind != sh["kind"]:
-                    continue
-                ok = True
-                for key in ("fill", "stroke"):
-                    if key in sh:
-                        got = _color(state, key)
-                        ok = ok and got is not None and _same_field(sh[key], got)
-                for key in ("lw", "bm", "fa", "sa", "cap", "join", "phase"):
-                    if key in sh:
-                        got = _color(state, key)
-                        ok = ok and got is not None and _same_field(str(sh[key]), got)
-                if "dash" in sh:
-                    m = re.search(r"dash=\[([^\]]*)\]", state)
-                    ok = ok and m is not None and _same_field(sh["dash"], m.group(1))
-                dev = _to_device(_verts(line), state) if kind in ("fill", "stroke", "fillstroke", "clip") else []
-                if ok and "box" in sh:
-                    ok = bool(dev) and all(abs(x - y) <= tol for x, y in zip(
-                        [min(p[0] for p in dev), min(p[1] for p in dev), max(p[0] for p in dev), max(p[1] for p in dev)], sh["box"]))
-                if ok and "points" in sh:
-                    ok = all(any(abs(px - x) <= tol and abs(py - y) <= tol for x, y in dev) for px, py in sh["points"])
-                if ok and "evenodd" in sh:
-                    ok = (line.split(" ")[1] == "evenodd") == sh["evenodd"]
-                if ok and "text" in sh:
-                    m = re.search(r"codes=([0-9a-f]*)", line)
-                    ok = sh["text"] in (bytes.fromhex(m.group(1)).decode("latin-1") if m else "")
-                if ok:
-                    found += 1
-            if found < sh.get("min", 1) or found > sh.get("max", 10**9):
+                want = sh["kind"]
+                if (kind in PAINT) if want == "paint" else (kind == want):
+                    if _shape_ok(sh, kind, line, state, rect):
+                        found += 1
+            if found < sh.get("min", 0 if "max" in sh else 1) or found > sh.get("max", 10**9):
                 return (f"art[{bi}].shapes[{si}]: {found} matching `{sh['kind']}` records for {sh}; the bracket holds "
                         + ", ".join(r[0] for r in recs)[:300])
     return None

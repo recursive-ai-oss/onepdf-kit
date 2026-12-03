@@ -60,6 +60,8 @@ def masked(line: str, mask: set) -> str:
     line = re.sub(r" (tk=0)( op=\d\d\d)", r"\2 \1", line)
     if "glyph_ids" in mask and line.startswith("text "):
         line = re.sub(r":g\d+", "", line)
+    if "colors" in mask:
+        line = re.sub(r"\b(fill|stroke)=[A-Za-z0-9:]+\([^)]*\)", r"\1=#", line)
     if "unicode" in mask and line.startswith("text "):
         line = re.sub(r":u[0-9a-f]+", "", line)
     if "mesh_cap" in mask and line.startswith("shading ") and line.endswith(" truncated"):

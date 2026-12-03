@@ -129,9 +129,29 @@ class Function:
 
     def _calc(self, xs: list[float]) -> list[float]:
         st = list(xs)
-        _run(self.prog, st)
+        if _count(self.prog) > CALC_BUDGET:
+            return [0.0] * (self.n_out or 0)     # a program past the budget fails; the result is not judged (docs/suite-interpret.md)
+        try:
+            _run(self.prog, st)
+        except _StackLimit:
+            return [0.0] * (self.n_out or 0)
         n = self.n_out
         return [float(v) for v in st[-n:]] if n else []
+
+
+CALC_BUDGET = 100000      # operations in one evaluation (docs/suite-interpret.md, Limits)
+STACK_LIMIT = 100         # operand stack elements (ISO 32000-2 Annex C)
+
+
+class _StackLimit(Exception):
+    pass
+
+
+def _count(prog) -> int:
+    n = 0
+    for t in prog:
+        n += _count(t) if isinstance(t, list) else 1
+    return n
 
 
 def _parse_ps(data: bytes):
@@ -171,8 +191,12 @@ def _run(prog: list, st: list) -> None:
             continue
         if not isinstance(t, Op):
             st.append(t)
+            if len(st) > STACK_LIMIT:
+                raise _StackLimit()
             continue
         _op(str(t), st)
+        if len(st) > STACK_LIMIT:
+            raise _StackLimit()
 
 
 def _tdiv(a, b):

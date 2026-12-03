@@ -1,0 +1,284 @@
+{
+ "id": "own:interpret/annotation/generated-line-endings",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.5.6.7; docs/appearance-generation.md: Line: /L with /LE endings None, Square, Circle, Diamond, OpenArrow, ClosedArrow, Butt, ROpenArrow, RClosedArrow, Slash"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       15,
+       1.0
+      ],
+      "min": 1,
+      "max": 1
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       15,
+       1.0
+      ],
+      "min": 1
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       33,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       33,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       51,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       51,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       69,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       69,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       87,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       87,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       105,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       105,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       123,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       123,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       141,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       141,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       159,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       159,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Line",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "near": [
+       30,
+       177,
+       1.0
+      ],
+      "min": 1,
+      "max": 99
+     },
+     {
+      "kind": "paint",
+      "near": [
+       110,
+       177,
+       14.0
+      ],
+      "min": 2
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "own:interpret/annotation/generated-text-notes",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.5.6.4; docs/appearance-generation.md: Text: a 20 by 20 icon at the upper left of the rectangle; Note, Comment and Help have their own shapes; colour /C, yellow by default"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Text",
+    "all_within": [
+     20,
+     30,
+     40,
+     50
+    ],
+    "shapes": [
+     {
+      "kind": "paint",
+      "min": 1
+     },
+     {
+      "kind": "paint",
+      "fill": "rgb(1 0 0)"
+     }
+    ]
+   },
+   {
+    "subtype": "Text",
+    "all_within": [
+     100,
+     30,
+     120,
+     50
+    ],
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(1 1 0)"
+     }
+    ]
+   },
+   {
+    "subtype": "Text",
+    "all_within": [
+     20,
+     130,
+     40,
+     150
+    ],
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(0 0 1)"
+     }
+    ]
+   },
+   {
+    "subtype": "Text",
+    "all_within": [
+     100,
+     130,
+     120,
+     150
+    ],
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(1 1 0)"
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

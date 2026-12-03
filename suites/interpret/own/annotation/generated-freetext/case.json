@@ -1,0 +1,132 @@
+{
+ "id": "own:interpret/annotation/generated-freetext",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.5.6.6; docs/appearance-generation.md: FreeText: background /C, a border only when /BS or /Border is present, colour from /DA, text wrapped and aligned by /Q"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "FreeText",
+    "shapes": [
+     {
+      "kind": "fill",
+      "fill": "rgb(1 1 0)",
+      "box": [
+       20,
+       20,
+       120,
+       60
+      ],
+      "tol": 0.6
+     },
+     {
+      "kind": "text",
+      "text": "Hello",
+      "fill": "rgb(0 0 1)",
+      "size": 12,
+      "align": {
+       "q": 0,
+       "span": [
+        20,
+        120
+       ],
+       "tol": 6
+      }
+     }
+    ],
+    "count": {
+     "stroke": 0
+    }
+   },
+   {
+    "subtype": "FreeText",
+    "shapes": [
+     {
+      "kind": "stroke",
+      "min": 1
+     },
+     {
+      "kind": "text",
+      "text": "Hello",
+      "align": {
+       "q": 1,
+       "span": [
+        130,
+        190
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "subtype": "FreeText",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "Hello",
+      "fill": "rgb(1 0 0)",
+      "align": {
+       "q": 2,
+       "span": [
+        20,
+        120
+       ],
+       "tol": 6
+      }
+     }
+    ],
+    "count": {
+     "fill": 0,
+     "stroke": 0
+    }
+   },
+   {
+    "subtype": "FreeText",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "one",
+      "x_within": [
+       130,
+       190
+      ],
+      "min": 1
+     },
+     {
+      "kind": "text",
+      "text": "ten",
+      "x_within": [
+       130,
+       190
+      ],
+      "min": 1
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

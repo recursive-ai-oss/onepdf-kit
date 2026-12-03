@@ -1,0 +1,108 @@
+{
+ "id": "own:interpret/annotation/generated-square-circle",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance); docs/appearance-generation.md: Square and Circle: the rectangle reduced by /RD, inset by half the width, filled and stroked; /BS or /Border width, default 1; /CA opacity"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Square",
+    "shapes": [
+     {
+      "kind": "paint",
+      "box": [
+       27,
+       47,
+       113,
+       93
+      ],
+      "lw": 4,
+      "stroke": "rgb(1 0 0)"
+     },
+     {
+      "kind": "paint",
+      "fill": "rgb(0 1 0)",
+      "min": 1
+     }
+    ]
+   },
+   {
+    "subtype": "Square",
+    "shapes": [
+     {
+      "kind": "paint",
+      "box": [
+       130.5,
+       40.5,
+       189.5,
+       99.5
+      ],
+      "lw": 1,
+      "stroke": "rgb(0 0 1)"
+     }
+    ],
+    "count": {
+     "fill": 0
+    }
+   },
+   {
+    "subtype": "Circle",
+    "shapes": [
+     {
+      "kind": "paint",
+      "box": [
+       21,
+       121,
+       119,
+       179
+      ],
+      "lw": 2,
+      "stroke": "rgb(0 0 1)",
+      "sa": 0.5
+     }
+    ]
+   },
+   {
+    "subtype": "Circle",
+    "shapes": [
+     {
+      "kind": "paint",
+      "box": [
+       135.5,
+       123.5,
+       184.5,
+       176.5
+      ],
+      "lw": 3,
+      "stroke": "rgb(1 0 1)",
+      "fill": "rgb(1 1 0)"
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}
