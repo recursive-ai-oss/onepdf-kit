@@ -98,17 +98,32 @@ internal sealed partial class CreateScript
 
                 if (Has(s, "advances"))
                 {
+                    int[] glyphs = s.GetProperty("advances").EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                    double[] adv = glyphs.Select(g => f.GetAdvanceWidth(g)).ToArray();         // refuses a glyph outside the font
                     w.WriteStartArray("advances");
-                    foreach (JsonElement g in s.GetProperty("advances").EnumerateArray())
+                    foreach (double a in adv)
                     {
-                        w.WriteNumberValue(f.GetAdvanceWidth(g.GetInt32()));
+                        w.WriteNumberValue(a);
                     }
 
                     w.WriteEndArray();
-                    w.WriteStartArray("try_advances");
-                    foreach (JsonElement g in s.GetProperty("advances").EnumerateArray())
+                }
+
+                if (Has(s, "try"))
+                {
+                    w.WriteStartArray("try_ok");
+                    var values = new List<double>();
+                    foreach (JsonElement g in s.GetProperty("try").EnumerateArray())
                     {
-                        w.WriteBooleanValue(f.TryGetAdvanceWidth(g.GetInt32(), out _));
+                        w.WriteBooleanValue(f.TryGetAdvanceWidth(g.GetInt32(), out double v));
+                        values.Add(v);
+                    }
+
+                    w.WriteEndArray();
+                    w.WriteStartArray("try_values");
+                    foreach (double v in values)
+                    {
+                        w.WriteNumberValue(v);
                     }
 
                     w.WriteEndArray();
@@ -231,7 +246,19 @@ internal sealed partial class CreateScript
                     w.WriteStartArray("answers");
                     foreach (JsonElement q in s.GetProperty("ask").EnumerateArray())
                     {
-                        PdfSubstituteFont? a = PdfFontProviders.Default?.FindFont(Request(q));
+                        PdfSubstituteFont? a;
+                        try
+                        {
+                            a = PdfFontProviders.Default?.FindFont(Request(q));
+                        }
+                        catch (Exception e)
+                        {
+                            w.WriteNullValue();
+                            w.WriteEndArray();
+                            w.WriteString("find_error", e.GetType().Name + ": " + e.Message);
+                            return true;
+                        }
+
                         WriteSubstitute(w, a);
                     }
 
@@ -253,24 +280,7 @@ internal sealed partial class CreateScript
                 w.WriteEndArray();
                 if (p is ScriptProvider sp)
                 {
-                    w.WriteStartArray("seen");
-                    foreach (PdfFontRequest r in sp.Seen)
-                    {
-                        w.WriteStartObject();
-                        w.WriteString("font_name", r.FontName);
-                        w.WriteString("family", r.FamilyName);
-                        w.WriteString("standard", r.StandardName);
-                        w.WriteString("ordering", r.CidOrdering);
-                        w.WriteBoolean("bold", r.IsBold);
-                        w.WriteBoolean("italic", r.IsItalic);
-                        w.WriteBoolean("serif", r.IsSerif);
-                        w.WriteBoolean("fixed", r.IsFixedPitch);
-                        w.WriteBoolean("symbolic", r.IsSymbolic);
-                        w.WriteBoolean("vertical", r.IsVertical);
-                        w.WriteEndObject();
-                    }
-
-                    w.WriteEndArray();
+                    WriteSeen(w, sp);
                 }
 
                 break;
@@ -290,6 +300,7 @@ internal sealed partial class CreateScript
                     ReadOnlyMemory<byte> d = f.GetData();
                     w.WriteNumber("length", d.Length);
                     w.WriteString("magic", Convert.ToHexString(d.Span[..4]));
+                    w.WriteString("sha256", Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(d.Span)).ToLowerInvariant());
                     using (System.IO.Stream st = f.OpenRead())
                     {
                         w.WriteNumber("stream_length", st.Length);
@@ -365,6 +376,11 @@ internal sealed partial class CreateScript
                 }
 
                 w.WriteEndArray();
+                if (opt.Provider is ScriptProvider scriptProvider)
+                {
+                    WriteSeen(w, scriptProvider);
+                }
+
                 w.WriteStartArray("caller_requests");
                 foreach (PdfSubstituteRequest r in requests)
                 {
@@ -426,19 +442,49 @@ internal sealed partial class CreateScript
         return code => m.TryGetValue(code, out int g) ? g : -1;
     }
 
-    private static PdfFontRequest Request(JsonElement q) => new()
+    /// <summary>A request as the library builds it: every name is filled in, so a script that gives one name gets the others from it.</summary>
+    private static PdfFontRequest Request(JsonElement q)
     {
-        FontName = Has(q, "font_name") ? Str(q, "font_name") : null!,
-        FamilyName = Has(q, "family") ? Str(q, "family") : null!,
-        StandardName = Has(q, "standard") ? Str(q, "standard") : null!,
-        CidOrdering = Has(q, "ordering") ? Str(q, "ordering") : null!,
-        IsBold = Bool(q, "bold", false),
-        IsItalic = Bool(q, "italic", false),
-        IsSerif = Bool(q, "serif", false),
-        IsFixedPitch = Bool(q, "fixed", false),
-        IsSymbolic = Bool(q, "symbolic", false),
-        IsVertical = Bool(q, "vertical", false),
-    };
+        string? fontName = Has(q, "font_name") ? Str(q, "font_name") : null;
+        string? family = Has(q, "family") ? Str(q, "family") : null;
+        string? standard = Has(q, "standard") ? Str(q, "standard") : null;
+        fontName ??= standard ?? family ?? "";
+        return new PdfFontRequest
+        {
+            FontName = fontName,
+            FamilyName = family ?? fontName,
+            StandardName = standard!,
+            CidOrdering = Has(q, "ordering") ? Str(q, "ordering") : null!,
+            IsBold = Bool(q, "bold", false),
+            IsItalic = Bool(q, "italic", false),
+            IsSerif = Bool(q, "serif", false),
+            IsFixedPitch = Bool(q, "fixed", false),
+            IsSymbolic = Bool(q, "symbolic", false),
+            IsVertical = Bool(q, "vertical", false),
+        };
+    }
+
+    private static void WriteSeen(Utf8JsonWriter w, ScriptProvider sp)
+    {
+            w.WriteStartArray("seen");
+            foreach (PdfFontRequest r in sp.Seen)
+            {
+                w.WriteStartObject();
+                w.WriteString("font_name", r.FontName);
+                w.WriteString("family", r.FamilyName);
+                w.WriteString("standard", r.StandardName);
+                w.WriteString("ordering", r.CidOrdering);
+                w.WriteBoolean("bold", r.IsBold);
+                w.WriteBoolean("italic", r.IsItalic);
+                w.WriteBoolean("serif", r.IsSerif);
+                w.WriteBoolean("fixed", r.IsFixedPitch);
+                w.WriteBoolean("symbolic", r.IsSymbolic);
+                w.WriteBoolean("vertical", r.IsVertical);
+                w.WriteEndObject();
+            }
+
+            w.WriteEndArray();
+    }
 
     private static void WriteSubstitute(Utf8JsonWriter w, PdfSubstituteFont? a)
     {

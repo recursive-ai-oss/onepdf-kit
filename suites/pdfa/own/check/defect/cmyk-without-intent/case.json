@@ -1,0 +1,77 @@
+{
+ "id": "own:pdfa/check/defect/cmyk-without-intent",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.2.4.3"
+ ],
+ "tags": [
+  "feature:pdfa.check",
+  "feature:pdfa.save"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "the file conforms except for cmyk-without-intent; the check and the save name the same clause"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "check",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    },
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "input_verapdf": {
+   "flavour": "2b",
+   "fails": [
+    "6.2.4.3"
+   ]
+  },
+  "reports": {
+   "0": {
+    "violations": {
+     "clauses": [
+      "6.2.4.3"
+     ],
+     "page": 0
+    }
+   },
+   "1": {
+    "violations": {
+     "clauses": [
+      "6.2.4.3"
+     ]
+    }
+   }
+  },
+  "failures": [
+   {
+    "step": 1,
+    "kind": "pdfa"
+   }
+  ],
+  "outputs": []
+ }
+}

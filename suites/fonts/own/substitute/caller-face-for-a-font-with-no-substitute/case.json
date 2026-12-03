@@ -1,0 +1,103 @@
+{
+ "id": "own:fonts/substitute/caller-face-for-a-font-with-no-substitute",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (A face of your own for fonts with no substitute)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.face",
+  "feature:fonts.substitute.embed"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "c": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "package",
+      "face_for_font": {
+       "Verdana": "c"
+      }
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 3,
+     "items": [
+      {
+       "match": "Verdana",
+       "expect": {
+        "has_tag": true,
+        "program": {
+         "has_name": false,
+         "advances_match_widths": true
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "embedded_count": 2,
+    "entries": [
+     {
+      "base_font": "Arial",
+      "outcome": "Embedded",
+      "from_caller": false
+     },
+     {
+      "base_font": "KitText",
+      "outcome": "AlreadyEmbedded"
+     },
+     {
+      "base_font": "Verdana",
+      "outcome": "Embedded",
+      "substitute": "re:KitText",
+      "from_caller": true
+     }
+    ],
+    "caller_requests": [
+     {
+      "font_name": "Verdana",
+      "base_font": "Verdana",
+      "bold": false,
+      "italic": false,
+      "serif": false,
+      "fixed": false,
+      "symbolic": false,
+      "composite": false
+     }
+    ]
+   }
+  }
+ }
+}

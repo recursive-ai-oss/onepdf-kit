@@ -12,6 +12,7 @@ def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
     from . import access
     from . import annot_edit
+    from . import convert
     from . import create
     from . import dump
     from . import extract
@@ -26,10 +27,12 @@ def handlers() -> dict:
     from . import open_read
     from . import open_summary
     from . import pages
+    from . import pdfa
     from . import resolve
     from . import sig_read
     from . import sig_write
     from . import source_changed
+    from . import survive
     from . import text_string
     from . import try_open
     from . import write
@@ -51,11 +54,14 @@ def handlers() -> dict:
         "open_read": open_read,
         "open_summary": open_summary,
         "pageops": pages,
+        "pdfa_convert": convert,
+        "pdfa_work": pdfa,
         "resolve": resolve,
         "save": write,
         "sig_read": sig_read,
         "sig_write": sig_write,
         "source_changed": source_changed,
+        "survive": survive,
         "text_string": text_string,
         "try_open": try_open,
     }

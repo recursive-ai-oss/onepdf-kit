@@ -1,0 +1,94 @@
+{
+ "id": "own:pdfa/prepare/idempotent/second-call-changes-nothing",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.2.3, 6.6.2.1"
+ ],
+ "tags": [
+  "feature:pdfa.prepare",
+  "feature:pdfa.save"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "a prepared document saves to the same bytes before and after a second prepare"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "prepare",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    },
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     },
+     "document_id": "4B49544B49544B49544B49544B49544B"
+    },
+    {
+     "do": "prepare",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    },
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     },
+     "document_id": "4B49544B49544B49544B49544B49544B"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "reports": {
+   "0": {
+    "violations": {
+     "empty": true
+    }
+   },
+   "2": {
+    "violations": {
+     "empty": true
+    }
+   }
+  },
+  "outputs": [
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B"
+    },
+    "header_version": "1.7"
+   },
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B"
+    },
+    "header_version": "1.7"
+   }
+  ],
+  "outputs_equal": true
+ }
+}

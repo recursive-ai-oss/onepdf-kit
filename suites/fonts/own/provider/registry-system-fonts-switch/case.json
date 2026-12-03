@@ -1,0 +1,64 @@
+{
+ "id": "own:fonts/provider/registry-system-fonts-switch",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/pdf-fonts.md (font providers), docs/fonts.md (Fonts package) (UseSystemFonts defaults to true; false makes the chain independent of the machine's fonts)"
+ ],
+ "tags": [
+  "feature:fonts.provider.registry"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "provider_state"
+    },
+    {
+     "do": "provider_state",
+     "set_system_fonts": false,
+     "ask": [
+      {
+       "font_name": "Arial"
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "0": {
+    "use_system_fonts": true,
+    "default_is_null": false,
+    "document_provider_null": true
+   },
+   "1": {
+    "use_system_fonts_after": false,
+    "answers": [
+     null
+    ]
+   }
+  }
+ },
+ "isolate": true
+}
