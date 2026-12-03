@@ -1,0 +1,30 @@
+{
+ "id": "own:interpret/shading/background-lab",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 Table 78 (Background)",
+  "ISO 32000-2 8.7.4.2 (shading patterns: the background fills the area outside the shading)"
+ ],
+ "tags": [
+  "feature:interpret.shading.options",
+  "feature:interpret.shading.paint"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

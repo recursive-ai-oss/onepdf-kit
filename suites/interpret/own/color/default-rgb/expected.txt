@@ -1,0 +1,9 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=calrgb(0.2 0.4 0.6) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 10 10 L 40 10 L 40 40 L 10 40 Z
+  gs ctm=[1 0 0 -1 0 200] fill=calrgb(0.2 0.4 0.6) stroke=calrgb(1 0 0) lw=4 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  stroke M 50 10 L 80 10 L 80 40 L 50 40 Z
+  gs ctm=[1 0 0 -1 0 200] fill=calrgb(0 1 0) stroke=calrgb(1 0 0) lw=4 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 90 10 L 120 10 L 120 40 L 90 40 Z
+end-page

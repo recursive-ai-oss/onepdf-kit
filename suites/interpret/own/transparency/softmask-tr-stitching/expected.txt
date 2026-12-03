@@ -1,0 +1,14 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  begin-softmask id=1 type=luminosity bbox=0 0 100 100 bc=null tr=<</Bounds [0.5] /Domain [0 1] /Encode [0 1 0 1] /FunctionType 3 /Functions [<</C0 [0] /C1 [1] /Domain [0 1] /FunctionType 2 /N 1>> <</C0 [1] /C1 [0.25] /Domain [0 1] /FunctionType 2 /N 1>>]>> trtable=00020406080a0c0e10121416181a1c1e20222426282a2c2e30323436383a3c3e40424446484a4c4e50525456585a5c5e60626466686a6c6e70727476787a7c7e80828486888a8c8e90929496989a9c9ea0a2a4a6a8aaacaeb0b2b4b6b8babcbec0c2c4c6c8caccced0d2d4d6d8dadcdee0e2e4e6e8eaeceef0f2f4f6f8fafcfefefdfbfaf8f7f5f4f2f1efeeecebe9e8e6e5e3e2e0dfdddcdad9d7d6d4d3d1d0cecdcbcac8c7c5c4c2c1bfbebcbbb9b8b6b5b3b2b0afadacaaa9a7a6a4a3a1a09e9d9b9a9897959492918f8e8c8b898886858382807f7d7c7a797776747371706e6d6b6a6867656462615f5e5c5b595856555352504f4d4c4a49474644434140
+    gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.4 0.8) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 200] fill=gray(1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 50 0 L 50 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 200] fill=gray(0.5) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 50 0 L 100 0 L 100 100 L 50 100 Z
+    pop-clip
+  end-softmask
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.4 0.8) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=1 ais=0 op=000
+  fill nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+end-page

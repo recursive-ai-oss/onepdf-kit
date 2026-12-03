@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/image/depth-gray-4",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.3 (sample representation), 8.9.5 (image dictionaries)"
+ ],
+ "tags": [
+  "feature:interpret.image.data",
+  "feature:interpret.image.xobject"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

@@ -1,0 +1,14 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  pattern-def #1 /P tiling paint=2 tile=1 bbox=0 0 10 10 step=10 10 matrix=[1 0 0 -1 0 200]
+    gs ctm=[1 0 0 1 0 0] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 10 0 L 10 10 L 0 10 Z
+      fill nonzero M 0 0 L 5 0 L 5 5 L 0 5 Z
+      stroke M 5 5 L 10 5 L 10 10 L 5 10 Z
+    pop-clip
+  end-pattern-def
+  gs ctm=[1 0 0 -1 0 200] fill=pattern(#1 /P calrgb 1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 10 10 L 50 10 L 50 50 L 10 50 Z
+  gs ctm=[1 0 0 -1 0 200] fill=pattern(#1 /P calrgb 0.4 0.8 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 55 10 L 95 10 L 95 50 L 55 50 Z
+end-page

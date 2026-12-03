@@ -145,7 +145,10 @@ class GState:
         self.sm_desc = None
 
     def copy(self) -> "GState":
-        return copy.copy(self)
+        g = copy.copy(self)
+        g.op = list(self.op)        # q and Q restore the overprint flags too (8.4.2)
+        g.dash = list(self.dash)
+        return g
 
 
 class Color:

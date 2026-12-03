@@ -1,0 +1,32 @@
+{
+ "id": "own:interpret/transparency/softmask-applies-to-text-and-image",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 11.6.5.2 (soft-mask dictionaries), Table 144",
+  "ISO 32000-2 11.6.4.3 (the soft mask applies to every object painted while it is set)"
+ ],
+ "tags": [
+  "feature:interpret.transparency.softmask"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "own:interpret/image/smask-matte-white-rgb",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 11.6.5.3 (soft-mask images)",
+  "ISO 32000-2 11.6.5.3 (preblending c' = m + alpha (c - m); the reader inverts it)"
+ ],
+ "tags": [
+  "feature:interpret.image.smask",
+  "feature:interpret.image.data"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/image/depth-devicen-8",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.3 (sample representation), 8.9.5 (image dictionaries)",
+  "ISO 32000-2 8.6.6.5 (DeviceN): each pixel is two tints"
+ ],
+ "tags": [
+  "feature:interpret.image.data"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

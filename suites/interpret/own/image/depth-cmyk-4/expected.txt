@@ -1,0 +1,5 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[100 0 0 -80 20 140] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /I bytes=8 fnv=57fa0d65162e5fca data=decoded:2x2:cmyk:02167371e836119e dict=<</BitsPerComponent 4 /ColorSpace /DeviceCMYK /Height 2 /Length 8 /Subtype /Image /Type /XObject /Width 2>>
+end-page

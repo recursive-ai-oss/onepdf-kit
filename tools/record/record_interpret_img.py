@@ -130,6 +130,23 @@ def finish(rec, d, stream, res, w, h, samples, ncomp, bpc, dec, is_mask) -> str:
         final = base
         name = base.text_name()
         data = bytes(out)
+    elif cs.kind in ("sep", "devn"):
+        # 8.6.6.4/8.6.6.5: each pixel's tints go through the tint transform into the alternate space, and that is the finished image
+        base = cs.base
+        out = bytearray()
+        dd = dec or [v for _ in range(n) for v in (0.0, 1.0)]
+        for i in range(0, len(samples), n):
+            tints = [clip(dd[2 * k] + samples[i + k] / mx * (dd[2 * k + 1] - dd[2 * k]), 0.0, 1.0) for k in range(n)]
+            comps = cs.fn(tints)
+            if base.kind == "lab":
+                rg = base.range
+                lo, hi = [0.0, rg[0], rg[2]], [100.0, rg[1], rg[3]]
+                out += bytes(int(clip(round((comps[k] - lo[k]) / (hi[k] - lo[k]) * 255), 0, 255)) for k in range(3))
+            else:
+                out += bytes(int(clip(_half_up(clip(v, 0.0, 1.0) * 255), 0, 255)) for v in comps[:base.n])
+        final = base
+        name = base.text_name()
+        data = bytes(out)
     else:
         out = bytearray()
         if cs.kind == "lab":
@@ -150,12 +167,34 @@ def finish(rec, d, stream, res, w, h, samples, ncomp, bpc, dec, is_mask) -> str:
                 out.append(int(clip(_half_up(v * 255), 0, 255)))
         data = bytes(out)
         name = cs.text_name()
-    text = f"decoded:{w}x{h}:{name}:{fnv(data)}"
     alpha = alpha_plane(rec, d, stream, res, w, h, samples, n, bpc)
+    data = unmatte(pdf, d, cs, data, alpha, w, h, n)
+    text = f"decoded:{w}x{h}:{name}:{fnv(data)}"
     if alpha is not None:
         aw, ah, plane = alpha
         text += f":alpha={aw}x{ah}:{fnv(plane)}"
     return text
+
+
+def unmatte(pdf, d, cs, data: bytes, alpha, w: int, h: int, n: int) -> bytes:
+    """11.6.5.3: the colours are preblended, c' = m + a (c - m); the finished image holds c = m + (c' - m) / a, clipped to the range."""
+    sm = pdf.res(d.get("SMask"))
+    if alpha is None or not isinstance(sm, Stream) or cs.kind not in ("gray", "rgb", "cmyk", "calgray", "calrgb"):
+        return data
+    matte = num_list(pdf, sm.d.get("Matte"))
+    aw, ah, plane = alpha
+    if len(matte) != n or (aw, ah) != (w, h):
+        return data
+    m8 = [v * 255 for v in matte]
+    out = bytearray(data)
+    for i in range(w * h):
+        a = plane[i]
+        if a == 0:
+            continue
+        for k in range(n):
+            c = m8[k] + (data[i * n + k] - m8[k]) * 255.0 / a
+            out[i * n + k] = int(clip(_half_up(c), 0, 255))
+    return bytes(out)
 
 
 def _half_up(x: float) -> int:
