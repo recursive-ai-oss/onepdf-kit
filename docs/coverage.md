@@ -42,10 +42,10 @@ matching cases and a row marked `unmapped` has none.
 <!-- totals:begin -->
 | Area | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
-| open | 20 | 0 | 0 | 17 | 3 |
-| cos | 16 | 0 | 0 | 16 | 0 |
-| xref | 11 | 0 | 0 | 11 | 0 |
-| filters | 16 | 0 | 0 | 16 | 0 |
+| open | 20 | 0 | 3 | 14 | 3 |
+| cos | 16 | 2 | 9 | 5 | 0 |
+| xref | 11 | 2 | 8 | 1 | 0 |
+| filters | 16 | 6 | 4 | 6 | 0 |
 | repair | 17 | 0 | 0 | 17 | 0 |
 | decrypt | 15 | 0 | 0 | 15 | 0 |
 | limits | 11 | 0 | 0 | 11 | 0 |
@@ -73,18 +73,18 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 715 | 0 | 0 | 702 | 13 |
+| **total** | 715 | 10 | 24 | 668 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
-| syntax | 32 | 0 | 0 | 32 | 0 |
+| syntax | 32 | 4 | 19 | 9 | 0 |
 | decrypt | 19 | 0 | 0 | 19 | 0 |
 | repair | 20 | 0 | 0 | 20 | 0 |
 | safety | 22 | 0 | 0 | 22 | 0 |
 | write | 33 | 0 | 0 | 33 | 0 |
 | model | 36 | 0 | 0 | 36 | 0 |
 | - | 13 | 0 | 0 | 0 | 13 |
-| filters | 15 | 0 | 0 | 15 | 0 |
+| filters | 15 | 6 | 5 | 4 | 0 |
 | extract | 35 | 0 | 0 | 35 | 0 |
 | interpret | 69 | 0 | 0 | 69 | 0 |
 | pages | 23 | 0 | 0 | 23 | 0 |
@@ -101,25 +101,25 @@ matching cases and a row marked `unmapped` has none.
 | layout | 132 | 0 | 0 | 132 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 715 | 0 | 0 | 702 | 13 |
+| **total** | 715 | 10 | 24 | 668 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| open.path | Open a file by path; page count, version, object count, trailer and catalog match the file | `PdfDocument.Open`, `PdfDocument.PageCount`, `PdfDocument.Version`, `PdfDocument.ObjectCount`, `PdfDocument.Trailer`, `PdfDocument.Catalog` | syntax | qpdf+construction | unmapped | |
+| open.path | Open a file by path; page count, version, object count, trailer and catalog match the file | `PdfDocument.Open`, `PdfDocument.PageCount`, `PdfDocument.Version`, `PdfDocument.ObjectCount`, `PdfDocument.Trailer`, `PdfDocument.Catalog` | syntax | qpdf+construction | partial | own:syntax/header/version-1.0, own:syntax/header/version-1.1, own:syntax/header/version-1.2, own:syntax/header/version-1.3, own:syntax/header/version-1.4, own:syntax/header/version-1.5, own:syntax/header/version-1.6, own:syntax/header/version-1.7, own:syntax/header/version-2.0, own:syntax/xref-table/basic |
 | open.bytes | Open from an in-memory buffer; same results as the file | `PdfDocument.Open` | syntax | qpdf+construction | unmapped | |
 | open.stream | Open from a seekable or non-seekable stream; same results as the file | `PdfDocument.Open` | syntax | construction | unmapped | |
 | open.tryopen | `TryOpen` returns false with the error for a file that cannot be opened (no catalog, bad password, limit) and true only for a file with a catalog | `PdfDocument.TryOpen`, `PdfException.*` | syntax | construction | unmapped | |
-| open.getobject | Read an object by number through `GetObject`, resolve references through `Resolve`; missing, free and null objects read as null | `PdfDocument.GetObject`, `PdfDocument.Resolve` | syntax | qpdf | unmapped | |
+| open.getobject | Read an object by number through `GetObject`, resolve references through `Resolve`; missing, free and null objects read as null | `PdfDocument.GetObject`, `PdfDocument.Resolve` | syntax | qpdf | partial | own:syntax/indirect/*, own:syntax/xref-table/basic, own:syntax/xref-table/free-entries, own:syntax/xref-table/reference-to-free-object, own:syntax/xref-table/subsections-with-gaps, own:syntax/xref-table/three-hundred-objects |
 | open.openread | `OpenRead` yields the original source bytes unchanged, whatever edits were made | `PdfDocument.OpenRead` | syntax | construction | unmapped | |
 | open.password | `Password` opens an encrypted file with the user or owner password | `PdfOpenOptions.Password` | decrypt | qpdf | unmapped | |
 | open.strict | `Strict` turns every repair warning into a `PdfFormatException`; informational notes never throw | `PdfOpenOptions.Strict` | repair | construction | unmapped | |
 | open.limits | `Limits` replaces the defaults for the document and `PdfDocument.Limits` reports them | `PdfOpenOptions.Limits`, `PdfDocument.Limits` | safety | construction | unmapped | |
 | open.allowediting | `AllowEditing` opens the mutable view; `IsEditable` reports it and edits throw without it | `PdfOpenOptions.AllowEditing`, `PdfDocument.IsEditable` | write | construction | unmapped | |
 | open.diagnostics | Repairs are recorded as diagnostics with severity, object number, offset and message, in file order | `PdfDocument.Diagnostics`, `PdfDiagnostic.*`, `PdfSeverity.*` | repair | construction | unmapped | |
-| open.error.format | A file that is not a PDF or has no catalog raises the format error, with object number and offset where known | `PdfFormatException.*`, `PdfException.*` | syntax | construction | unmapped | |
+| open.error.format | A file that is not a PDF or has no catalog raises the format error, with object number and offset where known | `PdfFormatException.*`, `PdfException.*` | syntax | construction | partial | own:syntax/not-a-pdf/* |
 | open.error.password | A missing or wrong password raises the password error, never a partial document | `PdfPasswordException.*` | decrypt | construction | unmapped | |
 | open.error.encryption | An unsupported or damaged security handler raises the encryption error | `PdfEncryptionException.*` | decrypt | construction | unmapped | |
 | open.error.limit | A file over a limit raises the limit error, never an allocation | `PdfLimitException.*` | safety | construction | unmapped | |
@@ -133,20 +133,20 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| cos.null | Null, and the equivalence of a null value and a missing key | `PdfNull.*`, `PdfObject.*` | syntax | qpdf | unmapped | |
-| cos.boolean | Booleans | `PdfBoolean.*` | syntax | qpdf | unmapped | |
-| cos.integer | Integers, including signs, leading zeros and the 64-bit boundary (larger values become reals) | `PdfInteger.*` | syntax | qpdf | unmapped | |
-| cos.real | Reals: forms without leading digit, exponent-free syntax, repeated points and minus signs as repaired | `PdfReal.*` | syntax | qpdf | unmapped | |
-| cos.string.literal | Literal strings: escapes, octal, line continuation, balanced parentheses, end-of-line normalisation | `PdfString.Bytes` | syntax | qpdf | unmapped | |
-| cos.string.hex | Hexadecimal strings: whitespace, odd digit count, bad digits | `PdfString.Bytes`, `PdfString.*` | syntax | qpdf | unmapped | |
+| cos.null | Null, and the equivalence of a null value and a missing key | `PdfNull.*`, `PdfObject.*` | syntax | qpdf | partial | own:syntax/indirect/*, own:syntax/object/booleans-and-null |
+| cos.boolean | Booleans | `PdfBoolean.*` | syntax | qpdf | covered | own:syntax/object/booleans-and-null |
+| cos.integer | Integers, including signs, leading zeros and the 64-bit boundary (larger values become reals) | `PdfInteger.*` | syntax | qpdf | partial | own:syntax/number/in-containers, own:syntax/number/integers |
+| cos.real | Reals: forms without leading digit, exponent-free syntax, repeated points and minus signs as repaired | `PdfReal.*` | syntax | qpdf | partial | own:syntax/number/in-containers, own:syntax/number/reals |
+| cos.string.literal | Literal strings: escapes, octal, line continuation, balanced parentheses, end-of-line normalisation | `PdfString.Bytes` | syntax | qpdf | covered | own:syntax/string-literal/* |
+| cos.string.hex | Hexadecimal strings: whitespace, odd digit count, bad digits | `PdfString.Bytes`, `PdfString.*` | syntax | qpdf | partial | own:syntax/string-hex/* |
 | cos.string.text | Text strings decode as PDFDocEncoding, UTF-16BE with BOM, or UTF-8 with BOM, and encode back with `FromText` | `PdfString.GetText`, `PdfString.FromText` | syntax | spec | unmapped | |
-| cos.name | Names: `#xx` escapes, bad escapes kept literal, non-UTF-8 bytes read as Latin-1, empty name | `PdfName.*` | syntax | qpdf | unmapped | |
-| cos.array.read | Arrays: indexing, count, enumeration, typed getters with defaults, raw access that does not resolve references | `PdfArray.Item`, `PdfArray.Items`, `PdfArray.Count`, `PdfArray.GetRaw`, `PdfArray.GetDouble`, `PdfArray.GetInt`, `PdfArray.GetName` | syntax | qpdf | unmapped | |
-| cos.dict.read | Dictionaries: indexing, keys and entries in file order, typed getters with defaults, `GetRaw`, `ContainsKey`, resolution of references | `PdfDictionary.Item`, `PdfDictionary.Entries`, `PdfDictionary.Keys`, `PdfDictionary.Count`, `PdfDictionary.ContainsKey`, `PdfDictionary.Get`, `PdfDictionary.GetRaw`, `PdfDictionary.GetArray`, `PdfDictionary.GetDictionary`, `PdfDictionary.GetStream`, `PdfDictionary.GetString`, `PdfDictionary.GetBool`, `PdfDictionary.GetDouble`, `PdfDictionary.GetInt`, `PdfDictionary.GetName` | syntax | qpdf | unmapped | |
+| cos.name | Names: `#xx` escapes, bad escapes kept literal, non-UTF-8 bytes read as Latin-1, empty name | `PdfName.*` | syntax | qpdf | partial | own:syntax/name/* |
+| cos.array.read | Arrays: indexing, count, enumeration, typed getters with defaults, raw access that does not resolve references | `PdfArray.Item`, `PdfArray.Items`, `PdfArray.Count`, `PdfArray.GetRaw`, `PdfArray.GetDouble`, `PdfArray.GetInt`, `PdfArray.GetName` | syntax | qpdf | partial | own:syntax/number/in-containers, own:syntax/object/arrays, own:syntax/object/nesting-100-deep |
+| cos.dict.read | Dictionaries: indexing, keys and entries in file order, typed getters with defaults, `GetRaw`, `ContainsKey`, resolution of references | `PdfDictionary.Item`, `PdfDictionary.Entries`, `PdfDictionary.Keys`, `PdfDictionary.Count`, `PdfDictionary.ContainsKey`, `PdfDictionary.Get`, `PdfDictionary.GetRaw`, `PdfDictionary.GetArray`, `PdfDictionary.GetDictionary`, `PdfDictionary.GetStream`, `PdfDictionary.GetString`, `PdfDictionary.GetBool`, `PdfDictionary.GetDouble`, `PdfDictionary.GetInt`, `PdfDictionary.GetName` | syntax | qpdf | partial | own:syntax/comment/*, own:syntax/whitespace/*, own:syntax/object/dictionaries, own:syntax/object/nesting-100-deep |
 | cos.dict.duplicate | A key that appears twice, a key that is not a name and a key without a value read as the repair rules state | `PdfDictionary.Get`, `PdfDictionary.Keys` | syntax | construction | unmapped | |
-| cos.reference | References carry number and generation; `PdfObject.Reference`, the container object number and the source offset say where an object came from | `PdfReference.*`, `PdfObject.Reference`, `PdfObject.ContainerObjectNumber`, `PdfObject.SourceOffset` | syntax | qpdf | unmapped | |
+| cos.reference | References carry number and generation; `PdfObject.Reference`, the container object number and the source offset say where an object came from | `PdfReference.*`, `PdfObject.Reference`, `PdfObject.ContainerObjectNumber`, `PdfObject.SourceOffset` | syntax | qpdf | partial | own:syntax/indirect/*, own:syntax/object/arrays, own:syntax/objstm/compressed-objects-have-generation-zero, own:syntax/xref-stream/generation-numbers, own:syntax/xref-table/generation-numbers, own:syntax/xref-table/reference-to-free-object |
 | cos.reference.chain | A reference to a reference, a loop of references and a reference to a free object read as null with a warning | `PdfDocument.Resolve`, `PdfDictionary.Get` | syntax | construction | unmapped | |
-| cos.stream.read | A stream's dictionary, raw stored bytes, decoded bytes, filter names and the name of an unsupported filter | `PdfStream.Dictionary`, `PdfStream.GetRawBytes`, `PdfStream.GetDecodedBytes`, `PdfStream.FilterNames`, `PdfStream.UndecodedFilter` | filters | qpdf | unmapped | |
+| cos.stream.read | A stream's dictionary, raw stored bytes, decoded bytes, filter names and the name of an unsupported filter | `PdfStream.Dictionary`, `PdfStream.GetRawBytes`, `PdfStream.GetDecodedBytes`, `PdfStream.FilterNames`, `PdfStream.UndecodedFilter` | filters | qpdf | partial | own:syntax/stream/*, own:filters/flate/dataset-all-bytes, own:filters/flate/dataset-binary, own:filters/flate/dataset-empty, own:filters/flate/dataset-mixed-60k, own:filters/flate/dataset-one-byte, own:filters/flate/dataset-text, own:filters/flate/dataset-zeros, own:filters/parms/no-filter-key |
 | cos.stream.external | A stream with an external file specification is treated as empty with a diagnostic and never read | `PdfStream.IsExternal` | filters | construction | unmapped | |
 | cos.date | PDF dates `D:YYYYMMDDHHmmSSOHH'mm'`: every truncation, `Z`, offsets with and without apostrophes, and bad input | `PdfDate.TryParse` | model | spec | unmapped | |
 
@@ -154,36 +154,36 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| xref.table | Classic tables: subsections, free and in-use entries, generation numbers, 19-byte and CR-only lines | `PdfDocument.GetObject`, `PdfDocument.ObjectCount` | syntax | qpdf | unmapped | |
-| xref.stream | Cross-reference streams: `/W` widths including zero-width fields, `/Index`, `/Size`, types 0, 1 and 2, predictors | `PdfDocument.GetObject`, `PdfRevision.IsXrefStream` | syntax | qpdf | unmapped | |
-| xref.hybrid | Hybrid-reference files: `/XRefStm` supplies the objects the table lists as free | `PdfDocument.GetObject` | syntax | qpdf+mutool | unmapped | |
-| xref.objstm | Object streams: compressed objects, `/Extends`, wrong index found by number, generation always 0 | `PdfDocument.GetObject`, `PdfObject.ContainerObjectNumber` | syntax | qpdf | unmapped | |
-| xref.revisions | Incremental updates: each section is a revision, oldest first, with its own trailer, catalog, page count and end offset | `PdfDocument.Revisions`, `PdfRevision.Index`, `PdfRevision.PageCount`, `PdfRevision.EndOffset`, `PdfRevision.XrefOffset`, `PdfRevision.Trailer`, `PdfRevision.Catalog` | syntax | qpdf | unmapped | |
-| xref.revisions.objects | Objects as they were in an earlier revision, resolved within that revision | `PdfRevision.GetObject`, `PdfRevision.Resolve` | syntax | qpdf | unmapped | |
-| xref.prev | `/Prev` chains: several sections, a loop, a missing target | `PdfDocument.Revisions`, `PdfDocument.Trailer` | syntax | construction | unmapped | |
-| xref.trailer | Trailer entries `Root`, `Info`, `ID` and `Encrypt` come from the newest trailer that has them | `PdfDocument.Trailer` | syntax | qpdf | unmapped | |
-| xref.header | `%PDF-` found within the first 1024 bytes; junk before it; offsets absolute or relative to the header | `PdfDocument.Version`, `PdfDocument.Open` | syntax | construction | unmapped | |
+| xref.table | Classic tables: subsections, free and in-use entries, generation numbers, 19-byte and CR-only lines | `PdfDocument.GetObject`, `PdfDocument.ObjectCount` | syntax | qpdf | partial | own:syntax/xref-table/*, own:syntax/header/crlf-lines, own:syntax/incremental/delete-object, own:syntax/incremental/number-reused-with-higher-generation, own:syntax/trailer/eof-without-end-of-line, own:syntax/trailer/startxref-crlf, own:syntax/trailer/white-space-after-eof |
+| xref.stream | Cross-reference streams: `/W` widths including zero-width fields, `/Index`, `/Size`, types 0, 1 and 2, predictors | `PdfDocument.GetObject`, `PdfRevision.IsXrefStream` | syntax | qpdf | covered | own:syntax/xref-stream/*, own:syntax/incremental/table-then-xref-stream, own:syntax/incremental/two-xref-streams, own:syntax/incremental/xref-stream-free-and-reuse, own:syntax/objstm/basic-flate |
+| xref.hybrid | Hybrid-reference files: `/XRefStm` supplies the objects the table lists as free | `PdfDocument.GetObject` | syntax | qpdf+mutool | covered | own:syntax/hybrid/*, own:syntax/incremental/hybrid-update |
+| xref.objstm | Object streams: compressed objects, `/Extends`, wrong index found by number, generation always 0 | `PdfDocument.GetObject`, `PdfObject.ContainerObjectNumber` | syntax | qpdf | partial | own:syntax/objstm/*, own:syntax/hybrid/basic, own:syntax/incremental/compressed-object-replaced |
+| xref.revisions | Incremental updates: each section is a revision, oldest first, with its own trailer, catalog, page count and end offset | `PdfDocument.Revisions`, `PdfRevision.Index`, `PdfRevision.PageCount`, `PdfRevision.EndOffset`, `PdfRevision.XrefOffset`, `PdfRevision.Trailer`, `PdfRevision.Catalog` | syntax | qpdf | partial | own:syntax/incremental/*, own:syntax/hybrid/basic, own:syntax/hybrid/table-update-after-hybrid |
+| xref.revisions.objects | Objects as they were in an earlier revision, resolved within that revision | `PdfRevision.GetObject`, `PdfRevision.Resolve` | syntax | qpdf | partial | own:syntax/hybrid/table-update-after-hybrid, own:syntax/incremental/add-object, own:syntax/incremental/compressed-object-replaced, own:syntax/incremental/delete-object, own:syntax/incremental/four-revisions, own:syntax/incremental/number-reused-with-higher-generation, own:syntax/incremental/page-added, own:syntax/incremental/replace-object |
+| xref.prev | `/Prev` chains: several sections, a loop, a missing target | `PdfDocument.Revisions`, `PdfDocument.Trailer` | syntax | construction | partial | own:syntax/incremental/four-revisions, own:syntax/incremental/replace-object, own:syntax/incremental/table-then-xref-stream, own:syntax/incremental/two-xref-streams |
+| xref.trailer | Trailer entries `Root`, `Info`, `ID` and `Encrypt` come from the newest trailer that has them | `PdfDocument.Trailer` | syntax | qpdf | partial | own:syntax/incremental/catalog-replaced, own:syntax/incremental/trailer-id-replaced, own:syntax/trailer/id-and-info, own:syntax/trailer/id-odd-lengths, own:syntax/xref-table/basic |
+| xref.header | `%PDF-` found within the first 1024 bytes; junk before it; offsets absolute or relative to the header | `PdfDocument.Version`, `PdfDocument.Open` | syntax | construction | partial | own:syntax/header/crlf-lines, own:syntax/header/no-binary-comment |
 | xref.linearized | Linearized files read as ordinary files, the first-page section counted with the main one | `PdfDocument.Revisions`, `PdfDocument.PageCount` | syntax | qpdf | unmapped | |
-| xref.version | The version comes from the header, raised by the catalog's `/Version` when higher | `PdfDocument.Version` | syntax | spec | unmapped | |
+| xref.version | The version comes from the header, raised by the catalog's `/Version` when higher | `PdfDocument.Version` | syntax | spec | partial | own:syntax/header/version-1.0, own:syntax/header/version-1.1, own:syntax/header/version-1.2, own:syntax/header/version-1.3, own:syntax/header/version-1.4, own:syntax/header/version-1.5, own:syntax/header/version-1.6, own:syntax/header/version-1.7, own:syntax/header/version-2.0, own:syntax/xref-stream/pdf-2-0 |
 
 ## filters: stream decoding
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| filters.flate | FlateDecode: stored, fixed and dynamic blocks, a missing or wrong Adler-32, truncated data keeping what decoded | `PdfStream.GetDecodedBytes`, `PdfStream.FilterNames` | filters | qpdf+construction | unmapped | |
-| filters.lzw | LZWDecode: code widths 9 to 12, clear and EOD codes, `/EarlyChange` 0 and 1 | `PdfStream.GetDecodedBytes` | filters | qpdf+construction | unmapped | |
-| filters.asciihex | ASCIIHexDecode: whitespace, odd digit count, `>` end marker | `PdfStream.GetDecodedBytes` | filters | qpdf | unmapped | |
-| filters.ascii85 | ASCII85Decode: `z`, partial groups, `~>` end marker, whitespace, bad characters | `PdfStream.GetDecodedBytes` | filters | qpdf | unmapped | |
-| filters.runlength | RunLengthDecode: literal runs, repeat runs, the 128 end marker, truncation | `PdfStream.GetDecodedBytes` | filters | qpdf | unmapped | |
-| filters.predictor.png | PNG predictors 10 to 15 with every row filter type (None, Sub, Up, Average, Paeth) at 1, 2, 4, 8 and 16 bits and 1 to 4 colours | `PdfStream.GetDecodedBytes` | filters | construction | unmapped | |
-| filters.predictor.tiff | TIFF predictor 2 at 1, 2, 4, 8 and 16 bits | `PdfStream.GetDecodedBytes` | filters | construction | unmapped | |
-| filters.parms | `/DecodeParms` and `/DP` as a dictionary or an array aligned with the filters; abbreviated filter names; an `/F` file filter | `PdfStream.GetDecodedBytes`, `PdfStream.FilterNames` | filters | qpdf | unmapped | |
-| filters.chain | Several filters applied in order, including image filters last | `PdfStream.GetDecodedBytes`, `PdfStream.UndecodedFilter` | filters | qpdf | unmapped | |
+| filters.flate | FlateDecode: stored, fixed and dynamic blocks, a missing or wrong Adler-32, truncated data keeping what decoded | `PdfStream.GetDecodedBytes`, `PdfStream.FilterNames` | filters | qpdf+construction | partial | own:filters/flate/*, own:filters/chain/ascii85-then-flate |
+| filters.lzw | LZWDecode: code widths 9 to 12, clear and EOD codes, `/EarlyChange` 0 and 1 | `PdfStream.GetDecodedBytes` | filters | qpdf+construction | covered | own:filters/lzw/*, own:filters/predictor-png/lzw-carrier-predictor-15, own:filters/predictor-tiff/lzw-carrier |
+| filters.asciihex | ASCIIHexDecode: whitespace, odd digit count, `>` end marker | `PdfStream.GetDecodedBytes` | filters | qpdf | covered | own:filters/asciihex/* |
+| filters.ascii85 | ASCII85Decode: `z`, partial groups, `~>` end marker, whitespace, bad characters | `PdfStream.GetDecodedBytes` | filters | qpdf | partial | own:filters/ascii85/*, own:filters/chain/ascii85-then-flate |
+| filters.runlength | RunLengthDecode: literal runs, repeat runs, the 128 end marker, truncation | `PdfStream.GetDecodedBytes` | filters | qpdf | partial | own:filters/runlength/* |
+| filters.predictor.png | PNG predictors 10 to 15 with every row filter type (None, Sub, Up, Average, Paeth) at 1, 2, 4, 8 and 16 bits and 1 to 4 colours | `PdfStream.GetDecodedBytes` | filters | construction | covered | own:filters/predictor/*, own:filters/predictor-png/* |
+| filters.predictor.tiff | TIFF predictor 2 at 1, 2, 4, 8 and 16 bits | `PdfStream.GetDecodedBytes` | filters | construction | covered | own:filters/predictor-tiff/* |
+| filters.parms | `/DecodeParms` and `/DP` as a dictionary or an array aligned with the filters; abbreviated filter names; an `/F` file filter | `PdfStream.GetDecodedBytes`, `PdfStream.FilterNames` | filters | qpdf | partial | own:filters/chain/one-filter-in-an-array, own:filters/parms/array-aligned-with-filters, own:filters/parms/array-of-one-dictionary, own:filters/parms/array-with-empty-dictionary, own:filters/parms/dictionary-for-one-filter-array, own:filters/parms/dictionary-for-single-filter, own:filters/parms/indirect-dictionary, own:filters/parms/null-parms |
+| filters.chain | Several filters applied in order, including image filters last | `PdfStream.GetDecodedBytes`, `PdfStream.UndecodedFilter` | filters | qpdf | covered | own:filters/chain/*, own:filters/crypt/*, own:filters/image/asciihex-then-dct, own:filters/image/flate-then-dct, own:filters/image/lzw-then-jpx, own:filters/parms/array-aligned-with-filters |
 | filters.ccitt.group4 | CCITTFax with `/K` below 0 (Group 4): all two-dimensional modes, uncompressed extension rejected | `PdfStream.GetDecodedBytes` | filters | construction+pdfium | unmapped | |
 | filters.ccitt.group3 | CCITTFax with `/K` 0 (Group 3 1-D) and above 0 (mixed 1-D and 2-D), with and without end-of-line codes | `PdfStream.GetDecodedBytes` | filters | construction+pdfium | unmapped | |
 | filters.ccitt.options | CCITTFax `/Columns`, `/Rows`, `/BlackIs1`, `/EncodedByteAlign`, `/EndOfLine`, `/EndOfBlock` and `/DamagedRowsBeforeError` | `PdfStream.GetDecodedBytes` | filters | construction+pdfium | unmapped | |
 | filters.crypt | The Crypt filter with `Identity` and with a named handler; metadata streams left clear | `PdfStream.GetDecodedBytes`, `PdfStream.FilterNames` | decrypt | qpdf | unmapped | |
-| filters.image | DCT, JPX and JBIG2 data is not decoded by `GetDecodedBytes`; the filter is reported through `UndecodedFilter` | `PdfStream.UndecodedFilter`, `PdfStream.GetRawBytes` | filters | construction | unmapped | |
+| filters.image | DCT, JPX and JBIG2 data is not decoded by `GetDecodedBytes`; the filter is reported through `UndecodedFilter` | `PdfStream.UndecodedFilter`, `PdfStream.GetRawBytes` | filters | construction | covered | own:filters/image/* |
 | filters.bomb | Decoded size and expansion ratio are checked while decoding and raise the limit error | `PdfStream.GetDecodedBytes`, `PdfLimits.MaxDecodedStreamBytes`, `PdfLimits.MaxExpansionRatio`, `PdfLimits.ExpansionCheckThreshold` | safety | construction | unmapped | |
 | filters.length | A stream's `/Length` direct, indirect, wrong, or missing; data ending at the next `endstream` | `PdfStream.GetRawBytes` | repair | construction | unmapped | |
 
