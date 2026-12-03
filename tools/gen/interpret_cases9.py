@@ -163,6 +163,21 @@ def build(m) -> None:
           {"subtype": "Widget", "shapes": [{"kind": "text", "text": "Banana"}, {"kind": "text", "text": "Apple", "max": 0}]},
           {"subtype": "Widget", "shapes": [{"kind": "text", "text": "One"}, {"kind": "text", "text": "Two"}, {"kind": "text", "text": "Three"}, {"kind": "fill", "height": 13.8, "min": 1}]}],
          n_diag=1)
+    # comb fields: the cell separators belong to the border, which exists only with /MK /BC (12.5.6.19) and a width above 0
+    comb_ref = (f"{SPEC} 12.5.6.19 (/MK /BC), 12.7.4.3 (Comb); {DOC}: comb fields centre one character per cell; "
+                "a field with no border colour has no border, so no separators and no inset of the text clip")
+    cell = lambda k, l, r: {"kind": "text", "text": "I", "align": {"q": 1, "span": [l + k * (r - l) / 4, l + (k + 1) * (r - l) / 4], "tol": 1.5}, "min": 1, "max": 1}
+    base = box(20, 150, 84, 182)
+    comb_plain = W("20 150 84 182", "/FT /Tx /T (n) /Ff 16777216 /MaxLen 4 /V (II) /DA (/Helv 12 Tf 0 g)")
+    page([comb_plain], "annotation/generated-comb-no-border", gen, [comb_ref],
+         [{"subtype": "Widget", "rect": [20, 150, 84, 182], "count": {"paint": 0, "clip": 2},
+           "shapes": [{"kind": "clip", "box": base, "min": 2, "max": 2}, cell(0, 20, 84), cell(1, 20, 84), {"kind": "text", "text": "I", "within": base, "min": 2, "max": 2}]}])
+    comb_border = W("20 150 84 182", "/FT /Tx /T (b) /Ff 16777216 /MaxLen 4 /V (II) /DA (/Helv 12 Tf 0 g) /MK << /BC [0 0 1] >>")
+    page([comb_border], "annotation/generated-comb-border", gen, [comb_ref],
+         [{"subtype": "Widget", "rect": [20, 150, 84, 182],
+           "shapes": [{"kind": "paint", "stroke": "rgb(0 0 1)", "lw": 1, "box": box(20.5, 150.5, 83.5, 181.5), "min": 1},
+                      {"kind": "stroke", "stroke": "rgb(0 0 1)", "vertical_at": [36, 52, 68], "tol": 1.0, "within": base, "min": 1},
+                      {"kind": "clip", "box": box(21, 151, 83, 181), "min": 1}, cell(0, 20, 84), cell(1, 20, 84)]}])
     rot = W("20 100 40 180", "/FT /Tx /T (rot) /V (Hello) /DA (/Helv 12 Tf 0 g) /MK << /R 90 /BC [0 0 0] >>")
     page([rot], "annotation/generated-widget-rotated", gen, [f"{SPEC} 12.7.4.1 (/MK /R); {DOC}: /MK /R rotates the widget's appearance through /Matrix"],
          [{"subtype": "Widget", "rect": [20, 100, 40, 180], "shapes": [{"kind": "text", "text": "Hello", "angle": 90}]}])

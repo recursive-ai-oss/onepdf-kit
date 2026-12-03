@@ -1,0 +1,100 @@
+{
+ "id": "own:interpret/annotation/generated-comb-no-border",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.5.6.19 (/MK /BC), 12.7.4.3 (Comb); docs/appearance-generation.md: comb fields centre one character per cell; a field with no border colour has no border, so no separators and no inset of the text clip"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Widget",
+    "rect": [
+     20,
+     150,
+     84,
+     182
+    ],
+    "count": {
+     "paint": 0,
+     "clip": 2
+    },
+    "shapes": [
+     {
+      "kind": "clip",
+      "box": [
+       20,
+       18,
+       84,
+       50
+      ],
+      "min": 2,
+      "max": 2
+     },
+     {
+      "kind": "text",
+      "text": "I",
+      "align": {
+       "q": 1,
+       "span": [
+        20.0,
+        36.0
+       ],
+       "tol": 1.5
+      },
+      "min": 1,
+      "max": 1
+     },
+     {
+      "kind": "text",
+      "text": "I",
+      "align": {
+       "q": 1,
+       "span": [
+        36.0,
+        52.0
+       ],
+       "tol": 1.5
+      },
+      "min": 1,
+      "max": 1
+     },
+     {
+      "kind": "text",
+      "text": "I",
+      "within": [
+       20,
+       18,
+       84,
+       50
+      ],
+      "min": 2,
+      "max": 2
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}
