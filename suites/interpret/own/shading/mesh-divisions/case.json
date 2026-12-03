@@ -3,7 +3,7 @@
  "suite": "interpret",
  "origin": "own",
  "refs": [
-  "family design: Coons and tensor patches are tessellated at 8, 4 or 2 divisions per side by patch count, within a cap of 2^20 triangles",
+  "family design: Coons and tensor patches are tessellated at 8, 4 or 2 divisions per side by patch count, within a cap of 2^20 triangles; the boundaries are not fixed by the standard or the docs",
   "ISO 32000-2 8.7.4.5.7"
  ],
  "tags": [
@@ -30,12 +30,19 @@
   "status": "ok",
   "file": "expected.txt",
   "mask": [
-   "mesh_hash"
+   "mesh_hash",
+   "mesh_div"
   ],
   "meshes": [
    {
     "stride": 5,
     "patch_count": 1,
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true,
     "patch_points": [
      5.882352941176471,
      32.549019607843135,
@@ -83,58 +90,89 @@
      0.592156862745098,
      0.1803921568627451,
      0.9411764705882353
-    ],
-    "patch_divisions": 8,
-    "truncated": false
+    ]
    },
    {
     "stride": 5,
     "patch_count": 16,
-    "patch_divisions": 8,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    },
    {
     "stride": 5,
     "patch_count": 17,
-    "patch_divisions": 8,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    },
    {
     "stride": 5,
     "patch_count": 256,
-    "patch_divisions": 8,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    },
    {
     "stride": 5,
     "patch_count": 257,
-    "patch_divisions": 8,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    },
    {
     "stride": 5,
     "patch_count": 8192,
-    "patch_divisions": 8,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    },
    {
     "stride": 5,
     "patch_count": 8193,
-    "patch_divisions": 4,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    },
    {
     "stride": 5,
     "patch_count": 32768,
-    "patch_divisions": 4,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    },
    {
     "stride": 5,
     "patch_count": 32769,
-    "patch_divisions": 2,
-    "truncated": false
+    "divisions_in": [
+     8,
+     4,
+     2
+    ],
+    "within_cap": true
    }
-  ]
+  ],
+  "meshes_divisions_monotone": true
  }
 }

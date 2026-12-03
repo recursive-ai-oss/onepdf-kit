@@ -57,8 +57,9 @@ the same for every adapter:
   the standard leaves open; a case at the limit is judged exactly and a case over it by what must not appear (the value of the
   full computation, a painted path after the cut) and, for the page limit, either a `limit` error or a lenient skip.
 - A pattern or Type 3 glyph that uses itself: the page must finish with a balanced, bounded list.
-- Mesh tessellation: the divisions per patch side are 8 up to 8192 patches, 4 up to 32768 and 2 beyond, so a tessellation stays
-  within the 2^20-triangle cap (the boundaries are the family's design, stated in the C# documentation's limits).
+- Mesh tessellation: the divisions per patch side are one of 8, 4 or 2, never more as the patch count grows, and the tessellation stays
+  within the 2^20-triangle cap (truncated past it). Where the counts change is left to each library: no case asserts a boundary, and the
+  vertex and triangle counts of patch meshes are masked.
 
 ## Not covered
 

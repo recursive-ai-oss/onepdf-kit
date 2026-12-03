@@ -13,7 +13,7 @@ internal sealed class InterpretOperation : IOperation
 {
     public string Name => "interpret";
 
-    public IEnumerable<string> Capabilities => new[] { "interpret:decoders", "interpret:ocoverride", "interpret:registry", "interpret:meshes" };
+    public IEnumerable<string> Capabilities => new[] { "interpret:decoders", "interpret:ocoverride", "interpret:registry", "interpret:meshes", "interpret:fontprovider" };
 
     public void Run(Request req, Utf8JsonWriter w)
     {
@@ -33,6 +33,12 @@ internal sealed class InterpretOperation : IOperation
             {
                 PdfImageDecoderRegistry.Default.Register(d.GetProperty("filter").GetString()!, new InterpretProbes.Fixed(d));
             }
+        }
+
+        // The substitute font set registers itself with the process-wide provider chain, so a case that asks for it is isolated.
+        if (args.TryGetProperty("font_provider", out JsonElement fp) && fp.GetString() == "substitutes")
+        {
+            OnePdf.Fonts.FontsPackage.Register();
         }
 
         if (args.TryGetProperty("bounds_ops", out JsonElement bops))

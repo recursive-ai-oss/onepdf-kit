@@ -152,7 +152,7 @@ def build(m) -> None:
                                                                    "characters; radio buttons use circles; a push button's caption is centred"], art)
     page([W("50 120 70 140", "/FT /Btn /T (z) /AS /Yes /V /Yes /MK << /CA (3) >> /DA (/ZaDb 0 Tf 0 g)")], "annotation/generated-widget-check-text", gen,
          [f"{SPEC} 12.7.4.2; {DOC}: a check box mark that is not one of the vector shapes is drawn as ZapfDingbats text (code 51, the light check mark)"],
-         [{"subtype": "Widget", "shapes": [{"kind": "text", "text": "3"}]}])
+         [{"subtype": "Widget", "shapes": [{"kind": "text", "text": "3"}]}], args={"font_provider": "substitutes"}, requires=["interpret:fontprovider"], isolate=True)
     # comb, combo, list, signature
     cm = W("20 160 120 180", "/FT /Tx /T (m) /Ff 16777216 /MaxLen 5 /V (ABC) /DA (/Helv 12 Tf 0 g) /MK << /BC [0 0 0] >>")
     co = W("20 130 120 150", "/FT /Ch /T (o) /Ff 131072 /Opt [[(a) (Apple)] [(b) (Banana)]] /V (b) /DA (/Helv 12 Tf 0 g)")

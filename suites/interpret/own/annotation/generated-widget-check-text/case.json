@@ -9,7 +9,8 @@
   "feature:interpret.appearance.generated"
  ],
  "requires": [
-  "interpret"
+  "interpret",
+  "interpret:fontprovider"
  ],
  "provenance": {
   "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
@@ -19,6 +20,9 @@
   "type": "interpret",
   "input": {
    "file": "input.pdf"
+  },
+  "args": {
+   "font_provider": "substitutes"
   }
  },
  "expect": {
@@ -39,5 +43,6 @@
    }
   ],
   "diagnostics_min": 1
- }
+ },
+ "isolate": true
 }

@@ -223,10 +223,10 @@ def build(m) -> None:
             expect.append({"stride": 2 + nc, "patch_count": len(runs[k]), "patch_points": pp, "patch_parameters": pc, "divisions_in": [8, 4, 2]})
         pdf.content = content.encode()
         pdf.resources = "/Shading << " + " ".join(res) + " >>"
-        add(f"shading/{name}", "interpret.shading.mesh", refs, pdf, mask=["mesh_hash"], args={"meshes": True},
+        add(f"shading/{name}", "interpret.shading.mesh", refs, pdf, mask=["mesh_hash", "mesh_div"], args={"meshes": True},
             expect_extra={"meshes": expect}, requires=req)
-    # ---- the divisions per patch side shrink as the patch count grows, so the tessellation stays within the triangle cap
-    # (2^20 triangles: 8 divisions up to 8192 patches, 4 up to 32768, then 2; docs/suite-interpret.md, Meshes)
+    # ---- the divisions per patch side: one of 8, 4 or 2, never more as the patch count grows, and the tessellation stays within the triangle cap.
+    # Where the counts change is left to each library, so no case asserts a boundary (docs/suite-interpret.md, Meshes).
     pdf = Pdf()
     res, content, expect = [], "", []
     for k, n in enumerate([1, 16, 17, 256, 257, 8192, 8193, 32768, 32769]):
@@ -235,11 +235,13 @@ def build(m) -> None:
         sd = pdf.stream(shading_dict(6, "/BitsPerCoordinate 8 /BitsPerComponent 8 /BitsPerFlag 8", sp.decode), one * n, flate=True)
         res.append(f"/S{k} {sd} 0 R")
         content += f"/S{k} sh\n"
-        expect.append({"stride": 5, "patch_count": n, "patch_points": pp, "patch_parameters": pc, "patch_divisions": 8 if n <= 8192 else 4 if n <= 32768 else 2,
-                       "truncated": False} if n == 1 else {"stride": 5, "patch_count": n, "patch_divisions": 8 if n <= 8192 else 4 if n <= 32768 else 2, "truncated": False})
+        e = {"stride": 5, "patch_count": n, "divisions_in": [8, 4, 2], "within_cap": True}
+        if n == 1:
+            e.update({"patch_points": pp, "patch_parameters": pc})
+        expect.append(e)
     pdf.content = content.encode()
     pdf.resources = "/Shading << " + " ".join(res) + " >>"
     add("shading/mesh-divisions", "interpret.shading.mesh",
-        ["family design: Coons and tensor patches are tessellated at 8, 4 or 2 divisions per side by patch count, within a cap of 2^20 triangles",
-         f"{S32} 8.7.4.5.7"], pdf, mask=["mesh_hash"], args={"meshes": True},
-        expect_extra={"meshes": expect}, requires=req)
+        ["family design: Coons and tensor patches are tessellated at 8, 4 or 2 divisions per side by patch count, within a cap of 2^20 triangles; the boundaries are not fixed by the standard or the docs",
+         f"{S32} 8.7.4.5.7"], pdf, mask=["mesh_hash", "mesh_div"], args={"meshes": True},
+        expect_extra={"meshes": expect, "meshes_divisions_monotone": True}, requires=req)

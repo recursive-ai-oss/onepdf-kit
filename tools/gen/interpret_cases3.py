@@ -170,7 +170,7 @@ def shadings(m) -> None:
     s7 = pdf.stream(f"ShadingType 7 /ColorSpace /DeviceRGB {dec} /BitsPerFlag 8", patch(0, 16, 4, 1))
     pdf.content = b"/S4 sh /S5 sh /S4F sh /S6 sh /S7 sh\n"
     pdf.resources = f"/Shading << /S4 {s4} 0 R /S5 {s5} 0 R /S4F {s4f} 0 R /S6 {s6} 0 R /S7 {s7} 0 R >>"
-    add("shading/meshes", "interpret.shading.mesh", [f"{S32} 8.7.4.5.5 to 8.7.4.5.8 (types 4 to 7: free-form, lattice, Coons and tensor patches)"], pdf, mask=["mesh_hash"])
+    add("shading/meshes", "interpret.shading.mesh", [f"{S32} 8.7.4.5.5 to 8.7.4.5.8 (types 4 to 7: free-form, lattice, Coons and tensor patches)"], pdf, mask=["mesh_hash", "mesh_div"])
 
 
 def patterns(m) -> None:

@@ -108,6 +108,8 @@ def judge_more(case, resp) -> str | None:
                 why = _lattice(e["lattice"], g)
                 if why:
                     return f"meshes[{k}]: {why}"
+            if e.get("within_cap") and not (g.get("truncated") or g.get("triangle_count", 0) <= 1 << 20):
+                return f"meshes[{k}]: {g.get('triangle_count')} triangles exceed the 2^20 cap without truncation"
             if "divisions_in" in e and g.get("patch_divisions") not in e["divisions_in"]:
                 return f"meshes[{k}].patch_divisions: {g.get('patch_divisions')!r} is none of {e['divisions_in']}"
             if "triangles" in e:

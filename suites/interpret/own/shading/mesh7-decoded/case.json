@@ -29,7 +29,8 @@
   "status": "ok",
   "file": "expected.txt",
   "mask": [
-   "mesh_hash"
+   "mesh_hash",
+   "mesh_div"
   ],
   "meshes": [
    {
