@@ -1,0 +1,44 @@
+{
+ "id": "own:write/id/given-replaces-both",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.4 (file identifiers)"
+ ],
+ "tags": [
+  "feature:write.save.id"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "document_id": "30313233343536373839414243444546"
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "id": [
+     "30313233343536373839414243444546",
+     "30313233343536373839414243444546"
+    ]
+   }
+  ]
+ }
+}

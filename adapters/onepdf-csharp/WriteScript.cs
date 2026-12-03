@@ -243,6 +243,10 @@ internal sealed class WriteScript
         {
             cur = Main.GetObject(o.GetInt32()) ?? throw new ArgumentException("no such object");
         }
+        else if (target.TryGetProperty("var", out JsonElement vn))
+        {
+            cur = Main.GetObject(((PdfReference)_vars[vn.GetString()!]).Number) ?? throw new ArgumentException("no such object");
+        }
         else if (target.TryGetProperty("catalog", out _))
         {
             cur = Main.Catalog;
@@ -539,14 +543,17 @@ internal sealed class WriteScript
 
     private void Attach(JsonElement s, Utf8JsonWriter w)
     {
+        // Options not named by the case keep the library's own defaults.
+        var d = new PdfAttachmentOptions();
         var o = new PdfAttachmentOptions
         {
-            Description = Has(s, "description") ? Str(s, "description") : null!,
-            MimeType = Has(s, "mime") ? Str(s, "mime") : null!,
-            CreationDate = Has(s, "created") ? DateTimeOffset.Parse(Str(s, "created"), CultureInfo.InvariantCulture) : null,
-            ModificationDate = Has(s, "modified") ? DateTimeOffset.Parse(Str(s, "modified"), CultureInfo.InvariantCulture) : null,
-            Relationship = Has(s, "relationship") ? Enum.Parse<PdfAttachmentRelationship>(Str(s, "relationship"), true) : PdfAttachmentRelationship.Unspecified,
+            Description = Has(s, "description") ? Str(s, "description") : d.Description,
+            MimeType = Has(s, "mime") ? Str(s, "mime") : d.MimeType,
+            CreationDate = Has(s, "created") ? DateTimeOffset.Parse(Str(s, "created"), CultureInfo.InvariantCulture) : d.CreationDate,
+            ModificationDate = Has(s, "modified") ? DateTimeOffset.Parse(Str(s, "modified"), CultureInfo.InvariantCulture) : d.ModificationDate,
+            Relationship = Has(s, "relationship") ? Enum.Parse<PdfAttachmentRelationship>(Str(s, "relationship"), true) : d.Relationship,
         };
+
         PdfReference r = Main.AttachFile(Str(s, "name"), Convert.FromBase64String(Str(s, "data")), o);
         w.WriteNumber("number", r.Number);
     }

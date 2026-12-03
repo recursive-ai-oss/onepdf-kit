@@ -1,0 +1,89 @@
+{
+ "id": "own:pages/viewerprefs/for-print",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.2 (viewer preferences: Table 147)"
+ ],
+ "tags": [
+  "feature:pages.viewerprefs",
+  "feature:pages.viewerprefs.print"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "viewer_prefs",
+     "for_print": true,
+     "print_scaling": "none",
+     "duplex": "flip_long",
+     "num_copies": 2,
+     "page_ranges": [
+      [
+       2,
+       3
+      ]
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "at": [
+     {
+      "path": "Root/ViewerPreferences/PrintScaling",
+      "is": {
+       "name": "None"
+      }
+     },
+     {
+      "path": "Root/ViewerPreferences/Duplex",
+      "is": {
+       "name": "DuplexFlipLongEdge"
+      }
+     },
+     {
+      "path": "Root/ViewerPreferences/NumCopies",
+      "is": 2
+     },
+     {
+      "path": "Root/ViewerPreferences/PrintPageRange",
+      "is": [
+       2,
+       3
+      ]
+     }
+    ],
+    "pages": [
+     {
+      "text": "Page 1"
+     },
+     {
+      "text": "Page 2"
+     },
+     {
+      "text": "Page 3"
+     }
+    ]
+   }
+  ]
+ }
+}

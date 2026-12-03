@@ -1,0 +1,98 @@
+{
+ "id": "own:write/edit-objects/incremental",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 (indirect objects)",
+  "ISO 32000-2 7.3.6 (arrays)",
+  "ISO 32000-2 7.3.7 (dictionaries)"
+ ],
+ "tags": [
+  "feature:write.edit.objects"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_object",
+     "value": [
+      1,
+      2,
+      {
+       "name": "Z"
+      }
+     ],
+     "as": "x"
+    },
+    {
+     "do": "edit",
+     "target": {
+      "catalog": true
+     },
+     "action": "dict_set",
+     "key": "Extra",
+     "value": {
+      "var": "x"
+     }
+    },
+    {
+     "do": "set_object",
+     "number": 14,
+     "value": {
+      "dict": {
+       "Title": {
+        "text": "Replaced"
+       }
+      }
+     }
+    }
+   ],
+   "save": {
+    "mode": "incremental",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "prefix_of_input": true,
+    "at": [
+     {
+      "path": "Root/Extra/0",
+      "is": 1
+     },
+     {
+      "path": "Root/Extra/2",
+      "is": {
+       "name": "Z"
+      }
+     },
+     {
+      "path": "Info/Title",
+      "is": {
+       "text": "Replaced"
+      }
+     }
+    ],
+    "changed_objects": [
+     1,
+     14,
+     16
+    ]
+   }
+  ]
+ }
+}

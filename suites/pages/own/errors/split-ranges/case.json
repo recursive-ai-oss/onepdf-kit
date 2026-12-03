@@ -1,0 +1,93 @@
+{
+ "id": "own:pages/errors/split-ranges",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree)"
+ ],
+ "tags": [
+  "feature:pages.errors",
+  "feature:pages.split"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "split",
+     "ranges": [
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "do": "split",
+     "ranges": [
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "do": "split",
+     "ranges": [
+      [
+       -1,
+       2
+      ]
+     ]
+    },
+    {
+     "do": "split",
+     "per_part": 0
+    },
+    {
+     "do": "split",
+     "per_part": -3
+    }
+   ],
+   "save": {
+    "mode": "none"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "failures": [
+   {
+    "step": 0,
+    "kind": "argument"
+   },
+   {
+    "step": 1,
+    "kind": "argument"
+   },
+   {
+    "step": 2,
+    "kind": "argument"
+   },
+   {
+    "step": 3,
+    "kind": "argument"
+   },
+   {
+    "step": 4,
+    "kind": "argument"
+   }
+  ],
+  "outputs": []
+ }
+}

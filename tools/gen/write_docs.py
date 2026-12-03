@@ -71,7 +71,9 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
               orphan: bool = False, xref: str = "table", objstm: bool = False, compress_content: bool = False,
               rotate: int | None = None, viewer_prefs: dict | None = None, ident: list | None = None,
               extra_objects: int = 0, need_appearances: bool = False, labels_text: list | None = None,
-              hidden_text: str | None = None, crypt: Crypt | None = None) -> Built:
+              hidden_text: str | None = None, crypt: Crypt | None = None, pad: int = 0,
+              extra_font: bool = False, open_action: int | None = None, inherit_crop: bool = False,
+              link_names: bool = False) -> Built:
     """Numbers: 1 catalog, 2 page-tree root, then one number per object as built (`nums` names them)."""
     doc = EncDoc(version, crypt) if crypt else Doc(version)
     nums: dict = {}
@@ -91,13 +93,14 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
         mid = new("mid")
         kids_parent = mid
     font = new("font")
+    font2 = new("font2") if extra_font else None
     page_nums = [new(f"page{i}") for i in range(n)]
     content_nums = [new(f"content{i}") for i in range(n)]
     labels = labels_text or [f"{prefix} {i + 1}" for i in range(n)]
 
     # shared resources
     objs: list = []     # (num, value) of plain objects, so an object stream can take them
-    res = D(Font=D(F1=Ref(font)))
+    res = D(Font=Dm({"F1": Ref(font), **({"F2": Ref(font2)} if extra_font else {})}))
     cat: dict = {"Type": N("Catalog"), "Pages": Ref(root_pages)}
 
     # structure tree
@@ -141,6 +144,8 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
     meta_num = new("meta") if xmp else None
     if xmp:
         cat["Metadata"] = Ref(meta_num)
+    if open_action is not None:
+        cat["OpenAction"] = [Ref(page_nums[open_action]), N("Fit")]
     if viewer_prefs:
         cat["ViewerPreferences"] = Dm(viewer_prefs)
     if page_labels:
@@ -171,6 +176,8 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
         inh = {"MediaBox": [0, 0, size[0], size[1]], "Resources": res}
         if rotate is not None:
             inh["Rotate"] = rotate
+        if inherit_crop:
+            inh["CropBox"] = [10, 10, size[0] - 10, size[1] - 10]
         pages_node_mid = {"Type": N("Pages"), "Parent": Ref(2), "Kids": [Ref(p) for p in page_nums], "Count": n, **inh}
     elif tree == "nested":
         pages_node_mid = {"Type": N("Pages"), "Parent": Ref(2), "Kids": [Ref(p) for p in page_nums], "Count": n}
@@ -179,6 +186,8 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
     if mid:
         body_objs.append((mid, Dm(pages_node_mid)))
     body_objs.append((font, FONT))
+    if extra_font:
+        body_objs.append((font2, D(Type=N("Font"), Subtype=N("Type1"), BaseFont=N("Courier"))))
     for i, pn in enumerate(page_nums):
         pd: dict = {"Type": N("Page"), "Parent": Ref(kids_parent), "Contents": Ref(content_nums[i])}
         if tree != "inherit":
@@ -197,7 +206,7 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
         if links:
             tgt = (i + 1) % n
             body_objs.append((link_nums[i], D(Type=N("Annot"), Subtype=N("Link"), Rect=[10, 10, 60, 30], Border=[0, 0, 0],
-                                              Dest=[Ref(page_nums[tgt]), N("Fit")])))
+                                              Dest=S(dest_names[tgt].encode()) if link_names else [Ref(page_nums[tgt]), N("Fit")])))
         if fields:
             body_objs.append((field_nums[i], D(Type=N("Annot"), Subtype=N("Widget"), FT=N("Tx"), T=S(f"f{i + 1}".encode()),
                                                Rect=[20, 20, 120, 40], F=4, P=Ref(page_nums[i]), V=S(f"v{i + 1}".encode()),
@@ -230,7 +239,7 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
             body_objs.append((e, D(Index=i)))
         body_objs.append((extra_arr, [Ref(e) for e in extra]))
 
-    stream_objs = [(content_nums[i], text_content(labels[i], 0 if struct else None) if not hidden_text else text_content(labels[i]))
+    stream_objs = [(content_nums[i], text_content(labels[i], 0 if struct else None) + b"\n% padding for compression" * pad)
                    for i in range(n)]
     if xmp:
         packet = (b"<?xpacket begin='\xef\xbb\xbf' id='W5M0MpCehiHzreSzNTczkc9d'?>\n<x:xmpmeta xmlns:x='adobe:ns:meta/'>"
@@ -272,9 +281,13 @@ def pages_doc(n: int = 5, *, prefix: str = "Page", size=(200, 200), version: str
     return Built(pdf=doc.finish(), pages=page_nums, labels=labels, nums=nums, doc=doc)
 
 
-def with_update(b: Built, edits) -> Built:
-    """Append an incremental update to a built document: `edits(doc)` writes objects, then a table section follows."""
+def with_update(b: Built, edits, stream: bool = False, pages: int | None = None) -> Built:
+    """Append an incremental update to a built document: `edits(doc)` writes objects, then a section follows."""
     doc = b.doc
     edits(doc)
-    doc.xref_table(root=1, info=b.nums.get("info"), page_count=len(b.pages))
+    count = pages if pages is not None else len(b.pages)
+    if stream:
+        doc.xref_stream(doc.max_num + 1, root=1, info=b.nums.get("info"), page_count=count)
+    else:
+        doc.xref_table(root=1, info=b.nums.get("info"), page_count=count)
     return Built(pdf=doc.finish(), pages=b.pages, labels=b.labels, nums=b.nums, doc=doc)

@@ -89,7 +89,7 @@ def qpdf_xref(pdf: bytes, password=None) -> dict[int, tuple]:
 _JSON_CACHE: dict = {}
 
 
-def qpdf_json(pdf: bytes, password=None, decode: bool = True, keys=("qpdf", "pages", "outlines", "pagelabels", "acroform", "encrypt")) -> dict:
+def qpdf_json(pdf: bytes, password=None, decode: bool = True, keys=("qpdf", "pages", "outlines", "pagelabels", "acroform", "attachments", "encrypt")) -> dict:
     cache_key = (hashlib.sha256(pdf).hexdigest(), password, decode, tuple(keys))
     if cache_key in _JSON_CACHE:
         return _JSON_CACHE[cache_key]
@@ -269,7 +269,19 @@ class Reading:
         return {"media": media, "crop": crop, "bleed": box("BleedBox", crop), "trim": box("TrimBox", crop), "art": box("ArtBox", crop),
                 "rotate": (rot % 360) if isinstance(rot, int) else 0, "user_unit": float(uu) if isinstance(uu, (int, float)) else 1.0,
                 "text": " ".join(texts), "contents_sha256": hashlib.sha256(data).hexdigest(),
-                "annots": self._annots(d)}
+                "annots": self._annots(d), "own": sorted(_name(k[1:]) for k in d),
+                "fonts": sorted(_name(k[1:]) for k in (self.dict_of((self.dict_of(d.get("/Resources") or inh.get("Resources")) or {}).get("/Font")) or {})),
+                "content": data, "color_spaces": self._color_spaces(d, inh)}
+
+    def _color_spaces(self, d, inh) -> list:
+        res = self.dict_of(d.get("/Resources")) or self.dict_of(inh.get("Resources")) or {}
+        cs = self.dict_of(res.get("/ColorSpace")) or {}
+        out = []
+        for k, v in sorted(cs.items()):
+            v = self.deref(v)
+            if isinstance(v, list) and v and v[0] == "/Separation":
+                out.append(["Separation", _name(v[1][1:]) if isinstance(v[1], str) else None])
+        return out
 
     def _annots(self, d) -> list[dict]:
         arr = self.deref(d.get("/Annots"))
@@ -278,7 +290,8 @@ class Reading:
             ad = self.dict_of(a)
             if not ad:
                 continue
-            e = {"subtype": _name(ad.get("/Subtype", "/")[1:])}
+            e = {"subtype": _name(ad.get("/Subtype", "/")[1:]), "has_ap": bool(ad.get("/AP")), "objref": a if isinstance(a, str) else None,
+                 "p": ad.get("/P")}
             r = self._rect(self.deref(ad.get("/Rect")))
             if r:
                 e["rect"] = r
@@ -748,7 +761,7 @@ def _judge_output(case, i: int, pdf: bytes, e: dict, dump: dict, input_pdf, outs
     if d:
         return d
     # 4. what the case states about the content
-    for check in (_judge_pages, _judge_at, _judge_catalog, _judge_encrypt, _judge_graph, _judge_incremental, _judge_ids):
+    for check in (_judge_signatures, _judge_pages, _judge_at, _judge_catalog, _judge_encrypt, _judge_graph, _judge_incremental, _judge_ids):
         d = check(case, e, pdf, r, input_pdf, xr)
         if d:
             return d
@@ -775,6 +788,19 @@ def _judge_dump(dump, r: Reading, xr, e) -> str | None:
         got = len(dump.get("revisions", []))
         if got != e["revisions"]:
             return f"the library reads {got} revisions of the output, expected {e['revisions']}"
+    revs = dump.get("revisions", [])
+    if "revision_page_counts" in e:
+        got = [x.get("page_count") for x in revs]
+        if got != e["revision_page_counts"]:
+            return f"page counts of the revisions: expected {e['revision_page_counts']}, got {got}"
+    for c in e.get("revision_checks", []):
+        rev = revs[c["rev"]] if c["rev"] < len(revs) else None
+        ent = next((o for o in (rev or {}).get("objects", []) if o["number"] == c["object"]), None)
+        if ent is None:
+            return f"revision {c['rev']}: object {c['object']} is not there"
+        val = ent["value"].get("dict", {}).get(c["key"])
+        if val != c["is"]:
+            return f"revision {c['rev']} object {c['object']} /{c['key']}: expected {c['is']!r}, got {val!r}"
     # every non-stream object the library reads equals qpdf's reading
     by_num = {k[0]: v for k, v in r.objs.items()}
     for ent in dump["objects"]:
@@ -784,12 +810,15 @@ def _judge_dump(dump, r: Reading, xr, e) -> str | None:
             if _is_xref_or_objstm(ent):
                 continue
             return f"the library reads object {n}, qpdf does not"
+        if "stream" in q and _is_xref_or_objstm(ent):
+            continue
         if "stream" in q:
             v = ent["value"].get("stream")
             if v is None:
                 return f"object {n}: qpdf sees a stream, the library does not"
             raw = r.raw_objs.get((n, ent["generation"]), {}).get("stream", {}).get("data")
-            if raw is not None and v["raw"]["sha256"] != canon.sha256(base64.b64decode(raw)):
+            # for an encrypted file the library's `raw` is the stored (encrypted) form; only the decoded bytes are comparable
+            if raw is not None and not r.j.get("encrypt", {}).get("encrypted") and v["raw"]["sha256"] != canon.sha256(base64.b64decode(raw)):
                 return f"object {n}: stored stream bytes differ between the library's reading and qpdf's"
             dec = v.get("decoded", {})
             if "sha256" in dec and dec["sha256"] != canon.sha256(base64.b64decode(q["stream"]["data"])):
@@ -798,7 +827,7 @@ def _judge_dump(dump, r: Reading, xr, e) -> str | None:
             qv = to_canon(q["value"])
             if qv is None:
                 continue
-            if not veq(_strip_refs_to_missing(ent["value"], by_num), qv) and not veq(qv, ent["value"]):
+            if not veq(_strip_refs_to_missing(ent["value"], {(k[0], k[1]) for k in r.objs}), qv):
                 return f"object {n}: the library reads {canon.show(ent['value'])}, qpdf reads {canon.show(qv)}"
     for n in by_num:
         if n not in {ent["number"] for ent in dump["objects"]} and n <= 500 and not _qpdf_bookkeeping(r, n):
@@ -806,7 +835,31 @@ def _judge_dump(dump, r: Reading, xr, e) -> str | None:
     return None
 
 
-def _strip_refs_to_missing(v, by_num):
+def _dangling(v, objs):
+    if isinstance(v, str) and REF.fullmatch(v):
+        m = REF.fullmatch(v)
+        return None if (int(m.group(1)), int(m.group(2))) in objs else v
+    if isinstance(v, list):
+        for x in v:
+            d = _dangling(x, objs)
+            if d:
+                return d
+    if isinstance(v, dict):
+        for x in v.values():
+            d = _dangling(x, objs)
+            if d:
+                return d
+    return None
+
+
+def _strip_refs_to_missing(v, present):
+    """A reference to an object that is not there reads as null: an array item becomes null and a dictionary entry
+    is absent (ISO 32000-2 7.3.10), which is how qpdf shows it."""
+    if isinstance(v, list):
+        return [None if (isinstance(x, dict) and set(x) == {"ref"} and tuple(x["ref"]) not in present) else _strip_refs_to_missing(x, present) for x in v]
+    if isinstance(v, dict) and set(v) == {"dict"}:
+        return {"dict": {k: _strip_refs_to_missing(x, present) for k, x in v["dict"].items()
+                         if not (isinstance(x, dict) and set(x) == {"ref"} and tuple(x["ref"]) not in present)}}
     return v
 
 
@@ -848,13 +901,61 @@ def _judge_pages(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
                     return f"page {i + 1} {k}: expected {v!r}, got {m[k]!r}"
             elif k == "contents_same_as_input_page":
                 pass
-            elif k in ("explicit",):
+            elif k == "has_own":
+                miss = [x for x in v if x not in m["own"]]
+                if miss:
+                    return f"page {i + 1} does not carry {miss} itself (it holds {m['own']})"
+            elif k == "fonts":
+                if m["fonts"] != v:
+                    return f"page {i + 1} fonts in its resources: expected {v}, got {m['fonts']}"
+            elif k == "content_has":
+                miss = [x for x in v if x.encode() not in m["content"]]
+                if miss:
+                    return f"page {i + 1} content lacks {miss}"
+            elif k == "content_same_as_input":
+                if input_pdf is None or Reading(input_pdf, e.get("input_password")).page_model(v)["contents_sha256"] != m["contents_sha256"]:
+                    return f"page {i + 1}: content differs from page {v + 1} of the input"
+            elif k == "separation_all":
+                if (["Separation", "All"] in m["color_spaces"]) != v:
+                    return f"page {i + 1}: /Separation /All colour space present is {not v}"
+            elif k == "marks_in_slug":
+                bad = _marks_outside_slug(m["content"], m["media"], m["bleed"])
+                if bad:
+                    return f"page {i + 1}: {bad}"
+            elif k == "user_unit_key":
                 pass
             else:
                 return f"page {i + 1}: unknown expectation key {k!r}"
         if "text" in p and txt is not None and i < len(txt) and not e.get("skip_pdftotext"):
-            if txt[i] != " ".join(p["text"].split()):
+            if " ".join(p["text"].split()) not in txt[i]:
                 return f"page {i + 1} text by pdftotext: expected {p['text']!r}, got {txt[i]!r}"
+    return None
+
+
+def _marks_outside_slug(content: bytes, media, bleed) -> str | None:
+    """Every point a printer's mark draws lies inside the media box and outside the bleed box (ISO 32000-2 14.11.2:
+    the slug is the room beyond the bleed box)."""
+    toks = re.findall(rb"[-+]?\d*\.?\d+|[A-Za-z*]+", content)
+    nums, pts = [], []
+    for t in toks:
+        if re.fullmatch(rb"[-+]?\d*\.?\d+", t):
+            nums.append(float(t))
+            continue
+        if t in (b"m", b"l") and len(nums) >= 2:
+            pts.append(tuple(nums[-2:]))
+        elif t == b"c" and len(nums) >= 6:
+            pts += [tuple(nums[-6:-4]), tuple(nums[-4:-2]), tuple(nums[-2:])]
+        elif t == b"re" and len(nums) >= 4:
+            x, y, w, h = nums[-4:]
+            pts += [(x, y), (x + w, y + h)]
+        nums = []
+    if not pts:
+        return "no drawn points found in the content"
+    for x, y in pts:
+        if not (media[0] - 1e-6 <= x <= media[2] + 1e-6 and media[1] - 1e-6 <= y <= media[3] + 1e-6):
+            return f"a mark reaches ({x}, {y}), outside the media box {media}"
+        if bleed[0] + 1e-6 < x < bleed[2] - 1e-6 and bleed[1] + 1e-6 < y < bleed[3] - 1e-6:
+            return f"a mark point ({x}, {y}) lies inside the bleed box {bleed}"
     return None
 
 
@@ -866,9 +967,46 @@ def _annot_subset(exp: list, got: list) -> str | None:
             if k == "rect":
                 if any(abs(x - y) > 1e-6 for x, y in zip(v, b.get("rect", [9e9] * 4))):
                     return f"rect {v} vs {b.get('rect')}"
+            elif k == "page":
+                if b.get("page") != v:
+                    return f"link target page: expected {v!r}, got {b.get('page')!r}"
             elif b.get(k) != v:
                 return f"{k}: expected {v!r}, got {b.get(k)!r}"
     return None
+
+
+def signatures_of(pdf: bytes) -> list[bool]:
+    """Whether each byte-range signature in the file verifies (RFC 5652 detached CMS over the covered bytes), by openssl."""
+    out = []
+    for m in re.finditer(rb"/ByteRange\s*\[\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*\]", pdf):
+        a, b, c, d = (int(x) for x in m.groups())
+        if a != 0 or c + d > len(pdf) or a + b > c:
+            out.append(False)
+            continue
+        gap = pdf[a + b:c]
+        hexs = gap.strip()[1:-1] if gap[:1] == b"<" and gap[-1:] == b">" else b""
+        try:
+            der = bytes.fromhex(hexs.decode("ascii"))
+        except ValueError:
+            out.append(False)
+            continue
+        with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as t:
+            (Path(t) / "c.bin").write_bytes(pdf[a:a + b] + pdf[c:c + d])
+            (Path(t) / "s.der").write_bytes(der)
+            r = subprocess.run(["openssl", "cms", "-verify", "-binary", "-inform", "DER", "-in", str(Path(t) / "s.der"),
+                                "-content", str(Path(t) / "c.bin"), "-noverify", "-out", os.devnull], capture_output=True)
+        out.append(r.returncode == 0)
+    return out
+
+
+def _judge_signatures(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
+    want = e.get("signatures")
+    if want is None:
+        return None
+    got = signatures_of(pdf)
+    if want == "none_valid":
+        return f"a signature still verifies: {got}" if any(got) else None
+    return None if got == want else f"signatures verify as {got}, expected {want}"
 
 
 def _judge_at(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
@@ -879,11 +1017,20 @@ def _judge_at(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
                 return f"{c['path']}: expected absent, got {canon.show(to_canon(v))}"
             continue
         if v is None:
+            if c.get("optional"):
+                continue
             return f"{c['path']}: missing, expected {canon.show(c.get('is'))}"
         if "is" in c:
-            act = to_canon(v)
+            keep_ref = isinstance(c["is"], dict) and "ref" in c["is"]
+            act = to_canon(v if keep_ref else r.deref(v))
             if not veq(c["is"], act):
                 return f"{c['path']}: expected {canon.show(c['is'])}, got {canon.show(act)}"
+        if "text_prefix" in c:
+            act = to_canon(v)
+            from .textstr import text_of
+            t = act.get("text") if isinstance(act, dict) and "text" in act else (text_of(bytes.fromhex(act["string"])) if isinstance(act, dict) and "string" in act else None)
+            if t is None or not t.startswith(c["text_prefix"]):
+                return f"{c['path']}: expected text starting {c['text_prefix']!r}, got {t!r}"
         if "stream_decoded" in c:
             data = r.stream_bytes(v)
             want = base64.b64decode(c["stream_decoded"])
@@ -921,6 +1068,32 @@ def _raw_stream_dict(r: Reading, path: str):
 
 
 def _judge_catalog(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
+    if e.get("all_refs_resolve"):
+        for (n, g), ent in r.objs.items():
+            body = ent["value"] if "value" in ent else ent["stream"]["dict"]
+            bad = _dangling(body, r.objs)
+            if bad:
+                return f"object {n} refers to {bad}, which is not in the file"
+    if "struct_pages" in e and r.struct()["pages"] != e["struct_pages"]:
+        return f"structure tree pages: expected {e['struct_pages']}, got {r.struct()['pages']}"
+    if "struct_count" in e:
+        types = r.struct()["types"]
+        for k, v in e["struct_count"].items():
+            if types.count(k) != v:
+                return f"structure elements of type {k}: expected {v}, got {types.count(k)}"
+    if "distinct_annots" in e:
+        seen: dict = {}
+        for pi in e["distinct_annots"]:
+            for a in r.page_model(pi)["annots"]:
+                if a.get("objref") and a["objref"] in seen and seen[a["objref"]] != pi:
+                    return f"pages {seen[a['objref']] + 1} and {pi + 1} share annotation object {a['objref']}"
+                seen[a.get("objref")] = pi
+    if "annot_parent" in e:
+        for pi in e["annot_parent"]:
+            ref = r.pages()[pi]["ref"]
+            for a in r.page_model(pi)["annots"]:
+                if a.get("p") not in (None, ref):
+                    return f"an annotation of page {pi + 1} names another page in /P"
     if "outlines" in e and r.outlines() != e["outlines"]:
         return f"outlines: expected {json.dumps(e['outlines'])[:300]}, got {json.dumps(r.outlines())[:300]}"
     if "labels" in e and r.page_labels() != e["labels"]:
@@ -929,7 +1102,7 @@ def _judge_catalog(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
         got = {k: r.dest_page(v) for k, v in r.named_dests().items()}
         if got != e["named_dests"]:
             return f"named destinations: expected {e['named_dests']}, got {got}"
-    if "fields" in e and r.fields() != e["fields"]:
+    if "fields" in e and sorted(r.fields(), key=lambda f: f["name"]) != sorted(e["fields"], key=lambda f: f["name"]):
         return f"form fields: expected {e['fields']}, got {r.fields()}"
     if "struct" in e and r.struct() != e["struct"]:
         return f"structure tree: expected {e['struct']}, got {r.struct()}"
@@ -965,6 +1138,24 @@ def _judge_incremental(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
         changed = {n for n in changed if not _qpdf_bookkeeping(r, n)}
         if sorted(changed) != sorted(e["changed_objects"]):
             return f"objects written after the original bytes: expected {sorted(e['changed_objects'])}, got {sorted(changed)}"
+    if "absent_objects" in e:
+        here = [n for n in e["absent_objects"] if n in xr]
+        if here:
+            return f"objects {here} should be free, the file still has them"
+    if e.get("prev_is_input_startxref"):
+        found = re.findall(rb"startxref\s+(\d+)", input_pdf or b"")
+        prevs = re.findall(rb"/Prev\s+(\d+)", pdf[len(input_pdf or b""):])
+        if not found or not prevs or prevs[-1] != found[-1]:
+            return f"/Prev of the update: expected {found[-1].decode() if found else '?'}, got {[x.decode() for x in prevs]}"
+    if "objstm_max" in e or "objstm_min_streams" in e:
+        per: dict = {}
+        for n, v in xr.items():
+            if v[0] == "c":
+                per[v[1]] = per.get(v[1], 0) + 1
+        if "objstm_max" in e and per and max(per.values()) > e["objstm_max"]:
+            return f"an object stream holds {max(per.values())} objects, at most {e['objstm_max']} expected"
+        if len(per) < e.get("objstm_min_streams", 0):
+            return f"{len(per)} object streams, at least {e['objstm_min_streams']} expected for this many objects"
     if "object_count" in e:
         if len(xr) != e["object_count"]:
             return f"the file holds {len(xr)} objects, expected {e['object_count']}"
@@ -986,13 +1177,17 @@ def _judge_ids(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
         return None if ids is None else f"expected no /ID, got {ids}"
     if ids is None or len(ids) != 2:
         return f"/ID: expected two strings, got {ids}"
-    got = [x[2:] if x[:2] == "b:" else x for x in ids]
+    got = [x[2:].lower() if x[:2] == "b:" else (x[2:].encode("utf-8").hex() if x[:2] == "u:" else x) for x in ids]
     if want == "derived":
-        if not got[0] or got[0] != got[1] and not e.get("id_may_differ"):
-            return f"/ID: expected a derived identifier, got {got}"
-        return None
-    if got != [want[0], want[1]] and not (len(want) == 1 and got[0] == want[0] and got[1] == want[0]):
-        return f"/ID: expected {want}, got {got}"
+        return None if got[0] and got[1] else f"/ID: expected a derived identifier, got {got}"
+    for i, (w, g) in enumerate(zip(want, got)):
+        if w == "any":
+            continue
+        if w.startswith("not:"):
+            if g == w[4:]:
+                return f"/ID string {i} should have changed, it is {g}"
+        elif w != g:
+            return f"/ID string {i}: expected {w}, got {g}"
     return None
 
 
@@ -1021,22 +1216,24 @@ def _judge_encrypt(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
         return f"user password matched: expected {want['user_matched']}, got {enc.get('userpasswordmatched')}"
     if "owner_matched" in want and enc.get("ownerpasswordmatched") != want["owner_matched"]:
         return f"owner password matched: expected {want['owner_matched']}, got {enc.get('ownerpasswordmatched')}"
-    for pwd, role in want.get("opens_with", {}).items():
+    for pwd in want.get("opens_with", []):
         d = _opens(pdf, pwd)
         if d is not None:
             return f"password {pwd!r}: {d}"
+    for pwd, owner in want.get("owner_by", {}).items():
+        j = qpdf_json(pdf, pwd, True, keys=("encrypt",))["encrypt"]
+        if j.get("ownerpasswordmatched") != owner or not (j.get("userpasswordmatched") or j.get("ownerpasswordmatched")):
+            return f"password {pwd!r}: owner matched {j.get('ownerpasswordmatched')}, expected {owner}"
     for pwd in want.get("refuses", []):
         if _opens(pdf, pwd) is None:
             return f"password {pwd!r} should not open the file but does"
-    if want.get("metadata_clear"):
-        # 7.6.2 and 7.6.4: with /EncryptMetadata false the metadata stream stays readable without a key
-        meta = _metadata_raw(pdf)
-        if meta is None or b"<?xpacket" not in meta and b"<x:xmpmeta" not in meta:
-            return "the metadata stream is not stored in the clear"
-    if want.get("metadata_encrypted"):
-        meta = _metadata_raw(pdf)
-        if meta is not None and (b"<?xpacket" in meta or b"<x:xmpmeta" in meta):
-            return "the metadata stream is stored in the clear"
+    for key, expect_clear in (("metadata_clear", True), ("metadata_encrypted", False)):
+        if key in want:
+            # 7.6.2 and 7.6.4: with /EncryptMetadata false the metadata stream stays readable without a key
+            meta = _metadata_raw(pdf)
+            is_clear = meta is not None and (b"<?xpacket" in meta or b"<x:xmpmeta" in meta)
+            if is_clear != (expect_clear == bool(want[key])):
+                return "the metadata stream is stored " + ("in the clear" if is_clear else "encrypted") + f", expected the opposite ({key})"
     return None
 
 

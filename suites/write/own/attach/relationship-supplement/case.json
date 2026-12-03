@@ -1,0 +1,55 @@
+{
+ "id": "own:write/attach/relationship-supplement",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11.4 (embedded file streams)",
+  "ISO 32000-2 7.11.3 (file specification dictionaries)",
+  "ISO 32000-2 14.13 (associated files)"
+ ],
+ "tags": [
+  "feature:write.attach.relationship"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "attach_file",
+     "name": "hello.txt",
+     "data": "aGVsbG8gYXR0YWNobWVudApoZWxsbyBhdHRhY2htZW50CmhlbGxvIGF0dGFjaG1lbnQKaGVsbG8gYXR0YWNobWVudApoZWxsbyBhdHRhY2htZW50CmhlbGxvIGF0dGFjaG1lbnQKaGVsbG8gYXR0YWNobWVudApoZWxsbyBhdHRhY2htZW50CmhlbGxvIGF0dGFjaG1lbnQKaGVsbG8gYXR0YWNobWVudApoZWxsbyBhdHRhY2htZW50CmhlbGxvIGF0dGFjaG1lbnQKaGVsbG8gYXR0YWNobWVudApoZWxsbyBhdHRhY2htZW50CmhlbGxvIGF0dGFjaG1lbnQKaGVsbG8gYXR0YWNobWVudApoZWxsbyBhdHRhY2htZW50CmhlbGxvIGF0dGFjaG1lbnQKaGVsbG8gYXR0YWNobWVudApoZWxsbyBhdHRhY2htZW50Cg==",
+     "relationship": "Supplement"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "at": [
+     {
+      "path": "Root/Names/EmbeddedFiles/Names/1/AFRelationship",
+      "is": {
+       "name": "Supplement"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

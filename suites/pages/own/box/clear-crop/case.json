@@ -1,0 +1,208 @@
+{
+ "id": "own:pages/box/clear-crop",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3.3 (page objects: boxes, rotation, user unit)",
+  "ISO 32000-2 14.11.2 (page boundaries)"
+ ],
+ "tags": [
+  "feature:pages.box.set"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "page_box",
+     "index": 0,
+     "box": "crop",
+     "rect": [
+      20,
+      20,
+      180,
+      180
+     ]
+    },
+    {
+     "do": "page_box",
+     "index": 0,
+     "box": "crop"
+    },
+    {
+     "do": "report_pages"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": {
+   "2": {
+    "pages": [
+     {
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "crop": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "bleed": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "trim": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "art": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "rotate": 0,
+      "user_unit": 1,
+      "explicit": [
+       "media"
+      ]
+     },
+     {
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "crop": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "bleed": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "trim": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "art": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "rotate": 0,
+      "user_unit": 1
+     }
+    ]
+   }
+  },
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 1",
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "crop": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "bleed": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "trim": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "art": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "rotate": 0,
+      "user_unit": 1
+     },
+     {
+      "text": "Page 2",
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "crop": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "bleed": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "trim": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "art": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "rotate": 0,
+      "user_unit": 1
+     }
+    ]
+   }
+  ]
+ }
+}
