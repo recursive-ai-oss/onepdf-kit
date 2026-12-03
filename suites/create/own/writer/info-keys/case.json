@@ -1,0 +1,111 @@
+{
+ "id": "own:create/writer/info-keys",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "ISO 32000-2 7.5 (file structure)",
+  "ISO 32000-2 14.3.3 (document information dictionary)"
+ ],
+ "tags": [
+  "feature:create.writer.info"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "set_info",
+     "key": "Title",
+     "value": "Report"
+    },
+    {
+     "do": "set_info",
+     "key": "Author",
+     "value": "Kit"
+    },
+    {
+     "do": "set_info",
+     "key": "Subject",
+     "value": "Subject line"
+    },
+    {
+     "do": "set_info",
+     "key": "Keywords",
+     "value": "a, b"
+    },
+    {
+     "do": "set_info",
+     "key": "Creator",
+     "value": "Maker"
+    },
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": [
+      {
+       "op": "rect",
+       "a": [
+        10,
+        10,
+        50,
+        30
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    }
+   ],
+   "writer": {},
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "at": [
+     {
+      "path": "Info/Title",
+      "text_prefix": "Report"
+     },
+     {
+      "path": "Info/Author",
+      "text_prefix": "Kit"
+     },
+     {
+      "path": "Info/Subject",
+      "text_prefix": "Subject line"
+     },
+     {
+      "path": "Info/Keywords",
+      "text_prefix": "a, b"
+     },
+     {
+      "path": "Info/Creator",
+      "text_prefix": "Maker"
+     }
+    ]
+   }
+  ]
+ }
+}

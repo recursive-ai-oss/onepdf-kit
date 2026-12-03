@@ -55,7 +55,7 @@ matching cases and a row marked `unmapped` has none.
 | write | 33 | 32 | 0 | 0 | 1 |
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
-| create | 55 | 40 | 9 | 5 | 1 |
+| create | 55 | 48 | 7 | 0 | 0 |
 | fonts | 35 | 34 | 0 | 0 | 1 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 50 | 0 | 0 | 48 | 2 |
@@ -73,23 +73,23 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 452 | 22 | 229 | 14 |
+| **total** | 717 | 460 | 20 | 224 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
 | syntax | 32 | 31 | 1 | 0 | 0 |
 | decrypt | 19 | 19 | 0 | 0 | 0 |
 | repair | 21 | 20 | 1 | 0 | 0 |
-| safety | 21 | 14 | 0 | 7 | 0 |
+| safety | 21 | 15 | 0 | 6 | 0 |
 | write | 33 | 33 | 0 | 0 | 0 |
 | model | 36 | 36 | 0 | 0 | 0 |
-| - | 14 | 0 | 0 | 0 | 14 |
+| - | 13 | 0 | 0 | 0 | 13 |
 | filters | 15 | 15 | 0 | 0 | 0 |
 | extract | 35 | 35 | 0 | 0 | 0 |
 | interpret | 70 | 61 | 8 | 1 | 0 |
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
-| create | 53 | 40 | 9 | 4 | 0 |
+| create | 54 | 47 | 7 | 0 | 0 |
 | fonts | 34 | 34 | 0 | 0 | 0 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 48 | 0 | 0 | 48 | 0 |
@@ -101,7 +101,7 @@ matching cases and a row marked `unmapped` has none.
 | layout | 132 | 42 | 3 | 87 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 452 | 22 | 229 | 14 |
+| **total** | 717 | 460 | 20 | 224 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -541,17 +541,17 @@ matching cases and a row marked `unmapped` has none.
 | create.writer.language | `Language` written to the catalog | `PdfDocumentWriterOptions.Language` | create | readback | covered | own:create/writer/language |
 | create.writer.title | `DisplayDocumentTitle` sets the viewer preference | `PdfDocumentWriterOptions.DisplayDocumentTitle` | create | readback | covered | own:create/writer/display-title |
 | create.writer.viewerprefs | `ViewerPreferences` written to the catalog | `PdfDocumentWriterOptions.ViewerPreferences` | create | readback | covered | own:create/writer/viewer-preferences |
-| create.writer.limits | `Limits` bound the writer | `PdfDocumentWriterOptions.Limits` | safety | construction | unmapped |  |
-| create.writer.leaveopen | `LeaveOpen` keeps the output stream open after finish | `PdfDocumentWriterOptions.LeaveOpen` | - | - | api-shape-only | Ownership of the caller's output stream; the bytes written are the same either way. |
-| create.writer.info | Info entries set on the writer | `PdfDocumentWriter.SetInfo` | create | readback+qpdf | partial | own:create/writer/info |
-| create.writer.fonts | Fonts and images added to the writer | `PdfDocumentWriter.AddStandardFont`, `PdfDocumentWriter.AddFont`, `PdfDocumentWriter.AddJpegImage`, `PdfDocumentWriter.AddPngImage`, `PdfDocumentWriter.AddRawImage` | create | readback+qpdf | unmapped | |
-| create.writer.forms | Reserved and built forms, including a form filled after the pages that use it (page total) | `PdfDocumentWriter.ReserveForm`, `PdfDocumentWriter.BeginForm` | create | readback | unmapped | |
-| create.writer.print | Print pages with trim size, bleed, slug and printer marks | `PdfDocumentWriter.BeginPrintPage` | create | readback+invariant | partial | own:create/writer/print-page-bleed |
+| create.writer.limits | `Limits` bound the writer | `PdfDocumentWriterOptions.Limits` | safety | construction | covered | own:create/writer/limits-bound-the-object-count |
+| create.writer.leaveopen | `LeaveOpen` keeps the output stream usable after the file is finished; false closes it | `PdfDocumentWriterOptions.LeaveOpen` | create | readback | covered | own:create/writer/leave-open-changes-the-stream, own:create/writer/leave-open-default-closes-the-stream |
+| create.writer.info | Info entries set on the writer | `PdfDocumentWriter.SetInfo` | create | readback+qpdf | covered | own:create/writer/info, own:create/writer/info-keys |
+| create.writer.fonts | Fonts and images added to the writer | `PdfDocumentWriter.AddStandardFont`, `PdfDocumentWriter.AddFont`, `PdfDocumentWriter.AddJpegImage`, `PdfDocumentWriter.AddPngImage`, `PdfDocumentWriter.AddRawImage` | create | readback+qpdf | covered | own:create/writer/fonts-and-images-on-the-writer |
+| create.writer.forms | Reserved and built forms, including a form filled after the pages that use it (page total) | `PdfDocumentWriter.ReserveForm`, `PdfDocumentWriter.BeginForm` | create | readback | covered | own:create/writer/form-built-before-use, own:create/writer/reserved-form-filled-after-its-pages |
+| create.writer.print | Print pages with trim size, bleed, slug and printer marks | `PdfDocumentWriter.BeginPrintPage` | create | readback+invariant | covered | own:create/writer/print-crop-marks-only, own:create/writer/print-margins-per-side, own:create/writer/print-page-bleed, own:create/writer/print-slug-and-marks |
 | create.writer.boxes | Per-page crop, trim, bleed and art boxes, box colours and user unit while writing | `PdfStreamPageBuilder.SetCropBox`, `PdfStreamPageBuilder.SetTrimBox`, `PdfStreamPageBuilder.SetBleedBox`, `PdfStreamPageBuilder.SetArtBox`, `PdfStreamPageBuilder.SetBoxColorInfo`, `PdfStreamPageBuilder.SetUserUnit` | create | readback | covered | own:create/writer/page-boxes |
 | create.writer.links | Link annotations to a URI or to a named destination, with a structure element and a description | `PdfStreamPageBuilder.AddLink`, `PdfStreamPageBuilder.AddLinkToDestination` | create | readback+qpdf+mutool | covered | own:create/writer/link-uri |
-| create.writer.outline | Bookmarks by level, page and top; named destinations; page-label ranges | `PdfDocumentWriter.AddBookmark`, `PdfDocumentWriter.BookmarkCount`, `PdfDocumentWriter.AddNamedDestination`, `PdfDocumentWriter.AddPageLabelRange` | create | readback+qpdf+mutool | partial | own:create/writer/bookmarks-and-destinations |
-| create.writer.structure | A structure tree while writing: elements and nesting, options, role map, tagged content on a page, the current element, bookmark and destination elements | `PdfDocumentWriter.BeginStructureElement`, `PdfDocumentWriter.EndStructureElement`, `PdfDocumentWriter.CurrentStructureElement`, `PdfDocumentWriter.MapRole`, `PdfDocumentWriter.SetBookmarkElement`, `PdfDocumentWriter.SetDestinationElement`, `PdfStreamPageBuilder.BeginTaggedContent`, `PdfStructureElement.*`, `PdfStructureElementOptions.*`, `PdfStructureAttributes.*` | create | readback+qpdf+verapdf | unmapped | |
-| create.writer.diagnostics | Diagnostics gathered while writing | `PdfDocumentWriter.Diagnostics` | create | readback | unmapped | |
+| create.writer.outline | Bookmarks by level, page and top; named destinations; page-label ranges | `PdfDocumentWriter.AddBookmark`, `PdfDocumentWriter.BookmarkCount`, `PdfDocumentWriter.AddNamedDestination`, `PdfDocumentWriter.AddPageLabelRange` | create | readback+qpdf+mutool | covered | own:create/writer/bookmarks-and-destinations, own:create/writer/outline-level-skipping-is-refused, own:create/writer/outline-levels-and-destinations, own:create/writer/outline-page-out-of-range-is-refused |
+| create.writer.structure | A structure tree while writing: elements and nesting, options, role map, tagged content on a page, the current element, bookmark and destination elements | `PdfDocumentWriter.BeginStructureElement`, `PdfDocumentWriter.EndStructureElement`, `PdfDocumentWriter.CurrentStructureElement`, `PdfDocumentWriter.MapRole`, `PdfDocumentWriter.SetBookmarkElement`, `PdfDocumentWriter.SetDestinationElement`, `PdfStreamPageBuilder.BeginTaggedContent`, `PdfStructureElement.*`, `PdfStructureElementOptions.*`, `PdfStructureAttributes.*` | create | readback+qpdf+verapdf | covered | own:create/writer/structure-attributes-and-explicit-end, own:create/writer/structure-bookmark-and-destination-elements, own:create/writer/structure-elements-nest-and-carry-options, own:create/writer/structure-end-without-begin-is-refused, own:create/writer/structure-role-map |
+| create.writer.diagnostics | Diagnostics gathered while writing | `PdfDocumentWriter.Diagnostics` | create | readback | partial | own:create/writer/diagnostics-start-empty |
 
 ## fonts: font programs, embedding, ToUnicode, substitution and the Fonts package
 
