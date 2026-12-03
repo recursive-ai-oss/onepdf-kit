@@ -594,7 +594,9 @@ type csCapture struct {
 	images []string
 }
 
-func (c *csCapture) DrawImage(img *device.Image, _ *device.State) { c.images = append(c.images, img.Name) }
+func (c *csCapture) DrawImage(img *device.Image, _ *device.State) {
+	c.images = append(c.images, img.Name)
+}
 
 func (s *csScript) captureImage(m map[string]any, rep map[string]any) error {
 	d, err := s.doc(m)
