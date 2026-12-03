@@ -1,0 +1,8 @@
+out/
+__pycache__/
+*.pyc
+.venv/
+obj/
+bin/Debug/
+bin/Release/
+.DS_Store
