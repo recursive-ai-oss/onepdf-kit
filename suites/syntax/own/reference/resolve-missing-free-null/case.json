@@ -1,0 +1,136 @@
+{
+ "id": "own:syntax/reference/resolve-missing-free-null",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 (indirect objects): a reference to an object that does not exist is the null object; 7.5.4: a free entry has no object"
+ ],
+ "tags": [
+  "feature:open.getobject",
+  "feature:cos.reference.chain"
+ ],
+ "requires": [
+  "resolve"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "resolve",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "resolve": [
+    [
+     40,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "get": [
+    [
+     5,
+     "ToMissing"
+    ],
+    [
+     5,
+     "ToFree"
+    ],
+    [
+     5,
+     "ToNull"
+    ],
+    [
+     5,
+     "ToLive"
+    ]
+   ],
+   "objects": [
+    40,
+    6,
+    7,
+    99
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "resolved": [
+   null,
+   null,
+   null,
+   {
+    "dict": {
+     "Alive": true
+    }
+   },
+   {
+    "dict": {
+     "ToMissing": {
+      "ref": [
+       40,
+       0
+      ]
+     },
+     "ToFree": {
+      "ref": [
+       6,
+       0
+      ]
+     },
+     "ToNull": {
+      "ref": [
+       7,
+       0
+      ]
+     },
+     "ToLive": {
+      "ref": [
+       8,
+       0
+      ]
+     },
+     "Self": {
+      "ref": [
+       5,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "got": [
+   null,
+   null,
+   null,
+   {
+    "dict": {
+     "Alive": true
+    }
+   }
+  ],
+  "objects": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

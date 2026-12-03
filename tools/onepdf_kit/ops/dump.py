@@ -29,7 +29,7 @@ def request(case):
 
 def _is_xref_stream(entry) -> bool:
     v = entry.get("value", {})
-    if "stream" not in v:
+    if not isinstance(v, dict) or "stream" not in v:
         return False
     return v["stream"]["dict"].get("Type") == {"name": "XRef"}
 
@@ -43,7 +43,8 @@ def _objects(exp_list, act_list, where: str) -> str | None:
         if e["number"] in {k[0] for k in act}:
             return f"{where}: object {e['number']} reported twice"
         act[key] = e
-    exp = {(e["number"], e["generation"]): e for e in exp_list}
+    # Cross-reference streams are bookkeeping: a library may leave out those of earlier sections or read them differently.
+    exp = {(e["number"], e["generation"]): e for e in exp_list if not _is_xref_stream(e)}
     exp_numbers = {k[0] for k in exp}
     for key, e in exp.items():
         a = act.get(key)

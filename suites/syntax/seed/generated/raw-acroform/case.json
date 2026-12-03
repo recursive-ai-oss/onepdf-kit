@@ -1,0 +1,854 @@
+{
+ "id": "seed:syntax/generated/raw-acroform",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-acroform.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "abd4380a5eefb7a9f4bda5cadedfb0d07c50e1d84ce0ee270db8f695d45c799e",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    20
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AcroForm": {
+       "dict": {
+        "DA": {
+         "string_text": "/Helv 12 Tf 0 g"
+        },
+        "DR": {
+         "dict": {
+          "Font": {
+           "dict": {
+            "Helv": {
+             "ref": [
+              3,
+              0
+             ]
+            }
+           }
+          }
+         }
+        },
+        "Fields": [
+         {
+          "ref": [
+           8,
+           0
+          ]
+         },
+         {
+          "ref": [
+           10,
+           0
+          ]
+         },
+         {
+          "ref": [
+           13,
+           0
+          ]
+         },
+         {
+          "ref": [
+           14,
+           0
+          ]
+         },
+         {
+          "ref": [
+           18,
+           0
+          ]
+         },
+         {
+          "ref": [
+           19,
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "OnePdf"
+      },
+      "CreationDate": {
+       "string_text": "D:20260101000000Z"
+      },
+      "Producer": {
+       "string_text": "hand-assembled"
+      },
+      "Title": {
+       "string_text": "OnePdf test document"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 87,
+       "sha256": "9afd0ff1bbd87d30e56d34012e68b07ca6be1ea4fc3e0719c90521bcf9f6f939"
+      },
+      "decoded": {
+       "length": 87,
+       "sha256": "9afd0ff1bbd87d30e56d34012e68b07ca6be1ea4fc3e0719c90521bcf9f6f939"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         8,
+         0
+        ]
+       },
+       {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       {
+        "ref": [
+         13,
+         0
+        ]
+       },
+       {
+        "ref": [
+         15,
+         0
+        ]
+       },
+       {
+        "ref": [
+         16,
+         0
+        ]
+       },
+       {
+        "ref": [
+         17,
+         0
+        ]
+       },
+       {
+        "ref": [
+         18,
+         0
+        ]
+       },
+       {
+        "ref": [
+         19,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        200,
+        20
+       ],
+       "Resources": {
+        "dict": {
+         "Font": {
+          "dict": {
+           "Helv": {
+            "ref": [
+             3,
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 64,
+       "sha256": "7285ec64b41b974580c2fcdbb9c490c7566ff469c28be77db3ef20b071c89d7c"
+      },
+      "decoded": {
+       "length": 64,
+       "sha256": "7285ec64b41b974580c2fcdbb9c490c7566ff469c28be77db3ef20b071c89d7c"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AP": {
+       "dict": {
+        "N": {
+         "ref": [
+          7,
+          0
+         ]
+        }
+       }
+      },
+      "DA": {
+       "string_text": "/Helv 12 Tf 0 g"
+      },
+      "F": 4,
+      "FT": {
+       "name": "Tx"
+      },
+      "Rect": [
+       72,
+       600,
+       272,
+       620
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "T": {
+       "string_text": "name"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "V": {
+       "string_text": "Ada Lovelace"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        200,
+        20
+       ],
+       "Resources": {
+        "dict": {
+         "Font": {
+          "dict": {
+           "Helv": {
+            "ref": [
+             3,
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 58,
+       "sha256": "0806e93bdf7d03b422165d25d110b3f3b485e478808139be97b0250ce464f9aa"
+      },
+      "decoded": {
+       "length": 58,
+       "sha256": "0806e93bdf7d03b422165d25d110b3f3b485e478808139be97b0250ce464f9aa"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AP": {
+       "dict": {
+        "N": {
+         "ref": [
+          9,
+          0
+         ]
+        }
+       }
+      },
+      "DA": {
+       "string_text": "/Helv 12 Tf 0 g"
+      },
+      "F": 4,
+      "FT": {
+       "name": "Tx"
+      },
+      "Rect": [
+       72,
+       570,
+       272,
+       590
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "T": {
+       "string_text": "city"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "V": {
+       "string_text": "London"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        14,
+        14
+       ],
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 22,
+       "sha256": "d6349439f9ae5980146a4508799ccefe4770615f6ff5a912f958cc9abcb0c438"
+      },
+      "decoded": {
+       "length": 22,
+       "sha256": "d6349439f9ae5980146a4508799ccefe4770615f6ff5a912f958cc9abcb0c438"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        14,
+        14
+       ],
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 26,
+       "sha256": "3870fc99753e8c3582a0f8ce7a4de34a47d964f8365472a790064f29defdfc46"
+      },
+      "decoded": {
+       "length": 26,
+       "sha256": "3870fc99753e8c3582a0f8ce7a4de34a47d964f8365472a790064f29defdfc46"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AP": {
+       "dict": {
+        "N": {
+         "dict": {
+          "Off": {
+           "ref": [
+            12,
+            0
+           ]
+          },
+          "Yes": {
+           "ref": [
+            11,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "AS": {
+       "name": "Yes"
+      },
+      "F": 4,
+      "FT": {
+       "name": "Btn"
+      },
+      "Rect": [
+       72,
+       540,
+       86,
+       554
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "T": {
+       "string_text": "agree"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "V": {
+       "name": "Yes"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "FT": {
+       "name": "Btn"
+      },
+      "Ff": 49152,
+      "Kids": [
+       {
+        "ref": [
+         15,
+         0
+        ]
+       },
+       {
+        "ref": [
+         16,
+         0
+        ]
+       },
+       {
+        "ref": [
+         17,
+         0
+        ]
+       }
+      ],
+      "T": {
+       "string_text": "size"
+      },
+      "V": {
+       "name": "Medium"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AP": {
+       "dict": {
+        "N": {
+         "dict": {
+          "Off": {
+           "ref": [
+            12,
+            0
+           ]
+          },
+          "Small": {
+           "ref": [
+            11,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "AS": {
+       "name": "Off"
+      },
+      "F": 4,
+      "Parent": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Rect": [
+       72,
+       510,
+       86,
+       524
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AP": {
+       "dict": {
+        "N": {
+         "dict": {
+          "Medium": {
+           "ref": [
+            11,
+            0
+           ]
+          },
+          "Off": {
+           "ref": [
+            12,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "AS": {
+       "name": "Medium"
+      },
+      "F": 4,
+      "Parent": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Rect": [
+       112,
+       510,
+       126,
+       524
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AP": {
+       "dict": {
+        "N": {
+         "dict": {
+          "Large": {
+           "ref": [
+            11,
+            0
+           ]
+          },
+          "Off": {
+           "ref": [
+            12,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "AS": {
+       "name": "Off"
+      },
+      "F": 4,
+      "Parent": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Rect": [
+       152,
+       510,
+       166,
+       524
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DA": {
+       "string_text": "/Helv 12 Tf 0 g"
+      },
+      "F": 4,
+      "FT": {
+       "name": "Ch"
+      },
+      "Ff": 131072,
+      "Opt": [
+       {
+        "string_text": "Red"
+       },
+       {
+        "string_text": "Green"
+       },
+       {
+        "string_text": "Blue"
+       }
+      ],
+      "Rect": [
+       72,
+       470,
+       200,
+       490
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "T": {
+       "string_text": "color"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "V": {
+       "string_text": "Green"
+      }
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DA": {
+       "string_text": "/Helv 12 Tf 0 g"
+      },
+      "F": 4,
+      "FT": {
+       "name": "Ch"
+      },
+      "Ff": 2097152,
+      "Opt": [
+       {
+        "string_text": "alpha"
+       },
+       {
+        "string_text": "beta"
+       },
+       {
+        "string_text": "gamma"
+       }
+      ],
+      "Rect": [
+       72,
+       400,
+       200,
+       460
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "T": {
+       "string_text": "tags"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "V": [
+       {
+        "string_text": "alpha"
+       },
+       {
+        "string_text": "gamma"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

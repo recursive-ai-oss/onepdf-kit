@@ -1,0 +1,427 @@
+{
+ "id": "seed:syntax/generated/raw-rotated-pages",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-rotated-pages.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "55d2326da7d7601917d2fd9580584e25620d7024e81f0eedbb93a74de1307974",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    14
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 5,
+      "Kids": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "ref": [
+         7,
+         0
+        ]
+       },
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "ref": [
+         11,
+         0
+        ]
+       },
+       {
+        "ref": [
+         13,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 107,
+       "sha256": "4e10c8b421899bc6b66bc70edfdaff7836d4be2ef4f3a587bbedea7037785d18"
+      },
+      "decoded": {
+       "length": 107,
+       "sha256": "4e10c8b421899bc6b66bc70edfdaff7836d4be2ef4f3a587bbedea7037785d18"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Rotate": 0,
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 108,
+       "sha256": "5fc320ef3089f0707d66d2301afc810475895113c3ff2835981e2fb4e0ad0614"
+      },
+      "decoded": {
+       "length": 108,
+       "sha256": "5fc320ef3089f0707d66d2301afc810475895113c3ff2835981e2fb4e0ad0614"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Rotate": 90,
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 109,
+       "sha256": "663fb08dd08da213766dc7cae234f12e7d99aa5f993becc2b5dc537f2fb0351e"
+      },
+      "decoded": {
+       "length": 109,
+       "sha256": "663fb08dd08da213766dc7cae234f12e7d99aa5f993becc2b5dc537f2fb0351e"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Rotate": 180,
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 109,
+       "sha256": "62237f790c6af8ad2d8bcce31f566c89061ebb657e0003f64731277d609a0497"
+      },
+      "decoded": {
+       "length": 109,
+       "sha256": "62237f790c6af8ad2d8bcce31f566c89061ebb657e0003f64731277d609a0497"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Rotate": 270,
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 68,
+       "sha256": "6e0bee235f4dc3c82acc5cf7ab4f4111558f3d9ef8a835f17dc2642c37be8483"
+      },
+      "decoded": {
+       "length": 68,
+       "sha256": "6e0bee235f4dc3c82acc5cf7ab4f4111558f3d9ef8a835f17dc2642c37be8483"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "CropBox": [
+       100,
+       100,
+       500,
+       700
+      ],
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      },
+      "UserUnit": 2
+     }
+    }
+   }
+  ]
+ }
+}

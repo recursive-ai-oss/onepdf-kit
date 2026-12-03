@@ -1,0 +1,36 @@
+{
+ "id": "own:syntax/try-open/limit-not-reached",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "The same file under a limit it does not reach opens"
+ ],
+ "tags": [
+  "feature:open.tryopen",
+  "feature:open.error.limit"
+ ],
+ "requires": [
+  "try_open",
+  "try_open:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "try_open",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "source": "bytes",
+   "limits": {
+    "MaxObjects": 100
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "opened": true
+ }
+}

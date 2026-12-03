@@ -13,6 +13,7 @@ Written once per suite, the same for every adapter. A case may state a tighter b
 - **Revision `end_offset`**: ISO 32000-2 does not say whether a revision ends just past `%%EOF` or past the line end
   that follows it, so a case states the offset just past `%%EOF` and the judge accepts that offset or the offset plus
   the length of the end-of-line after it (`eol_after_eof`, default 1).
+- **Cross-reference stream objects** are never judged, present or not; they are bookkeeping.
 - **Positions** (`offset`, `container`): reported by `dump` for every object, judged only in cases that state them
   (`positions`): the byte offset of the `n g obj` header, or -1 for a compressed object, and the object stream's
   number or -1.

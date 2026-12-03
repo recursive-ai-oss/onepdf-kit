@@ -95,6 +95,7 @@ class Doc:
         self.revisions: list[dict] = []
         self.last_xref: int | None = None
         self.max_num = 0
+        self.bias = 0                          # junk before the header whose offsets the file leaves out (PDF 2.0 7.5.2)
         self.hidden: dict[int, tuple] = {}    # object-stream members hidden from table-only readers (7.5.8.4)
 
     # -- low level -----------------------------------------------------------------------
@@ -202,7 +203,7 @@ class Doc:
 
     def _close(self, xref_off: int, is_stream: bool, trailer: dict, page_count: int, eof: bytes = b"%%EOF\n",
                tail_sep: bytes = b"\n") -> None:
-        self.buf += b"startxref" + tail_sep + str(xref_off).encode() + tail_sep
+        self.buf += b"startxref" + tail_sep + str(xref_off - self.bias).encode() + tail_sep
         self.buf += eof
         end = self.pos() - (len(eof) - len(eof.rstrip(b"\r\n")))
         self._eol_after_eof = len(eof) - len(eof.rstrip(b"\r\n"))
@@ -245,7 +246,7 @@ class Doc:
             for n in run:
                 k, a, b = entries[n]
                 if k == "n":
-                    out += f"{a:010d} {b:05d} n".encode() + entry_eol
+                    out += f"{a - self.bias:010d} {b:05d} n".encode() + entry_eol
                 elif k == "f":
                     out += f"{a:010d} {b:05d} f".encode() + entry_eol
                 else:  # a compressed object has no classic entry: the caller marks it free in a hybrid file

@@ -1,0 +1,220 @@
+{
+ "id": "seed:syntax/generated/raw-metadata",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-metadata.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "df8a4d72885e3f185a26d7a7dc0020dbf6827c2209d45d8e04637cae7bebcc86",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    8
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Lang": {
+       "string_text": "en-US"
+      },
+      "Metadata": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 57,
+       "sha256": "09f1cec8f1a8f62557d979347f51e19c13134bafa35690dc6e28b1ab89d9d2a6"
+      },
+      "decoded": {
+       "length": 57,
+       "sha256": "09f1cec8f1a8f62557d979347f51e19c13134bafa35690dc6e28b1ab89d9d2a6"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       595,
+       842
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 636,
+       "sha256": "a19690efec8aa6391e364f4de0b37f6f1404afb6c413f6b3d4a00d11c73e220a"
+      },
+      "decoded": {
+       "length": 636,
+       "sha256": "a19690efec8aa6391e364f4de0b37f6f1404afb6c413f6b3d4a00d11c73e220a"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "Ada"
+      },
+      "CreationDate": {
+       "string_text": "D:20260102030405+02'00'"
+      },
+      "Creator": {
+       "string_text": "onepdf-generator"
+      },
+      "Custom": {
+       "string_text": "custom value"
+      },
+      "Keywords": {
+       "string_text": "alpha, beta"
+      },
+      "ModDate": {
+       "string_text": "D:20260102030405Z"
+      },
+      "Producer": {
+       "string_text": "hand-assembled"
+      },
+      "Subject": {
+       "string_text": "Metadata test"
+      },
+      "Title": {
+       "string_text": "Title é"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

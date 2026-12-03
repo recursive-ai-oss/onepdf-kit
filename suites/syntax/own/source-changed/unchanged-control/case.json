@@ -1,0 +1,33 @@
+{
+ "id": "own:syntax/source-changed/unchanged-control",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "A file that is not touched reads as it was"
+ ],
+ "tags": [
+  "feature:open.error.sourcechanged"
+ ],
+ "requires": [
+  "source_changed"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "source_changed",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "mutation": "none",
+   "object": 5
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "length": 150000,
+  "sha256": "d40ab0ab6f6eac63aebdc5cf1576dbe2d30603e4dc8d910ba1209bf885b46a8a"
+ }
+}

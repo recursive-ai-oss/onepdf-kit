@@ -1,0 +1,28 @@
+{
+ "id": "own:syntax/text-string/decode-pdfdoc-80-to-9e",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.2.2 (text string type) and Annex D.2 (PDFDocEncoding): codes 80 to 9E (Table D.2)"
+ ],
+ "tags": [
+  "feature:cos.string.text"
+ ],
+ "requires": [
+  "text_string"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "text_string",
+  "args": {
+   "decode_hex": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "text": "•†‡…—–ƒ⁄‹›−‰„“”‘’‚™ﬁﬂŁŒŠŸŽıłœšž"
+ }
+}
