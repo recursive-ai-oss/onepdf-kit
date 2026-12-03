@@ -371,9 +371,14 @@ def _attack_cases() -> list[Spec]:
                       [{"byte_range": "missing", "is_valid": False}], refs))
     # Indirect /ByteRange: correct values, but the specification requires a direct array.
     m, (_, s, e, r) = _range(base)
-    ind = _patch_range(base, lambda s_, e_, r_: "99 0 R")
+    # The leading space keeps the key name /ByteRange (ISO 32000-2 7.3.5: a name ends at a delimiter or white space).
+    ind = _patch_range(base, lambda s_, e_, r_: " 99 0 R")
     ind = F.append_update(ind, {99: f"[0 {s} {e} {r}]".encode()})
     out.append(verify("attack/byte-range/indirect", ["sign.verify.byterange", "sign.verify.attacks"], ind,
+                      [{"byte_range": "malformed", "is_valid": False}], refs))
+    # An indirect /ByteRange whose object does not exist: still not a direct array, so malformed.
+    gone = _patch_range(base, lambda s_, e_, r_: " 999 0 R")
+    out.append(verify("attack/byte-range/indirect-missing-object", ["sign.verify.byterange", "sign.verify.attacks"], gone,
                       [{"byte_range": "malformed", "is_valid": False}], refs))
     # /Contents damaged.
     zero = base[:s + 1] + b"0" * (e - s - 2) + base[e - 1:]
