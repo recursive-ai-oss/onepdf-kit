@@ -13,6 +13,7 @@ def handlers() -> dict:
     from . import access
     from . import dump
     from . import extract
+    from . import inspect
     from . import interpret
     from . import model
     from . import open_read
@@ -28,6 +29,7 @@ def handlers() -> dict:
         "access": access,
         "dump": dump,
         "extract": extract,
+        "inspect": inspect,
         "interpret": interpret,
         "model": model,
         "open_read": open_read,

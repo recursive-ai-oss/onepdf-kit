@@ -1,0 +1,74 @@
+{
+ "id": "own:repair/filters/runlength-literal-run-cut-short",
+ "suite": "repair",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.5 (RunLengthDecode filter)",
+  "onepdf-csharp PdfStream.GetDecodedBytes: damaged filter data yields the part that decoded (the standard defines no result for damaged data, so only the bytes before the damage are judged)"
+ ],
+ "tags": [
+  "feature:repair.filters"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ],
+   "data_for": [
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "RunLengthDecode"
+       },
+       "Length": 122
+      },
+      "raw": {
+       "length": 122,
+       "sha256": "ffcb797972de175bf132fc4e3e5bdfe83d3290fe2728a3d9f181988502147dce"
+      },
+      "filters": [
+       "RunLengthDecode"
+      ],
+      "decoded_prefix": {
+       "length": 100,
+       "sha256": "59d01c348c6660689fa99e9baf3dfecb05328effa79b3d6c786066e605ea804c"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

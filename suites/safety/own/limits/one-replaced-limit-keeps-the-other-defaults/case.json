@@ -1,0 +1,54 @@
+{
+ "id": "own:safety/limits/one-replaced-limit-keeps-the-other-defaults",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfOpenOptions.Limits replaces the limit set the caller gives"
+ ],
+ "tags": [
+  "feature:open.limits",
+  "feature:limits.defaults"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "limits": true,
+   "open": {
+    "limits": {
+     "max_objects": 1234,
+     "max_type4_operations": 77
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "limits": {
+   "max_objects": 1234,
+   "max_nesting_depth": 256,
+   "max_recursion_depth": 32,
+   "max_decoded_stream_bytes": 268435456,
+   "max_expansion_ratio": 1100,
+   "expansion_check_threshold": 16777216,
+   "max_operators_per_page": 16777216,
+   "max_type4_operations": 77,
+   "max_image_pixels": 268435456,
+   "max_metadata_bytes": 67108864,
+   "max_appearance_items": 65536,
+   "max_appearance_text": 65536
+  }
+ }
+}

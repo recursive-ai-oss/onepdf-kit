@@ -1,0 +1,186 @@
+{
+ "id": "own:repair/catalog/root-is-free",
+ "suite": "repair",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.5 (file trailer): /Root is the catalog",
+  "onepdf-csharp docs/repair.md (the family's repair rules): the last /Type /Catalog object"
+ ],
+ "tags": [
+  "feature:repair.catalog",
+  "feature:open.diagnostics"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:pages"
+ ],
+ "provenance": {
+  "generator": "tools/gen/repair_cases.py: a sound file from the kit's writer, then one stated byte-level damage; the intended objects are known by construction",
+  "witness": "qpdf 12.3.2 recovers the same objects where it can read the file (build.py --witness); pypdfium2 5.9.0 counts the pages; cases neither reads the same way are named in docs/suite-repair.md"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    44
+   ],
+   "pages": true,
+   "catalog": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {}
+      },
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ]
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Length": 14
+      },
+      "raw": {
+       "length": 14,
+       "sha256": "596ce83fdfa544a0f29f4baacba5300846a11cde7c2e0baf7c3aa3c6a6174a40"
+      },
+      "decoded": {
+       "length": 14,
+       "sha256": "596ce83fdfa544a0f29f4baacba5300846a11cde7c2e0baf7c3aa3c6a6174a40"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Title": {
+       "string": "526570616972"
+      },
+      "Producer": {
+       "string": "6b6974"
+      }
+     }
+    }
+   },
+   {
+    "number": 40,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Lang": {
+       "string": "656e"
+      }
+     }
+    }
+   }
+  ],
+  "diagnostics": {
+   "has": [
+    {
+     "severity": "warning"
+    }
+   ]
+  },
+  "page_count": 1,
+  "catalog": {
+   "Type": {
+    "name": "Catalog"
+   },
+   "Pages": {
+    "ref": [
+     2,
+     0
+    ]
+   },
+   "Lang": {
+    "string": "656e"
+   }
+  }
+ }
+}
