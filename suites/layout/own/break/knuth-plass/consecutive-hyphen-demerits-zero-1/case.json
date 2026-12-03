@@ -1,0 +1,119 @@
+{
+ "id": "own:layout/break/knuth-plass/consecutive-hyphen-demerits-zero-1",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Knuth-Plass line breaking",
+  "Knuth-Plass: ConsecutiveHyphenDemerits 0"
+ ],
+ "tags": [
+  "feature:layouttext.linebreak.demerits"
+ ],
+ "requires": [
+  "layout_paragraph"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_paragraph",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "fonts": {
+    "add": [
+     {
+      "input": "mono",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "input": "mono_b",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "input": "mono_i",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "input": "mono_bi",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": true
+     }
+    ],
+    "default_family": "Kit Mono"
+   },
+   "empty_registry": true,
+   "width": 60,
+   "spans": [
+    {
+     "text": "aaa aaa­aaa aaa aa aa-aaa aaaa­aa aaaaa­aaaa aaaa a aa a aaa aa aaaaa",
+     "style": {
+      "families": [
+       "Kit Mono"
+      ],
+      "size": 10
+     }
+    }
+   ],
+   "paragraph": {
+    "alignment": "justify",
+    "line_break_mode": "knuth_plass",
+    "knuth_plass": {
+     "consecutive_hyphen_demerits": 0
+    }
+   }
+  }
+ },
+ "expect": {
+  "lines": [
+   {
+    "text": "aaa aaaaaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aaa aa aa-",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aaa aaaa",
+    "ends_with_hyphen": true
+   },
+   {
+    "text": "aa aaaaa",
+    "ends_with_hyphen": true
+   },
+   {
+    "text": "aaaa aaaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "a aa a aaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aa aaaaa",
+    "ends_with_hyphen": false
+   }
+  ]
+ }
+}

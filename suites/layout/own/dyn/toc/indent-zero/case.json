@@ -1,0 +1,360 @@
+{
+ "id": "own:layout/dyn/toc/indent-zero",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Table of contents: entries from Heading and TocEntry; Levels, Leader, Indent, Gap, Spacing, Style and Level"
+ ],
+ "tags": [
+  "feature:layoutdyn.toc"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "toc": {
+           "style": {
+            "size": 10,
+            "line_spacing": 1.0
+           },
+           "calls": [
+            [
+             "indent",
+             0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Alpha",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Beta",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            2
+           ]
+          ],
+          "text": {
+           "content": "Beta one",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            3
+           ]
+          ],
+          "text": {
+           "content": "Beta deep",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Gamma",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "toc": {
+     "page": 0,
+     "entries": [
+      {
+       "title": "Alpha",
+       "number": "2",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 8.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Beta",
+       "number": "3",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 21.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Beta one",
+       "number": "4",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 34.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Beta deep",
+       "number": "5",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 47.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Gamma",
+       "number": "6",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 60.0,
+       "min_gap": 6.0
+      }
+     ]
+    }
+   }
+  ],
+  "pages": 6
+ }
+}

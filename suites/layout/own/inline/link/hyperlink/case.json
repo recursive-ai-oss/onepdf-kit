@@ -1,0 +1,154 @@
+{
+ "id": "own:layout/inline/link/hyperlink",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Inline objects: Hyperlink and LinkToAnchor on the descriptor link the object's box; Artifact marks it as pagination or decoration"
+ ],
+ "tags": [
+  "feature:layouttext.inline"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "spans": [
+         {
+          "span": "AB",
+          "format": [
+           [
+            "font_size",
+            20
+           ]
+          ]
+         },
+         {
+          "inline_canvas": {
+           "width": 10,
+           "height": 6,
+           "ops": [
+            [
+             "set_fill_rgb",
+             1,
+             0,
+             0
+            ],
+            [
+             "rectangle",
+             0,
+             0,
+             10,
+             6
+            ],
+            [
+             "fill"
+            ]
+           ]
+          },
+          "format": [
+           [
+            "hyperlink",
+            "https://example.com/i"
+           ]
+          ]
+         }
+        ],
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "link": {
+     "uri": "https://example.com/i",
+     "rect": [
+      24,
+      10,
+      34,
+      16
+     ]
+    }
+   },
+   {
+    "links": {
+     "n": 1
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "id": "own:layout/media/code39/check-digit-0123456789",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Barcodes: Code 39 (ISO/IEC 16388), 1:3 narrow to wide, start and stop added, optional modulo-43 check",
+  "ISO/IEC 16388: the optional check character is the sum of the character values modulo 43"
+ ],
+ "tags": [
+  "feature:layoutmedia.code39"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       400,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "barcode": {
+           "symbology": "code39",
+           "value": "0123456789",
+           "calls": [
+            [
+             "module_size",
+             1
+            ],
+            [
+             "bar_height",
+             30
+            ],
+            [
+             "code39_check_digit",
+             true
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "barcode": {
+     "sym": "code39",
+     "value": "0123456789",
+     "module": 1.0,
+     "modules": 207,
+     "quiet": [
+      10,
+      10
+     ],
+     "bar_height": 30.0,
+     "format": "Code39",
+     "decoded": "01234567892"
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

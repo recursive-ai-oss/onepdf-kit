@@ -128,10 +128,10 @@ def build():
 
 
 def cases():
-    from gen import create_cases5
+    from gen import create_cases5, create_cases6
     SPECS.clear()
     build()
-    return list(SPECS) + create_cases5.cases()
+    return list(SPECS) + create_cases5.cases() + create_cases6.cases()
 
 
 # ---- transparency, text, markers, forms ---------------------------------------------------------------------------

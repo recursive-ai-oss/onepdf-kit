@@ -1,0 +1,70 @@
+{
+ "id": "own:pdfua/prepare/part-2-adds-namespaces-and-the-identification",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-2 (PDF/UA-2)",
+  "pdfua doc: namespaces on the root and every element, pdfuaid:part 2 and rev 2024; the version is written by the save"
+ ],
+ "tags": [
+  "feature:pdfua.check.part2",
+  "feature:pdfua.prepare"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "prepare_ua",
+     "options": {
+      "part": 2
+     }
+    },
+    {
+     "do": "check_ua",
+     "part": 2
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {
+     "pdfua": {
+      "part": 2
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "empty": true
+   },
+   null
+  ],
+  "output": {
+   "version": "2.0",
+   "catalog": {
+    "namespaces": 1
+   },
+   "xmp": {
+    "pdfuaid_part": 2,
+    "pdfuaid_rev": 2024
+   },
+   "vera": {
+    "ua2": true
+   }
+  }
+ }
+}

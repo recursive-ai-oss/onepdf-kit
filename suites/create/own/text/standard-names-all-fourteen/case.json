@@ -1,0 +1,284 @@
+{
+ "id": "own:create/text/standard-names-all-fourteen",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Fonts (standard 14)",
+  "ISO 32000-2 9.6.2.2 (standard Type 1 fonts)",
+  "Adobe Core 14 AFM"
+ ],
+ "tags": [
+  "feature:create.font.standard"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "f0",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Courier-Bold",
+     "as": "f1",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Courier-Oblique",
+     "as": "f2",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Courier-BoldOblique",
+     "as": "f3",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Helvetica",
+     "as": "f4",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Helvetica-Bold",
+     "as": "f5",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Helvetica-Oblique",
+     "as": "f6",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Helvetica-BoldOblique",
+     "as": "f7",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Times-Roman",
+     "as": "f8",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Times-Bold",
+     "as": "f9",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Times-Italic",
+     "as": "f10",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Times-BoldItalic",
+     "as": "f11",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Symbol",
+     "as": "f12",
+     "measure": [
+      {
+       "text": "Α",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "ZapfDingbats",
+     "as": "f13",
+     "measure": [
+      {
+       "text": "✁",
+       "size": 1000
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "base_font": "Courier",
+    "measured": [
+     600
+    ]
+   },
+   "2": {
+    "base_font": "Courier-Bold",
+    "measured": [
+     600
+    ]
+   },
+   "3": {
+    "base_font": "Courier-Oblique",
+    "measured": [
+     600
+    ]
+   },
+   "4": {
+    "base_font": "Courier-BoldOblique",
+    "measured": [
+     600
+    ]
+   },
+   "5": {
+    "base_font": "Helvetica",
+    "measured": [
+     667
+    ]
+   },
+   "6": {
+    "base_font": "Helvetica-Bold",
+    "measured": [
+     722
+    ]
+   },
+   "7": {
+    "base_font": "Helvetica-Oblique",
+    "measured": [
+     667
+    ]
+   },
+   "8": {
+    "base_font": "Helvetica-BoldOblique",
+    "measured": [
+     722
+    ]
+   },
+   "9": {
+    "base_font": "Times-Roman",
+    "measured": [
+     722
+    ]
+   },
+   "10": {
+    "base_font": "Times-Bold",
+    "measured": [
+     722
+    ]
+   },
+   "11": {
+    "base_font": "Times-Italic",
+    "measured": [
+     611
+    ]
+   },
+   "12": {
+    "base_font": "Times-BoldItalic",
+    "measured": [
+     667
+    ]
+   },
+   "13": {
+    "base_font": "Symbol",
+    "measured": [
+     722
+    ]
+   },
+   "14": {
+    "base_font": "ZapfDingbats",
+    "measured": [
+     974
+    ]
+   }
+  }
+ }
+}

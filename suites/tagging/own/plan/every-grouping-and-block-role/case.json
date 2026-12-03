@@ -1,0 +1,459 @@
+{
+ "id": "own:tagging/plan/every-grouping-and-block-role",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "ISO 32000-2 14.8.4 (standard structure types)"
+ ],
+ "tags": [
+  "feature:tagging.plan.elements"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "H",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "H1",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 2
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "H2",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 3
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "H3",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 4
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "H4",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 5
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "H5",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 6
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "H6",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 7
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Span",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Div",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Part",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 2
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Art",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 3
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Sect",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 4
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "BlockQuote",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 5
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Quote",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 6
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Note",
+     "content": [
+      {
+       "kind": "block",
+       "page": 1,
+       "block": 7
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Reference",
+     "content": [
+      {
+       "kind": "block",
+       "page": 2,
+       "block": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Code",
+     "content": [
+      {
+       "kind": "block",
+       "page": 2,
+       "block": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Form",
+     "content": [
+      {
+       "kind": "block",
+       "page": 2,
+       "block": 2
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Caption",
+     "content": [
+      {
+       "kind": "block",
+       "page": 2,
+       "block": 3
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Formula",
+     "content": [
+      {
+       "kind": "block",
+       "page": 2,
+       "block": 4
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Figure",
+     "content": [
+      {
+       "kind": "block",
+       "page": 2,
+       "block": 5
+      }
+     ]
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "P",
+        "k": [
+         "0|Role P"
+        ]
+       },
+       {
+        "t": "H",
+        "k": [
+         "0|Role H"
+        ]
+       },
+       {
+        "t": "H1",
+        "k": [
+         "0|Role H1"
+        ]
+       },
+       {
+        "t": "H2",
+        "k": [
+         "0|Role H2"
+        ]
+       },
+       {
+        "t": "H3",
+        "k": [
+         "0|Role H3"
+        ]
+       },
+       {
+        "t": "H4",
+        "k": [
+         "0|Role H4"
+        ]
+       },
+       {
+        "t": "H5",
+        "k": [
+         "0|Role H5"
+        ]
+       },
+       {
+        "t": "H6",
+        "k": [
+         "0|Role H6"
+        ]
+       },
+       {
+        "t": "Span",
+        "k": [
+         "1|Role Span"
+        ]
+       },
+       {
+        "t": "Div",
+        "k": [
+         "1|Role Div"
+        ]
+       },
+       {
+        "t": "Part",
+        "k": [
+         "1|Role Part"
+        ]
+       },
+       {
+        "t": "Art",
+        "k": [
+         "1|Role Art"
+        ]
+       },
+       {
+        "t": "Sect",
+        "k": [
+         "1|Role Sect"
+        ]
+       },
+       {
+        "t": "BlockQuote",
+        "k": [
+         "1|Role BlockQuote"
+        ]
+       },
+       {
+        "t": "Quote",
+        "k": [
+         "1|Role Quote"
+        ]
+       },
+       {
+        "t": "Note",
+        "k": [
+         "1|Role Note"
+        ]
+       },
+       {
+        "t": "Reference",
+        "k": [
+         "2|Role Reference"
+        ]
+       },
+       {
+        "t": "Code",
+        "k": [
+         "2|Role Code"
+        ]
+       },
+       {
+        "t": "Form",
+        "k": [
+         "2|Role Form"
+        ]
+       },
+       {
+        "t": "Caption",
+        "k": [
+         "2|Role Caption"
+        ]
+       },
+       {
+        "t": "Formula",
+        "k": [
+         "2|Role Formula"
+        ]
+       },
+       {
+        "t": "Figure",
+        "k": [
+         "2|Role Figure"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

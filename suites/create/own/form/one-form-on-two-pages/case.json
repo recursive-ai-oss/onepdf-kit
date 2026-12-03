@@ -1,0 +1,126 @@
+{
+ "id": "own:create/form/one-form-on-two-pages",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.10 (form XObjects)",
+  "docs/content-creation.md: a form is drawn any number of times, on any pages"
+ ],
+ "tags": [
+  "feature:create.content.forms"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "blank_page",
+     "index": 1,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "form": [
+       0,
+       0,
+       50,
+       50
+      ]
+     },
+     "as": "f",
+     "calls": [
+      {
+       "op": "fill_rgb",
+       "a": [
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        25,
+        25
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "draw_form",
+       "var": "f"
+      }
+     ]
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 1
+     },
+     "calls": [
+      {
+       "op": "translate",
+       "a": [
+        20,
+        20
+       ]
+      },
+      {
+       "op": "draw_form",
+       "var": "f"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "p0.txt"
+     },
+     {
+      "page": 1,
+      "file": "p1.txt"
+     }
+    ]
+   }
+  ],
+  "form_xobjects": 1
+ }
+}

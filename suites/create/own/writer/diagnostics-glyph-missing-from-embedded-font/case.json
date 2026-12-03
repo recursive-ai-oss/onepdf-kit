@@ -1,0 +1,85 @@
+{
+ "id": "own:create/writer/diagnostics-glyph-missing-from-embedded-font",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "docs/content-creation.md: a character with no glyph is drawn as .notdef and recorded"
+ ],
+ "tags": [
+  "feature:create.writer.diagnostics"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "fnt": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "font",
+     "file": "fnt",
+     "as": "e"
+    },
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "e",
+       "size": 10
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        10,
+        50
+       ],
+       "text": "a日"
+      }
+     ]
+    },
+    {
+     "do": "writer_state"
+    }
+   ],
+   "writer": {},
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "3": {
+    "diagnostics": [
+     {
+      "message": "re:U\\+65E5"
+     }
+    ]
+   }
+  }
+ }
+}
