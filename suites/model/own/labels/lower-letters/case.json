@@ -1,0 +1,55 @@
+{
+ "id": "own:model/labels/lower-letters",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.4.2 (page labels): a number tree of label dictionaries keyed by the first page index of each range"
+ ],
+ "tags": [
+  "feature:model.labels"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "labels"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "present": true,
+   "ranges": [
+    {
+     "first_page": 0,
+     "style": "a",
+     "prefix": "",
+     "start": 1
+    }
+   ],
+   "labels": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "page_labels": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ]
+  }
+ }
+}

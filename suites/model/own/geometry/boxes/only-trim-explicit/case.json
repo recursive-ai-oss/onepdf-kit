@@ -1,0 +1,66 @@
+{
+ "id": "own:model/geometry/boxes/only-trim-explicit",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.11.2 (page boundaries); ISO 32000-2 7.7.3.3 (Table 31): CropBox defaults to MediaBox; BleedBox, TrimBox and ArtBox default to CropBox",
+  "onepdf-csharp docs/page-geometry.md (effective boxes, clipping to the media box)"
+ ],
+ "tags": [
+  "feature:model.geometry.boxes"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "crop": [
+      10,
+      20,
+      600,
+      780
+     ],
+     "bleed": [
+      10,
+      20,
+      600,
+      780
+     ],
+     "trim": [
+      20,
+      30,
+      590,
+      770
+     ],
+     "art": [
+      10,
+      20,
+      600,
+      780
+     ],
+     "explicit": {
+      "bleed": false,
+      "trim": true,
+      "art": false
+     }
+    }
+   ]
+  }
+ }
+}

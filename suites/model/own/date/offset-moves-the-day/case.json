@@ -1,0 +1,39 @@
+{
+ "id": "own:model/date/offset-moves-the-day",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "D:20200101003000+02'00'",
+    "D:20201231233000-02'00'",
+    "D:20200301000000+01'00'"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    "2019-12-31T22:30:00Z",
+    "2021-01-01T01:30:00Z",
+    "2020-02-29T23:00:00Z"
+   ]
+  }
+ }
+}

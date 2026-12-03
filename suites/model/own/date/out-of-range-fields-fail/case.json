@@ -1,0 +1,54 @@
+{
+ "id": "own:model/date/out-of-range-fields-fail",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional",
+  "onepdf-csharp XML docs, PdfDate.TryParse: false when the year or any given field is out of range"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "D:20201301000000Z",
+    "D:20200001000000Z",
+    "D:20200230000000Z",
+    "D:20210229000000Z",
+    "D:20200431000000Z",
+    "D:20200100000000Z",
+    "D:20200101240000Z",
+    "D:20200101006000Z",
+    "D:20200101000061Z",
+    "D:20200101000000+25'00'"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

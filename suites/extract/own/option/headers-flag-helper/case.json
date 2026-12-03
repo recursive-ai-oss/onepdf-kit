@@ -1,0 +1,1547 @@
+{
+ "id": "own:extract/option/headers-flag-helper",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Headers and footers: FlagHeadersAndFooters flags a set of pages by repetition)"
+ ],
+ "tags": [
+  "feature:extract.option.headers",
+  "feature:extract.page"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "via": "page",
+   "flag": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 4,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "Annual Report\n\nBody text of page 1\nwith a second line\n\nRepeated midpage line\n\nPage 1",
+    "blocks": [
+     {
+      "role": "header",
+      "table": false,
+      "bounds": [
+       20.0,
+       184.0,
+       82.5,
+       195.0
+      ],
+      "lines": [
+       {
+        "text": "Annual Report",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         184.0,
+         82.5,
+         195.0
+        ],
+        "words": [
+         {
+          "text": "Annual",
+          "bounds": [
+           20.0,
+           184.0,
+           50.0,
+           195.0
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         },
+         {
+          "text": "Report",
+          "bounds": [
+           52.5,
+           184.0,
+           82.5,
+           195.0
+          ],
+          "visible": true,
+          "glyphs": [
+           7,
+           8,
+           9,
+           10,
+           11,
+           12
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       122.6,
+       122.0,
+       150.8
+      ],
+      "lines": [
+       {
+        "text": "Body text of page 1",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         137.6,
+         122.0,
+         150.8
+        ],
+        "words": [
+         {
+          "text": "Body",
+          "bounds": [
+           20.0,
+           137.6,
+           44.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           13,
+           14,
+           15,
+           16
+          ]
+         },
+         {
+          "text": "text",
+          "bounds": [
+           47.0,
+           137.6,
+           71.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           18,
+           19,
+           20,
+           21
+          ]
+         },
+         {
+          "text": "of",
+          "bounds": [
+           74.0,
+           137.6,
+           86.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           23,
+           24
+          ]
+         },
+         {
+          "text": "page",
+          "bounds": [
+           89.0,
+           137.6,
+           113.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           26,
+           27,
+           28,
+           29
+          ]
+         },
+         {
+          "text": "1",
+          "bounds": [
+           116.0,
+           137.6,
+           122.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           31
+          ]
+         }
+        ]
+       },
+       {
+        "text": "with a second line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         122.6,
+         119.0,
+         135.8
+        ],
+        "words": [
+         {
+          "text": "with",
+          "bounds": [
+           20.0,
+           122.6,
+           44.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           32,
+           33,
+           34,
+           35
+          ]
+         },
+         {
+          "text": "a",
+          "bounds": [
+           47.0,
+           122.6,
+           53.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           37
+          ]
+         },
+         {
+          "text": "second",
+          "bounds": [
+           56.0,
+           122.6,
+           92.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           39,
+           40,
+           41,
+           42,
+           43,
+           44
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           95.0,
+           122.6,
+           119.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           46,
+           47,
+           48,
+           49
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       97.6,
+       140.0,
+       110.8
+      ],
+      "lines": [
+       {
+        "text": "Repeated midpage line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         97.6,
+         140.0,
+         110.8
+        ],
+        "words": [
+         {
+          "text": "Repeated",
+          "bounds": [
+           20.0,
+           97.6,
+           68.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           50,
+           51,
+           52,
+           53,
+           54,
+           55,
+           56,
+           57
+          ]
+         },
+         {
+          "text": "midpage",
+          "bounds": [
+           71.0,
+           97.6,
+           113.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           59,
+           60,
+           61,
+           62,
+           63,
+           64,
+           65
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           116.0,
+           97.6,
+           140.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           67,
+           68,
+           69,
+           70
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "footer",
+      "table": false,
+      "bounds": [
+       20.0,
+       8.0,
+       47.5,
+       19.0
+      ],
+      "lines": [
+       {
+        "text": "Page 1",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         8.0,
+         47.5,
+         19.0
+        ],
+        "words": [
+         {
+          "text": "Page",
+          "bounds": [
+           20.0,
+           8.0,
+           40.0,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           71,
+           72,
+           73,
+           74
+          ]
+         },
+         {
+          "text": "1",
+          "bounds": [
+           42.5,
+           8.0,
+           47.5,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           76
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "Body text of page 2\nwith a second line\n\nRepeated midpage line\n\nPage 2",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       122.6,
+       122.0,
+       150.8
+      ],
+      "lines": [
+       {
+        "text": "Body text of page 2",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         137.6,
+         122.0,
+         150.8
+        ],
+        "words": [
+         {
+          "text": "Body",
+          "bounds": [
+           20.0,
+           137.6,
+           44.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2,
+           3
+          ]
+         },
+         {
+          "text": "text",
+          "bounds": [
+           47.0,
+           137.6,
+           71.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           5,
+           6,
+           7,
+           8
+          ]
+         },
+         {
+          "text": "of",
+          "bounds": [
+           74.0,
+           137.6,
+           86.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           10,
+           11
+          ]
+         },
+         {
+          "text": "page",
+          "bounds": [
+           89.0,
+           137.6,
+           113.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           13,
+           14,
+           15,
+           16
+          ]
+         },
+         {
+          "text": "2",
+          "bounds": [
+           116.0,
+           137.6,
+           122.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           18
+          ]
+         }
+        ]
+       },
+       {
+        "text": "with a second line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         122.6,
+         119.0,
+         135.8
+        ],
+        "words": [
+         {
+          "text": "with",
+          "bounds": [
+           20.0,
+           122.6,
+           44.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           19,
+           20,
+           21,
+           22
+          ]
+         },
+         {
+          "text": "a",
+          "bounds": [
+           47.0,
+           122.6,
+           53.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           24
+          ]
+         },
+         {
+          "text": "second",
+          "bounds": [
+           56.0,
+           122.6,
+           92.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           26,
+           27,
+           28,
+           29,
+           30,
+           31
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           95.0,
+           122.6,
+           119.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           33,
+           34,
+           35,
+           36
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       97.6,
+       140.0,
+       110.8
+      ],
+      "lines": [
+       {
+        "text": "Repeated midpage line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         97.6,
+         140.0,
+         110.8
+        ],
+        "words": [
+         {
+          "text": "Repeated",
+          "bounds": [
+           20.0,
+           97.6,
+           68.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           37,
+           38,
+           39,
+           40,
+           41,
+           42,
+           43,
+           44
+          ]
+         },
+         {
+          "text": "midpage",
+          "bounds": [
+           71.0,
+           97.6,
+           113.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           46,
+           47,
+           48,
+           49,
+           50,
+           51,
+           52
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           116.0,
+           97.6,
+           140.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           54,
+           55,
+           56,
+           57
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "footer",
+      "table": false,
+      "bounds": [
+       20.0,
+       8.0,
+       47.5,
+       19.0
+      ],
+      "lines": [
+       {
+        "text": "Page 2",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         8.0,
+         47.5,
+         19.0
+        ],
+        "words": [
+         {
+          "text": "Page",
+          "bounds": [
+           20.0,
+           8.0,
+           40.0,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           58,
+           59,
+           60,
+           61
+          ]
+         },
+         {
+          "text": "2",
+          "bounds": [
+           42.5,
+           8.0,
+           47.5,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           63
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "Annual Report\n\nBody text of page 3\nwith a second line\n\nRepeated midpage line\n\nPage 3",
+    "blocks": [
+     {
+      "role": "header",
+      "table": false,
+      "bounds": [
+       20.0,
+       184.0,
+       82.5,
+       195.0
+      ],
+      "lines": [
+       {
+        "text": "Annual Report",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         184.0,
+         82.5,
+         195.0
+        ],
+        "words": [
+         {
+          "text": "Annual",
+          "bounds": [
+           20.0,
+           184.0,
+           50.0,
+           195.0
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         },
+         {
+          "text": "Report",
+          "bounds": [
+           52.5,
+           184.0,
+           82.5,
+           195.0
+          ],
+          "visible": true,
+          "glyphs": [
+           7,
+           8,
+           9,
+           10,
+           11,
+           12
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       122.6,
+       122.0,
+       150.8
+      ],
+      "lines": [
+       {
+        "text": "Body text of page 3",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         137.6,
+         122.0,
+         150.8
+        ],
+        "words": [
+         {
+          "text": "Body",
+          "bounds": [
+           20.0,
+           137.6,
+           44.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           13,
+           14,
+           15,
+           16
+          ]
+         },
+         {
+          "text": "text",
+          "bounds": [
+           47.0,
+           137.6,
+           71.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           18,
+           19,
+           20,
+           21
+          ]
+         },
+         {
+          "text": "of",
+          "bounds": [
+           74.0,
+           137.6,
+           86.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           23,
+           24
+          ]
+         },
+         {
+          "text": "page",
+          "bounds": [
+           89.0,
+           137.6,
+           113.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           26,
+           27,
+           28,
+           29
+          ]
+         },
+         {
+          "text": "3",
+          "bounds": [
+           116.0,
+           137.6,
+           122.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           31
+          ]
+         }
+        ]
+       },
+       {
+        "text": "with a second line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         122.6,
+         119.0,
+         135.8
+        ],
+        "words": [
+         {
+          "text": "with",
+          "bounds": [
+           20.0,
+           122.6,
+           44.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           32,
+           33,
+           34,
+           35
+          ]
+         },
+         {
+          "text": "a",
+          "bounds": [
+           47.0,
+           122.6,
+           53.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           37
+          ]
+         },
+         {
+          "text": "second",
+          "bounds": [
+           56.0,
+           122.6,
+           92.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           39,
+           40,
+           41,
+           42,
+           43,
+           44
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           95.0,
+           122.6,
+           119.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           46,
+           47,
+           48,
+           49
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       97.6,
+       140.0,
+       110.8
+      ],
+      "lines": [
+       {
+        "text": "Repeated midpage line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         97.6,
+         140.0,
+         110.8
+        ],
+        "words": [
+         {
+          "text": "Repeated",
+          "bounds": [
+           20.0,
+           97.6,
+           68.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           50,
+           51,
+           52,
+           53,
+           54,
+           55,
+           56,
+           57
+          ]
+         },
+         {
+          "text": "midpage",
+          "bounds": [
+           71.0,
+           97.6,
+           113.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           59,
+           60,
+           61,
+           62,
+           63,
+           64,
+           65
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           116.0,
+           97.6,
+           140.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           67,
+           68,
+           69,
+           70
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "footer",
+      "table": false,
+      "bounds": [
+       20.0,
+       8.0,
+       47.5,
+       19.0
+      ],
+      "lines": [
+       {
+        "text": "Page 3",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         8.0,
+         47.5,
+         19.0
+        ],
+        "words": [
+         {
+          "text": "Page",
+          "bounds": [
+           20.0,
+           8.0,
+           40.0,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           71,
+           72,
+           73,
+           74
+          ]
+         },
+         {
+          "text": "3",
+          "bounds": [
+           42.5,
+           8.0,
+           47.5,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           76
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "Annual Report\n\nBody text of page 4\nwith a second line\n\nRepeated midpage line\n\nPage 4",
+    "blocks": [
+     {
+      "role": "header",
+      "table": false,
+      "bounds": [
+       20.0,
+       184.0,
+       82.5,
+       195.0
+      ],
+      "lines": [
+       {
+        "text": "Annual Report",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         184.0,
+         82.5,
+         195.0
+        ],
+        "words": [
+         {
+          "text": "Annual",
+          "bounds": [
+           20.0,
+           184.0,
+           50.0,
+           195.0
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         },
+         {
+          "text": "Report",
+          "bounds": [
+           52.5,
+           184.0,
+           82.5,
+           195.0
+          ],
+          "visible": true,
+          "glyphs": [
+           7,
+           8,
+           9,
+           10,
+           11,
+           12
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       122.6,
+       122.0,
+       150.8
+      ],
+      "lines": [
+       {
+        "text": "Body text of page 4",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         137.6,
+         122.0,
+         150.8
+        ],
+        "words": [
+         {
+          "text": "Body",
+          "bounds": [
+           20.0,
+           137.6,
+           44.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           13,
+           14,
+           15,
+           16
+          ]
+         },
+         {
+          "text": "text",
+          "bounds": [
+           47.0,
+           137.6,
+           71.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           18,
+           19,
+           20,
+           21
+          ]
+         },
+         {
+          "text": "of",
+          "bounds": [
+           74.0,
+           137.6,
+           86.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           23,
+           24
+          ]
+         },
+         {
+          "text": "page",
+          "bounds": [
+           89.0,
+           137.6,
+           113.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           26,
+           27,
+           28,
+           29
+          ]
+         },
+         {
+          "text": "4",
+          "bounds": [
+           116.0,
+           137.6,
+           122.0,
+           150.8
+          ],
+          "visible": true,
+          "glyphs": [
+           31
+          ]
+         }
+        ]
+       },
+       {
+        "text": "with a second line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         122.6,
+         119.0,
+         135.8
+        ],
+        "words": [
+         {
+          "text": "with",
+          "bounds": [
+           20.0,
+           122.6,
+           44.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           32,
+           33,
+           34,
+           35
+          ]
+         },
+         {
+          "text": "a",
+          "bounds": [
+           47.0,
+           122.6,
+           53.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           37
+          ]
+         },
+         {
+          "text": "second",
+          "bounds": [
+           56.0,
+           122.6,
+           92.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           39,
+           40,
+           41,
+           42,
+           43,
+           44
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           95.0,
+           122.6,
+           119.0,
+           135.8
+          ],
+          "visible": true,
+          "glyphs": [
+           46,
+           47,
+           48,
+           49
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       97.6,
+       140.0,
+       110.8
+      ],
+      "lines": [
+       {
+        "text": "Repeated midpage line",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         97.6,
+         140.0,
+         110.8
+        ],
+        "words": [
+         {
+          "text": "Repeated",
+          "bounds": [
+           20.0,
+           97.6,
+           68.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           50,
+           51,
+           52,
+           53,
+           54,
+           55,
+           56,
+           57
+          ]
+         },
+         {
+          "text": "midpage",
+          "bounds": [
+           71.0,
+           97.6,
+           113.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           59,
+           60,
+           61,
+           62,
+           63,
+           64,
+           65
+          ]
+         },
+         {
+          "text": "line",
+          "bounds": [
+           116.0,
+           97.6,
+           140.0,
+           110.8
+          ],
+          "visible": true,
+          "glyphs": [
+           67,
+           68,
+           69,
+           70
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "footer",
+      "table": false,
+      "bounds": [
+       20.0,
+       8.0,
+       47.5,
+       19.0
+      ],
+      "lines": [
+       {
+        "text": "Page 4",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         8.0,
+         47.5,
+         19.0
+        ],
+        "words": [
+         {
+          "text": "Page",
+          "bounds": [
+           20.0,
+           8.0,
+           40.0,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           71,
+           72,
+           73,
+           74
+          ]
+         },
+         {
+          "text": "4",
+          "bounds": [
+           42.5,
+           8.0,
+           47.5,
+           19.0
+          ],
+          "visible": true,
+          "glyphs": [
+           76
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

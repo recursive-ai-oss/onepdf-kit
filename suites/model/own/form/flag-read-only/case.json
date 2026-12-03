@@ -1,0 +1,44 @@
+{
+ "id": "own:model/form/flag-read-only",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7 (interactive forms): 12.7.4.1 field dictionaries (Tables 226 and 227), 12.7.4.2 field flags",
+  "ISO 32000-2 12.7.5.1 (Table 226) and 12.7.5.3 (Table 228): the read-only flag"
+ ],
+ "tags": [
+  "feature:model.form.flags"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "form"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "fields": [
+    {
+     "read_only": true,
+     "required": false,
+     "multiline": false,
+     "password": false,
+     "multi_select": false,
+     "flags": 1
+    }
+   ],
+   "present": true
+  }
+ }
+}

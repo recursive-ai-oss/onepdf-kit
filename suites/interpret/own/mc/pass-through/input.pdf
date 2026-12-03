@@ -1,0 +1,34 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Properties << /Pr << /MCID 1 /Name /Foo >> >> >>  >>
+endobj
+4 0 obj
+<< /Length 297 >>
+stream
+/Artifact BMC 1 0 0 rg 0 0 20 20 re f EMC
+/P << /MCID 0 /Lang (en-US) /Arr [1 2.5 /N (s)] /D << /K [1 2] >> >> BDC 0 1 0 rg 30 0 20 20 re f
+/Span /Pr BDC 0 0 1 rg 60 0 20 20 re f EMC EMC
+/Figure << /BBox [0 0 10 10] /Alt <feff0041> >> BDC EMC /Name#20X BMC EMC
+/OC /Zz BDC 0 g 90 0 20 20 re f EMC
+
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000274 00000 n 
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+622
+%%EOF

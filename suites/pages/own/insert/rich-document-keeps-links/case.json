@@ -1,0 +1,179 @@
+{
+ "id": "own:pages/insert/rich-document-keeps-links",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree)",
+  "ISO 32000-2 7.7.3.3 (page objects: boxes, rotation, user unit)"
+ ],
+ "tags": [
+  "feature:pages.insert"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "insert_blank",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": ""
+     },
+     {
+      "text": "Page 1",
+      "rotate": 90,
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 3,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 2",
+      "rotate": 90,
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 4,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 3",
+      "rotate": 90,
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 5,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 4",
+      "rotate": 90,
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 6,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 5",
+      "rotate": 90,
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 2,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     }
+    ],
+    "outlines": [
+     {
+      "title": "Chapter 1",
+      "page": 2,
+      "kids": []
+     },
+     {
+      "title": "Chapter 2",
+      "page": 3,
+      "kids": [
+       {
+        "title": "Section",
+        "page": 6,
+        "kids": []
+       }
+      ]
+     },
+     {
+      "title": "Chapter 3",
+      "page": 4,
+      "kids": []
+     },
+     {
+      "title": "Chapter 4",
+      "page": 5,
+      "kids": []
+     },
+     {
+      "title": "Chapter 5",
+      "page": 6,
+      "kids": []
+     }
+    ]
+   }
+  ]
+ }
+}

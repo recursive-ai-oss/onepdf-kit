@@ -1,0 +1,82 @@
+{
+ "id": "own:write/edit-stream/set-stored-bytes",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.2 (ASCIIHexDecode)"
+ ],
+ "tags": [
+  "feature:write.edit.stream"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "create_stream",
+     "data": "",
+     "as": "s"
+    },
+    {
+     "do": "stream_set_stored",
+     "target": {
+      "var": "s"
+     },
+     "data": "NDg2NTZDNkM2Rj4="
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "s"
+     },
+     "action": "dict_set",
+     "key": "Filter",
+     "value": {
+      "name": "ASCIIHexDecode"
+     }
+    },
+    {
+     "do": "edit",
+     "target": {
+      "catalog": true
+     },
+     "action": "dict_set",
+     "key": "Hex",
+     "value": {
+      "var": "s"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "at": [
+     {
+      "path": "Root/Hex",
+      "stream_filter": [
+       "/ASCIIHexDecode"
+      ],
+      "stream_decoded": "SGVsbG8="
+     }
+    ]
+   }
+  ]
+ }
+}

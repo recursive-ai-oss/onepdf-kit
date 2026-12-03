@@ -1,0 +1,21 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=lab(50 20 -30) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 0 0 L 20 0 L 20 20 L 0 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(100 -100 100) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 30 0 L 50 0 L 50 20 L 30 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(100 -128 127) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 60 0 L 80 0 L 80 20 L 60 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(0 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 90 0 L 110 0 L 110 20 L 90 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(70 60 -80) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 0 30 L 20 30 L 20 50 L 0 50 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(30 -60 80) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 30 30 L 50 30 L 50 50 L 30 50 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(40 10 10) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 60 30 L 80 30 L 80 50 L 60 50 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(0 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 0 60 L 20 60 L 20 80 L 0 80 Z
+  gs ctm=[1 0 0 -1 0 200] fill=lab(0 0 0) stroke=lab(30 -20 20) lw=3 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  stroke M 90 30 L 110 30 L 110 50 L 90 50 Z
+end-page

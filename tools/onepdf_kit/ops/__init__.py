@@ -10,23 +10,37 @@ from __future__ import annotations
 
 def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
+    from . import access
     from . import dump
+    from . import extract
+    from . import inspect
+    from . import interpret
     from . import layout
     from . import layout_paragraph
+    from . import model
     from . import open_read
     from . import open_summary
+    from . import pages
     from . import resolve
     from . import source_changed
     from . import text_string
     from . import try_open
+    from . import write
 
     return {
+        "access": access,
         "dump": dump,
+        "extract": extract,
+        "inspect": inspect,
+        "interpret": interpret,
         "layout": layout,
         "layout_paragraph": layout_paragraph,
+        "model": model,
         "open_read": open_read,
         "open_summary": open_summary,
+        "pageops": pages,
         "resolve": resolve,
+        "save": write,
         "source_changed": source_changed,
         "text_string": text_string,
         "try_open": try_open,

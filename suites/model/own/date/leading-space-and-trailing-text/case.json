@@ -1,0 +1,40 @@
+{
+ "id": "own:model/date/leading-space-and-trailing-text",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional",
+  "onepdf-csharp XML docs, PdfDate.TryParse: leading white space and trailing text are ignored"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "  D:20200317093045Z",
+    "D:20200317093045Z trailing words",
+    "\tD:2020"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    "2020-03-17T09:30:45Z",
+    "2020-03-17T09:30:45Z",
+    "2020-01-01T00:00:00Z"
+   ]
+  }
+ }
+}

@@ -1,0 +1,32 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >>  >>
+endobj
+4 0 obj
+<< /Length 256 >>
+stream
+1 0 0 rg 0 0 1 RG 4 w 10 10 60 60 re B 10 80 m 70 80 l 40 130 l b* 0.5 g 160 10 30 30 re f 3 w [4 2] 0 d 100 150 m 190 190 l S
+q 2 0 0 2 0 0 cm 0 1 0 rg 60 20 20 20 re f Q 0 0 1 rg 10 150 m 20 190 60 190 70 150 c f
+BT /F1 12 Tf 10 100 Td (ab) Tj (c) Tj ET
+
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000296 00000 n 
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+603
+%%EOF

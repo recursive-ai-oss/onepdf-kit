@@ -1,0 +1,44 @@
+{
+ "id": "own:safety/limits/decoded/stored-data-larger-than-the-limit",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfStream.GetRawBytes: PdfLimitException when the stream is larger than MaxDecodedStreamBytes"
+ ],
+ "tags": [
+  "feature:limits.decoded",
+  "feature:filters.bomb",
+  "feature:open.error.limit"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    30,
+    30
+   ],
+   "open": {
+    "limits": {
+     "max_decoded_stream_bytes": 1000
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "error",
+  "category": "limit"
+ }
+}

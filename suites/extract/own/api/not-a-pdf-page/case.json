@@ -1,0 +1,31 @@
+{
+ "id": "own:extract/api/not-a-pdf-page",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/adapter-protocol.md (error categories)"
+ ],
+ "tags": [
+  "feature:extract.page"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "via": "page"
+  }
+ },
+ "expect": {
+  "status": "error",
+  "category": "format"
+ }
+}

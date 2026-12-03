@@ -1,0 +1,43 @@
+{
+ "id": "own:model/annotations/keys/modified-z",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.2 (annotation dictionaries, Table 168)",
+  "ISO 32000-2 12.5.2 (Table 168): /M is a date or, in older files, text that is not a date"
+ ],
+ "tags": [
+  "feature:model.annotations"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "annotations"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "index": 0,
+     "annotations": [
+      {
+       "modified": "2020-12-31T23:59:59Z"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

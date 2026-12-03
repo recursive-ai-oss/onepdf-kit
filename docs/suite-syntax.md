@@ -20,6 +20,9 @@ bytes as an independent witness (`tools/gen/build.py --witness`: 0 differ). Oper
 | `reference/`, `dictionary/`, `stream/external-file-is-empty` | references to missing, free and null objects, chains and loops, duplicate and stray dictionary keys, `/F` streams |
 | `linearized/`, `header/junk-*` | a hand-written linearized file; junk of 7, 300 and 1000 bytes before the header with absolute and header-relative offsets |
 | `seed:syntax/*` | 43 well-formed files from the C# project's public test data (generated, repros, PDF 2.0 examples, veraPDF corpus), expectation from qpdf |
+| `access/` | operation `access` (tools/onepdf_kit/ops/access.py): every typed getter with its default on values of every type and behind references, `get`/indexer against `raw`, null against a missing key, keys and entries in file order, counts, an array's elements, where an object was read from (reference, object stream, source offset; direct objects have none), and objects, catalog and trailer as of each revision |
+| `header/version-*` | the version from the header, raised by the catalog's `/Version` when later (in the file, in an object stream, in an update); a lower catalog version ignored |
+| `name/bytes-that-are-not-utf-8-read-as-latin-1`, `xref-table/entry-19-bytes-*`, `objstm/entry-index-wrong-found-by-number`, `header/junk-1016-*` | names with bytes that are not UTF-8, table entries ending in one character, type 2 entries with a wrong index, a header ending at byte 1024 |
 | `not-a-pdf/` | empty, text, header-only and noise inputs give a `format` error |
 
 Feature rows: `open.path`, `open.getobject`, `open.error.format`, `cos.*` (null, boolean, integer, real, string, name, array,
@@ -28,12 +31,11 @@ dictionary, reference, stream), `xref.table`, `xref.stream`, `xref.hybrid`, `xre
 
 ## Not covered
 
-- Repair of any kind (wrong offsets, missing `endobj`, bad `/Length`, rebuilt tables, `/Prev` loops, junk beyond 1024 bytes): the `repair` suite.
-- Open errors that need other suites: password and encryption errors (`decrypt`), a limit found while reading a stream (`safety`), `Strict`, diagnostics, `AllowEditing`.
-- `TryOpen` with a wrong password; the error's object number and offset ("where known").
+- Repair of any kind (wrong offsets, missing `endobj`, bad `/Length`, rebuilt tables, `/Prev` loops and missing `/Prev` targets, junk beyond 1024 bytes, entries a newest trailer lacks): the `repair` suite. So are the damaged lexical forms: bad hexadecimal digits, bad `#` escapes in names, exponent and repeated-sign numbers, integers beyond 64 bits (`repair.numbers`, `repair.strings`).
+- Open errors that need other suites: password and encryption errors (`decrypt`), a limit found while reading a stream (`safety`), `Strict`, diagnostics, `AllowEditing`. The error's object number and offset are judged only where the library cannot know them (-1); a known location comes with damage.
+- `TryOpen` with a wrong password.
 - `PdfString.GetText` of bytes PDFDocEncoding leaves undefined, and `FromText`'s choice between encodings (judged only by round trip).
-- Typed getters with defaults, `GetRaw` against resolved access, `Entries`/`Keys` order.
+- An array index out of range, and the accessors on an object of the wrong type (the documentation does not say what they do).
 - Revision counting of a linearized file: the standard does not say whether the first-page section is a revision.
-- Reals in exponent form and repeated signs (repair rules), and names with bad `#` escapes.
 - The 20 files of the seed list that qpdf reads with a warning, and the one it reads differently from the bytes.
 - Real-world files (`realworld/`, `govdocs/`): sweeps, not cases.

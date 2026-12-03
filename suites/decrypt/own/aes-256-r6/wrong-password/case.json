@@ -1,0 +1,36 @@
+{
+ "id": "own:decrypt/aes-256-r6/wrong-password",
+ "suite": "decrypt",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.6.1 (encryption: general), 7.6.2 (the standard security handler)",
+  "ISO 32000-2 7.6.3 (general encryption algorithm), 7.6.4.3.2 (Algorithm 2.B)"
+ ],
+ "tags": [
+  "feature:decrypt.password.wrong",
+  "feature:open.error.password",
+  "feature:decrypt.aes-256.r6"
+ ],
+ "requires": [
+  "inspect"
+ ],
+ "provenance": {
+  "generator": "tools/gen/decrypt_cases.py with tools/gen/crypto.py: a plaintext document encrypted by the clauses of ISO 32000-2 7.6; the expected objects are the plaintext",
+  "witness": "qpdf 12.3.2 decrypts every file to the same objects with the case's password, and --show-encryption agrees on revision, key length, permissions and methods (build.py --witness)"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "open": {
+    "password": "wrong"
+   }
+  }
+ },
+ "expect": {
+  "status": "error",
+  "category": "password"
+ }
+}

@@ -105,10 +105,10 @@ def to_canon(v):
     raise ValueError(f"unknown qpdf value {v!r}")
 
 
-def objects_of(pdf: bytes) -> dict:
+def objects_of(pdf: bytes, password: str | None = None) -> dict:
     """number -> {"generation", "value"} for every object qpdf reports, streams with raw and decoded digests."""
-    raw = run_qpdf(pdf, "none")["qpdf"]
-    dec = run_qpdf(pdf, "all")["qpdf"]
+    raw = run_qpdf(pdf, "none", password)["qpdf"]
+    dec = run_qpdf(pdf, "all", password)["qpdf"]
     out = {}
     for key, ent in raw[1].items():
         m = re.fullmatch(r"obj:(\d+) (\d+) R", key)
@@ -173,9 +173,9 @@ def strip_dangling(v, present: set):  # present: {(number, generation)}
     return v
 
 
-def check(pdf: bytes, truth_objects: list[dict], probe: tuple[int, int]) -> list[str]:
+def check(pdf: bytes, truth_objects: list[dict], probe: tuple[int, int], password: str | None = None, skip=()) -> list[str]:
     """Differences between the generator's truth and qpdf's reading (empty when they agree)."""
-    got = objects_of(pdf)
+    got = objects_of(pdf, password)
     problems = []
     want = {e["number"]: e for e in truth_objects}
     for n, e in want.items():
@@ -204,9 +204,48 @@ def check(pdf: bytes, truth_objects: list[dict], probe: tuple[int, int]) -> list
         elif not loose_equal(ev, gv):
             problems.append(f"object {n}: value {gv} vs truth {ev}")
     for n, g in got.items():
-        if n not in want and probe[0] <= n <= probe[1]:
+        if n not in want and n not in skip and probe[0] <= n <= probe[1]:
             v = g["value"]
             if isinstance(v, dict) and "stream" in v and v["stream"]["dict"].get("Type") == {"name": "XRef"}:
                 continue
             problems.append(f"object {n}: qpdf reports an object the truth does not have: {str(v)[:100]}")
+    return problems
+
+
+def encryption_of(pdf: bytes, password: str | None) -> dict:
+    """What `qpdf --show-encryption` says: revision, permissions value and the methods, as a dictionary of text."""
+    with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as t:
+        p = Path(t) / "in.pdf"
+        p.write_bytes(pdf)
+        cmd = [qpdf_path(), "--show-encryption", "--warning-exit-0"] + ([f"--password={password}"] if password is not None else []) + [str(p)]
+        r = subprocess.run(cmd, capture_output=True)
+    if r.returncode not in (0, 3):
+        raise RuntimeError(f"qpdf --show-encryption failed ({r.returncode}): {r.stderr.decode('utf-8', 'replace')[:200]}")
+    out = {}
+    for line in r.stdout.decode("utf-8", "replace").splitlines():
+        if " = " in line:
+            k, v = line.split(" = ", 1)
+            out[k.strip()] = v.strip()
+        elif ": " in line:
+            k, v = line.split(": ", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+# qpdf names the permissions by what they allow; Table 22 bits 3, 4, 5, 6, 9, 10, 11 and 12.
+QPDF_PERMISSIONS = {"print low resolution": 4, "modify other": 8, "extract for any purpose": 16, "modify annotations": 32,
+                    "modify forms": 256, "extract for accessibility": 512, "modify document assembly": 1024, "print high resolution": 2048}
+
+
+def check_encryption(pdf: bytes, password: str | None, revision: int, p: int) -> list[str]:
+    info = encryption_of(pdf, password)
+    problems = []
+    if info.get("R") != str(revision):
+        problems.append(f"qpdf reads revision {info.get('R')}, truth {revision}")
+    if info.get("P") != str(p):
+        problems.append(f"qpdf reads P {info.get('P')}, truth {p}")
+    for name, bit in QPDF_PERMISSIONS.items():
+        want = "allowed" if p & bit else "not allowed"
+        if info.get(name) != want:
+            problems.append(f"qpdf says '{name}': {info.get(name)!r}, truth {want!r}")
     return problems

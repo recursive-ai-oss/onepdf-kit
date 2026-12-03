@@ -1,0 +1,58 @@
+{
+ "id": "own:pages/merge/version-is-highest",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree)",
+  "ISO 32000-2 7.7.3.4 (inheritance of page attributes)"
+ ],
+ "tags": [
+  "feature:pages.merge"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "inputs": {
+   "a": {
+    "file": "a.pdf"
+   },
+   "s": {
+    "file": "s.pdf"
+   }
+  },
+  "args": {
+   "create": true,
+   "steps": [
+    {
+     "do": "merge",
+     "sources": [
+      "a",
+      "s"
+     ]
+    }
+   ],
+   "sources": {
+    "a": {},
+    "s": {}
+   },
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "header_version": "1.7"
+   }
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "own:extract/type3/glyph-names",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.6.5 (Type 3 fonts); Adobe Glyph List (names a to f); docs/text-layout.md (a Type 3 run already carries the text)"
+ ],
+ "tags": [
+  "feature:extract.type3",
+  "feature:extract.glyph",
+  "feature:extract.word"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "abc def\nfed cba",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       132.6,
+       70.4,
+       160.8
+      ],
+      "lines": [
+       {
+        "text": "abc def",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         147.6,
+         70.4,
+         160.8
+        ],
+        "words": [
+         {
+          "text": "abc",
+          "bounds": [
+           20.0,
+           147.6,
+           41.6,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2
+          ]
+         },
+         {
+          "text": "def",
+          "bounds": [
+           48.8,
+           147.6,
+           70.4,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": [
+           4,
+           5,
+           6
+          ]
+         }
+        ]
+       },
+       {
+        "text": "fed cba",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         132.6,
+         70.4,
+         145.8
+        ],
+        "words": [
+         {
+          "text": "fed",
+          "bounds": [
+           20.0,
+           132.6,
+           41.6,
+           145.8
+          ],
+          "visible": true,
+          "glyphs": [
+           7,
+           8,
+           9
+          ]
+         },
+         {
+          "text": "cba",
+          "bounds": [
+           48.8,
+           132.6,
+           70.4,
+           145.8
+          ],
+          "visible": true,
+          "glyphs": [
+           11,
+           12,
+           13
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

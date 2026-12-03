@@ -1,0 +1,2428 @@
+{
+ "id": "own:extract/columns/three",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Blocks: XY-cut on fragments)"
+ ],
+ "tags": [
+  "feature:extract.order.columns",
+  "feature:extract.block"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 640,
+    "height": 300,
+    "used_structure_tree": false,
+    "text": "the lazy near child quiet\na sing every above the over\nand drift on jumps small\nthat falls fox seven stone\nnight brown while old at\nquick dog an laughs hills\nlazy near child quiet valley\nsing every above the over\n\nbrown while old at before\ndog an laughs hills the lazy\nchild quiet valley a sing\nabove the over birds and\non jumps small wall that\nfox seven stone clouds night\nwhile old at before quick\nan laughs hills the lazy\n\nover birds and drift on\nsmall wall that falls fox\nstone clouds night brown\nold at before quick dog an\nhills the lazy near child\nvalley a sing every above\nover birds and drift on\nsmall wall that falls fox",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       162.6,
+       176.0,
+       280.8
+      ],
+      "lines": [
+       {
+        "text": "the lazy near child quiet",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         267.6,
+         158.0,
+         280.8
+        ],
+        "words": [
+         {
+          "text": "the",
+          "bounds": [
+           20.0,
+           267.6,
+           38.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2
+          ]
+         },
+         {
+          "text": "lazy",
+          "bounds": [
+           41.0,
+           267.6,
+           65.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           4,
+           5,
+           6,
+           7
+          ]
+         },
+         {
+          "text": "near",
+          "bounds": [
+           68.0,
+           267.6,
+           92.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           9,
+           10,
+           11,
+           12
+          ]
+         },
+         {
+          "text": "child",
+          "bounds": [
+           95.0,
+           267.6,
+           125.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           14,
+           15,
+           16,
+           17,
+           18
+          ]
+         },
+         {
+          "text": "quiet",
+          "bounds": [
+           128.0,
+           267.6,
+           158.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           20,
+           21,
+           22,
+           23,
+           24
+          ]
+         }
+        ]
+       },
+       {
+        "text": "a sing every above the over",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         252.6,
+         167.0,
+         265.8
+        ],
+        "words": [
+         {
+          "text": "a",
+          "bounds": [
+           20.0,
+           252.6,
+           26.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           73
+          ]
+         },
+         {
+          "text": "sing",
+          "bounds": [
+           29.0,
+           252.6,
+           53.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           75,
+           76,
+           77,
+           78
+          ]
+         },
+         {
+          "text": "every",
+          "bounds": [
+           56.0,
+           252.6,
+           86.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           80,
+           81,
+           82,
+           83,
+           84
+          ]
+         },
+         {
+          "text": "above",
+          "bounds": [
+           89.0,
+           252.6,
+           119.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           86,
+           87,
+           88,
+           89,
+           90
+          ]
+         },
+         {
+          "text": "the",
+          "bounds": [
+           122.0,
+           252.6,
+           140.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           92,
+           93,
+           94
+          ]
+         },
+         {
+          "text": "over",
+          "bounds": [
+           143.0,
+           252.6,
+           167.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           96,
+           97,
+           98,
+           99
+          ]
+         }
+        ]
+       },
+       {
+        "text": "and drift on jumps small",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         237.6,
+         152.0,
+         250.8
+        ],
+        "words": [
+         {
+          "text": "and",
+          "bounds": [
+           20.0,
+           237.6,
+           38.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           153,
+           154,
+           155
+          ]
+         },
+         {
+          "text": "drift",
+          "bounds": [
+           41.0,
+           237.6,
+           71.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           157,
+           158,
+           159,
+           160,
+           161
+          ]
+         },
+         {
+          "text": "on",
+          "bounds": [
+           74.0,
+           237.6,
+           86.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           163,
+           164
+          ]
+         },
+         {
+          "text": "jumps",
+          "bounds": [
+           89.0,
+           237.6,
+           119.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           166,
+           167,
+           168,
+           169,
+           170
+          ]
+         },
+         {
+          "text": "small",
+          "bounds": [
+           122.0,
+           237.6,
+           152.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           172,
+           173,
+           174,
+           175,
+           176
+          ]
+         }
+        ]
+       },
+       {
+        "text": "that falls fox seven stone",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         222.6,
+         164.0,
+         235.8
+        ],
+        "words": [
+         {
+          "text": "that",
+          "bounds": [
+           20.0,
+           222.6,
+           44.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           226,
+           227,
+           228,
+           229
+          ]
+         },
+         {
+          "text": "falls",
+          "bounds": [
+           47.0,
+           222.6,
+           77.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           231,
+           232,
+           233,
+           234,
+           235
+          ]
+         },
+         {
+          "text": "fox",
+          "bounds": [
+           80.0,
+           222.6,
+           98.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           237,
+           238,
+           239
+          ]
+         },
+         {
+          "text": "seven",
+          "bounds": [
+           101.0,
+           222.6,
+           131.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           241,
+           242,
+           243,
+           244,
+           245
+          ]
+         },
+         {
+          "text": "stone",
+          "bounds": [
+           134.0,
+           222.6,
+           164.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           247,
+           248,
+           249,
+           250,
+           251
+          ]
+         }
+        ]
+       },
+       {
+        "text": "night brown while old at",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         207.6,
+         152.0,
+         220.8
+        ],
+        "words": [
+         {
+          "text": "night",
+          "bounds": [
+           20.0,
+           207.6,
+           50.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           302,
+           303,
+           304,
+           305,
+           306
+          ]
+         },
+         {
+          "text": "brown",
+          "bounds": [
+           53.0,
+           207.6,
+           83.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           308,
+           309,
+           310,
+           311,
+           312
+          ]
+         },
+         {
+          "text": "while",
+          "bounds": [
+           86.0,
+           207.6,
+           116.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           314,
+           315,
+           316,
+           317,
+           318
+          ]
+         },
+         {
+          "text": "old",
+          "bounds": [
+           119.0,
+           207.6,
+           137.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           320,
+           321,
+           322
+          ]
+         },
+         {
+          "text": "at",
+          "bounds": [
+           140.0,
+           207.6,
+           152.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           324,
+           325
+          ]
+         }
+        ]
+       },
+       {
+        "text": "quick dog an laughs hills",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         192.6,
+         158.0,
+         205.8
+        ],
+        "words": [
+         {
+          "text": "quick",
+          "bounds": [
+           20.0,
+           192.6,
+           50.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           375,
+           376,
+           377,
+           378,
+           379
+          ]
+         },
+         {
+          "text": "dog",
+          "bounds": [
+           53.0,
+           192.6,
+           71.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           381,
+           382,
+           383
+          ]
+         },
+         {
+          "text": "an",
+          "bounds": [
+           74.0,
+           192.6,
+           86.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           385,
+           386
+          ]
+         },
+         {
+          "text": "laughs",
+          "bounds": [
+           89.0,
+           192.6,
+           125.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           388,
+           389,
+           390,
+           391,
+           392,
+           393
+          ]
+         },
+         {
+          "text": "hills",
+          "bounds": [
+           128.0,
+           192.6,
+           158.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           395,
+           396,
+           397,
+           398,
+           399
+          ]
+         }
+        ]
+       },
+       {
+        "text": "lazy near child quiet valley",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         177.6,
+         176.0,
+         190.8
+        ],
+        "words": [
+         {
+          "text": "lazy",
+          "bounds": [
+           20.0,
+           177.6,
+           44.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           453,
+           454,
+           455,
+           456
+          ]
+         },
+         {
+          "text": "near",
+          "bounds": [
+           47.0,
+           177.6,
+           71.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           458,
+           459,
+           460,
+           461
+          ]
+         },
+         {
+          "text": "child",
+          "bounds": [
+           74.0,
+           177.6,
+           104.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           463,
+           464,
+           465,
+           466,
+           467
+          ]
+         },
+         {
+          "text": "quiet",
+          "bounds": [
+           107.0,
+           177.6,
+           137.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           469,
+           470,
+           471,
+           472,
+           473
+          ]
+         },
+         {
+          "text": "valley",
+          "bounds": [
+           140.0,
+           177.6,
+           176.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           475,
+           476,
+           477,
+           478,
+           479,
+           480
+          ]
+         }
+        ]
+       },
+       {
+        "text": "sing every above the over",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         162.6,
+         158.0,
+         175.8
+        ],
+        "words": [
+         {
+          "text": "sing",
+          "bounds": [
+           20.0,
+           162.6,
+           44.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           529,
+           530,
+           531,
+           532
+          ]
+         },
+         {
+          "text": "every",
+          "bounds": [
+           47.0,
+           162.6,
+           77.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           534,
+           535,
+           536,
+           537,
+           538
+          ]
+         },
+         {
+          "text": "above",
+          "bounds": [
+           80.0,
+           162.6,
+           110.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           540,
+           541,
+           542,
+           543,
+           544
+          ]
+         },
+         {
+          "text": "the",
+          "bounds": [
+           113.0,
+           162.6,
+           131.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           546,
+           547,
+           548
+          ]
+         },
+         {
+          "text": "over",
+          "bounds": [
+           134.0,
+           162.6,
+           158.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           550,
+           551,
+           552,
+           553
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       230.0,
+       162.6,
+       386.0,
+       280.8
+      ],
+      "lines": [
+       {
+        "text": "brown while old at before",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         267.6,
+         368.0,
+         280.8
+        ],
+        "words": [
+         {
+          "text": "brown",
+          "bounds": [
+           230.0,
+           267.6,
+           260.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           25,
+           26,
+           27,
+           28,
+           29
+          ]
+         },
+         {
+          "text": "while",
+          "bounds": [
+           263.0,
+           267.6,
+           293.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           31,
+           32,
+           33,
+           34,
+           35
+          ]
+         },
+         {
+          "text": "old",
+          "bounds": [
+           296.0,
+           267.6,
+           314.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           37,
+           38,
+           39
+          ]
+         },
+         {
+          "text": "at",
+          "bounds": [
+           317.0,
+           267.6,
+           329.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           41,
+           42
+          ]
+         },
+         {
+          "text": "before",
+          "bounds": [
+           332.0,
+           267.6,
+           368.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           44,
+           45,
+           46,
+           47,
+           48,
+           49
+          ]
+         }
+        ]
+       },
+       {
+        "text": "dog an laughs hills the lazy",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         252.6,
+         383.0,
+         265.8
+        ],
+        "words": [
+         {
+          "text": "dog",
+          "bounds": [
+           230.0,
+           252.6,
+           248.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           100,
+           101,
+           102
+          ]
+         },
+         {
+          "text": "an",
+          "bounds": [
+           251.0,
+           252.6,
+           263.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           104,
+           105
+          ]
+         },
+         {
+          "text": "laughs",
+          "bounds": [
+           266.0,
+           252.6,
+           302.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           107,
+           108,
+           109,
+           110,
+           111,
+           112
+          ]
+         },
+         {
+          "text": "hills",
+          "bounds": [
+           305.0,
+           252.6,
+           335.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           114,
+           115,
+           116,
+           117,
+           118
+          ]
+         },
+         {
+          "text": "the",
+          "bounds": [
+           338.0,
+           252.6,
+           356.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           120,
+           121,
+           122
+          ]
+         },
+         {
+          "text": "lazy",
+          "bounds": [
+           359.0,
+           252.6,
+           383.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           124,
+           125,
+           126,
+           127
+          ]
+         }
+        ]
+       },
+       {
+        "text": "child quiet valley a sing",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         237.6,
+         368.0,
+         250.8
+        ],
+        "words": [
+         {
+          "text": "child",
+          "bounds": [
+           230.0,
+           237.6,
+           260.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           177,
+           178,
+           179,
+           180,
+           181
+          ]
+         },
+         {
+          "text": "quiet",
+          "bounds": [
+           263.0,
+           237.6,
+           293.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           183,
+           184,
+           185,
+           186,
+           187
+          ]
+         },
+         {
+          "text": "valley",
+          "bounds": [
+           296.0,
+           237.6,
+           332.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           189,
+           190,
+           191,
+           192,
+           193,
+           194
+          ]
+         },
+         {
+          "text": "a",
+          "bounds": [
+           335.0,
+           237.6,
+           341.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           196
+          ]
+         },
+         {
+          "text": "sing",
+          "bounds": [
+           344.0,
+           237.6,
+           368.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           198,
+           199,
+           200,
+           201
+          ]
+         }
+        ]
+       },
+       {
+        "text": "above the over birds and",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         222.6,
+         362.0,
+         235.8
+        ],
+        "words": [
+         {
+          "text": "above",
+          "bounds": [
+           230.0,
+           222.6,
+           260.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           252,
+           253,
+           254,
+           255,
+           256
+          ]
+         },
+         {
+          "text": "the",
+          "bounds": [
+           263.0,
+           222.6,
+           281.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           258,
+           259,
+           260
+          ]
+         },
+         {
+          "text": "over",
+          "bounds": [
+           284.0,
+           222.6,
+           308.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           262,
+           263,
+           264,
+           265
+          ]
+         },
+         {
+          "text": "birds",
+          "bounds": [
+           311.0,
+           222.6,
+           341.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           267,
+           268,
+           269,
+           270,
+           271
+          ]
+         },
+         {
+          "text": "and",
+          "bounds": [
+           344.0,
+           222.6,
+           362.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           273,
+           274,
+           275
+          ]
+         }
+        ]
+       },
+       {
+        "text": "on jumps small wall that",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         207.6,
+         362.0,
+         220.8
+        ],
+        "words": [
+         {
+          "text": "on",
+          "bounds": [
+           230.0,
+           207.6,
+           242.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           326,
+           327
+          ]
+         },
+         {
+          "text": "jumps",
+          "bounds": [
+           245.0,
+           207.6,
+           275.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           329,
+           330,
+           331,
+           332,
+           333
+          ]
+         },
+         {
+          "text": "small",
+          "bounds": [
+           278.0,
+           207.6,
+           308.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           335,
+           336,
+           337,
+           338,
+           339
+          ]
+         },
+         {
+          "text": "wall",
+          "bounds": [
+           311.0,
+           207.6,
+           335.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           341,
+           342,
+           343,
+           344
+          ]
+         },
+         {
+          "text": "that",
+          "bounds": [
+           338.0,
+           207.6,
+           362.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           346,
+           347,
+           348,
+           349
+          ]
+         }
+        ]
+       },
+       {
+        "text": "fox seven stone clouds night",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         192.6,
+         386.0,
+         205.8
+        ],
+        "words": [
+         {
+          "text": "fox",
+          "bounds": [
+           230.0,
+           192.6,
+           248.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           400,
+           401,
+           402
+          ]
+         },
+         {
+          "text": "seven",
+          "bounds": [
+           251.0,
+           192.6,
+           281.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           404,
+           405,
+           406,
+           407,
+           408
+          ]
+         },
+         {
+          "text": "stone",
+          "bounds": [
+           284.0,
+           192.6,
+           314.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           410,
+           411,
+           412,
+           413,
+           414
+          ]
+         },
+         {
+          "text": "clouds",
+          "bounds": [
+           317.0,
+           192.6,
+           353.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           416,
+           417,
+           418,
+           419,
+           420,
+           421
+          ]
+         },
+         {
+          "text": "night",
+          "bounds": [
+           356.0,
+           192.6,
+           386.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           423,
+           424,
+           425,
+           426,
+           427
+          ]
+         }
+        ]
+       },
+       {
+        "text": "while old at before quick",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         177.6,
+         368.0,
+         190.8
+        ],
+        "words": [
+         {
+          "text": "while",
+          "bounds": [
+           230.0,
+           177.6,
+           260.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           481,
+           482,
+           483,
+           484,
+           485
+          ]
+         },
+         {
+          "text": "old",
+          "bounds": [
+           263.0,
+           177.6,
+           281.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           487,
+           488,
+           489
+          ]
+         },
+         {
+          "text": "at",
+          "bounds": [
+           284.0,
+           177.6,
+           296.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           491,
+           492
+          ]
+         },
+         {
+          "text": "before",
+          "bounds": [
+           299.0,
+           177.6,
+           335.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           494,
+           495,
+           496,
+           497,
+           498,
+           499
+          ]
+         },
+         {
+          "text": "quick",
+          "bounds": [
+           338.0,
+           177.6,
+           368.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           501,
+           502,
+           503,
+           504,
+           505
+          ]
+         }
+        ]
+       },
+       {
+        "text": "an laughs hills the lazy",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         230.0,
+         162.6,
+         362.0,
+         175.8
+        ],
+        "words": [
+         {
+          "text": "an",
+          "bounds": [
+           230.0,
+           162.6,
+           242.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           554,
+           555
+          ]
+         },
+         {
+          "text": "laughs",
+          "bounds": [
+           245.0,
+           162.6,
+           281.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           557,
+           558,
+           559,
+           560,
+           561,
+           562
+          ]
+         },
+         {
+          "text": "hills",
+          "bounds": [
+           284.0,
+           162.6,
+           314.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           564,
+           565,
+           566,
+           567,
+           568
+          ]
+         },
+         {
+          "text": "the",
+          "bounds": [
+           317.0,
+           162.6,
+           335.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           570,
+           571,
+           572
+          ]
+         },
+         {
+          "text": "lazy",
+          "bounds": [
+           338.0,
+           162.6,
+           362.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           574,
+           575,
+           576,
+           577
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       440.0,
+       162.6,
+       581.0,
+       280.8
+      ],
+      "lines": [
+       {
+        "text": "over birds and drift on",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         267.6,
+         566.0,
+         280.8
+        ],
+        "words": [
+         {
+          "text": "over",
+          "bounds": [
+           440.0,
+           267.6,
+           464.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           50,
+           51,
+           52,
+           53
+          ]
+         },
+         {
+          "text": "birds",
+          "bounds": [
+           467.0,
+           267.6,
+           497.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           55,
+           56,
+           57,
+           58,
+           59
+          ]
+         },
+         {
+          "text": "and",
+          "bounds": [
+           500.0,
+           267.6,
+           518.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           61,
+           62,
+           63
+          ]
+         },
+         {
+          "text": "drift",
+          "bounds": [
+           521.0,
+           267.6,
+           551.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           65,
+           66,
+           67,
+           68,
+           69
+          ]
+         },
+         {
+          "text": "on",
+          "bounds": [
+           554.0,
+           267.6,
+           566.0,
+           280.8
+          ],
+          "visible": true,
+          "glyphs": [
+           71,
+           72
+          ]
+         }
+        ]
+       },
+       {
+        "text": "small wall that falls fox",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         252.6,
+         578.0,
+         265.8
+        ],
+        "words": [
+         {
+          "text": "small",
+          "bounds": [
+           440.0,
+           252.6,
+           470.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           128,
+           129,
+           130,
+           131,
+           132
+          ]
+         },
+         {
+          "text": "wall",
+          "bounds": [
+           473.0,
+           252.6,
+           497.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           134,
+           135,
+           136,
+           137
+          ]
+         },
+         {
+          "text": "that",
+          "bounds": [
+           500.0,
+           252.6,
+           524.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           139,
+           140,
+           141,
+           142
+          ]
+         },
+         {
+          "text": "falls",
+          "bounds": [
+           527.0,
+           252.6,
+           557.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           144,
+           145,
+           146,
+           147,
+           148
+          ]
+         },
+         {
+          "text": "fox",
+          "bounds": [
+           560.0,
+           252.6,
+           578.0,
+           265.8
+          ],
+          "visible": true,
+          "glyphs": [
+           150,
+           151,
+           152
+          ]
+         }
+        ]
+       },
+       {
+        "text": "stone clouds night brown",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         237.6,
+         575.0,
+         250.8
+        ],
+        "words": [
+         {
+          "text": "stone",
+          "bounds": [
+           440.0,
+           237.6,
+           470.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           202,
+           203,
+           204,
+           205,
+           206
+          ]
+         },
+         {
+          "text": "clouds",
+          "bounds": [
+           473.0,
+           237.6,
+           509.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           208,
+           209,
+           210,
+           211,
+           212,
+           213
+          ]
+         },
+         {
+          "text": "night",
+          "bounds": [
+           512.0,
+           237.6,
+           542.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           215,
+           216,
+           217,
+           218,
+           219
+          ]
+         },
+         {
+          "text": "brown",
+          "bounds": [
+           545.0,
+           237.6,
+           575.0,
+           250.8
+          ],
+          "visible": true,
+          "glyphs": [
+           221,
+           222,
+           223,
+           224,
+           225
+          ]
+         }
+        ]
+       },
+       {
+        "text": "old at before quick dog an",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         222.6,
+         581.0,
+         235.8
+        ],
+        "words": [
+         {
+          "text": "old",
+          "bounds": [
+           440.0,
+           222.6,
+           458.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           276,
+           277,
+           278
+          ]
+         },
+         {
+          "text": "at",
+          "bounds": [
+           461.0,
+           222.6,
+           473.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           280,
+           281
+          ]
+         },
+         {
+          "text": "before",
+          "bounds": [
+           476.0,
+           222.6,
+           512.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           283,
+           284,
+           285,
+           286,
+           287,
+           288
+          ]
+         },
+         {
+          "text": "quick",
+          "bounds": [
+           515.0,
+           222.6,
+           545.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           290,
+           291,
+           292,
+           293,
+           294
+          ]
+         },
+         {
+          "text": "dog",
+          "bounds": [
+           548.0,
+           222.6,
+           566.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           296,
+           297,
+           298
+          ]
+         },
+         {
+          "text": "an",
+          "bounds": [
+           569.0,
+           222.6,
+           581.0,
+           235.8
+          ],
+          "visible": true,
+          "glyphs": [
+           300,
+           301
+          ]
+         }
+        ]
+       },
+       {
+        "text": "hills the lazy near child",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         207.6,
+         578.0,
+         220.8
+        ],
+        "words": [
+         {
+          "text": "hills",
+          "bounds": [
+           440.0,
+           207.6,
+           470.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           350,
+           351,
+           352,
+           353,
+           354
+          ]
+         },
+         {
+          "text": "the",
+          "bounds": [
+           473.0,
+           207.6,
+           491.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           356,
+           357,
+           358
+          ]
+         },
+         {
+          "text": "lazy",
+          "bounds": [
+           494.0,
+           207.6,
+           518.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           360,
+           361,
+           362,
+           363
+          ]
+         },
+         {
+          "text": "near",
+          "bounds": [
+           521.0,
+           207.6,
+           545.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           365,
+           366,
+           367,
+           368
+          ]
+         },
+         {
+          "text": "child",
+          "bounds": [
+           548.0,
+           207.6,
+           578.0,
+           220.8
+          ],
+          "visible": true,
+          "glyphs": [
+           370,
+           371,
+           372,
+           373,
+           374
+          ]
+         }
+        ]
+       },
+       {
+        "text": "valley a sing every above",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         192.6,
+         578.0,
+         205.8
+        ],
+        "words": [
+         {
+          "text": "valley",
+          "bounds": [
+           440.0,
+           192.6,
+           476.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           428,
+           429,
+           430,
+           431,
+           432,
+           433
+          ]
+         },
+         {
+          "text": "a",
+          "bounds": [
+           479.0,
+           192.6,
+           485.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           435
+          ]
+         },
+         {
+          "text": "sing",
+          "bounds": [
+           488.0,
+           192.6,
+           512.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           437,
+           438,
+           439,
+           440
+          ]
+         },
+         {
+          "text": "every",
+          "bounds": [
+           515.0,
+           192.6,
+           545.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           442,
+           443,
+           444,
+           445,
+           446
+          ]
+         },
+         {
+          "text": "above",
+          "bounds": [
+           548.0,
+           192.6,
+           578.0,
+           205.8
+          ],
+          "visible": true,
+          "glyphs": [
+           448,
+           449,
+           450,
+           451,
+           452
+          ]
+         }
+        ]
+       },
+       {
+        "text": "over birds and drift on",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         177.6,
+         566.0,
+         190.8
+        ],
+        "words": [
+         {
+          "text": "over",
+          "bounds": [
+           440.0,
+           177.6,
+           464.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           506,
+           507,
+           508,
+           509
+          ]
+         },
+         {
+          "text": "birds",
+          "bounds": [
+           467.0,
+           177.6,
+           497.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           511,
+           512,
+           513,
+           514,
+           515
+          ]
+         },
+         {
+          "text": "and",
+          "bounds": [
+           500.0,
+           177.6,
+           518.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           517,
+           518,
+           519
+          ]
+         },
+         {
+          "text": "drift",
+          "bounds": [
+           521.0,
+           177.6,
+           551.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           521,
+           522,
+           523,
+           524,
+           525
+          ]
+         },
+         {
+          "text": "on",
+          "bounds": [
+           554.0,
+           177.6,
+           566.0,
+           190.8
+          ],
+          "visible": true,
+          "glyphs": [
+           527,
+           528
+          ]
+         }
+        ]
+       },
+       {
+        "text": "small wall that falls fox",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         440.0,
+         162.6,
+         578.0,
+         175.8
+        ],
+        "words": [
+         {
+          "text": "small",
+          "bounds": [
+           440.0,
+           162.6,
+           470.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           578,
+           579,
+           580,
+           581,
+           582
+          ]
+         },
+         {
+          "text": "wall",
+          "bounds": [
+           473.0,
+           162.6,
+           497.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           584,
+           585,
+           586,
+           587
+          ]
+         },
+         {
+          "text": "that",
+          "bounds": [
+           500.0,
+           162.6,
+           524.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           589,
+           590,
+           591,
+           592
+          ]
+         },
+         {
+          "text": "falls",
+          "bounds": [
+           527.0,
+           162.6,
+           557.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           594,
+           595,
+           596,
+           597,
+           598
+          ]
+         },
+         {
+          "text": "fox",
+          "bounds": [
+           560.0,
+           162.6,
+           578.0,
+           175.8
+          ],
+          "visible": true,
+          "glyphs": [
+           600,
+           601,
+           602
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

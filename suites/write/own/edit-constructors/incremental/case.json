@@ -1,0 +1,154 @@
+{
+ "id": "own:write/edit-constructors/incremental",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 (indirect objects)",
+  "ISO 32000-2 7.3.6 (arrays)",
+  "ISO 32000-2 7.3.7 (dictionaries)"
+ ],
+ "tags": [
+  "feature:write.edit.constructors"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "edit",
+     "target": {
+      "catalog": true
+     },
+     "action": "dict_set",
+     "key": "Made",
+     "value": {
+      "dict": {
+       "Bool": true,
+       "Off": false,
+       "Int": -42,
+       "Big": 4294967296,
+       "Real": {
+        "real": 1.5
+       },
+       "Neg": {
+        "real": -0.25
+       },
+       "Str": {
+        "string": "00ff7f"
+       },
+       "Text": {
+        "text": "café ✓"
+       },
+       "Name": {
+        "name": "A#20B"
+       },
+       "Slash": {
+        "name": "a#2Fb"
+       },
+       "Arr": [
+        1,
+        {
+         "name": "X"
+        },
+        [
+         2,
+         3
+        ]
+       ],
+       "Nested": {
+        "dict": {
+         "Deep": {
+          "dict": {
+           "N": 1
+          }
+         }
+        }
+       },
+       "Ref": {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "save": {
+    "mode": "incremental",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "prefix_of_input": true,
+    "at": [
+     {
+      "path": "Root/Made",
+      "is": {
+       "dict": {
+        "Bool": true,
+        "Off": false,
+        "Int": -42,
+        "Big": 4294967296,
+        "Real": {
+         "real": 1.5
+        },
+        "Neg": {
+         "real": -0.25
+        },
+        "Str": {
+         "string": "00ff7f"
+        },
+        "Text": {
+         "text": "café ✓"
+        },
+        "Name": {
+         "name": "A#20B"
+        },
+        "Slash": {
+         "name": "a#2Fb"
+        },
+        "Arr": [
+         1,
+         {
+          "name": "X"
+         },
+         [
+          2,
+          3
+         ]
+        ],
+        "Nested": {
+         "dict": {
+          "Deep": {
+           "dict": {
+            "N": 1
+           }
+          }
+         }
+        },
+        "Ref": {
+         "ref": "any"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

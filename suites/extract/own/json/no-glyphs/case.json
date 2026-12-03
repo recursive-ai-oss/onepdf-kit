@@ -1,0 +1,42 @@
+{
+ "id": "own:extract/json/no-glyphs",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/extraction-json.md (the glyph array is omitted when the writer is asked not to include glyphs; words still name glyph indices)"
+ ],
+ "tags": [
+  "feature:extract.json"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "raw": true,
+   "json": {
+    "includeGlyphs": false
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "json_glyph_count": 0
+   }
+  ],
+  "json_form": {
+   "indented": false
+  }
+ }
+}

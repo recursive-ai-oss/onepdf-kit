@@ -1,0 +1,71 @@
+{
+ "id": "own:pages/import/same-pages-twice-get-own-annotations",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree)",
+  "ISO 32000-2 7.7.3.4 (inheritance of page attributes)",
+  "ISO 32000-2 7.3.10 (indirect objects: copying the graph a page reaches)"
+ ],
+ "tags": [
+  "feature:pages.import"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "inputs": {
+   "src": {
+    "file": "src.pdf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "import",
+     "source": "src",
+     "indexes": [
+      0
+     ]
+    },
+    {
+     "do": "import",
+     "source": "src",
+     "indexes": [
+      0
+     ]
+    }
+   ],
+   "sources": {
+    "src": {}
+   },
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "distinct_annots": [
+     5,
+     6
+    ],
+    "annot_parent": [
+     5,
+     6
+    ]
+   }
+  ]
+ }
+}

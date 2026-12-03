@@ -1,0 +1,73 @@
+{
+ "id": "own:model/form/text-values",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7 (interactive forms): 12.7.4.1 field dictionaries (Tables 226 and 227), 12.7.4.2 field flags",
+  "ISO 32000-2 12.7.5.3 (Table 229): the value of a text field is a text string (/V), /DV its default, /MaxLen the longest value"
+ ],
+ "tags": [
+  "feature:model.form.values"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "form"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "fields": [
+    {
+     "kind": "text",
+     "value": "hello",
+     "values": [
+      "hello"
+     ],
+     "raw_value": {
+      "string": "68656c6c6f"
+     },
+     "default_value": "default",
+     "max_length": 12
+    },
+    {
+     "value": "日本 é",
+     "values": [
+      "日本 é"
+     ]
+    },
+    {
+     "value": null,
+     "values": [],
+     "default_value": null,
+     "max_length": null,
+     "raw_value": null
+    },
+    {
+     "value": "indirect",
+     "values": [
+      "indirect"
+     ]
+    },
+    {
+     "value": "",
+     "values": [
+      ""
+     ]
+    }
+   ],
+   "present": true
+  }
+ }
+}

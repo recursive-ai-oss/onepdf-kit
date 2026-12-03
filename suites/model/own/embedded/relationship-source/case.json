@@ -1,0 +1,46 @@
+{
+ "id": "own:model/embedded/relationship-source",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11.3 (Table 43): /AFRelationship"
+ ],
+ "tags": [
+  "feature:model.embedded"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "embedded"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "files": [
+    {
+     "name": "r.xml",
+     "has_content": true,
+     "content": {
+      "length": 4,
+      "sha256": "29114363f749a0226b6988dda3ca2492a954117ab6b5f382706c20300dabc079"
+     },
+     "page": -1,
+     "size": 4,
+     "checksum": "f019ee9a03978aff9f9b78d0ddf3edb7",
+     "relationship": "Source"
+    }
+   ]
+  }
+ }
+}

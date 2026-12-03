@@ -22,6 +22,34 @@ Written once per suite, the same for every adapter. A case may state a tighter b
 
 Decoded bytes are exact. There is no tolerance for a filter's output.
 
+## Display lists (`interpret`)
+
+- **Numbers** in the display-list text carry four decimals already. Two numbers are equal when they differ by at most
+  3e-4 plus 1e-6 of the larger magnitude, which absorbs a last-digit rounding difference between two correct
+  implementations. Hashes (`fnv=`, `codes=`, `trtable=`, the hash inside `data=`) and every word are compared exactly.
+- **The graphics state** is compared per record: the state of a record is the last `gs` line before it, and a bracket
+  that holds its own content (pattern definition, soft mask, group, Type 3 glyph, annotation) restores the outer state when
+  it closes. A writer may repeat a `gs` line or leave one out where nothing changed. The format text puts `tk=0` after
+  `op=`; the C# library writes it before, and the judge accepts both orders.
+- **Glyph ids** are judged where a font program is embedded, and masked (`mask: ["glyph_ids"]`) for substitute fonts and for
+  Type 1 programs, whose glyph numbering the standard does not define.
+- **Outlines** are in em units and compared as closed contours: the same cycle of points from any start, within 1e-4 em.
+  A glyph that is the font's `.notdef` is not judged.
+- **Items, replay and the base device** are invariants: item bounds contain the geometry's tight device-space box;
+  a replay keeps, in order, every record that touches the clip rectangle and at least one is culled; a device on the base
+  class sees `fills` = fill + fill-and-stroke records and `text_runs` = text records.
+
+## Text extraction (`extract`)
+
+- **Text, order, counts, flags and names**: exact. Page text, line text, word text, glyph text, block order, `direction`,
+  `vertical`, `table`, `role`, `cells`, `visible`, `renderMode`, `mcid`, `font`.
+- **Geometry** (`size`, `matrix`, `advance`, `bounds`, `origin`, `quad`, `applied`, `width`, `height`): within 0.0011, one unit
+  of the last decimal the form writes plus rounding noise.
+- **Plain text** is compared without trailing white space on any line and without trailing line feeds; leading white space
+  (the Layout grid) counts.
+- **Word glyph indices** are compared in order, except inside an `/ActualText` span, where they are compared as a set.
+- `fontId` and `ActualTextSpan` are compared as relations, never as numbers (docs/extraction-json.md).
+
 ## Layout (`layout`)
 
 - Positions and sizes of painted items and text: 0.02 pt (`TOL` in `ops/layout.py`); a case may state a tighter `tol`, never a looser one.

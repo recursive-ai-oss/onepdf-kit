@@ -1,0 +1,39 @@
+{
+ "id": "own:model/xmp/raw-bytes-kept-with-padding",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)",
+  "ISO 32000-2 14.3.2: writers pad the packet with whitespace for in-place edits; the raw bytes are the stored bytes"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "title": "Padded",
+   "present": true,
+   "raw": {
+    "length": 2558,
+    "sha256": "98678cee652e169ae17eb9b2a073edf73533e9359ef95c6bcb3f443dab99b31a"
+   }
+  }
+ }
+}

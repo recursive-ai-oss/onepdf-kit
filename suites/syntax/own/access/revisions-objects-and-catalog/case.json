@@ -1,0 +1,283 @@
+{
+ "id": "own:syntax/access/revisions-objects-and-catalog",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.6 (incremental updates): each update's section shows the file as it was when that update was written"
+ ],
+ "tags": [
+  "feature:xref.revisions",
+  "feature:xref.revisions.objects"
+ ],
+ "requires": [
+  "access",
+  "access:revisions"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "V",
+     "revision": 0
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Gone",
+     "revision": 0
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Later",
+     "revision": 0
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "V",
+     "revision": 0
+    },
+    {
+     "at": [
+      5,
+      "Info"
+     ],
+     "call": "string",
+     "key": "Title",
+     "revision": 0
+    },
+    {
+     "at": [
+      "catalog"
+     ],
+     "call": "get",
+     "key": "Lang",
+     "revision": 0
+    },
+    {
+     "at": [
+      "catalog"
+     ],
+     "call": "identity",
+     "revision": 0
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "V",
+     "revision": 1
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Gone",
+     "revision": 1
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Later",
+     "revision": 1
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "V",
+     "revision": 1
+    },
+    {
+     "at": [
+      5,
+      "Info"
+     ],
+     "call": "string",
+     "key": "Title",
+     "revision": 1
+    },
+    {
+     "at": [
+      "catalog"
+     ],
+     "call": "get",
+     "key": "Lang",
+     "revision": 1
+    },
+    {
+     "at": [
+      "catalog"
+     ],
+     "call": "identity",
+     "revision": 1
+    },
+    {
+     "call": "resolve",
+     "ref": [
+      6,
+      0
+     ],
+     "revision": 0
+    },
+    {
+     "call": "resolve",
+     "ref": [
+      6,
+      0
+     ],
+     "revision": 1
+    },
+    {
+     "call": "resolve",
+     "ref": [
+      7,
+      0
+     ],
+     "revision": 0
+    },
+    {
+     "call": "resolve",
+     "ref": [
+      7,
+      0
+     ],
+     "revision": 1
+    },
+    {
+     "call": "resolve",
+     "ref": [
+      8,
+      0
+     ],
+     "revision": 0
+    },
+    {
+     "call": "resolve",
+     "ref": [
+      8,
+      0
+     ],
+     "revision": 1
+    },
+    {
+     "call": "resolve",
+     "ref": [
+      6,
+      0
+     ]
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "V"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Gone"
+    },
+    {
+     "at": [
+      "catalog"
+     ],
+     "call": "get",
+     "key": "Lang"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   1,
+   {
+    "string": "676f6e6520696e2074686520757064617465"
+   },
+   null,
+   {
+    "ref": [
+     6,
+     0
+    ]
+   },
+   {
+    "string": "6669727374"
+   },
+   null,
+   {
+    "ref": [
+     1,
+     0
+    ],
+    "container": -1,
+    "offset": 15
+   },
+   2,
+   null,
+   3,
+   {
+    "ref": [
+     6,
+     0
+    ]
+   },
+   {
+    "string": "7365636f6e64"
+   },
+   {
+    "string": "656e"
+   },
+   {
+    "ref": [
+     1,
+     0
+    ],
+    "container": -1,
+    "offset": 766
+   },
+   1,
+   2,
+   {
+    "string": "676f6e6520696e2074686520757064617465"
+   },
+   null,
+   null,
+   3,
+   2,
+   2,
+   null,
+   {
+    "string": "656e"
+   }
+  ]
+ }
+}

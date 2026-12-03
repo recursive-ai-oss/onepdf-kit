@@ -1,0 +1,46 @@
+{
+ "id": "seed:model/generated/raw-outlines-labels/labels",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 12.4.2 (page labels), read by pdfium",
+  "suites/syntax/seed/generated/raw-outlines-labels"
+ ],
+ "tags": [
+  "feature:model.labels"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-outlines-labels/input.pdf (SOURCE.md)",
+  "sha256": "e39dd977c2eb826e6e673a73716584a0eb044c7a689bd6d4654525fbd74f596d",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-outlines-labels/input.pdf"
+  },
+  "args": {
+   "view": "labels"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "labels": [
+    "i",
+    "ii",
+    "A-1",
+    "A-2"
+   ],
+   "page_labels": [
+    "i",
+    "ii",
+    "A-1",
+    "A-2"
+   ]
+  }
+ }
+}

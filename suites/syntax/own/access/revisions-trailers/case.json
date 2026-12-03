@@ -1,0 +1,201 @@
+{
+ "id": "own:syntax/access/revisions-trailers",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.6 (incremental updates): each update's section shows the file as it was when that update was written",
+  "ISO 32000-2 7.5.5 (file trailer): Prev is the offset of the previous cross-reference section; each section has its own trailer"
+ ],
+ "tags": [
+  "feature:xref.revisions",
+  "feature:xref.trailer",
+  "feature:xref.prev"
+ ],
+ "requires": [
+  "access",
+  "access:revisions"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "raw",
+     "key": "Root",
+     "revision": 0
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "raw",
+     "key": "Info",
+     "revision": 0
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "int",
+     "key": "Size",
+     "default": -1,
+     "revision": 0
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "array",
+     "key": "ID",
+     "revision": 0
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "has",
+     "key": "Prev",
+     "revision": 0
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "int",
+     "key": "Prev",
+     "default": -1,
+     "revision": 0
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "raw",
+     "key": "Root",
+     "revision": 1
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "raw",
+     "key": "Info",
+     "revision": 1
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "int",
+     "key": "Size",
+     "default": -1,
+     "revision": 1
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "array",
+     "key": "ID",
+     "revision": 1
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "has",
+     "key": "Prev",
+     "revision": 1
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "int",
+     "key": "Prev",
+     "default": -1,
+     "revision": 1
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "int",
+     "key": "Prev",
+     "default": -1
+    },
+    {
+     "at": [
+      "trailer"
+     ],
+     "call": "int",
+     "key": "Size",
+     "default": -1
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   {
+    "ref": [
+     1,
+     0
+    ]
+   },
+   {
+    "ref": [
+     9,
+     0
+    ]
+   },
+   10,
+   [
+    {
+     "string": "30313233343536373839616263646566"
+    },
+    {
+     "string": "30313233343536373839616263646566"
+    }
+   ],
+   false,
+   -1,
+   {
+    "ref": [
+     1,
+     0
+    ]
+   },
+   {
+    "ref": [
+     9,
+     0
+    ]
+   },
+   10,
+   [
+    {
+     "string": "30313233343536373839616263646566"
+    },
+    {
+     "string": "66656463626139383736353433323130"
+    }
+   ],
+   true,
+   435,
+   435,
+   10
+  ]
+ }
+}

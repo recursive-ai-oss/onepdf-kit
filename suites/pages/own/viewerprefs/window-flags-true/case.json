@@ -1,0 +1,101 @@
+{
+ "id": "own:pages/viewerprefs/window-flags-true",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.2 (viewer preferences: Table 147)"
+ ],
+ "tags": [
+  "feature:pages.viewerprefs",
+  "feature:pages.viewerprefs.window"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "viewer_prefs",
+     "center_window": true,
+     "fit_window": true,
+     "hide_menubar": true,
+     "hide_toolbar": true,
+     "hide_window_ui": true,
+     "display_doc_title": true
+    },
+    {
+     "do": "report_viewer_prefs"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": {
+   "1": {
+    "prefs": {
+     "CenterWindow": true,
+     "FitWindow": true,
+     "HideMenubar": true,
+     "HideToolbar": true,
+     "HideWindowUI": true,
+     "DisplayDocTitle": true
+    }
+   }
+  },
+  "outputs": [
+   {
+    "at": [
+     {
+      "path": "Root/ViewerPreferences/CenterWindow",
+      "is": true
+     },
+     {
+      "path": "Root/ViewerPreferences/FitWindow",
+      "is": true
+     },
+     {
+      "path": "Root/ViewerPreferences/HideMenubar",
+      "is": true
+     },
+     {
+      "path": "Root/ViewerPreferences/HideToolbar",
+      "is": true
+     },
+     {
+      "path": "Root/ViewerPreferences/HideWindowUI",
+      "is": true
+     },
+     {
+      "path": "Root/ViewerPreferences/DisplayDocTitle",
+      "is": true
+     }
+    ],
+    "pages": [
+     {
+      "text": "Page 1"
+     },
+     {
+      "text": "Page 2"
+     },
+     {
+      "text": "Page 3"
+     }
+    ]
+   }
+  ]
+ }
+}
