@@ -1,0 +1,67 @@
+{
+ "id": "own:annotate/metadata/match-is-case-insensitive",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (case-insensitive)"
+ ],
+ "tags": [
+  "feature:annotate.redact.metadata"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        20.5,
+        359.0,
+        55.5,
+        368.0
+       ]
+      }
+     ],
+     "options": {
+      "metadata_terms": [
+       "JANE DOE"
+      ]
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "info": {
+    "Author": null,
+    "Title": null,
+    "Subject": "Quarterly"
+   },
+   "bytes_absent": [
+    "Jane Doe",
+    "jane doe"
+   ]
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "own:forms/flatten/generate-appearances-draws-missing-ones",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (flattening) (a missing appearance is generated in memory and drawn)"
+ ],
+ "tags": [
+  "feature:forms.flatten.appearances"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 1
+    }
+   }
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 0
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "GeneratedValue"
+     ]
+    ]
+   }
+  }
+ }
+}

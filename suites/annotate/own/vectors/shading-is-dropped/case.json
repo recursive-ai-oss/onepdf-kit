@@ -1,0 +1,84 @@
+{
+ "id": "own:annotate/vectors/shading-is-dropped",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (shadings whose clipped extent meets an area are dropped)"
+ ],
+ "tags": [
+  "feature:annotate.redact.vectors"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs",
+  "note": "the shading dictionary is added below"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        30,
+        190,
+        60,
+        250
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "paths_removed": 1
+    }
+   }
+  ],
+  "output": {
+   "pixels": [
+    {
+     "page": 0,
+     "at": [
+      40,
+      220
+     ],
+     "colour": "white"
+    },
+    {
+     "page": 0,
+     "at": [
+      70,
+      220
+     ],
+     "colour": "white"
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "Shading page"
+     ]
+    ]
+   }
+  }
+ }
+}

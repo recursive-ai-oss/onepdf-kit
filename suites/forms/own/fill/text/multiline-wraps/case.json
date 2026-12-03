@@ -1,0 +1,60 @@
+{
+ "id": "own:forms/fill/text/multiline-wraps",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.3 Table 228 (Multiline: text wraps within the field)",
+  "docs/forms.md (filling)"
+ ],
+ "tags": [
+  "feature:forms.fill.text"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "notes",
+     "value": "alpha beta gamma delta epsilon zeta eta theta iota kappa"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "fields": {
+    "notes": {
+     "value": "alpha beta gamma delta epsilon zeta eta theta iota kappa"
+    }
+   },
+   "widgets": {
+    "notes": [
+     {
+      "ap": "stream",
+      "text": "alpha beta gamma delta epsilon zeta eta theta iota kappa",
+      "bbox_fits": true,
+      "min_text_ops": 2
+     }
+    ]
+   }
+  }
+ }
+}

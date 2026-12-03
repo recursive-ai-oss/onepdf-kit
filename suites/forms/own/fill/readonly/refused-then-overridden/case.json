@@ -1,0 +1,74 @@
+{
+ "id": "own:forms/fill/readonly/refused-then-overridden",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.1 Table 226 (ReadOnly)",
+  "docs/forms.md (filling)"
+ ],
+ "tags": [
+  "feature:forms.fill.errors",
+  "feature:forms.fill.readonly"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "locked",
+     "value": "changed"
+    },
+    {
+     "do": "set_value",
+     "field": "locked",
+     "value": "changed",
+     "options": {
+      "override_read_only": true
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "PdfFormValueException",
+     "reason": "ReadOnly",
+     "field": "locked"
+    }
+   },
+   null
+  ],
+  "output": {
+   "fields": {
+    "locked": {
+     "value": "changed"
+    }
+   },
+   "widgets": {
+    "locked": [
+     {
+      "ap": "stream",
+      "text": "changed"
+     }
+    ]
+   }
+  }
+ }
+}

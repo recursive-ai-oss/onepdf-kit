@@ -1,0 +1,68 @@
+{
+ "id": "own:create/gradient/stops-too-few-refused",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md: stops must be in one space and not decrease; bad input is an ArgumentException"
+ ],
+ "tags": [
+  "feature:create.gradient.stops"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "gradient",
+     "kind": "axial",
+     "x0": 0,
+     "y0": 0,
+     "x1": 1,
+     "y1": 0,
+     "stops": [
+      {
+       "position": 0,
+       "space": "rgb",
+       "color": [
+        1,
+        0,
+        0
+       ]
+      }
+     ],
+     "as": "g"
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "failures": [
+   {
+    "step": 1,
+    "kind": "argument"
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "own:forms/appearance-style/font-size-zero-is-automatic",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.3 Table 228 (/DA: the default appearance string: font, size and colour operators): size 0 is automatic"
+ ],
+ "tags": [
+  "feature:forms.appearance.style"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "appearance",
+     "field": "name",
+     "font_size": 0
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "count": 1
+   }
+  ],
+  "output": {
+   "widgets": {
+    "name": [
+     {
+      "da_regex": [
+       "/Helv 0 Tf"
+      ],
+      "text": "Styled",
+      "bbox_fits": true
+     }
+    ]
+   }
+  }
+ }
+}

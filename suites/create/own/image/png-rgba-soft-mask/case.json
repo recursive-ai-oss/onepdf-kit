@@ -1,0 +1,92 @@
+{
+ "id": "own:create/image/png-rgba-soft-mask",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "W3C PNG specification (ISO 15948) 7.2, 11.2",
+  "docs/content-creation.md, PNG images",
+  "ISO 32000-2 11.6.5.3 (soft-mask images)"
+ ],
+ "tags": [
+  "feature:create.image.png"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "img": {
+    "file": "rgba8.png"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "png",
+     "file": "img",
+     "as": "i"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "draw_image",
+       "a": [
+        10,
+        10,
+        50,
+        40
+       ],
+       "var": "i"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "images": {
+     "count": 1,
+     "items": [
+      {
+       "width": 5,
+       "height": 4,
+       "bpc": 8,
+       "cs": "/DeviceRGB",
+       "samples": "000a05320a19640a2d960a41c80a5500462332463764464b96465fc8467300824132825564826996827dc8829100be5f32be7364be8796be9bc8beaf",
+       "smask": {
+        "width": 5,
+        "height": 4,
+        "bpc": 8,
+        "cs": "/DeviceGray",
+        "samples": "ffd7af875febc39b734bd7af875f37c39b734b23"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

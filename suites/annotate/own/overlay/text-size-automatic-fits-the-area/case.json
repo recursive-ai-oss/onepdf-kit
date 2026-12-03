@@ -1,0 +1,78 @@
+{
+ "id": "own:annotate/overlay/text-size-automatic-fits-the-area",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (TextSize 0 picks a size that fits the area, at most 12)"
+ ],
+ "tags": [
+  "feature:annotate.redact.overlay.size"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.0,
+        320,
+        122.0,
+        345
+       ],
+       "overlay_text": "REDACTED"
+      }
+     ],
+     "options": {
+      "overlay": {
+       "color": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "content": {
+      "tf_at_most": 12
+     }
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "REDACTED"
+     ]
+    ]
+   }
+  }
+ }
+}

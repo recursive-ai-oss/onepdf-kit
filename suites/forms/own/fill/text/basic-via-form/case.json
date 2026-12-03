@@ -1,0 +1,77 @@
+{
+ "id": "own:forms/fill/text/basic-via-form",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.3 (text fields)",
+  "docs/forms.md (filling)"
+ ],
+ "tags": [
+  "feature:forms.fill.text"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "applicant.name",
+     "value": "Ada Lovelace",
+     "via": "form"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "fields": {
+    "applicant.name": {
+     "value": "Ada Lovelace"
+    },
+    "applicant.email": {
+     "value": null
+    }
+   },
+   "field_names": [
+    "applicant.name",
+    "applicant.email",
+    "notes",
+    "pwd",
+    "zip",
+    "agree",
+    "size",
+    "country",
+    "langs"
+   ],
+   "widgets": {
+    "applicant.name": [
+     {
+      "ap": "stream",
+      "text": "Ada Lovelace",
+      "bbox_fits": true
+     }
+    ]
+   },
+   "acroform": {
+    "need_appearances": false
+   }
+  }
+ }
+}

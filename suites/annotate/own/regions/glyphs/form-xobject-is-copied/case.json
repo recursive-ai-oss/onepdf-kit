@@ -1,0 +1,82 @@
+{
+ "id": "own:annotate/regions/glyphs/form-xobject-is-copied",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (form XObjects are copied before they are changed; other uses keep the original)"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        20.5,
+        199,
+        79.5,
+        208
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 10
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "absent": [
+     [
+      0,
+      "FORMSECRET"
+     ]
+    ],
+    "contains": [
+     [
+      0,
+      "zetaF"
+     ],
+     [
+      1,
+      "FORMSECRET"
+     ],
+     [
+      1,
+      "zetaF"
+     ]
+    ]
+   },
+   "bytes_present": [
+    "FORMSECRET"
+   ]
+  }
+ }
+}

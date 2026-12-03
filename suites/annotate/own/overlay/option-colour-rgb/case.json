@@ -1,0 +1,77 @@
+{
+ "id": "own:annotate/overlay/option-colour-rgb",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (the overlay is drawn over each area after the content is gone)",
+  "ISO 32000-2 12.5.6.23 (/IC is the interior colour the redaction is drawn in)"
+ ],
+ "tags": [
+  "feature:annotate.redact.overlay.color"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.0,
+        320,
+        122.0,
+        345
+       ]
+      }
+     ],
+     "options": {
+      "overlay": {
+       "color": [
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pixels": [
+    {
+     "page": 0,
+     "at": [
+      89.0,
+      332
+     ],
+     "colour": [
+      0,
+      0,
+      255
+     ]
+    }
+   ]
+  }
+ }
+}

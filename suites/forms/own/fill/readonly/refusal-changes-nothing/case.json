@@ -1,0 +1,56 @@
+{
+ "id": "own:forms/fill/readonly/refusal-changes-nothing",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.1 Table 226 (ReadOnly)",
+  "docs/forms.md (filling)"
+ ],
+ "tags": [
+  "feature:forms.fill.readonly"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "locked",
+     "value": "changed"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "PdfFormValueException",
+     "reason": "ReadOnly",
+     "field": "locked"
+    }
+   }
+  ],
+  "output": {
+   "fields": {
+    "locked": {
+     "value": "fixed"
+    }
+   }
+  }
+ }
+}

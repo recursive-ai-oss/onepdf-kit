@@ -1,0 +1,61 @@
+{
+ "id": "own:forms/fill/appearances/need-appearances-stays-while-a-widget-has-none",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.3 Table 224 (NeedAppearances)",
+  "docs/forms.md (filling) (cleared only when every widget has a normal appearance)"
+ ],
+ "tags": [
+  "feature:forms.fill.appearances"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "a",
+     "value": "one"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "acroform": {
+    "need_appearances": true
+   },
+   "widgets": {
+    "a": [
+     {
+      "ap": "stream",
+      "text": "one"
+     }
+    ],
+    "b": [
+     {
+      "ap": "none"
+     }
+    ]
+   }
+  }
+ }
+}

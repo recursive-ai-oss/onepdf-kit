@@ -1,0 +1,51 @@
+{
+ "id": "own:forms/fill/text/pdfdoc-encoding",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.2.2 (text strings: PDFDocEncoding when every character has a code)",
+  "ISO 32000-2 12.7.4.3 (text fields)"
+ ],
+ "tags": [
+  "feature:forms.fill.text"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "applicant.name",
+     "value": "Café"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "fields": {
+    "applicant.name": {
+     "value": "Café",
+     "raw_v_hex": "436166e9"
+    }
+   }
+  }
+ }
+}

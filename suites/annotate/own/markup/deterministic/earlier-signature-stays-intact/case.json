@@ -1,0 +1,73 @@
+{
+ "id": "own:annotate/markup/deterministic/earlier-signature-stays-intact",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.8.1 (a signature covers the byte range it names; an incremental update leaves those bytes alone)",
+  "docs/markup-annotations.md (an incremental save keeps every signed byte)"
+ ],
+ "tags": [
+  "feature:annotate.markup.deterministic"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs",
+  "note": "the signature is checked by openssl cms -verify over the byte range of the saved file"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "contents": "added after signing"
+    }
+   ],
+   "save": {
+    "mode": "incremental"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "prefix": true,
+   "signatures": {
+    "count": 1
+   },
+   "pages": [
+    {
+     "annots": [
+      {
+       "subtype": "Widget"
+      },
+      {
+       "subtype": "Highlight"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

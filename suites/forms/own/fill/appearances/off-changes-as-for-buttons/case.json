@@ -1,0 +1,64 @@
+{
+ "id": "own:forms/fill/appearances/off-changes-as-for-buttons",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (filling) (only /V and /AS change)"
+ ],
+ "tags": [
+  "feature:forms.fill.appearances"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_checked",
+     "field": "agree",
+     "checked": true,
+     "options": {
+      "generate_appearances": false
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "fields": {
+    "agree": {
+     "value": {
+      "name": "Yes"
+     },
+     "as": [
+      "Yes"
+     ]
+    }
+   },
+   "widgets": {
+    "agree": [
+     {
+      "ap_unchanged": true
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "id": "own:create/content/markers/artifact-types",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.8.2.2 (artifacts)"
+ ],
+ "tags": [
+  "feature:create.content.markers"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "artifact",
+       "type": "pagination",
+       "subtype": "footer",
+       "bbox": [
+        0,
+        0,
+        50,
+        10
+       ]
+      },
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        10,
+        10
+       ]
+      },
+      {
+       "op": "fill"
+      },
+      {
+       "op": "end_mc"
+      },
+      {
+       "op": "artifact",
+       "type": "layout"
+      },
+      {
+       "op": "rect",
+       "a": [
+        20,
+        0,
+        10,
+        10
+       ]
+      },
+      {
+       "op": "fill"
+      },
+      {
+       "op": "end_mc"
+      },
+      {
+       "op": "artifact",
+       "type": "page"
+      },
+      {
+       "op": "end_mc"
+      },
+      {
+       "op": "artifact",
+       "type": "background"
+      },
+      {
+       "op": "end_mc"
+      },
+      {
+       "op": "artifact",
+       "type": "pagination",
+       "subtype": "header"
+      },
+      {
+       "op": "end_mc"
+      },
+      {
+       "op": "artifact",
+       "type": "pagination",
+       "subtype": "watermark"
+      },
+      {
+       "op": "end_mc"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt"
+     }
+    ]
+   }
+  ]
+ }
+}

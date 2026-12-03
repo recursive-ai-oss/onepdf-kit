@@ -20,6 +20,7 @@
     <PackageReference Include="RecursiveAI.OnePdf.Fonts" Version="[$(OnePdfVersion)]" />
     <PackageReference Include="RecursiveAI.OnePdf.Hyphenation" Version="[$(OnePdfVersion)]" />
     <PackageReference Include="RecursiveAI.OnePdf.Layout" Version="[$(OnePdfVersion)]" />
-    <PackageReference Include="RecursiveAI.OnePdf.Layout.Core" Version="[$(OnePdfVersion)]" />
+    <!-- Layout.Core defines the same types as Layout; only one can be compiled against. -->
+    <PackageReference Include="RecursiveAI.OnePdf.Layout.Core" Version="[$(OnePdfVersion)]" ExcludeAssets="compile" />
   </ItemGroup>
 </Project>

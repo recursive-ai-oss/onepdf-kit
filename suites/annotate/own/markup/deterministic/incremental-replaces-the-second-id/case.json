@@ -1,0 +1,102 @@
+{
+ "id": "own:annotate/markup/deterministic/incremental-replaces-the-second-id",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.4 (the second string changes with each revision)",
+  "docs/markup-annotations.md"
+ ],
+ "tags": [
+  "feature:annotate.markup.deterministic"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "a",
+     "popup": {
+      "rect": [
+       150,
+       250,
+       290,
+       350
+      ],
+      "open": false
+     }
+    },
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "underline",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "b",
+     "popup": {
+      "rect": [
+       150,
+       100,
+       290,
+       200
+      ],
+      "open": false
+     }
+    }
+   ],
+   "save": {
+    "mode": "incremental"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null
+  ],
+  "output": {
+   "prefix": true,
+   "objects": [
+    {
+     "path": "ID/0",
+     "equals": "KITKITKITKITKITK"
+    },
+    {
+     "path": "ID/1",
+     "not_equals": "KITKITKITKITKITK"
+    }
+   ]
+  }
+ }
+}

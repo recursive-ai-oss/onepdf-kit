@@ -1,0 +1,47 @@
+{
+ "id": "own:forms/fill/errors/exception-is-an-argument-exception",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (filling) (PdfFormValueException is an ArgumentException: the reason and the field name travel with it)"
+ ],
+ "tags": [
+  "feature:forms.fill.errors"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "a.b",
+     "value": "x"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "PdfFormValueException",
+     "reason": "UnknownField"
+    }
+   }
+  ]
+ }
+}

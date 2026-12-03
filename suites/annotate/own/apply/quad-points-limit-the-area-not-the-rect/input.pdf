@@ -1,0 +1,48 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >>  >> /Annots [6 0 R 7 0 R]  >>
+endobj
+6 0 obj
+<< /Type /Annot /Subtype /Redact /Rect [54.5 325 181.5 345] /QuadPoints [56.5 338 121.5 338 56.5 329 121.5 329] /IC [0 0 1] /OverlayText (GONE) /P 5 0 R /F 4 >>
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Redact /Rect [55.5 299 114.5 308] /P 5 0 R /F 4 >>
+endobj
+8 0 obj
+<<  /Length 261 >>
+stream
+BT /F1 10 Tf 20 360 Td (Header public line zeta0) Tj ET
+BT /F1 10 Tf 20 330 Td (alpha ALPHASECRET zeta1) Tj ET
+BT /F1 10 Tf 20 300 Td [(beta ) -500 (BETASECRET) -500 ( zeta2)] TJ ET
+BT /F1 10 Tf 14 TL 20 284 Td (GAMMASECRET zeta3) ' 0 0 (DELTASECRET zeta4) " ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000217 00000 n 
+0000000314 00000 n 
+0000000474 00000 n 
+0000000650 00000 n 
+0000000742 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /ID [<4B49544B49544B49544B49544B49544B> <4B49544B49544B49544B49544B49544B>] >>
+startxref
+1055
+%%EOF
