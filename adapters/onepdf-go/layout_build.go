@@ -550,6 +550,9 @@ func (b *lcBuilder) kind(k string, v any, node map[string]any) layout.Element {
 	case "row_object":
 		return b.rowObject(spec)
 	}
+	if e, ok := b.mediaKind(k, v); ok {
+		return e
+	}
 	lcFail("element kind %s", k)
 	return nil
 }
