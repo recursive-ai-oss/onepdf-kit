@@ -1,0 +1,22 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(0 0 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 10 0 L 30 0 L 30 20 L 10 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(0 0.1506 0.1506 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 35 0 L 55 0 L 55 20 L 35 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(0 0.3765 0.3765 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 60 0 L 80 0 L 80 20 L 60 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(0 0.6016 0.6016 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 85 0 L 105 0 L 105 20 L 85 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(0 0.751 0.751 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 110 0 L 130 0 L 130 20 L 110 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(0 0.9004 0.9004 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 135 0 L 155 0 L 155 20 L 135 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(0.25 1 1 0.25) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 160 0 L 180 0 L 180 20 L 160 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(1 1 1 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 185 0 L 205 0 L 205 20 L 185 20 Z
+  gs ctm=[1 0 0 -1 0 200] fill=cmyk(1 1 1 1) stroke=cmyk(0 0.4518 0.4518 0) lw=4 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  stroke M 0 30 L 20 30 L 20 50 L 0 50 Z
+  fill nonzero M 30 30 L 50 30 L 50 50 L 30 50 Z
+end-page

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the kit's own cases.
 
-    python3 tools/gen/build.py [--suite syntax|filters ...] [--write] [--check] [--witness]
+    python3 tools/gen/build.py [--suite syntax|filters|interpret ...] [--write] [--check] [--witness]
 
   --write    rewrite suites/<suite>/own from the generator
   --check    regenerate in memory and report files that differ from the committed ones (0 differ expected)
@@ -29,17 +29,20 @@ def all_specs(suites: list[str]) -> list:
     if "filters" in suites:
         from gen import filter_cases
         out += filter_cases.cases()
+    if "interpret" in suites:
+        from gen import interpret_cases
+        out += interpret_cases.cases()
     return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", action="append", choices=["syntax", "filters"])
+    ap.add_argument("--suite", action="append", choices=["syntax", "filters", "interpret"])
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--witness", action="store_true")
     a = ap.parse_args()
-    suites = a.suite or ["syntax", "filters"]
+    suites = a.suite or ["syntax", "filters", "interpret"]
     specs = all_specs(suites)
     print(f"{len(specs)} generated cases")
     rc = 0

@@ -1,0 +1,133 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /ColorSpace << /P0 [/Separation /S /DeviceRGB 5 0 R] /P1 [/Separation /S /DeviceRGB 6 0 R] /P2 [/Separation /S /DeviceRGB 7 0 R] /P3 [/Separation /S /DeviceRGB 8 0 R] /P4 [/Separation /S /DeviceRGB 9 0 R] /P5 [/Separation /S /DeviceRGB 10 0 R] /P6 [/Separation /S /DeviceRGB 11 0 R] /P7 [/Separation /S /DeviceRGB 12 0 R] >> >>  >>
+endobj
+4 0 obj
+<< /Length 1490 >>
+stream
+/P0 cs 0 sc 10 10 18 18 re f
+/P0 cs 0.1 sc 32 10 18 18 re f
+/P0 cs 0.3 sc 54 10 18 18 re f
+/P0 cs 0.55 sc 76 10 18 18 re f
+/P0 cs 0.8 sc 98 10 18 18 re f
+/P0 cs 1 sc 120 10 18 18 re f
+/P1 cs 0 sc 10 32 18 18 re f
+/P1 cs 0.1 sc 32 32 18 18 re f
+/P1 cs 0.3 sc 54 32 18 18 re f
+/P1 cs 0.55 sc 76 32 18 18 re f
+/P1 cs 0.8 sc 98 32 18 18 re f
+/P1 cs 1 sc 120 32 18 18 re f
+/P2 cs 0 sc 10 54 18 18 re f
+/P2 cs 0.1 sc 32 54 18 18 re f
+/P2 cs 0.3 sc 54 54 18 18 re f
+/P2 cs 0.55 sc 76 54 18 18 re f
+/P2 cs 0.8 sc 98 54 18 18 re f
+/P2 cs 1 sc 120 54 18 18 re f
+/P3 cs 0 sc 10 76 18 18 re f
+/P3 cs 0.1 sc 32 76 18 18 re f
+/P3 cs 0.3 sc 54 76 18 18 re f
+/P3 cs 0.55 sc 76 76 18 18 re f
+/P3 cs 0.8 sc 98 76 18 18 re f
+/P3 cs 1 sc 120 76 18 18 re f
+/P4 cs 0 sc 10 98 18 18 re f
+/P4 cs 0.1 sc 32 98 18 18 re f
+/P4 cs 0.3 sc 54 98 18 18 re f
+/P4 cs 0.55 sc 76 98 18 18 re f
+/P4 cs 0.8 sc 98 98 18 18 re f
+/P4 cs 1 sc 120 98 18 18 re f
+/P5 cs 0 sc 10 120 18 18 re f
+/P5 cs 0.1 sc 32 120 18 18 re f
+/P5 cs 0.3 sc 54 120 18 18 re f
+/P5 cs 0.55 sc 76 120 18 18 re f
+/P5 cs 0.8 sc 98 120 18 18 re f
+/P5 cs 1 sc 120 120 18 18 re f
+/P6 cs 0 sc 10 142 18 18 re f
+/P6 cs 0.1 sc 32 142 18 18 re f
+/P6 cs 0.3 sc 54 142 18 18 re f
+/P6 cs 0.55 sc 76 142 18 18 re f
+/P6 cs 0.8 sc 98 142 18 18 re f
+/P6 cs 1 sc 120 142 18 18 re f
+/P7 cs 0 sc 10 164 18 18 re f
+/P7 cs 0.1 sc 32 164 18 18 re f
+/P7 cs 0.3 sc 54 164 18 18 re f
+/P7 cs 0.55 sc 76 164 18 18 re f
+/P7 cs 0.8 sc 98 164 18 18 re f
+/P7 cs 1 sc 120 164 18 18 re f
+
+endstream
+endobj
+5 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 77 >>
+stream
+{ dup 2 mul exch 0.25 add 3 1 roll pop dup abs neg neg exch sub 0.5 add dup }
+endstream
+endobj
+6 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 115 >>
+stream
+{ 10 mul dup floor exch dup ceiling exch dup round exch truncate 10 div 0.1 mul 4 1 roll pop pop pop 0.3 exch 0.2 }
+endstream
+endobj
+7 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 84 >>
+stream
+{ dup 0.5 gt exch dup 0.25 lt 3 -1 roll or { 1 } { 0 } ifelse dup 0.5 mul exch 0.1 }
+endstream
+endobj
+8 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 96 >>
+stream
+{ 360 mul dup sin 0.5 mul 0.5 add exch dup cos 0.5 mul 0.5 add exch 0.5 exch pop 3 1 roll exch }
+endstream
+endobj
+9 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 76 >>
+stream
+{ dup dup 3 1 roll 2 copy exch 1 index pop pop pop 0.25 3 -1 roll 0.5 exch }
+endstream
+endobj
+10 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 116 >>
+stream
+{ 100 mul cvi 7 mod 7 div dup 0.5 exch idiv 0 eq { 0.9 } { 0.1 } ifelse exch 5 bitshift 32 idiv 3 div 0.2 exch cvr }
+endstream
+endobj
+11 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 88 >>
+stream
+{ 2 exp dup sqrt exch 1 add ln 0.5 mul 10 exp 0.1 mul dup 1 exch sub exch pop 0.5 exch }
+endstream
+endobj
+12 0 obj
+<< FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2] /Length 26 >>
+stream
+{ 1 atan 90 div 0.5 0.25 }
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000552 00000 n 
+0000002094 00000 n 
+0000002274 00000 n 
+0000002493 00000 n 
+0000002680 00000 n 
+0000002879 00000 n 
+0000003058 00000 n 
+0000003279 00000 n 
+0000003471 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+3601
+%%EOF

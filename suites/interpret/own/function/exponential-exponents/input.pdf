@@ -1,0 +1,45 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /ColorSpace << /E0 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /N 1 >>] /E1 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /C0 [1 1 0] /C1 [0 0 1] /N 0 >>] /E2 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /C0 [0 0 0] /C1 [1 1 1] /N 0.5 >>] /E3 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /Range [0.2 0.8 0 1 0 1] /C0 [0 0 0] /C1 [1 1 1] /N 3 >>] >> >>  >>
+endobj
+4 0 obj
+<< /Length 476 >>
+stream
+/E0 cs 0 sc 10 0 20 20 re f
+/E0 cs 0.3 sc 35 0 20 20 re f
+/E0 cs 0.5 sc 60 0 20 20 re f
+/E0 cs 1 sc 85 0 20 20 re f
+/E1 cs 0 sc 10 30 20 20 re f
+/E1 cs 0.3 sc 35 30 20 20 re f
+/E1 cs 0.5 sc 60 30 20 20 re f
+/E1 cs 1 sc 85 30 20 20 re f
+/E2 cs 0 sc 10 60 20 20 re f
+/E2 cs 0.3 sc 35 60 20 20 re f
+/E2 cs 0.5 sc 60 60 20 20 re f
+/E2 cs 1 sc 85 60 20 20 re f
+/E3 cs 0 sc 10 90 20 20 re f
+/E3 cs 0.3 sc 35 90 20 20 re f
+/E3 cs 0.5 sc 60 90 20 20 re f
+/E3 cs 1 sc 85 90 20 20 re f
+
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000636 00000 n 
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+1163
+%%EOF
