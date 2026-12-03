@@ -8,7 +8,7 @@ from .extract_sim import CidFont, Content, SimpleFont, helvetica
 
 R_BIDI = "docs/text-layout.md (Bidirectional text: lines are read in visual order and put into logical order by UAX #9); Unicode UAX #9"
 
-HEB = "אבגדהוזחטיכלמנסעפצקרשת"
+HEB = "אבגדהוזחטיכלמנסעפצקרשתםןךףץ"
 ARB = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي"
 LAT = "abcdefghijklmnopqrstuvwxyz0123456789"
 
@@ -19,12 +19,12 @@ def is_rtl_char(ch):
 
 def visual_layout(words, para_rtl):
     """Visual left-to-right order of the tokens of a line (UAX #9 reduced to words and spaces): words is a list of
-    (text, rtl) in logical order. Returns tokens as (kind, word index, char order) in left-to-right order, where
-    char order lists the word's characters (by logical index) left to right."""
+    (text, rtl) in logical order. Returns tokens ('sp', index of the word before it) or ('w', word index, character
+    indices left to right)."""
     toks = []
     for i, (t, r) in enumerate(words):
         if i:
-            toks.append(["sp", None, None])
+            toks.append(["sp", i - 1, None])
         toks.append(["w", i, r])
     for k, t in enumerate(toks):
         if t[0] == "sp":
@@ -40,10 +40,9 @@ def visual_layout(words, para_rtl):
         runs.reverse()
     out = []
     for r, ts in runs:
-        seq = list(reversed(ts)) if r else ts
-        for kind, i, rr in seq:
+        for kind, i, rr in (list(reversed(ts)) if r else ts):
             if kind == "sp":
-                out.append(("sp", None, [0]))
+                out.append(("sp", i, None))
             else:
                 n = len(words[i][0])
                 out.append(("w", i, list(range(n - 1, -1, -1)) if rr else list(range(n))))
@@ -51,42 +50,34 @@ def visual_layout(words, para_rtl):
 
 
 def place(c, font, size, y, x_left, words, para_rtl, visual_stream=False):
-    """Show a line glyph by glyph at the places the layout gives; returns the line's word glyph lists in logical order."""
-    adv = {" ": 0.25 * size}
-    order = visual_layout(words, para_rtl)
-    items = []                                     # (x, text, word index, logical char index)
+    """Show a line glyph by glyph at the places the layout gives, in logical order or in left-to-right order; returns the
+    glyph indices of each word in logical character order."""
+    logical = []
+    for i, (t, r) in enumerate(words):
+        if i:
+            logical.append({"kind": "sp", "i": i - 1, "text": " "})
+        for k, ch in enumerate(t):
+            logical.append({"kind": "w", "i": i, "k": k, "text": ch})
     x = x_left
-    for kind, i, chars in order:
+    for kind, i, chars in visual_layout(words, para_rtl):
         if kind == "sp":
-            items.append((x, " ", None, 0))
+            it = next(t for t in logical if t["kind"] == "sp" and t["i"] == i)
+            it["x"] = x
             x += 0.25 * size
         else:
             for k in chars:
-                items.append((x, words[i][0][k], i, k))
+                it = next(t for t in logical if t["kind"] == "w" and t["i"] == i and t["k"] == k)
+                it["x"] = x
                 x += 0.5 * size
-    emit = sorted(items, key=lambda t: t[0]) if visual_stream else sorted(items, key=lambda t: (t[2] is None, t[2] if t[2] is not None else -1, t[3]))
-    if not visual_stream:
-        # logical stream: tokens in logical order, the spaces between their words
-        emit = []
-        for i, (t, r) in enumerate(words):
-            if i:
-                emit.append(next(it for it in items if it[2] is None and it not in emit and it[0] is not None and _space_between(items, emit)))
-            for k in range(len(t)):
-                emit.append(next(it for it in items if it[2] == i and it[3] == k))
-    first = len(c.glyphs)
-    index_of = {}
+    emit = sorted(logical, key=lambda t: t["x"]) if visual_stream else logical
     for it in emit:
-        c.bt(); c.tf(font, size); c.Tm(size, 0, 0, size, it[0], y); c.Tj(it[1]); c.et()
-        index_of[id(it)] = len(c.glyphs) - 1
+        c.bt(); c.tf(font, size); c.Tm(1, 0, 0, 1, it["x"], y); c.Tj(it["text"]); c.et()
+        it["g"] = len(c.glyphs) - 1
     lists = [[] for _ in words]
-    for it in items:
-        if it[2] is not None:
-            lists[it[2]].append((it[3], index_of[id(it)]))
-    return [[g for _, g in sorted(l)] for l in lists]
-
-
-def _space_between(items, emit):
-    return True
+    for it in logical:
+        if it["kind"] == "w":
+            lists[it["i"]].append(it["g"])
+    return lists
 
 
 def rtl_line(c, font, size, y, x_left, text, para_rtl, visual_stream=False):
@@ -132,14 +123,9 @@ def build():
     cv = CidFont("V", cmap="Identity-V", ordering="Identity", table=table, tounicode={int.from_bytes(k, "big"): v for k, v in table.items()}, base="KitMincho", dw=1000)
 
     def f(c):
-        c.bt(); c.tf(cv, 12)
-        c.Td(250, 180)
-        i0 = len(c.glyphs); c.Tj("日本語のテ"); i1 = len(c.glyphs)
-        c.Td(-17, 0)
-        # the second column starts at the same height: Td moved the text position by (-17, 0) from the start of the first line
-        c.Tm(1, 0, 0, 1, 233, 180)
-        c.Tj("キスト抽出")
-        c.et()
+        c.bt(); c.tf(cv, 12); c.Tm(1, 0, 0, 1, 250, 180)
+        i0 = len(c.glyphs); c.Tj("日本語のテ"); i1 = len(c.glyphs); c.et()
+        c.bt(); c.tf(cv, 12); c.Tm(1, 0, 0, 1, 233, 180); c.Tj("キスト抽出"); c.et()
         c.blk = [Bk([Ln([list(range(i0, i1))], vertical=True), Ln([list(range(i1, len(c.glyphs)))], vertical=True)])]
     pdf, c = one_page(f, box=(0, 0, 300, 200))
     e = page_expect(c, c.blk)
