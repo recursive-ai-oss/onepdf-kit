@@ -1,0 +1,96 @@
+{
+ "id": "own:layout/engine/lines/font-height",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Pipeline: line boxes: each item contributes the ascent and descent of its font at its size; with LineHeight set the box is that tall; the tallest span decides"
+ ],
+ "tags": [
+  "feature:layouttext.engine"
+ ],
+ "requires": [
+  "layout_paragraph"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_paragraph",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "fonts": {
+    "add": [
+     {
+      "input": "mono",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "input": "mono_b",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "input": "mono_i",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "input": "mono_bi",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": true
+     }
+    ],
+    "default_family": "Kit Mono"
+   },
+   "empty_registry": true,
+   "width": 12,
+   "spans": [
+    {
+     "text": "aa bb",
+     "style": {
+      "families": [
+       "Kit Mono"
+      ],
+      "size": 10
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "lines": [
+   {
+    "text": "aa",
+    "top": 0,
+    "height": 10,
+    "baseline": 8
+   },
+   {
+    "text": "bb",
+    "top": 10,
+    "height": 10,
+    "baseline": 8
+   }
+  ],
+  "height": 20
+ }
+}

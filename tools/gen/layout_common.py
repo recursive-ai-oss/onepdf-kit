@@ -19,6 +19,7 @@ FONT_FILES = {
     "w500": "suites/layout/fonts/kit-weights-500.ttf",
     "w900": "suites/layout/fonts/kit-weights-900.ttf",
     "mark": "suites/layout/fonts/kit-hb-mark.ttf",
+    "locl": "suites/layout/fonts/kit-locl.ttf",
     "arabic": "suites/layout/fonts/noto/NotoSansArabic-Subset-Regular.ttf",
     "deva": "suites/layout/fonts/noto/NotoSansDevanagari-Subset-Regular.ttf",
     "hebrew": "suites/layout/fonts/noto/NotoSansHebrew-Subset-Regular.ttf",
@@ -49,7 +50,7 @@ def std_fonts(extra=()):
 
 
 def doc(pages, fonts=None, **kw):
-    d = {"fonts": fonts or std_fonts()}
+    d = {"fonts": std_fonts() if fonts is None else fonts}
     d.update(kw)
     d["pages"] = pages
     return d
@@ -161,7 +162,7 @@ def order(*tokens):
 
 
 def case(path, rows, refs, document, checks, pages=None, fonts=("mono", "mono_b", "mono_i", "mono_bi"), status="ok", extra_expect=None,
-         inputs=None, provenance=None):
+         inputs=None, provenance=None, extra_inputs=()):
     rows = [rows] if isinstance(rows, str) else rows
     expect = {"status": status}
     if status == "ok":
@@ -170,23 +171,27 @@ def case(path, rows, refs, document, checks, pages=None, fonts=("mono", "mono_b"
             expect["pages"] = pages
     if extra_expect:
         expect.update(extra_expect)
-    files = {k: {"path": FONT_FILES[k]} for k in (inputs if inputs is not None else fonts)}
+    inputs = [f["input"] for f in document.get("fonts", {}).get("add", [])] + list(extra_inputs) + [i for i in (inputs or ()) if i in ("red", "blue")]
+    files = {k: {"path": FONT_FILES[k]} for k in inputs}
     return Spec(id=f"own:layout/{path}", suite="layout", refs=list(refs), expect=expect, args={"document": document}, op="layout",
                 tags=[f"feature:{r}" for r in rows], provenance=provenance or PROV, operation_extra={"inputs": files})
 
 
 def para(path, rows, refs, args, expect, inputs=("mono", "mono_b", "mono_i", "mono_bi"), provenance=None):
     rows = [rows] if isinstance(rows, str) else rows
+    inputs = [f["input"] for f in args.get("fonts", {}).get("add", [])]
     files = {k: {"path": FONT_FILES[k]} for k in inputs}
     return Spec(id=f"own:layout/{path}", suite="layout", refs=list(refs), expect=expect, args=args, op="layout_paragraph",
                 tags=[f"feature:{r}" for r in rows], provenance=provenance or PROV, operation_extra={"inputs": files})
 
 
-def pa(path, rows, refs, spans_, width, expect, paragraph=None, fonts=None, inputs=("mono", "mono_b", "mono_i", "mono_bi"), registry=None, **extra):
+def pa(path, rows, refs, spans_, width, expect, paragraph=None, fonts=None, inputs=("mono", "mono_b", "mono_i", "mono_bi"), registry=None, repeat=None, **extra):
     """A paragraph-engine case: styled spans [(text, style-dict)] laid out at a width."""
     args = {"fonts": fonts or std_fonts(), "empty_registry": True, "width": width,
             "spans": [{"text": t, **({"style": st} if st else {})} for t, st in spans_]}
     if paragraph:
         args["paragraph"] = paragraph
+    if repeat:
+        args["spans"][0]["repeat"] = repeat
     args.update(extra)
     return para(path, rows, refs, args, expect, inputs=inputs)

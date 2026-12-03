@@ -426,6 +426,28 @@ def evaluate(case, doc: layout_pdf.Document, diagnostics) -> str | None:
                 return f"page {pi}: line at baseline {a['baseline']} is drawn as {got_s!r}, expected {a['chars']!r}"
             if "x" in a and (len(a["x"]) != len(gl) or not all(_close(g[0], w, tol) for g, w in zip(gl, a["x"]))):
                 return f"page {pi}: glyph origins {[round(g[0], 2) for g in gl]}, expected {a['x']}"
+        elif kind == "pdftotext":
+            # The text pdftotext extracts from the page (it applies the bidirectional algorithm to the drawn glyphs, so right-to-left text
+            # comes back in logical order) contains every token; directional marks it inserts are removed. Without pdftotext the check passes.
+            from .. import readback
+            pages = readback.pdftotext_pages(doc.raw)
+            if pages is not None:
+                got = re.sub("[\u202a-\u202e\u2066-\u2069\u200e\u200f]", "", pages[pi] if pi < len(pages) else "")
+                for tok in a["tokens"]:
+                    if tok not in got:
+                        return f"page {pi}: pdftotext text {got[:120]!r} does not contain {tok!r}"
+        elif kind == "glyph_origins":
+            # Every glyph drawn in a font whose name contains `font_contains` (all fonts when absent), as (x, y relative to the line's
+            # baseline); the baseline is the most common glyph y. Compared sorted, so the drawing order does not matter. `origins` are [x, dy].
+            gl = [g for t in doc.pages[pi].items if t["op"] == "text" and a.get("font_contains", "") in t["font"] for g in t["glyphs"]]
+            if not gl:
+                return f"page {pi}: no glyphs drawn in a font containing {a.get('font_contains')!r}"
+            ys = [round(g["y"], 2) for g in gl]
+            base = max(set(ys), key=lambda v: (ys.count(v), -v))
+            got = sorted((round(g["x"], 3), round(g["y"] - base, 3)) for g in gl)
+            want_o = sorted((round(x, 3), round(dy, 3)) for x, dy in a["origins"])
+            if len(got) != len(want_o) or not all(_close(g[0], w[0], tol) and _close(g[1], w[1], tol) for g, w in zip(got, want_o)):
+                return f"page {pi}: glyph origins (x, dy) {got}, expected {want_o}"
         elif kind == "lang":
             n = sum(1 for o in doc.pdf.objs.values() if isinstance(o, dict) and "Lang" in o and layout_pdf._text_of(doc.pdf.get(o["Lang"])) == a["tag"])
             if n < a.get("min", 1):
@@ -435,6 +457,18 @@ def evaluate(case, doc: layout_pdf.Document, diagnostics) -> str | None:
             n = sum(1 for o in doc.pdf.objs.values() if isinstance(o, dict) and str(o.get("S", "")) == a["type"] and "K" in o and "P" in o)
             if n != a.get("count", 1):
                 return f"expected {a.get('count', 1)} structure element(s) of type {a['type']}, found {n}"
+        elif kind == "th_scope":
+            # TH structure elements whose table attributes (/A, owner /Table) carry /Scope of this value (ISO 32000-2 14.8.5.7).
+            n = 0
+            for o in doc.pdf.objs.values():
+                if isinstance(o, dict) and str(o.get("S", "")) == "TH" and "K" in o and "P" in o:
+                    attrs = doc.pdf.get(o.get("A"))
+                    for at in (attrs if isinstance(attrs, list) else [attrs]):
+                        at = doc.pdf.get(at)
+                        if isinstance(at, dict) and str(doc.pdf.get(at.get("Scope", ""))) == a["scope"]:
+                            n += 1
+            if n != a.get("count", 1):
+                return f"expected {a.get('count', 1)} TH element(s) with /Scope /{a['scope']}, found {n}"
         elif kind == "sequence":
             # The listed painted items occur in this order in the page's content (back to front).
             want_seq = list(a["items"])
@@ -524,6 +558,7 @@ def judge(case, resp):
         doc = layout_pdf.read(pdf)
     except (ValueError, KeyError, TypeError, IndexError, RecursionError) as e:  # a file the kit's own reader cannot read
         return f"the output PDF cannot be read: {type(e).__name__}: {e}"
+    doc.raw = pdf
     why = evaluate(case, doc, resp.get("diagnostics", []))
     return why or invariants(case, doc)
 
