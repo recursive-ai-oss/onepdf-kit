@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/device"
 )
 
 // annot_edit (docs/suite-annotate.md): open the document for editing, run a list of steps (write markup
@@ -26,7 +27,7 @@ func annotErrorType(err error) (string, bool) {
 	switch {
 	case errors.Is(err, onepdf.ErrRedaction):
 		return "PdfRedactionException", true
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		return "InvalidOperationException", true
 	case errors.Is(err, onepdf.ErrArgument):
 		return "ArgumentException", true
@@ -282,7 +283,9 @@ func annotAddMarkup(doc *onepdf.Document, step map[string]json.RawMessage, ans m
 		}
 		n := annotNumbers(q)
 		var quad onepdf.Quad
-		copy(quad[:], n)
+		for i := 0; i < 4 && 2*i+1 < len(n); i++ {
+			quad[i] = device.Point{X: n[2*i], Y: n[2*i+1]}
+		}
 		quads = append(quads, quad)
 	}
 	var opts []onepdf.MarkupOption
@@ -331,7 +334,7 @@ func annotAddMarkup(doc *onepdf.Document, step map[string]json.RawMessage, ans m
 		opts = append(opts, onepdf.WithMarkupPopup(r, p.Open))
 	}
 	if argString(step, "caret_symbol") == "paragraph" {
-		opts = append(opts, onepdf.WithMarkupCaretParagraph(true))
+		opts = append(opts, onepdf.WithMarkupCaretParagraph())
 	}
 	a, err := page.AddMarkup(kind, quads, opts...)
 	if err != nil {

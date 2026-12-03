@@ -42,7 +42,7 @@ type formStep struct {
 func (s *formStep) fillOptions() []onepdf.FillOption {
 	var o []onepdf.FillOption
 	if s.Options.Generate != nil && !*s.Options.Generate {
-		o = append(o, onepdf.WithFillAppearances())
+		o = append(o, onepdf.WithFillAppearances(false))
 	}
 	if s.Options.Override {
 		o = append(o, onepdf.WithFillOverrideReadOnly())
@@ -94,7 +94,7 @@ func formErrorAnswer(err error) map[string]any {
 	switch {
 	case errors.As(err, &fe):
 		e["type"], e["reason"], e["field"] = "PdfFormValueException", fe.Reason.String(), fe.Field
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		e["type"] = "InvalidOperationException"
 	case errors.Is(err, onepdf.ErrLimit):
 		e["type"] = "PdfLimitException"
@@ -262,7 +262,9 @@ func runFormStep(doc *onepdf.Document, st *formStep, ans map[string]any) error {
 		if st.Options.Names != nil {
 			fopts = append(fopts, onepdf.WithFlattenFieldNames(st.Options.Names...))
 		}
-		fopts = append(fopts, onepdf.WithFlattenMarkup(st.Options.Markup))
+		if st.Options.Markup {
+			fopts = append(fopts, onepdf.WithFlattenMarkup())
+		}
 		if st.Options.Generate != nil {
 			fopts = append(fopts, onepdf.WithFlattenGeneratedAppearances(*st.Options.Generate))
 		}

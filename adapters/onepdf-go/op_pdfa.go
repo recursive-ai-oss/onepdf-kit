@@ -58,7 +58,7 @@ func pdfaKind(err error) (string, bool) {
 		return "pdfa", true
 	case errors.Is(err, onepdf.ErrArgument):
 		return "argument", true
-	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrNoFontProvider):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState), errors.Is(err, onepdf.ErrNoFontProvider):
 		return "state", true
 	case errors.Is(err, onepdf.ErrLimit):
 		return "limit", true

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/device"
 )
 
 func init() {
@@ -39,7 +40,7 @@ func opModel(c *call) result {
 	case "rect":
 		return modelRect(c.req.Args)
 	case "library":
-		return result{"name": onepdf.LibraryName}
+		return result{"name": "OnePDF"}
 	case "date":
 		var vals []string
 		json.Unmarshal(c.req.Args["values"], &vals)
@@ -89,7 +90,7 @@ func opModel(c *call) result {
 		for f := range doc.EmbeddedFiles() {
 			files = append(files, embeddedJSON(f))
 		}
-		for f := range doc.AllEmbeddedFiles() {
+		for f := range doc.Attachments() {
 			all = append(all, embeddedJSON(f))
 		}
 		return result{"files": files, "all": all}
@@ -132,7 +133,7 @@ func modelRect(args map[string]json.RawMessage) result {
 	}
 	out := []any{}
 	for _, r := range rects {
-		e := m{"rect": rectJSON(r), "width": r.Width(), "height": r.Height(), "empty": rectNoArea(r),
+		e := m{"rect": rectJSON(r), "width": r.Width(), "height": r.Height(), "empty": !(r.X1 > r.X0) || !(r.Y1 > r.Y0),
 			"bounds": rectJSON(r), "finite": r.IsFinite()}
 		if inflate != nil {
 			e["inflated"] = rectJSON(r.Inflate(*inflate))
@@ -145,12 +146,12 @@ func modelRect(args map[string]json.RawMessage) result {
 	for _, p := range pairs {
 		a, b := rects[p[0]], rects[p[1]]
 		e := m{"intersects": a.Intersects(b), "union": rectJSON(a.Union(b))}
-		if i, ok := a.Intersect(b); ok {
-			e["intersection"] = rectJSON(i)
+		if a.Intersects(b) {
+			e["intersection"] = rectJSON(a.Intersect(b))
 		}
 		ps = append(ps, e)
 	}
-	return result{"rects": out, "unbounded_is_finite": onepdf.Unbounded.IsFinite(), "pairs": ps}
+	return result{"rects": out, "unbounded_is_finite": device.InfiniteRect.IsFinite(), "pairs": ps}
 }
 
 var boxes = []struct {
@@ -583,10 +584,10 @@ func modelViewerPrefs(doc *onepdf.Document) result {
 		}
 	}
 	if v.PrintScaling.Valid {
-		res["print_scaling"] = v.PrintScaling.Value
+		res["print_scaling"] = v.PrintScaling.Value.String()
 	}
 	if v.Duplex.Valid {
-		res["duplex"] = v.Duplex.Value
+		res["duplex"] = v.Duplex.Value.String()
 	}
 	if v.NumCopies.Valid {
 		res["num_copies"] = v.NumCopies.Value
@@ -615,12 +616,12 @@ func fieldJSON(root *onepdf.Field) any {
 		if kind == "" {
 			kind = "unknown"
 		}
-		e := m{"object": objNum(f.Dict), "full_name": f.FullName, "kind": kind, "values": nonNil(f.Values()),
+		e := m{"object": objNum(f.Dict()), "full_name": f.FullName(), "kind": kind, "values": nonNil(f.Values()),
 			"raw_value": canon(f.RawValue()), "flags": f.Flags(), "read_only": f.IsReadOnly(), "required": f.IsRequired(),
 			"multiline": f.IsMultiline(), "password": f.IsPassword(), "multi_select": f.IsMultiSelect(), "signed": f.IsSigned(),
 			"parent": -1, "children": []any{}}
-		if f.PartialName != "" {
-			e["partial_name"] = f.PartialName
+		if f.Name() != "" {
+			e["partial_name"] = f.Name()
 		}
 		if v, ok := f.Value(); ok {
 			e["value"] = v
@@ -636,11 +637,11 @@ func fieldJSON(root *onepdf.Field) any {
 		if n, ok := f.MaxLength(); ok {
 			e["max_length"] = n
 		}
-		if f.Parent != nil {
-			e["parent"] = objNum(f.Parent.Dict)
+		if f.Parent() != nil {
+			e["parent"] = objNum(f.Parent().Dict())
 		}
 		ws := []any{}
-		for _, w := range f.Widgets {
+		for _, w := range f.Widgets() {
 			ws = append(ws, objNum(w))
 		}
 		e["widgets"] = ws
@@ -656,7 +657,7 @@ func fieldJSON(root *onepdf.Field) any {
 		w := stack[len(stack)-1]
 		stack = stack[:len(stack)-1]
 		kids := []any{}
-		for _, k := range w.f.Children {
+		for _, k := range w.f.Children() {
 			ke := one(k)
 			kids = append(kids, ke)
 			stack = append(stack, work{k, ke})
@@ -682,10 +683,10 @@ func modelForm(doc *onepdf.Document, args map[string]json.RawMessage) result {
 	res["fields"] = fields
 	all, terminal := []string{}, []string{}
 	for fl := range f.All() {
-		all = append(all, fl.FullName)
+		all = append(all, fl.FullName())
 	}
 	for fl := range f.Terminal() {
-		terminal = append(terminal, fl.FullName)
+		terminal = append(terminal, fl.FullName())
 	}
 	res["all"], res["terminal"] = all, terminal
 	if raw, ok := args["find"]; ok {
@@ -694,7 +695,7 @@ func modelForm(doc *onepdf.Document, args map[string]json.RawMessage) result {
 		find := m{}
 		for _, n := range names {
 			if fl := f.Find(n); fl != nil {
-				find[n] = fl.FullName
+				find[n] = fl.FullName()
 			} else {
 				find[n] = nil
 			}

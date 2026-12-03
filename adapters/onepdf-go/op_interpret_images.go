@@ -127,7 +127,7 @@ func registryOps(data []byte, pg *onepdf.Page, names []string, raw json.RawMessa
 		Prefer  bool         `json:"prefer_encoded"`
 	}
 	_ = json.Unmarshal(raw, &ops)
-	regs := map[string]*onepdf.ImageDecoders{"default": onepdf.DefaultImageDecoders}
+	regs := map[string]*onepdf.ImageDecoders{"default": onepdf.DefaultImageDecoders()}
 	out := []any{}
 	for _, op := range ops {
 		target := op.Target

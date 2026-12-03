@@ -127,7 +127,7 @@ func tagErrorAnswer(err error) map[string]any {
 		e["type"] = "OperationCanceledException"
 	case errors.Is(err, onepdf.ErrLimit):
 		e["type"] = "PdfLimitException"
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		e["type"] = "InvalidOperationException"
 	case errors.Is(err, onepdf.ErrArgument):
 		e["type"] = "ArgumentException"

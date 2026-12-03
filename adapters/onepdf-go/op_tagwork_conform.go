@@ -23,7 +23,7 @@ func uaError(err error) map[string]any {
 	case errors.As(err, &ue):
 		e["type"] = "PdfUAException"
 		e["violations"] = uaViolations(ue.Violations)
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		e["type"] = "InvalidOperationException"
 	case errors.Is(err, onepdf.ErrArgument):
 		e["type"] = "ArgumentException"

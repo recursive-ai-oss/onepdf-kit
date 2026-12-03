@@ -69,7 +69,7 @@ func opSurvive(c *call) result {
 		}
 		_, _ = doc.NamedDestination(name)
 	}
-	for ef := range doc.AllEmbeddedFiles() {
+	for ef := range doc.Attachments() {
 		if !node() {
 			break
 		}

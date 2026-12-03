@@ -39,7 +39,9 @@ func (s *fwScript) stepNotdef(op string, st fwStep, r map[string]any) error {
 	if o.str("scope") == "All" {
 		opts = append(opts, onepdf.WithNotdefScope(onepdf.NotdefAll))
 	}
-	opts = append(opts, onepdf.WithNotdefDryRun(o.boolean("dry_run", false)))
+	if o.boolean("dry_run", false) {
+		opts = append(opts, onepdf.WithNotdefDryRun())
+	}
 	if o.has("include_only_font") || o.has("include_only_page") {
 		font, page := o.str("include_only_font"), o.integer("include_only_page", -1)
 		opts = append(opts, onepdf.WithNotdefInclude(func(run onepdf.NotdefRun) bool {

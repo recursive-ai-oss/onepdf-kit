@@ -112,7 +112,7 @@ func failureKind(err error) (string, bool) {
 	switch {
 	case errors.Is(err, onepdf.ErrArgument):
 		return "argument", true
-	case errors.Is(err, onepdf.ErrNotEditable):
+	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		return "state", true
 	case errors.Is(err, onepdf.ErrLimit):
 		return "limit", true
@@ -501,9 +501,9 @@ func (s *writeScript) step(raw json.RawMessage, report map[string]any) error {
 		report["page_count"] = doc.PageCount()
 		report["editable"] = doc.Editable()
 		report["encrypted"] = doc.Encrypted()
-		report["revisions"] = doc.RevisionCount()
-		if v := doc.Version(); v != "" {
-			report["version"] = v
+		report["revisions"] = len(doc.Revisions())
+		if v := doc.Version(); v != (onepdf.Version{}) {
+			report["version"] = v.String()
 		}
 	default:
 		return s.pageStep(&a, raw, report)
@@ -643,7 +643,11 @@ func saveOptions(raw json.RawMessage) ([]onepdf.SaveOption, error) {
 		opts = append(opts, onepdf.WithXRefFormat(onepdf.XRefStream))
 	}
 	if o.MinVersion != "" {
-		opts = append(opts, onepdf.WithMinimumVersion(o.MinVersion))
+		v, err := onepdf.ParseVersion(o.MinVersion)
+		if err != nil {
+			return nil, err
+		}
+		opts = append(opts, onepdf.WithMinimumVersion(v))
 	}
 	if o.DocumentID != "" {
 		id, err := hex.DecodeString(o.DocumentID)

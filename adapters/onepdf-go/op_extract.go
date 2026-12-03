@@ -61,7 +61,9 @@ func extractJSONOptions(args map[string]json.RawMessage) []onepdf.TextJSONOption
 		out = append(out, onepdf.WithJSONGlyphs(*jo.IncludeGlyphs))
 	}
 	if jo.Indented != nil {
-		out = append(out, onepdf.WithJSONIndent(*jo.Indented))
+		if *jo.Indented {
+			out = append(out, onepdf.WithJSONIndent())
+		}
 	}
 	return out
 }
@@ -111,15 +113,23 @@ func extractOptions(args map[string]json.RawMessage) ([]onepdf.TextOption, error
 		case "detectHeadersAndFooters":
 			out = append(out, onepdf.WithDetectHeadersAndFooters(b))
 		case "excludeHeadersAndFooters":
-			out = append(out, onepdf.WithExcludeHeadersAndFooters(b))
+			if b {
+				out = append(out, onepdf.WithExcludeHeadersAndFooters())
+			}
 		case "foldCompatibilityForms":
 			out = append(out, onepdf.WithFoldCompatibilityForms(b))
 		case "includeClippedAndOffPage":
-			out = append(out, onepdf.WithIncludeClippedAndOffPage(b))
+			if b {
+				out = append(out, onepdf.WithIncludeClippedAndOffPage())
+			}
 		case "joinHyphenatedWords":
-			out = append(out, onepdf.WithJoinHyphenatedWords(b))
+			if b {
+				out = append(out, onepdf.WithJoinHyphenatedWords())
+			}
 		case "removeBidiControls":
-			out = append(out, onepdf.WithRemoveBidiControls(b))
+			if b {
+				out = append(out, onepdf.WithRemoveBidiControls())
+			}
 		case "useStructureTree":
 			out = append(out, onepdf.WithUseStructureTree(b))
 		case "maxDegreeOfParallelism":
@@ -212,7 +222,7 @@ func extractAnswer(args map[string]json.RawMessage, pages []*onepdf.PageText, js
 	res := result{}
 	text := onepdf.TextJSON(pages, jsonOpts...)
 	// The indented form spans lines; the protocol carries one line per answer, so it is re-emitted compactly.
-	compact := onepdf.TextJSON(pages, append(append([]onepdf.TextJSONOption(nil), jsonOpts...), onepdf.WithJSONIndent(false))...)
+	compact := onepdf.TextJSON(pages, jsonOpts...)
 	res["extraction"] = json.RawMessage(compact)
 	if argBool(args, "raw") {
 		res["jsonFormat"] = onepdf.TextJSONFormat

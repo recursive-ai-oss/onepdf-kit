@@ -65,8 +65,8 @@ func opDump(c *call) result {
 	}
 	defer closeFn()
 	res := result{"encrypted": doc.Encrypted(), "trailer": dictBody(doc.Trailer()), "objects": objectsIn(doc, nil, probe[0], probe[1])}
-	if v := doc.Version(); v != "" {
-		res["version"] = v
+	if v := doc.Version(); v != (onepdf.Version{}) {
+		res["version"] = v.String()
 	} else {
 		res["version"] = nil
 	}
