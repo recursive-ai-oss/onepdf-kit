@@ -1,0 +1,74 @@
+{
+ "id": "own:repair/filters/flate-truncated-in-the-middle",
+ "suite": "repair",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.4 (LZWDecode and FlateDecode filters); RFC 1950, RFC 1951",
+  "onepdf-csharp PdfStream.GetDecodedBytes: damaged filter data yields the part that decoded (the standard defines no result for damaged data, so only the bytes before the damage are judged)"
+ ],
+ "tags": [
+  "feature:repair.filters"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ],
+   "data_for": [
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 658
+      },
+      "raw": {
+       "length": 658,
+       "sha256": "b30bd853957ca2bf8f4f50fcf2a24b7cd0bb2474aa544a069f5382bc75f7fa08"
+      },
+      "filters": [
+       "FlateDecode"
+      ],
+      "decoded_prefix": {
+       "length": 1058,
+       "sha256": "e8cb3fd8927d4b4edd4ca39a876fed8a781a351e0120426f65617ab8a0cbac77"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

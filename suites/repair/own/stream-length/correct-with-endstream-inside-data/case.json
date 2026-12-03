@@ -7,6 +7,7 @@
  ],
  "tags": [
   "feature:repair.stream.length",
+  "feature:filters.length",
   "feature:open.diagnostics"
  ],
  "requires": [

@@ -12,7 +12,7 @@ from .casegen import Spec
 from .pdfb import Doc, N, S, Ref, D, Rl, ser
 from .repair_cases import std_doc, finish, ID, make, ok_case, offset_of
 
-R_LIM = "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)"
+R_LIM = "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating"
 
 LIM_PROV = {
     "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
@@ -58,7 +58,7 @@ def cases() -> list[Spec]:
     # ---- limits.defaults / open.limits -------------------------------------------------------------------------------------
     d, ids = std_doc(1)
     data = finish(d, ids)
-    add(lcase("own:safety/limits/defaults-are-the-documented-values", data, ["limits.defaults", "open.limits"], ["csharp/DESIGN.md Security: Limits: the starting values"],
+    add(lcase("own:safety/limits/defaults-are-the-documented-values", data, ["limits.defaults", "open.limits"], ["the documented limits: Limits: the starting values"],
               {"status": "ok", "limits": dict(DEFAULTS)}, {"limits": True}))
     add(lcase("own:safety/limits/unrestricted-has-no-practical-bound", data, ["limits.defaults", "open.limits"], ["onepdf-csharp PdfLimits.Unrestricted: no practical bounds (every bound at least 100,000)"],
               {"status": "ok", "limits": {k: {"min": 100_000} for k in DEFAULTS}}, {"limits": True, "open": {"limits": {"unrestricted": True}}}))
@@ -123,16 +123,16 @@ def cases() -> list[Spec]:
         d.put_raw(30, 0, b"30 0 obj\n" + nest("array", depth) + b"\nendobj\n", nest_value("array", depth))
         data = finish(d, ids)
         if passes:
-            add(lcase(f"own:safety/limits/nesting/default-limit-{depth}-deep", data, ["limits.nesting", "limits.defaults"], ["csharp/DESIGN.md Security: nesting at most 256"],
+            add(lcase(f"own:safety/limits/nesting/default-limit-{depth}-deep", data, ["limits.nesting", "limits.defaults"], ["the documented limits: nesting at most 256"],
                       {"status": "ok", "objects": [{"number": 30, "generation": 0, "value": nest_value("array", depth)}]}, {"probe": [30, 30]}))
         else:
-            add(lcase(f"own:safety/limits/nesting/default-limit-{depth}-deep", data, ["limits.nesting", "limits.defaults", "open.error.limit"], ["csharp/DESIGN.md Security: nesting at most 256"],
+            add(lcase(f"own:safety/limits/nesting/default-limit-{depth}-deep", data, ["limits.nesting", "limits.defaults", "open.error.limit"], ["the documented limits: nesting at most 256"],
                       {"status": "error", "category": "limit"}, {"probe": [30, 30]}))
     for kind in ("array", "dict"):
         d, ids = std_doc(1)
         d.put_raw(30, 0, b"30 0 obj\n" + nest(kind, 150_000) + b"\nendobj\n", 1)
         data = finish(d, ids)
-        add(lcase(f"own:safety/limits/nesting/{kind}-150000-deep-is-refused-not-recursed", data, ["limits.nesting", "open.error.limit"], ["csharp/DESIGN.md Security: no recursion follows input depth"],
+        add(lcase(f"own:safety/limits/nesting/{kind}-150000-deep-is-refused-not-recursed", data, ["limits.nesting", "open.error.limit"], ["the documented limits: no recursion follows input depth"],
                   {"status": "error", "category": "limit"}, {"probe": [30, 30]}))
 
     # ---- limits.decoded, limits.expansion, filters.bomb -------------------------------------------------------------------------
@@ -161,12 +161,12 @@ def cases() -> list[Spec]:
         stream_case(f"decoded/flate-{n}-bytes-with-limit-{limit}", zlib.compress(zeros(n), 9), zeros(n), FL, limits={"max_decoded_stream_bytes": limit},
                     expect_error="decoded-limit" if err else None, rows=["limits.decoded", "filters.bomb", "open.limits"], filters=["FlateDecode"])
     for n, limit, err in ((1000, 1000, False), (1001, 1000, True)):
-        raw = enc.lzw_encode(zeros(n)) if hasattr(enc, "lzw_encode") else None
+        raw = enc.lzw_encode(zeros(n))
         if raw is not None:
             stream_case(f"decoded/lzw-{n}-bytes-with-limit-{limit}", raw, zeros(n), N("LZWDecode"), limits={"max_decoded_stream_bytes": limit},
                         expect_error="decoded-limit" if err else None, rows=["limits.decoded", "filters.bomb"], filters=["LZWDecode"])
     for n, limit, err in ((1000, 1000, False), (1001, 1000, True)):
-        raw = enc.runlength(zeros(n)) if hasattr(enc, "runlength") else None
+        raw = enc.rl_encode(zeros(n))
         if raw is not None:
             stream_case(f"decoded/runlength-{n}-bytes-with-limit-{limit}", raw, zeros(n), N("RunLengthDecode"), limits={"max_decoded_stream_bytes": limit},
                         expect_error="decoded-limit" if err else None, rows=["limits.decoded", "filters.bomb"], filters=["RunLengthDecode"])
@@ -200,7 +200,7 @@ def cases() -> list[Spec]:
     d.put_stream(30, 0, {"Filter": FL}, bomb, None, ["FlateDecode"])
     data = finish(d, ids)
     exp_dict = {"Filter": FL, "Length": len(bomb)}
-    add(lcase("own:safety/limits/decoded/default-bomb-300-mib", data, ["limits.decoded", "limits.defaults", "filters.bomb"], ["csharp/DESIGN.md Security: decoded stream at most 256 MiB"],
+    add(lcase("own:safety/limits/decoded/default-bomb-300-mib", data, ["limits.decoded", "limits.defaults", "filters.bomb"], ["the documented limits: decoded stream at most 256 MiB"],
               {"status": "ok", "objects": [{"number": 30, "generation": 0, "value": {"stream": {"dict": exp_dict, "decoded": {"error": "limit"}}}}]}, {"probe": [30, 30]}))
 
     # ---- limits.operators ------------------------------------------------------------------------------------------------------
@@ -242,7 +242,7 @@ def cases() -> list[Spec]:
     data = type4_page(long)
     add(lcase("own:safety/limits/type4/long-program-under-the-default", data, ["limits.type4", "limits.defaults"], ["ISO 32000-2 7.10.5"],
               {"status": "ok", "interpret": {"status": "ok", "fills": 1, "fill_colors": [[0.5, 0.5, 0.5]]}}, {"interpret": {"page": 0}}))
-    add(lcase("own:safety/limits/type4/long-program-past-the-limit", data, ["limits.type4", "open.limits"], ["ISO 32000-2 7.10.5", "csharp/DESIGN.md Security: Type 4 functions at most 100k operations per evaluation"],
+    add(lcase("own:safety/limits/type4/long-program-past-the-limit", data, ["limits.type4", "open.limits"], ["ISO 32000-2 7.10.5", "the documented limits: Type 4 functions at most 100k operations per evaluation"],
               {"status": "ok", "interpret": {"status": ["limit", "ok"], "diagnostic_if_ok": True}}, {"interpret": {"page": 0}, **lim(max_type4_operations=20)}))
 
     # ---- limits.pixels ---------------------------------------------------------------------------------------------------------------
@@ -256,7 +256,7 @@ def cases() -> list[Spec]:
               {"status": "ok", "interpret": {"status": "ok", "images": [{"width": 100, "height": 50, "status": "ok"}]}}, {"interpret": {"page": 0}, **lim(max_image_pixels=5000)}))
     add(lcase("own:safety/limits/pixels/image-past-the-limit", image_page(101, 50, 5050), ["limits.pixels", "open.error.limit"], ["onepdf-csharp PdfLimits.MaxImagePixels: most pixels in one image"],
               {"status": "ok", "interpret": {"status": ["ok", "limit"], "images_status_not": "ok"}}, {"interpret": {"page": 0}, **lim(max_image_pixels=5000)}))
-    add(lcase("own:safety/limits/pixels/declared-size-of-a-hundred-thousand-squared", image_page(100_000, 100_000, 10), ["limits.pixels", "limits.defaults", "open.error.limit"], ["csharp/DESIGN.md Security: images at most 2^28 pixels"],
+    add(lcase("own:safety/limits/pixels/declared-size-of-a-hundred-thousand-squared", image_page(100_000, 100_000, 10), ["limits.pixels", "limits.defaults", "open.error.limit"], ["the documented limits: images at most 2^28 pixels"],
               {"status": "ok", "interpret": {"status": ["ok", "limit"], "images_status_not": "ok"}}, {"interpret": {"page": 0}}))
 
     # ---- limits.metadata ----------------------------------------------------------------------------------------------------------------

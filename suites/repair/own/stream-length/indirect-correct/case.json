@@ -8,7 +8,7 @@
  ],
  "tags": [
   "feature:repair.stream.length",
-  "feature:cos.stream.read"
+  "feature:filters.length"
  ],
  "requires": [
   "inspect",

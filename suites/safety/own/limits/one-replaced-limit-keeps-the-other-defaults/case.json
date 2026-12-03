@@ -3,7 +3,7 @@
  "suite": "safety",
  "origin": "own",
  "refs": [
-  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
   "onepdf-csharp PdfOpenOptions.Limits replaces the limit set the caller gives"
  ],
  "tags": [

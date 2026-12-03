@@ -191,6 +191,25 @@ def cases() -> list[Spec]:
     damaged("r5-ue-missing", "aes-256-r5", drop("UE"))
     damaged("r5-u-half-length", "aes-256-r5", cut("U", 24), category=CAT_KEY)
     damaged("v5-with-revision-4", "aes-256-r6", setv(R=4))
+    # ---- TryOpen with a password ------------------------------------------------------------------------------------
+    from .decrypt_cases import DEC_PROV
+    from .common import tags
+    R_TRY = "ISO 32000-2 7.6.4.3 (authenticating the user password): a wrong password does not open the file"
+    for kind in ("rc4-128", "aes-128", "aes-256-r6"):
+        h = make_handler(kind, user_pw=b"user", owner_pw=b"owner")
+        d, data, _ = build(h)
+        for label, pw, exp in (("wrong-password", "nope", {"status": "ok", "opened": False, "category": "password"}), ("missing-password", None, {"status": "ok", "opened": False, "category": "password"}),
+                               ("user-password", "user", {"status": "ok", "opened": True}), ("owner-password", "owner", {"status": "ok", "opened": True})):
+            a = {"source": "bytes"}
+            if pw is not None:
+                a["password"] = pw
+            add(Spec(id=f"own:decrypt/try-open/{kind}-{label}", suite="decrypt", refs=[R_TRY], expect=exp, args=a, op="try_open", files={"input.pdf": data},
+                     tags=tags("open.tryopen", "open.error.password", "open.password"), requires=["try_open"], provenance=dict(DEC_PROV)))
+    h = make_handler("aes-128", user_pw=b"user")
+    d, data, _ = build(h, mutate_entries=lambda e: {k: v for k, v in e.items() if k != "CF"} | {"Filter": N("Foo")})
+    add(Spec(id="own:decrypt/try-open/unknown-handler", suite="decrypt", refs=[R_ENC], expect={"status": "ok", "opened": False, "category": "encryption"}, args={"source": "bytes", "password": "user"},
+             op="try_open", files={"input.pdf": data}, tags=tags("open.tryopen", "open.error.encryption"), requires=["try_open"], provenance=dict(DEC_PROV)))
+
     # ---- /Perms: a disagreement is data, not a refusal ------------------------------------------------------------------
     for kind, row in (("aes-256-r6", "decrypt.aes-256.r6"), ("aes-256-r5", "decrypt.aes-256.r5")):
         h = make_handler(kind, user_pw=b"user")

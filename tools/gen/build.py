@@ -35,8 +35,8 @@ def all_specs(suites: list[str]) -> list:
         from gen import decrypt_cases
         out += decrypt_cases.cases()
     if "repair" in suites:
-        from gen import repair_cases, repair_pages_cases, repair_syntax_cases
-        out += repair_cases.cases() + repair_syntax_cases.cases() + repair_pages_cases.cases()
+        from gen import repair_cases, repair_filters, repair_pages_cases, repair_syntax_cases
+        out += repair_cases.cases() + repair_syntax_cases.cases() + repair_pages_cases.cases() + repair_filters.cases()
     if "model" in suites:
         from gen import model_pages, model_meta, model_nav, model_data
         out += model_pages.cases() + model_meta.cases() + model_nav.cases() + model_data.cases()

@@ -82,6 +82,8 @@ def cases() -> list[Spec]:
     raw_case("own:repair/numbers/minus-after-digits", rn, ref, b"<</A 5-3>>", D(A=5), diag=None, strict=False)
     raw_case("own:repair/numbers/integer-beyond-64-bits", rn, ref, b"<</A 99999999999999999999>>", D(A=Rl(1e20)), diag=None, strict=False)
     raw_case("own:repair/numbers/negative-integer-beyond-64-bits", rn, ref, b"<</A -99999999999999999999>>", D(A=Rl(-1e20)), diag=None, strict=False)
+    raw_case("own:repair/numbers/triple-minus", rn, ref, b"<</A ---5>>", D(A=-5), diag=None, strict=False)
+    raw_case("own:repair/numbers/repeated-plus", rn, ref, b"<</A ++5>>", D(A=5), diag=None, strict=False)
     raw_case("own:repair/numbers/all-together-in-an-array", rn, ref, b"[--5 1.2.3 5-3 7]", [-5, Rl(1.2), 5, 7], diag=None, strict=False)
 
     # ---- repair.strings ------------------------------------------------------------------------------------------------

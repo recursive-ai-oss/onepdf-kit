@@ -3,8 +3,8 @@
  "suite": "safety",
  "origin": "own",
  "refs": [
-  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
-  "csharp/DESIGN.md Security: no recursion follows input depth"
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "the documented limits: no recursion follows input depth"
  ],
  "tags": [
   "feature:limits.nesting",

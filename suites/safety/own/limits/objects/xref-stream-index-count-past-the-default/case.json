@@ -3,8 +3,8 @@
  "suite": "safety",
  "origin": "own",
  "refs": [
-  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
-  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating): /Index counts are checked before the entries are read"
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating: /Index counts are checked before the entries are read"
  ],
  "tags": [
   "feature:limits.objects",

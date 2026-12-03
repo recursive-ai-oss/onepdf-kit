@@ -375,7 +375,7 @@ def cases() -> list[Spec]:
     flate = zlib.compress(payload, 6)
 
     def length_case(name, length, *, end_eol=b"\n", raw=payload, filt=False, dict_bytes=None, body=None, after=b"", extra_obj=None, diag=None, lenient=True,
-                    rows=("repair.stream.length", "open.diagnostics"), strict=True, refs=None):
+                    rows=("repair.stream.length", "filters.length", "open.diagnostics"), strict=True, refs=None):
         d, ids = std_doc(1)
         body = {**(body or {}), **({"Filter": N("FlateDecode")} if filt else {})}
         r = flate if filt else raw
@@ -410,7 +410,7 @@ def cases() -> list[Spec]:
     length_case("indirect-to-non-integer", Ref(40), extra_obj=lambda d: d.put(40, 0, N("NotANumber")))
     length_case("indirect-wrong-value", Ref(40), extra_obj=lambda d: d.put(40, 0, 3))
     length_case("indirect-correct", Ref(40), extra_obj=lambda d: d.put(40, 0, len(payload)), diag={"max_severity": "info"}, lenient=False, strict=False,
-                rows=("repair.stream.length", "cos.stream.read"))
+                rows=("repair.stream.length", "filters.length"))
     # The length is trusted when endstream follows after white space.
     length_case("correct-then-white-space", len(payload), after=b" \n\t \r\n  ", diag={"max_severity": "info"}, lenient=False, strict=False)
     # The data itself holds the word endstream; a right length keeps it whole.
@@ -419,7 +419,7 @@ def cases() -> list[Spec]:
                 refs=[R_LEN + ": the stream is exactly /Length bytes"])
 
     # End of data is the endobj or the end of the file when there is no endstream.
-    def no_endstream(name, trailer_text, rows=("repair.stream.length", "open.diagnostics")):
+    def no_endstream(name, trailer_text, rows=("repair.stream.length", "filters.length", "open.diagnostics")):
         d, ids = std_doc(1)
         d.put_stream(30, 0, {}, payload, length=5000)
         d.put(31, 0, D(After=True))
