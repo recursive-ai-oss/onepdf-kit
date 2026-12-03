@@ -10,8 +10,9 @@ from __future__ import annotations
 
 def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
-    from . import dump
+    from . import dump, model
 
     return {
         "dump": dump,
+        "model": model,
     }

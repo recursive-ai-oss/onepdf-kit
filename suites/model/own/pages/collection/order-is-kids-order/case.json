@@ -1,0 +1,50 @@
+{
+ "id": "own:model/pages/collection/order-is-kids-order",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree): page order is the order of /Kids, not of object numbers or file positions"
+ ],
+ "tags": [
+  "feature:model.pages.collection"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "count": 3,
+   "pages": [
+    {
+     "index": 0,
+     "object": 9,
+     "index_of": 0
+    },
+    {
+     "index": 1,
+     "object": 8,
+     "index_of": 1
+    },
+    {
+     "index": 2,
+     "object": 7,
+     "index_of": 2
+    }
+   ]
+  }
+ }
+}

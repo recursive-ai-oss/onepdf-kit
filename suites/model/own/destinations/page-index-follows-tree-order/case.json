@@ -1,0 +1,49 @@
+{
+ "id": "own:model/destinations/page-index-follows-tree-order",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.3.2.2 (explicit destinations, Table 149): the page is an indirect reference; its index is its position in the page tree"
+ ],
+ "tags": [
+  "feature:model.destinations",
+  "feature:model.outline"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "outline"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "items": [
+    {
+     "title": "to 9",
+     "destination": {
+      "page": 0,
+      "fit": "Fit"
+     }
+    },
+    {
+     "title": "to 4",
+     "destination": {
+      "page": 1,
+      "fit": "Fit"
+     }
+    }
+   ]
+  }
+ }
+}

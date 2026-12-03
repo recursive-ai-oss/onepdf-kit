@@ -1,0 +1,48 @@
+{
+ "id": "own:model/pages/collection/lookup-by-object-number",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "PdfPageCollection.IndexOfObject: the page index for an object number, -1 when the object is not a page"
+ ],
+ "tags": [
+  "feature:model.pages.collection"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "pages",
+   "lookup": [
+    3,
+    4,
+    5,
+    1,
+    2,
+    99
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "lookup": {
+    "3": 0,
+    "4": 1,
+    "5": 2,
+    "1": -1,
+    "2": -1,
+    "99": -1
+   }
+  }
+ }
+}

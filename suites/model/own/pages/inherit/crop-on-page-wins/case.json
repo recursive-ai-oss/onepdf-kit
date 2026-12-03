@@ -1,0 +1,54 @@
+{
+ "id": "own:model/pages/inherit/crop-on-page-wins",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree).4 (inheritance of page attributes): Resources, MediaBox, CropBox and Rotate come from the nearest ancestor"
+ ],
+ "tags": [
+  "feature:model.pages.inherit"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "object": 4,
+     "explicit": {
+      "crop": true
+     },
+     "media": [
+      0,
+      0,
+      300,
+      400
+     ],
+     "crop": [
+      0,
+      0,
+      50,
+      50
+     ]
+    }
+   ]
+  }
+ }
+}

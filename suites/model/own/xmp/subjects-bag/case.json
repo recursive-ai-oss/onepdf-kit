@@ -1,0 +1,41 @@
+{
+ "id": "own:model/xmp/subjects-bag",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "subjects": [
+    "alpha",
+    "beta"
+   ],
+   "present": true,
+   "raw": {
+    "length": 560,
+    "sha256": "ac7d66ae8c84aaf1e5ba1ca64fc8b07649f0cad145d3758b40459952c8e5d8d4"
+   }
+  }
+ }
+}

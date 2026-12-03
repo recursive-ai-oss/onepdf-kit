@@ -1,0 +1,219 @@
+{
+ "id": "own:model/geometry/rectangle/normalise-and-measure",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.5: a rectangle is given by two diagonally opposite corners, any of the four pairs",
+  "a rectangle with zero width or height is empty"
+ ],
+ "tags": [
+  "feature:model.geometry.rectangle"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "rect",
+   "rects": [
+    [
+     0,
+     0,
+     10,
+     20
+    ],
+    [
+     10,
+     20,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     0,
+     20
+    ],
+    [
+     0,
+     20,
+     10,
+     0
+    ],
+    [
+     -5,
+     -5,
+     5,
+     5
+    ],
+    [
+     3,
+     3,
+     3,
+     9
+    ],
+    [
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     0.5,
+     1.5,
+     2.5,
+     4.5
+    ]
+   ],
+   "pairs": []
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "rects": [
+    {
+     "rect": [
+      0,
+      0,
+      10,
+      20
+     ],
+     "width": 10,
+     "height": 20,
+     "empty": false,
+     "bounds": [
+      0,
+      0,
+      10,
+      20
+     ]
+    },
+    {
+     "rect": [
+      0,
+      0,
+      10,
+      20
+     ],
+     "width": 10,
+     "height": 20,
+     "empty": false,
+     "bounds": [
+      0,
+      0,
+      10,
+      20
+     ]
+    },
+    {
+     "rect": [
+      0,
+      0,
+      10,
+      20
+     ],
+     "width": 10,
+     "height": 20,
+     "empty": false,
+     "bounds": [
+      0,
+      0,
+      10,
+      20
+     ]
+    },
+    {
+     "rect": [
+      0,
+      0,
+      10,
+      20
+     ],
+     "width": 10,
+     "height": 20,
+     "empty": false,
+     "bounds": [
+      0,
+      0,
+      10,
+      20
+     ]
+    },
+    {
+     "rect": [
+      -5,
+      -5,
+      5,
+      5
+     ],
+     "width": 10,
+     "height": 10,
+     "empty": false,
+     "bounds": [
+      -5,
+      -5,
+      5,
+      5
+     ]
+    },
+    {
+     "rect": [
+      3,
+      3,
+      3,
+      9
+     ],
+     "width": 0,
+     "height": 6,
+     "empty": true,
+     "bounds": [
+      3,
+      3,
+      3,
+      9
+     ]
+    },
+    {
+     "rect": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "width": 0,
+     "height": 0,
+     "empty": true,
+     "bounds": [
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "rect": [
+      0.5,
+      1.5,
+      2.5,
+      4.5
+     ],
+     "width": 2.0,
+     "height": 3.0,
+     "empty": false,
+     "bounds": [
+      0.5,
+      1.5,
+      2.5,
+      4.5
+     ]
+    }
+   ]
+  }
+ }
+}

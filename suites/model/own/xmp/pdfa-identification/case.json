@@ -1,0 +1,40 @@
+{
+ "id": "own:model/xmp/pdfa-identification",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)",
+  "ISO 19005-2 6.6.4 (Table 1, PDF/A identification schema)"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pdfa_part": 2,
+   "pdfa_conformance": "B",
+   "present": true,
+   "raw": {
+    "length": 544,
+    "sha256": "e29d959ead2f4898a628d5a1394a8aa8c28aaddb397beaf7b5ed01aeda27e8c7"
+   }
+  }
+ }
+}
