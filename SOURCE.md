@@ -36,6 +36,20 @@
   Independent witnesses for 37 cases: pdftotext 26.01.0 (poppler) and pdfium via pypdfium2 5.9.0, run as black boxes by
   `python3 tools/gen/build.py --suite extract --witness` with `$KIT_CACHE/venv/bin/python`.
 
+- `suites/safety/own/` (except `limits/`): written by `tools/gen/safety_*.py` (CC0). The files are hostile on purpose and carry
+  no expected content: each case judges survival (`docs/suite-safety.md`). Every byte is chosen by the generator or is a
+  seeded mutation of a file it built (the seed and the byte positions are in each case's `provenance.attack`).
+  Data the generator reads, all checked in:
+  - `tools/gen/data/tiny-*.jpg`: four 16 by 16 JPEG pictures (RGB, grey, progressive, CMYK) written by Pillow 11.3.0 from a
+    synthetic gradient for this kit; CC0. The malformed JPEG cases cut and patch their bytes.
+  - `suites/interpret/fonts/*`: the test fonts above, cut, flipped and patched.
+  - `suites/decrypt/own/*/empty-user-password/input.pdf`: four encrypted files of this kit, cut and flipped.
+- `suites/safety/seed/repros/`: 28 cases written by `tools/record/safety_repros.py` (`--check` reports 0 differ) from the C#
+  project's `testdata/repros/`: Recursive AI's own minimised reproductions of crashes and hangs, released here under CC0. A PDF
+  is copied byte for byte; the content stream and the two font programs among them are wrapped in the smallest page that uses
+  them (the case says which). `page-tree-w9-damaged.pdf` is the IRS Form W-9 (a US government work, https://www.irs.gov/pub/irs-pdf/fw9.pdf,
+  17 U.S.C. 105) with 4,096 bytes overwritten, as the C# manifest records. No expectation comes from a library.
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |

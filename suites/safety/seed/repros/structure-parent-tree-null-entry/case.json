@@ -1,0 +1,36 @@
+{
+ "id": "seed:safety/repros/structure-parent-tree-null-entry",
+ "suite": "safety",
+ "origin": "bug",
+ "refs": [
+  "onepdf-csharp testdata/repros (the project's own minimised reproductions of crashes and hangs; CC0 here, see SOURCE.md)",
+  "ISO 32000-2 7.5 (file structure): a reader recovers what it can from damaged files and never fails outside its own error types"
+ ],
+ "tags": [],
+ "requires": [
+  "survive"
+ ],
+ "provenance": {
+  "source": "onepdf-csharp testdata/repros/structure-parent-tree-null-entry (the file, byte for byte)",
+  "licence": "CC0-1.0, as SOURCE.md records",
+  "witness": "none: the case judges survival (time, memory and the kind of error), never content"
+ },
+ "operation": {
+  "type": "survive",
+  "input": {
+   "file": "input.pdf"
+  },
+  "limits": {
+   "time_ms": 30000,
+   "memory_mb": 1024
+  }
+ },
+ "expect": {
+  "survive": {
+   "errors": [
+    "format",
+    "limit"
+   ]
+  }
+ }
+}
