@@ -1,0 +1,32 @@
+{
+ "id": "own:safety/flipped/classic-seed-6",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure): a file may be cut or damaged anywhere, and a reader recovers what it can",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'): every input is hostile, so no crash or hang, no page over 10 s and peak memory under 1 GiB (the family's security design)"
+ ],
+ "tags": [],
+ "requires": [
+  "survive"
+ ],
+ "provenance": {
+  "generator": "tools/gen/safety_*.py: a file built to stress one path of the read pipeline; it has no expected content",
+  "attack": "the classic rich file with 12 bits flipped (seed 6, bytes [424, 555, 1402, 1445, 1637, 1703, 2314, 2933, 3589, 4517, 4790, 5373])",
+  "witness": "none: the case judges survival (time, memory and the kind of error), never content"
+ },
+ "operation": {
+  "type": "survive",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "survive": {
+   "errors": [
+    "format",
+    "limit"
+   ]
+  }
+ }
+}

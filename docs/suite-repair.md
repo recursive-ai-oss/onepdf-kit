@@ -16,7 +16,7 @@ case that must raise a warning has a `-strict` sibling that expects the error, a
 | `header/` | junk before the header (information, strict still opens), missing, misspelled or beyond byte 1024 |
 | `trailer/` | entries the newest trailer lacks come from older ones |
 | `stream-length/`, `stream-keyword/`, `endobj/` | wrong, zero, negative, real, string, missing and indirect lengths; end-of-line variants; data ending at `endobj` or the end of the file; a trusted length followed by white space; `endstream` inside the data; keyword followed by spaces or CR; missing, misspelled or glued `endobj` |
-| `containers/`, `numbers/`, `strings/` | unterminated arrays and dictionaries at each terminator, stray `]` and `>>`, keys that are not names, null values; `--5`, `---5`, `++5`, `1.2.3`, `5-3`, integers beyond 64 bits; unterminated string, bad `#` escapes |
+| `containers/`, `numbers/`, `strings/` | unterminated arrays and dictionaries at each terminator, stray `]` and `>>`, keys that are not names, null values; `--5`, `---5`, `++5`, `1.2.3`, `5-3`, integers beyond 64 bits; unterminated strings (plain, with balanced or escaped parentheses, after an octal escape or a line continuation), bad `#` escapes; a character that is not a hexadecimal digit in a hexadecimal string, exponential and radix numbers (no defined reading: see below) |
 | `object-stream/` | `/N` and `/First` missing, negative, too large, inside the header; a header that stops early; a missing container |
 | `references/` | chains to a value, past the limit, to missing, free and null objects; loops; a length that names its own stream (only a clean outcome is judged) |
 | `pagetree/`, `lost-pages/` | entries dropped, the page-by-rule, `/Count` not trusted, inherited boxes, US Letter, clipped crop box, bad `/Rotate`; every lost-page reason with its index, object and parent |
@@ -29,10 +29,17 @@ the end-of-line before `endstream` in the data and scans inside stream data for 
 up on files cut before the trailer; pdfium trusts `/Count`, counts empty `/Pages` nodes, has no nesting bound and cannot open
 truncated files.
 
+## Forms the standard defines no reading for
+
+ISO 32000-2 7.3.4.3 defines a hexadecimal string over digits and white space only, and 7.3.3 forbids exponential numbers in
+writers, but neither says what a reader makes of a stray character or of `1e5`. Engines differ (qpdf 12.3.2 reads `1e5` as a string and `<41zz42>` as a stray token
+for which it invents a key; onepdf-csharp reads `1e5` as 1 and `<41zz42>` as the bytes 41 42), so no single value is an expectation. These cases use `expect.partial`: the named entries of the damaged dictionary keep their exact
+value (type strict), a damaged entry that is still there must hold a string where a string was written, an array keeps its
+last items, and nothing above a warning is reported. A reader that loses the entries after the damage, fails to open or crashes
+fails the case.
+
 ## Not covered
 
-- Number forms with an exponent and a non-hexadecimal digit in a hexadecimal string: the standard defines no result and the
-  family's rules name none (`repair.strings` stays partial).
 - `/N` smaller than the number of members (unspecified); an object stream entry whose index is wrong.
 - The exact offset of a diagnostic (only that it is a position; object-level cases bound it to the object); diagnostic messages.
 - CCITT rows damaged under `/DamagedRowsBeforeError`: the cases stand in `filters` (`ccitt-g3-1d/damaged-row-keeps-earlier-rows`).

@@ -29,6 +29,7 @@ def handlers() -> dict:
     from . import sig_read
     from . import sig_write
     from . import source_changed
+    from . import survive
     from . import text_string
     from . import try_open
     from . import write
@@ -54,6 +55,7 @@ def handlers() -> dict:
         "sig_read": sig_read,
         "sig_write": sig_write,
         "source_changed": source_changed,
+        "survive": survive,
         "text_string": text_string,
         "try_open": try_open,
     }
