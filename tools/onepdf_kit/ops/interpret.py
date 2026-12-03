@@ -2,7 +2,8 @@
 
 Request: the file as `input`; `args`: `page` (index, default 0), `options` (`box`, `apply_rotation`, `apply_user_unit`,
 `scale`, `dpi`, `annotations` none|view|print, `generate_appearances`, `glyph_outlines`, `oc_override`
-{`show`,`hide`} lists of group names), `decoders` (fixed test decoders, below).
+{`show`,`hide`} lists of group names), `decoders` (fixed test decoders, below), and the optional answers
+`registry_ops`, `decoder_calls` and `meshes` (docs/suite-interpret.md).
 
 Answer: `text` (display-list format 6) and `diagnostics` (list of {severity, message}).
 
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 from ..cases import CaseError, b64, read_ref
 from . import interpret_dlist as dl
+from .interpret_extra import judge_more
 
 
 def request(case):
@@ -112,6 +114,9 @@ def _tight(text: str):
 
 def judge_extras(case, resp, expected_text: str):
     ex = case.expect
+    more = judge_more(case, resp)
+    if more:
+        return more
     if "items" in ex:
         items = resp.get("items")
         want = _tight(expected_text)

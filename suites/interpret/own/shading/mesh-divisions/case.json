@@ -1,0 +1,140 @@
+{
+ "id": "own:interpret/shading/mesh-divisions",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "family design: Coons and tensor patches are tessellated at 8, 4 or 2 divisions per side by patch count, within a cap of 2^20 triangles",
+  "ISO 32000-2 8.7.4.5.7"
+ ],
+ "tags": [
+  "feature:interpret.shading.mesh"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:meshes"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "meshes": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "mesh_hash"
+  ],
+  "meshes": [
+   {
+    "stride": 5,
+    "patch_count": 1,
+    "patch_points": [
+     5.882352941176471,
+     32.549019607843135,
+     53.333333333333336,
+     14.901960784313726,
+     0.39215686274509803,
+     37.64705882352941,
+     15.294117647058824,
+     15.294117647058824,
+     99.2156862745098,
+     27.45098039215686,
+     100.3921568627451,
+     16.55773420479303,
+     59.6078431372549,
+     81.61220043572985,
+     49.411764705882355,
+     91.37254901960785,
+     31.372549019607842,
+     2.7450980392156863,
+     45.49019607843137,
+     -30.413943355119823,
+     76.07843137254902,
+     47.930283224400874,
+     100.0,
+     60.78431372549019,
+     87.45098039215686,
+     85.88235294117646,
+     23.137254901960784,
+     15.686274509803921,
+     33.72549019607843,
+     92.54901960784314,
+     0.39215686274509803,
+     93.72549019607843
+    ],
+    "patch_parameters": [
+     0.21176470588235294,
+     0.00784313725490196,
+     0.8117647058823529,
+     0.3411764705882353,
+     0.4588235294117647,
+     0.5137254901960784,
+     0.21568627450980393,
+     0.4196078431372549,
+     0.5490196078431373,
+     0.592156862745098,
+     0.1803921568627451,
+     0.9411764705882353
+    ],
+    "patch_divisions": 8,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 16,
+    "patch_divisions": 8,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 17,
+    "patch_divisions": 8,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 256,
+    "patch_divisions": 8,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 257,
+    "patch_divisions": 8,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 8192,
+    "patch_divisions": 8,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 8193,
+    "patch_divisions": 4,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 32768,
+    "patch_divisions": 4,
+    "truncated": false
+   },
+   {
+    "stride": 5,
+    "patch_count": 32769,
+    "patch_divisions": 2,
+    "truncated": false
+   }
+  ]
+ }
+}

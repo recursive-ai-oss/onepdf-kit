@@ -1,0 +1,13 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=81 triangles=128 patches=1 div=8
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=1296 triangles=2048 patches=16 div=8
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=1377 triangles=2176 patches=17 div=8
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=20736 triangles=32768 patches=256 div=8
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=20817 triangles=32896 patches=257 div=8
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=663552 triangles=1048576 patches=8192 div=8
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=204825 triangles=262176 patches=8193 div=4
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=819200 triangles=1048576 patches=32768 div=4
+  shading type=6 cs=rgb fn=0 bbox=none bg=none aa=0 vertices=294921 triangles=262152 patches=32769 div=2
+end-page

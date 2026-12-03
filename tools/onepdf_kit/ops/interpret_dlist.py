@@ -62,6 +62,8 @@ def masked(line: str, mask: set) -> str:
         line = re.sub(r":g\d+", "", line)
     if "mesh_cap" in mask and line.startswith("shading ") and line.endswith(" truncated"):
         line = re.sub(r" vertices=\d+", "", line)
+    if "mesh_div" in mask and line.startswith("shading "):
+        line = re.sub(r" (vertices|triangles|div)=\d+", "", line)
     if "mesh_hash" in mask and line.startswith("shading "):
         line = re.sub(r" fnv=[0-9a-f]+", "", line)
     return line

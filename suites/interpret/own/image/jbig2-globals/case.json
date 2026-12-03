@@ -1,0 +1,144 @@
+{
+ "id": "own:interpret/image/jbig2-globals",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs: PdfImageData.EncodedGlobals holds the JBIG2 globals stream and EncodedFilter names JBIG2Decode when the image is not decoded",
+  "ISO 32000-2 7.4.7 (JBIG2Decode)"
+ ],
+ "tags": [
+  "feature:interpret.image.decoders",
+  "feature:interpret.image.encoded"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:decoders",
+  "interpret:registry"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "registry_ops": [
+    {
+     "op": "probe",
+     "target": "default"
+    },
+    {
+     "op": "register",
+     "filter": "JBIG2Decode",
+     "decoder": {
+      "id": "J",
+      "width": 8,
+      "height": 2,
+      "components": 1,
+      "bits": 1,
+      "samples": "a53c"
+     }
+    },
+    {
+     "op": "probe",
+     "target": "default"
+    },
+    {
+     "op": "probe",
+     "target": "default",
+     "prefer_encoded": true
+    }
+   ],
+   "decoder_calls": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "registry_results": [
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": false,
+      "encoded_filter": "JBIG2Decode",
+      "encoded_length": 23,
+      "encoded_fnv": "e9278d0a4b6eccec",
+      "globals_length": 23,
+      "globals_fnv": "3040e161bad36883",
+      "width": 8,
+      "height": 2
+     }
+    ]
+   },
+   {
+    "op": "register"
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": true,
+      "encoded_filter": "JBIG2Decode",
+      "encoded_length": 23,
+      "encoded_fnv": "e9278d0a4b6eccec",
+      "globals_length": 23,
+      "globals_fnv": "3040e161bad36883",
+      "width": 8,
+      "height": 2,
+      "components": 1,
+      "samples_fnv": "6f26ae5137b0a701"
+     }
+    ]
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": true,
+      "encoded_filter": "JBIG2Decode",
+      "encoded_length": 23,
+      "encoded_fnv": "e9278d0a4b6eccec",
+      "globals_length": 23,
+      "globals_fnv": "3040e161bad36883",
+      "width": 8,
+      "height": 2,
+      "components": 1,
+      "samples_fnv": "6f26ae5137b0a701"
+     }
+    ]
+   }
+  ],
+  "decoder_calls": [
+   {
+    "filter": "JBIG2Decode",
+    "data_length": 23,
+    "data_fnv": "e9278d0a4b6eccec",
+    "globals_length": 23,
+    "declared_width": 8,
+    "declared_height": 2,
+    "declared_bits": 1,
+    "decoder": "J",
+    "globals_fnv": "3040e161bad36883"
+   },
+   {
+    "filter": "JBIG2Decode",
+    "data_length": 23,
+    "data_fnv": "e9278d0a4b6eccec",
+    "globals_length": 23,
+    "declared_width": 8,
+    "declared_height": 2,
+    "declared_bits": 1,
+    "decoder": "J",
+    "globals_fnv": "3040e161bad36883"
+   }
+  ]
+ },
+ "isolate": true
+}

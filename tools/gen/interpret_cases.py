@@ -284,4 +284,8 @@ def cases() -> list[Spec]:
         interpret_cases2.build(sys.modules[__name__])
     except ImportError:
         pass
+    from gen import interpret_cases5
+    interpret_cases5.build(sys.modules[__name__])
+    from gen import interpret_cases6
+    interpret_cases6.build(sys.modules[__name__])
     return list(SPECS)

@@ -13,7 +13,7 @@ internal sealed class InterpretOperation : IOperation
 {
     public string Name => "interpret";
 
-    public IEnumerable<string> Capabilities => new[] { "interpret:decoders", "interpret:ocoverride" };
+    public IEnumerable<string> Capabilities => new[] { "interpret:decoders", "interpret:ocoverride", "interpret:registry", "interpret:meshes" };
 
     public void Run(Request req, Utf8JsonWriter w)
     {
@@ -31,7 +31,7 @@ internal sealed class InterpretOperation : IOperation
         {
             foreach (JsonElement d in decs.EnumerateArray())
             {
-                PdfImageDecoderRegistry.Default.Register(d.GetProperty("filter").GetString()!, new FixedDecoder(d));
+                PdfImageDecoderRegistry.Default.Register(d.GetProperty("filter").GetString()!, new InterpretProbes.Fixed(d));
             }
         }
 
@@ -91,6 +91,22 @@ internal sealed class InterpretOperation : IOperation
             list.Replay(second, clip);
             w.WriteString("replay_text", second.ToText());
         }
+
+        if (args.TryGetProperty("meshes", out JsonElement wm) && wm.GetBoolean())
+        {
+            InterpretProbes.Meshes(doc, pageIndex, o, w);
+        }
+
+        if (args.TryGetProperty("registry_ops", out JsonElement rops))
+        {
+            InterpretProbes.RegistryOps(doc, pageIndex, o, rops, w);
+        }
+
+        if (args.TryGetProperty("decoder_calls", out JsonElement dc) && dc.GetBoolean())
+        {
+            InterpretProbes.WriteCalls(w);
+        }
+
 
         if (args.TryGetProperty("outlines", out JsonElement wo) && wo.GetBoolean())
         {
@@ -295,28 +311,5 @@ internal sealed class InterpretOperation : IOperation
         public override void FillPath(in PdfPath path, bool evenOdd, in PdfGraphicsState state) => Fills++;
 
         public override void ShowGlyphRun(in PdfGlyphRun run, in PdfGraphicsState state) => Runs++;
-    }
-
-    /// <summary>The kit's test decoder: ignores the bytes and answers the samples the case gives.</summary>
-    private sealed class FixedDecoder : IPdfImageDecoder
-    {
-        private readonly int _w, _h, _comps, _bits;
-        private readonly byte[] _samples;
-        private readonly int? _adobe;
-        private readonly bool _alpha;
-
-        public FixedDecoder(JsonElement d)
-        {
-            _w = d.GetProperty("width").GetInt32();
-            _h = d.GetProperty("height").GetInt32();
-            _comps = d.GetProperty("components").GetInt32();
-            _bits = d.TryGetProperty("bits", out JsonElement b) ? b.GetInt32() : 8;
-            _samples = Convert.FromHexString(d.GetProperty("samples").GetString()!.Replace(" ", string.Empty));
-            _alpha = d.TryGetProperty("has_alpha", out JsonElement ha) && ha.GetBoolean();
-            _adobe = d.TryGetProperty("adobe_transform", out JsonElement a) && a.ValueKind == JsonValueKind.Number ? a.GetInt32() : null;
-        }
-
-        public PdfDecodedImage Decode(in PdfImageDecodeRequest request, CancellationToken cancellationToken) =>
-            new(_w, _h, _comps, _bits, _samples) { AdobeTransform = _adobe, HasAlpha = _alpha };
     }
 }

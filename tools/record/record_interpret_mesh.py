@@ -98,7 +98,8 @@ def mesh_fields(pdf, sd, st, cs, fns) -> str:
             read(bpcomp)
         align()
         patches += 1
-    div = 8 if patches <= 16 else (4 if patches <= 256 else 2)
+    # the divisions per side shrink with the patch count so the tessellation stays within the triangle cap (docs/suite-interpret.md)
+    div = 8 if patches * 128 <= MAX_TRIANGLES else (4 if patches * 32 <= MAX_TRIANGLES else 2)
     return f" vertices={patches * (div + 1) ** 2} triangles={patches * 2 * div * div} patches={patches} div={div}"
 
 
