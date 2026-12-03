@@ -820,7 +820,4 @@
 ,{"case": "seed:safety/repros/structure-parent-tree-null-entry", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
 ,{"case": "seed:safety/repros/tag-rounded-tj-adjustment-a", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
 ,{"case": "seed:safety/repros/tag-rounded-tj-adjustment-b", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
-,{"case": "own:syntax/open-read/remove-object", "suite": "syntax", "category": "library-bug", "reason": "OpenRead after an edit is not available: the library has no editing view yet, so the case is declined"}
-,{"case": "own:syntax/open-read/set-info", "suite": "syntax", "category": "library-bug", "reason": "OpenRead after an edit is not available: the library has no editing view yet, so the case is declined"}
-,{"case": "own:syntax/open-read/set-object", "suite": "syntax", "category": "library-bug", "reason": "OpenRead after an edit is not available: the library has no editing view yet, so the case is declined"}
 ]}
