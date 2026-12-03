@@ -46,7 +46,7 @@ func opLayoutMedia(c *call) result {
 			var msgs []string
 			for i := range outs {
 				var buf bytes.Buffer
-				w := onepdf.NewDocumentWriter(&buf, onepdf.WithWriterDocumentID(lcDocumentID))
+				w := onepdf.NewDocumentWriter(&buf, onepdf.WithDocumentID(lcDocumentID))
 				lcMediaWriter = w
 				d := lcCompose(doc, inputs)
 				diags, err := d.doc.RenderPDF(w, d.opts...)

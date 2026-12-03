@@ -99,7 +99,7 @@ func lcWriterOptions(w map[string]any, id []byte) []onepdf.WriterOption {
 			if err != nil {
 				lcFail("document id %v", v)
 			}
-			o = append(o, onepdf.WithWriterDocumentID(b))
+			o = append(o, onepdf.WithDocumentID(b))
 			hasID = true
 		case "display_document_title":
 			if lcBool(v) {
@@ -108,7 +108,7 @@ func lcWriterOptions(w map[string]any, id []byte) []onepdf.WriterOption {
 		case "language":
 			o = append(o, onepdf.WithWriterLanguage(lcStr(v)))
 		case "version":
-			o = append(o, onepdf.WithWriterVersion(lcStr(v)))
+			o = append(o, onepdf.WithMinimumVersion(lcVersion(v)))
 		case "xref_format":
 			if lcStr(v) == "stream" {
 				o = append(o, onepdf.WithWriterXRef(onepdf.XRefStream))
@@ -125,7 +125,7 @@ func lcWriterOptions(w map[string]any, id []byte) []onepdf.WriterOption {
 		if id == nil {
 			id = lcDocumentID
 		}
-		o = append(o, onepdf.WithWriterDocumentID(id))
+		o = append(o, onepdf.WithDocumentID(id))
 	}
 	return o
 }
@@ -144,7 +144,7 @@ func lcBox(s string) onepdf.PageBox {
 		return onepdf.ArtBox
 	}
 	lcFail("page box %q", s)
-	return 0
+	return ""
 }
 
 func lcViewerPreferences(m map[string]any) onepdf.ViewerPreferences {
@@ -168,11 +168,11 @@ func lcViewerPreferences(m map[string]any) onepdf.ViewerPreferences {
 		case "pick_tray_by_pdf_size":
 			p.PickTrayByPDFSize = b(v)
 		case "print_scaling":
-			n := map[string]string{"app_default": "AppDefault", "none": "None"}[lcStr(v)]
-			p.PrintScaling = onepdf.Opt[string]{Value: n, Valid: true}
+			n := map[string]onepdf.PrintScaling{"app_default": onepdf.PrintScalingAppDefault, "none": onepdf.PrintScalingNone}[lcStr(v)]
+			p.PrintScaling = onepdf.Opt[onepdf.PrintScaling]{Value: n, Valid: true}
 		case "duplex":
-			n := map[string]string{"simplex": "Simplex", "duplex_flip_short_edge": "DuplexFlipShortEdge", "duplex_flip_long_edge": "DuplexFlipLongEdge"}[lcStr(v)]
-			p.Duplex = onepdf.Opt[string]{Value: n, Valid: true}
+			n := map[string]onepdf.Duplex{"simplex": onepdf.DuplexSimplex, "duplex_flip_short_edge": onepdf.DuplexFlipShortEdge, "duplex_flip_long_edge": onepdf.DuplexFlipLongEdge}[lcStr(v)]
+			p.Duplex = onepdf.Opt[onepdf.Duplex]{Value: n, Valid: true}
 		case "num_copies":
 			p.NumCopies = onepdf.Opt[int]{Value: lcInt(v), Valid: true}
 		case "print_page_range":
@@ -508,29 +508,29 @@ func lcSaveOptions(m map[string]any) []onepdf.SaveOption {
 		v := m[k]
 		switch k {
 		case "pdf_a":
-			pa := onepdf.PDFAOptions{}
+			var pa []onepdf.PDFAOption
 			if sm := lcObj(v); sm != nil {
 				if lcStr(sm["part"]) == "part3" {
-					pa.Part = onepdf.PDFAPart3
+					pa = append(pa, onepdf.WithPDFAPart(onepdf.PDFAPart3))
 				}
 				switch lcStr(sm["conformance"]) {
 				case "u":
-					pa.Conformance = onepdf.PDFAConformanceU
+					pa = append(pa, onepdf.WithPDFAConformance(onepdf.PDFAConformanceU))
 				case "a":
-					pa.Conformance = onepdf.PDFAConformanceA
+					pa = append(pa, onepdf.WithPDFAConformance(onepdf.PDFAConformanceA))
 				}
-				pa.Language = lcStr(sm["language"])
+				pa = append(pa, onepdf.WithPDFALanguage(lcStr(sm["language"])))
 			}
-			o = append(o, onepdf.WithPDFA(pa))
+			o = append(o, onepdf.WithPDFA(pa...))
 		case "pdf_ua":
-			ua := onepdf.PDFUAOptions{}
+			var ua []onepdf.PDFUAOption
 			if sm := lcObj(v); sm != nil {
 				if lcStr(sm["part"]) == "part2" {
-					ua.Part = onepdf.PDFUA2
+					ua = append(ua, onepdf.WithPDFUAPart(onepdf.PDFUA2))
 				}
-				ua.Language = lcStr(sm["language"])
+				ua = append(ua, onepdf.WithPDFUALanguage(lcStr(sm["language"])))
 			}
-			o = append(o, onepdf.WithPDFUA(ua))
+			o = append(o, onepdf.WithPDFUA(ua...))
 		case "compress_streams":
 			o = append(o, onepdf.WithCompressedStreams(lcBool(v)))
 		case "document_id":
@@ -540,7 +540,7 @@ func lcSaveOptions(m map[string]any) []onepdf.SaveOption {
 			}
 			o = append(o, onepdf.WithDocumentID(b))
 		case "minimum_version":
-			o = append(o, onepdf.WithMinimumVersion(lcStr(v)))
+			o = append(o, onepdf.WithMinimumVersion(lcVersion(v)))
 		case "use_object_streams":
 			o = append(o, onepdf.WithObjectStreams(lcBool(v)))
 		case "xref_format":
@@ -566,10 +566,10 @@ func lcSaveOptions(m map[string]any) []onepdf.SaveOption {
 					if err != nil {
 						lcFail("permissions %v", p)
 					}
-					eo = append(eo, onepdf.EncryptPermissions(perm))
+					eo = append(eo, onepdf.WithPermissions(perm))
 				}
 				if em, has := ne["encrypt_metadata"]; has && !lcBool(em) {
-					eo = append(eo, onepdf.EncryptClearMetadata())
+					eo = append(eo, onepdf.WithClearMetadata())
 				}
 				o = append(o, onepdf.WithEncryption(cipher, lcStr(ne["user_password"]), lcStr(ne["owner_password"]), eo...))
 			} else if lcStr(v) == "remove" {
@@ -591,4 +591,13 @@ func lcAfter(s *lcDocSpec, name string) bool {
 		}
 	}
 	return false
+}
+
+// lcVersion reads a version such as "1.7" from a case.
+func lcVersion(v any) onepdf.Version {
+	ver, err := onepdf.ParseVersion(lcStr(v))
+	if err != nil {
+		lcFail("version %v", v)
+	}
+	return ver
 }
