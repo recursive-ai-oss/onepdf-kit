@@ -112,3 +112,15 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
 - `suites/sign/own/`: written by `tools/gen/sign_cases.py` and `sign_cases_write.py`; expectations come from the clauses each case cites and
   from openssl (`cms -verify`, `ts -verify`, `ts -query -text`, `pkcs7 -print_certs`) and qpdf 12.3.2 run over the library's outputs.
   The library under test is asked only for its report or its bytes.
+- `suites/pdfa/own/` and `suites/convert/own/`: written by `tools/gen/pdfa_*.py` and `tools/gen/convert_cases.py` (CC0). Every input byte is chosen by
+  the generator (`pdfa_common.py`: the documents, a small RGB ICC profile written from ICC.1:2001-12, a CFF font with one glyph, JPEG 2000 box
+  structures from ISO/IEC 15444-1 Annex I; `pdfa_defects.py`: one defect per function, each with the clause it breaks). The expectation is what the clause
+  in `refs` requires, witnessed by veraPDF 1.28.2 on the output (and, for a refusal, on the input) and by qpdf 12.4.2. The test font is
+  `tools/gen/data/fonts/kit-text.ttf` (CC0). `signed-base.pdf` (CC0, `tools/gen/data/`) is the signed input of one conversion case.
+- `suites/pdfa/seed/verapdf/` (30 files) and `suites/convert/seed/verapdf/` (the same 30 files): the veraPDF corpus files for PDF/A-2a, 2b, 2u and 3b,
+  https://github.com/veraPDF/veraPDF-corpus at commit bb75f4f0073d9350dfd058c0162a367e6fadf25e, CC BY 4.0, unmodified, attribution: veraPDF Consortium,
+  https://creativecommons.org/licenses/by/4.0/. Each file's upstream URL and SHA-256 are in the source project's `testdata/MANIFEST.csv`; the SHA-256 of
+  each copy is in its `case.json`. `tools/record/pdfa_seeds.py --check` reports 0 differ; the expectation is veraPDF's verdict, not a library's.
+- **veraPDF 1.28.2** (greenfield, https://software.verapdf.org/rel/1.28/verapdf-greenfield-1.28.2-installer.zip, SHA-256
+  `d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89`), installed by `tools/fetch-tools.sh` (needs a Java runtime) and read through
+  `tools/onepdf_kit/verapdf.py`. GPL-3.0-or-later or MPL-2.0; run as a black box, never linked or vendored.

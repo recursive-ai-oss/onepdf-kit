@@ -1,0 +1,69 @@
+{
+ "id": "own:convert/options/unknownfonts/default-gives-a-stand-in",
+ "suite": "convert",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.2.11.4.1"
+ ],
+ "tags": [
+  "feature:convert.changes",
+  "feature:convert.document",
+  "feature:convert.options.unknownfonts"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "generator": "tools/gen/convert_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every converted file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every converted file; what was removed is read from the file as qpdf writes it",
+  "note": "a serif, non-symbolic font the library has no face for: a serif stand-in, listed in the warnings by name"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "provider": "package"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "input_verapdf": {
+   "flavour": "2b",
+   "fails": [
+    "6.2.11.4.1"
+   ]
+  },
+  "outputs": [
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B"
+    },
+    "header_version": "1.7",
+    "grep": {
+     "present": [
+      "/FontFile2"
+     ]
+    }
+   }
+  ],
+  "changes": {
+   "has": [
+    {
+     "kind": "FontsEmbedded",
+     "min": 1
+    }
+   ]
+  },
+  "warnings": {
+   "match": [
+    "KitSerifMissing"
+   ]
+  }
+ }
+}
