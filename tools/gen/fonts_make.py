@@ -69,7 +69,7 @@ def build_ttf(family="KitText", fstype=0, cmaps="unicode", weight_shift=0, names
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({n: (adv[n] + weight_shift, 0) for n in names})
     fb.setupHorizontalHeader(ascent=800, descent=-200)
-    fb.setupNameTable({"familyName": family, "styleName": "Regular"})
+    fb.setupNameTable({"familyName": family, "styleName": "Regular", "psName": family})
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200, fsType=fstype)
     fb.setupPost()
     cm = newTable("cmap")
@@ -107,7 +107,7 @@ def build_otf(family="KitTextCFF"):
     fb.setupCFF(family, {"FullName": family}, cs, {})
     fb.setupHorizontalMetrics({n: (adv[n], 0) for n in names})
     fb.setupHorizontalHeader(ascent=800, descent=-200)
-    fb.setupNameTable({"familyName": family, "styleName": "Regular"})
+    fb.setupNameTable({"familyName": family, "styleName": "Regular", "psName": family})
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200)
     fb.setupPost()
     return fb.font

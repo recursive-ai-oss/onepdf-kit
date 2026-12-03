@@ -1,0 +1,98 @@
+{
+ "id": "own:fonts/file/open-lookups",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents)",
+  "OpenType cmap and OS/2 tables"
+ ],
+ "tags": [
+  "feature:fonts.file.open",
+  "feature:fonts.file.lookup",
+  "feature:fonts.file.rights"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "font_file",
+     "file": "f",
+     "unicode": [
+      65,
+      233,
+      65536
+     ],
+     "names": [
+      "A",
+      "eacute",
+      "nothing"
+     ],
+     "glyph_names": [
+      0,
+      2
+     ],
+     "advances": [
+      2,
+      3
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "0": {
+    "kind": "TrueType",
+    "units_per_em": 1000,
+    "fs_type": 0,
+    "rights": "Installable",
+    "allows_embedding": true,
+    "allows_subsetting": true,
+    "has_unicode_cmap": true,
+    "has_glyph_names": true,
+    "glyph_names": [
+     ".notdef",
+     "A"
+    ],
+    "unicode_glyphs": [
+     2,
+     68,
+     0
+    ],
+    "name_glyphs": [
+     2,
+     68,
+     0
+    ],
+    "advances": [
+     600,
+     650
+    ]
+   }
+  }
+ }
+}

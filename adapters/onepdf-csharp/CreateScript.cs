@@ -217,14 +217,14 @@ internal sealed partial class CreateScript
         return new PdfDocumentWriterOptions
         {
             Language = Has(o, "language") ? Str(o, "language") : null!,
-            Version = Has(o, "version") ? Str(o, "version") : null!,
+            Version = Has(o, "version") ? Str(o, "version") : "1.7",
             DisplayDocumentTitle = Bool(o, "display_document_title", false),
             CompressStreams = Bool(o, "compress", true),
             LeaveOpen = Bool(o, "leave_open", false),
             XrefFormat = Enum(o, "xref", PdfXrefFormat.Auto),
             DocumentId = Has(o, "document_id") ? Convert.FromHexString(Str(o, "document_id")) : null!,
             ViewerPreferences = prefs!,
-            Limits = limits!,
+            Limits = limits ?? new PdfLimits(),
         };
     }
 

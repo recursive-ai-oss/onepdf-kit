@@ -292,3 +292,5 @@ def build():  # noqa: F811
     create_cases2.gradients()
     from gen import create_cases3
     create_cases3.build()
+    from gen import create_cases4
+    create_cases4.build()

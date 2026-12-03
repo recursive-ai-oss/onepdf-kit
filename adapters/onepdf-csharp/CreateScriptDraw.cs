@@ -342,7 +342,9 @@ internal sealed partial class CreateScript
                 break;
             case "dispose_writer": _writer!.Dispose(); break;
             case "left_open":
-                _writer!.Dispose();
+                _writer!.Finish();
+                _finished = true;
+                _writer.Dispose();
                 w.WriteBoolean("stream_open", _writerOut!.CanWrite);
                 break;
             default:
