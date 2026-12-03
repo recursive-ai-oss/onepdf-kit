@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/image/decode-indexed-2-inverted",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.5.2 (decode arrays)",
+  "ISO 32000-2 8.9.5.2 (Indexed: the default Decode is 0 to 2^n - 1)"
+ ],
+ "tags": [
+  "feature:interpret.image.decode"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

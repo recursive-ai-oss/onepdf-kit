@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/color/icc-bad-alternate-gray",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.6.5.5 (ICCBased colour spaces)",
+  "ISO 32000-2 Table 66 (Alternate stands in for an unusable profile)"
+ ],
+ "tags": [
+  "feature:interpret.color.icc"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/oc/ocmd-policy-anyon",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.11 (optional content)",
+  "ISO 32000-2 8.11.2.2 (membership dictionaries: P = AnyOn)"
+ ],
+ "tags": [
+  "feature:interpret.optionalcontent"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

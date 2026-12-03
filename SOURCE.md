@@ -30,6 +30,15 @@
 - The Type 1 and CFF font programs of the interpretation suite are not files: `tools/gen/interpret_fonts2.py` writes them byte by
   byte (Adobe Type 1 Font Format, Technical Notes 5176 and 5177) inside each case's PDF, with a reference charstring interpreter
   that computes the expected outlines from the same token lists. CC0.
+- `suites/interpret/fonts/kit-tt-*.ttf` (the cmap variants): `tools/gen/interpret_fonts_make2.py`, the same glyphs and the same fontTools 4.55.3
+  as above, each file differing only in its cmap subtables. CC0.
+- `suites/interpret/seed/realworld/`: 22 PDFs copied unmodified from the C# project's `testdata/realworld/pdf/` by
+  `tools/record/interpret_seeds.py` (`--check` reports 0 differ). US federal works (17 U.S.C. 105) and CC BY 4.0 files; each file's source URL,
+  licence, SHA-256 and attribution are in `suites/interpret/seed/realworld/SOURCE.md`. `suites/interpret/seed/vendored/` holds cases only: they
+  name the files vendored for the syntax suite. The cases state invariants, not an expected display list.
+- Witness for the default colour space cases (`own:interpret/color/default-*`): Ghostscript 10.06.0 (`gs -sDEVICE=ppmraw`), which renders
+  `0.5 g` as 188 with `/DefaultGray [/CalGray << /WhitePoint [0.9505 1 1.089] /Gamma 1 >>]` in the page resources and as 127 without it; the
+  expectation itself is ISO 32000-2 8.6.5.6.
 - `suites/interpret/fonts/core14-widths.json`: the advance widths of the 14 standard fonts, reduced by `tools/gen/interpret_core14.py`
   from the Adobe Core 14 AFM files (Core14_AFMs.zip as mirrored at https://github.com/tecnickcom/tc-font-core14-afms, a data mirror
   of Adobe's download; the AFM files themselves are not copied here). Derived data under Adobe's notice: "This file and the 14

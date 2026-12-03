@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/image/depth-lab-8",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.3 (sample representation), 8.9.5 (image dictionaries)",
+  "ISO 32000-2 8.6.5.4 (Lab), 8.9.5.2 (default Decode of Lab: L 0 to 100, a and b over Range)"
+ ],
+ "tags": [
+  "feature:interpret.image.data"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}
