@@ -1,0 +1,1212 @@
+# OnePdf.Layout.Core 1.25.2.0
+T class OnePdf.Layout.Accumulate
+  C ()
+  P System.Decimal Amount { get; set; }
+  P System.String Account { get; set; }
+T class OnePdf.Layout.Anchor
+  C ()
+  P System.String Id { get; set; }
+T class OnePdf.Layout.Barcode
+  C ()
+  P OnePdf.Layout.BarcodeSymbology Symbology { get; set; }
+  P OnePdf.Layout.LayoutColor Foreground { get; set; }
+  P OnePdf.Layout.QrCharacterSet CharacterSet { get; set; }
+  P OnePdf.Layout.QrErrorCorrection ErrorCorrection { get; set; }
+  P System.Boolean Code39CheckDigit { get; set; }
+  P System.Boolean Contain { get; set; }
+  P System.Double TextSize { get; set; }
+  P System.Int32 MaxVersion { get; set; }
+  P System.Int32 MinVersion { get; set; }
+  P System.Int32 Weight { get; set; }
+  P System.Nullable<OnePdf.Layout.LayoutColor> Background { get; set; }
+  P System.Nullable<System.Boolean> HumanReadableText { get; set; }
+  P System.Nullable<System.Double> BarHeight { get; set; }
+  P System.Nullable<System.Double> ModuleSize { get; set; }
+  P System.Nullable<System.Double> QuietZone { get; set; }
+  P System.String FontName { get; set; }
+  P System.String Value { get; set; }
+T class OnePdf.Layout.BarcodeDescriptor
+  M OnePdf.Layout.BarcodeDescriptor AltText(System.String description)
+  M OnePdf.Layout.BarcodeDescriptor Artifact()
+  M OnePdf.Layout.BarcodeDescriptor BarHeight(System.Double points)
+  M OnePdf.Layout.BarcodeDescriptor CharacterSet(OnePdf.Layout.QrCharacterSet characterSet)
+  M OnePdf.Layout.BarcodeDescriptor Code39CheckDigit(System.Boolean add)
+  M OnePdf.Layout.BarcodeDescriptor Colors(OnePdf.Layout.LayoutColor foreground, System.Nullable<OnePdf.Layout.LayoutColor> background)
+  M OnePdf.Layout.BarcodeDescriptor Contain()
+  M OnePdf.Layout.BarcodeDescriptor ErrorCorrection(OnePdf.Layout.QrErrorCorrection level)
+  M OnePdf.Layout.BarcodeDescriptor HumanReadableText(System.Boolean show)
+  M OnePdf.Layout.BarcodeDescriptor MaxVersion(System.Int32 version)
+  M OnePdf.Layout.BarcodeDescriptor MinVersion(System.Int32 version)
+  M OnePdf.Layout.BarcodeDescriptor ModuleSize(System.Double points)
+  M OnePdf.Layout.BarcodeDescriptor QuietZone(System.Double modules)
+  M OnePdf.Layout.BarcodeDescriptor TextFont(System.String family, System.Double size)
+  M OnePdf.Layout.BarcodeDescriptor Version(System.Int32 version)
+T enum OnePdf.Layout.BarcodeSymbology
+  V QrCode = 0
+  V Code128 = 1
+  V Gs1128 = 2
+  V Ean13 = 3
+  V Ean8 = 4
+  V UpcA = 5
+  V Code39 = 6
+T class OnePdf.Layout.Bookmark
+  C ()
+  P System.Int32 Level { get; set; }
+  P System.String Title { get; set; }
+T struct OnePdf.Layout.Border
+  C (System.Double Width, OnePdf.Layout.LayoutColor Color, OnePdf.Layout.BorderStyle Style)
+  M System.Boolean Equals(OnePdf.Layout.Border other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Width, OnePdf.Layout.LayoutColor& Color, OnePdf.Layout.BorderStyle& Style)
+  P OnePdf.Layout.BorderStyle Style { get; init; }
+  P OnePdf.Layout.LayoutColor Color { get; init; }
+  P System.Double Width { get; init; }
+T enum OnePdf.Layout.BorderStyle
+  V Solid = 0
+  V Dashed = 1
+  V Dotted = 2
+T class OnePdf.Layout.Box
+  C ()
+  M System.Void SetBorders(OnePdf.Layout.Border border)
+  P OnePdf.Layout.Border BorderBottom { get; set; }
+  P OnePdf.Layout.Border BorderLeft { get; set; }
+  P OnePdf.Layout.Border BorderRight { get; set; }
+  P OnePdf.Layout.Border BorderTop { get; set; }
+  P OnePdf.Layout.HorizontalAlignment HorizontalAlignment { get; set; }
+  P OnePdf.Layout.Insets Margin { get; set; }
+  P OnePdf.Layout.Insets Padding { get; set; }
+  P OnePdf.Layout.LayoutGradient BackgroundGradient { get; set; }
+  P OnePdf.Layout.VerticalAlignment VerticalAlignment { get; set; }
+  P System.Boolean ExpandHeight { get; set; }
+  P System.Double CornerRadius { get; set; }
+  P System.Double Opacity { get; set; }
+  P System.Nullable<OnePdf.Layout.Border> BorderEnd { get; set; }
+  P System.Nullable<OnePdf.Layout.Border> BorderStart { get; set; }
+  P System.Nullable<OnePdf.Layout.LayoutColor> Background { get; set; }
+  P System.Nullable<System.Double> AspectRatio { get; set; }
+  P System.Nullable<System.Double> Height { get; set; }
+  P System.Nullable<System.Double> MarginEnd { get; set; }
+  P System.Nullable<System.Double> MarginStart { get; set; }
+  P System.Nullable<System.Double> MaxHeight { get; set; }
+  P System.Nullable<System.Double> MaxWidth { get; set; }
+  P System.Nullable<System.Double> MinHeight { get; set; }
+  P System.Nullable<System.Double> MinWidth { get; set; }
+  P System.Nullable<System.Double> PaddingEnd { get; set; }
+  P System.Nullable<System.Double> PaddingStart { get; set; }
+  P System.Nullable<System.Double> Width { get; set; }
+T class OnePdf.Layout.Canvas
+  C ()
+  P System.Action<OnePdf.Layout.CanvasSurface> Paint { get; set; }
+  P System.Double Height { get; set; }
+  P System.Nullable<System.Double> Width { get; set; }
+T class OnePdf.Layout.CanvasSurface
+  M System.Void DrawSvg(OnePdf.Layout.SvgImage svg, System.Double x, System.Double y, System.Double width, System.Double height, OnePdf.Layout.ImageFit fit)
+  P OnePdf.PdfContentBuilder Builder { get; }
+  P System.Double Height { get; }
+  P System.Double Width { get; }
+T struct OnePdf.Layout.ColorPalette
+  M System.Boolean Equals(OnePdf.Layout.ColorPalette other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M static OnePdf.Layout.ColorPalette FromIndex(System.Int32 index)
+  P static OnePdf.Layout.ColorPalette Dark { get; }
+  P static OnePdf.Layout.ColorPalette Default { get; }
+  P static OnePdf.Layout.ColorPalette Light { get; }
+T static class OnePdf.Layout.Colors
+  P static OnePdf.Layout.LayoutColor Black { get; }
+  P static OnePdf.Layout.LayoutColor Blue { get; }
+  P static OnePdf.Layout.LayoutColor DarkGrey { get; }
+  P static OnePdf.Layout.LayoutColor Green { get; }
+  P static OnePdf.Layout.LayoutColor Grey { get; }
+  P static OnePdf.Layout.LayoutColor LightGrey { get; }
+  P static OnePdf.Layout.LayoutColor Orange { get; }
+  P static OnePdf.Layout.LayoutColor Red { get; }
+  P static OnePdf.Layout.LayoutColor White { get; }
+  P static OnePdf.Layout.LayoutColor Yellow { get; }
+T class OnePdf.Layout.Column
+  C ()
+  P OnePdf.Layout.HorizontalAlignment Alignment { get; set; }
+  P System.Collections.Generic.List<OnePdf.Layout.Element> Items { get; }
+  P System.Double Spacing { get; set; }
+T class OnePdf.Layout.ColumnBreak
+  C ()
+T class OnePdf.Layout.ColumnDescriptor
+  M OnePdf.Layout.ColumnDescriptor ItemAlignment(OnePdf.Layout.HorizontalAlignment alignment)
+  M OnePdf.Layout.ColumnDescriptor Spacing(System.Double points)
+  M OnePdf.Layout.Slot Item()
+T enum OnePdf.Layout.ColumnFill
+  V Balanced = 0
+  V Sequential = 1
+T abstract class OnePdf.Layout.Component
+  C ()
+  M OnePdf.Layout.Element Compose()
+T class OnePdf.Layout.DefaultTextStyleDescriptor
+  M OnePdf.Layout.DefaultTextStyleDescriptor Feature(System.String tag, System.Boolean on)
+  M OnePdf.Layout.DefaultTextStyleDescriptor Feature(System.String tag, System.Int32 value)
+  M OnePdf.Layout.DefaultTextStyleDescriptor FontFamily(System.String[] families)
+  M OnePdf.Layout.DefaultTextStyleDescriptor Italic()
+  M OnePdf.Layout.DefaultTextStyleDescriptor Kerning(System.Boolean on)
+  M OnePdf.Layout.DefaultTextStyleDescriptor LetterSpacing(System.Double points)
+  M OnePdf.Layout.DefaultTextStyleDescriptor Ligatures(System.Boolean on)
+  M OnePdf.Layout.DefaultTextStyleDescriptor LineHeight(System.Double factor)
+  M OnePdf.Layout.DefaultTextStyleDescriptor Strike()
+  M OnePdf.Layout.DefaultTextStyleDescriptor Underline()
+T class OnePdf.Layout.DocumentComposer
+  M OnePdf.Layout.DocumentComposer Author(System.String author)
+  M OnePdf.Layout.DocumentComposer Debug(System.Boolean on)
+  M OnePdf.Layout.DocumentComposer DefaultTextStyle(System.Action<OnePdf.Layout.DefaultTextStyleDescriptor> style)
+  M OnePdf.Layout.DocumentComposer Direction(OnePdf.Layout.LayoutDirection direction)
+  M OnePdf.Layout.DocumentComposer Keywords(System.Collections.Generic.IEnumerable<System.String> keywords)
+  M OnePdf.Layout.DocumentComposer Keywords(System.String keywords)
+  M OnePdf.Layout.DocumentComposer Language(System.String tag)
+  M OnePdf.Layout.DocumentComposer LineBreaking(OnePdf.Layout.LineBreakMode mode, OnePdf.Layout.KnuthPlassOptions options)
+  M OnePdf.Layout.DocumentComposer MaxPages(System.Int32 pages)
+  M OnePdf.Layout.DocumentComposer Page(System.Action<OnePdf.Layout.PageComposer> compose)
+  M OnePdf.Layout.DocumentComposer Print(OnePdf.Layout.PrintSetup setup)
+  M OnePdf.Layout.DocumentComposer Print(OnePdf.PdfPrintMargins bleed, OnePdf.PdfPrintMargins slug, OnePdf.PdfPrinterMarks marks)
+  M OnePdf.Layout.DocumentComposer Print(System.Double bleed, System.Double slug)
+  M OnePdf.Layout.DocumentComposer Print(System.Double bleed, System.Double slug, OnePdf.PdfPrinterMarks marks)
+  M OnePdf.Layout.DocumentComposer RightToLeft()
+  M OnePdf.Layout.DocumentComposer Subject(System.String subject)
+  M OnePdf.Layout.DocumentComposer Tagged(System.Boolean on)
+  M OnePdf.Layout.DocumentComposer Title(System.String title)
+  M OnePdf.Layout.DocumentComposer ViewerPreferences(OnePdf.PdfViewerPreferences preferences)
+  M OnePdf.Layout.DocumentComposer WidowsAndOrphans(System.Int32 widows, System.Int32 orphans)
+  P OnePdf.Layout.TextFontRegistry Fonts { get; }
+T class OnePdf.Layout.DynamicText
+  C (System.Func<OnePdf.Layout.PageValues,System.String> format)
+  P OnePdf.Layout.HorizontalAlignment Alignment { get; set; }
+  P OnePdf.Layout.LayoutColor Color { get; set; }
+  P System.Boolean Italic { get; set; }
+  P System.Double LineSpacing { get; set; }
+  P System.Double Size { get; set; }
+  P System.Func<OnePdf.Layout.PageValues,System.String> Format { get; }
+  P System.Int32 Weight { get; set; }
+  P System.String FontName { get; set; }
+  P System.String Sample { get; set; }
+T class OnePdf.Layout.DynamicTextDescriptor
+  M OnePdf.Layout.DynamicTextDescriptor Align(OnePdf.Layout.HorizontalAlignment alignment)
+  M OnePdf.Layout.DynamicTextDescriptor AlignCenter()
+  M OnePdf.Layout.DynamicTextDescriptor AlignEnd()
+  M OnePdf.Layout.DynamicTextDescriptor AlignLeft()
+  M OnePdf.Layout.DynamicTextDescriptor AlignRight()
+  M OnePdf.Layout.DynamicTextDescriptor AlignStart()
+  M OnePdf.Layout.DynamicTextDescriptor Bold()
+  M OnePdf.Layout.DynamicTextDescriptor FontColor(OnePdf.Layout.LayoutColor color)
+  M OnePdf.Layout.DynamicTextDescriptor FontFamily(System.String family)
+  M OnePdf.Layout.DynamicTextDescriptor FontSize(System.Double points)
+  M OnePdf.Layout.DynamicTextDescriptor Sample(System.String sample)
+  M OnePdf.Layout.DynamicTextDescriptor Weight(System.Int32 weight)
+T abstract class OnePdf.Layout.Element
+  C ()
+  P System.Boolean Artifact { get; set; }
+  P System.Boolean KeepWithNext { get; set; }
+  P System.Nullable<OnePdf.Layout.LayoutDirection> Direction { get; set; }
+  P System.String AltText { get; set; }
+  P System.String Language { get; set; }
+  P System.String Name { get; set; }
+T class OnePdf.Layout.EnsureSpace
+  C ()
+  P System.Double Height { get; set; }
+T class OnePdf.Layout.Heading
+  C ()
+  P System.Boolean InToc { get; set; }
+  P System.Int32 Level { get; set; }
+  P System.String TocTitle { get; set; }
+T enum OnePdf.Layout.HorizontalAlignment
+  V Start = 0
+  V Center = 1
+  V End = 2
+  V Left = 3
+  V Right = 4
+T interface OnePdf.Layout.IComponent
+  M System.Void Compose(OnePdf.Layout.Slot slot)
+T class OnePdf.Layout.Image
+  C ()
+  P OnePdf.Layout.HorizontalAlignment HorizontalAlignment { get; set; }
+  P OnePdf.Layout.ImageFit Fit { get; set; }
+  P OnePdf.Layout.VerticalAlignment VerticalAlignment { get; set; }
+  P OnePdf.PdfCreatedImage Created { get; set; }
+  P System.Double Dpi { get; set; }
+  P System.ReadOnlyMemory<System.Byte> Jpeg { get; set; }
+  P System.ReadOnlyMemory<System.Byte> Png { get; set; }
+T class OnePdf.Layout.ImageDescriptor
+  M OnePdf.Layout.ImageDescriptor Align(OnePdf.Layout.HorizontalAlignment horizontal, OnePdf.Layout.VerticalAlignment vertical)
+  M OnePdf.Layout.ImageDescriptor AltText(System.String description)
+  M OnePdf.Layout.ImageDescriptor Artifact()
+  M OnePdf.Layout.ImageDescriptor Contain()
+  M OnePdf.Layout.ImageDescriptor Cover()
+  M OnePdf.Layout.ImageDescriptor Dpi(System.Double dpi)
+  M OnePdf.Layout.ImageDescriptor FitHeight()
+  M OnePdf.Layout.ImageDescriptor FitWidth()
+  M OnePdf.Layout.ImageDescriptor Stretch()
+T enum OnePdf.Layout.ImageFit
+  V FitWidth = 0
+  V FitHeight = 1
+  V Contain = 2
+  V Cover = 3
+  V Stretch = 4
+T enum OnePdf.Layout.InlineAlignment
+  V Baseline = 0
+  V Top = 1
+  V Middle = 2
+  V Bottom = 3
+  V TextTop = 4
+  V TextBottom = 5
+T class OnePdf.Layout.InlineBox
+  C (System.Double width, System.Double height)
+  F static System.Double MaxSize
+  P OnePdf.PdfCreatedImage Image { get; init; }
+  P System.Action<OnePdf.Layout.CanvasSurface> Paint { get; init; }
+  P System.Double Height { get; }
+  P System.Double Width { get; }
+T class OnePdf.Layout.InlineDescriptor
+  M OnePdf.Layout.InlineDescriptor AlignBottom()
+  M OnePdf.Layout.InlineDescriptor AlignMiddle()
+  M OnePdf.Layout.InlineDescriptor AlignTextBottom()
+  M OnePdf.Layout.InlineDescriptor AlignTextTop()
+  M OnePdf.Layout.InlineDescriptor AlignTop()
+  M OnePdf.Layout.InlineDescriptor AltText(System.String description)
+  M OnePdf.Layout.InlineDescriptor Artifact()
+  M OnePdf.Layout.InlineDescriptor Baseline(System.Double offset)
+  M OnePdf.Layout.InlineDescriptor FixedLineHeight()
+  M OnePdf.Layout.InlineDescriptor Height(System.Double points)
+  M OnePdf.Layout.InlineDescriptor Hyperlink(System.String uri)
+  M OnePdf.Layout.InlineDescriptor InnerBaseline(System.Double points)
+  M OnePdf.Layout.InlineDescriptor KeepWithNeighbours()
+  M OnePdf.Layout.InlineDescriptor LinkToAnchor(System.String anchorId)
+  M OnePdf.Layout.InlineDescriptor MaxWidth(System.Double points)
+  M OnePdf.Layout.InlineDescriptor Width(System.Double points)
+T class OnePdf.Layout.InlineElement
+  C (OnePdf.Layout.Element child)
+  P OnePdf.Layout.Element Child { get; }
+  P System.Nullable<System.Double> Height { get; init; }
+  P System.Nullable<System.Double> MaxWidth { get; init; }
+  P System.Nullable<System.Double> Width { get; init; }
+T abstract class OnePdf.Layout.InlineObject
+  P OnePdf.Layout.InlineAlignment Alignment { get; init; }
+  P System.Boolean Artifact { get; init; }
+  P System.Boolean GrowsLine { get; init; }
+  P System.Boolean KeepWithNeighbours { get; init; }
+  P System.Double BaselineOffset { get; init; }
+  P System.Nullable<System.Double> InnerBaseline { get; init; }
+  P System.String AltText { get; init; }
+  P System.String Link { get; init; }
+T struct OnePdf.Layout.Insets
+  C (System.Double Top, System.Double Right, System.Double Bottom, System.Double Left)
+  M System.Boolean Equals(OnePdf.Layout.Insets other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Top, System.Double& Right, System.Double& Bottom, System.Double& Left)
+  M static OnePdf.Layout.Insets All(System.Double value)
+  M static OnePdf.Layout.Insets Symmetric(System.Double horizontal, System.Double vertical)
+  P System.Double Bottom { get; init; }
+  P System.Double Left { get; init; }
+  P System.Double Right { get; init; }
+  P System.Double Top { get; init; }
+T class OnePdf.Layout.ItemList
+  C ()
+  P OnePdf.Layout.LayoutColor Color { get; set; }
+  P OnePdf.Layout.ListKind Kind { get; set; }
+  P OnePdf.Layout.NumberingStyle NumberStyle { get; set; }
+  P System.Collections.Generic.List<OnePdf.Layout.ListItem> Items { get; }
+  P System.Double LineSpacing { get; set; }
+  P System.Double MarkerGap { get; set; }
+  P System.Double MarkerWidth { get; set; }
+  P System.Double Size { get; set; }
+  P System.Double Spacing { get; set; }
+  P System.Func<System.Int32,System.String> MarkerFormat { get; set; }
+  P System.Int32 Start { get; set; }
+  P System.Int32 Weight { get; set; }
+  P System.String Bullet { get; set; }
+  P System.String FontName { get; set; }
+  P System.String Suffix { get; set; }
+T class OnePdf.Layout.KeepTogether
+  C ()
+T class OnePdf.Layout.KnuthPlassOptions
+  C ()
+  F static System.Int32 MaxItems
+  M OnePdf.Layout.KnuthPlassOptions <Clone>$()
+  M System.Boolean Equals(OnePdf.Layout.KnuthPlassOptions other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P System.Double AdjacentFitnessDemerits { get; init; }
+  P System.Double ConsecutiveHyphenDemerits { get; init; }
+  P System.Double EmergencyStretch { get; init; }
+  P System.Double ExplicitHyphenPenalty { get; init; }
+  P System.Double FinalHyphenDemerits { get; init; }
+  P System.Double HyphenPenalty { get; init; }
+  P System.Double LinePenalty { get; init; }
+  P System.Int32 Looseness { get; init; }
+  P System.Int32 PreTolerance { get; init; }
+  P System.Int32 Tolerance { get; init; }
+  P static OnePdf.Layout.KnuthPlassOptions Default { get; }
+T class OnePdf.Layout.Layers
+  C ()
+  P System.Collections.Generic.List<OnePdf.Layout.Element> Items { get; }
+  P System.Int32 PrimaryIndex { get; set; }
+T class OnePdf.Layout.LayersDescriptor
+  M OnePdf.Layout.Slot Layer()
+  M OnePdf.Layout.Slot PrimaryLayer()
+T struct OnePdf.Layout.LayoutColor
+  C (System.Double R, System.Double G, System.Double B)
+  M System.Boolean Equals(OnePdf.Layout.LayoutColor other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& R, System.Double& G, System.Double& B)
+  M static OnePdf.Layout.LayoutColor FromBytes(System.Byte r, System.Byte g, System.Byte b)
+  M static OnePdf.Layout.LayoutColor FromHex(System.String hex)
+  M static OnePdf.Layout.LayoutColor Grey(System.Double level)
+  P System.Double B { get; init; }
+  P System.Double G { get; init; }
+  P System.Double R { get; init; }
+  P static OnePdf.Layout.LayoutColor Black { get; }
+  P static OnePdf.Layout.LayoutColor White { get; }
+T struct OnePdf.Layout.LayoutDiagnostic
+  C (System.String Path, System.String Message)
+  M System.Boolean Equals(OnePdf.Layout.LayoutDiagnostic other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& Path, System.String& Message)
+  P System.String Message { get; init; }
+  P System.String Path { get; init; }
+T enum OnePdf.Layout.LayoutDirection
+  V LeftToRight = 0
+  V RightToLeft = 1
+T class OnePdf.Layout.LayoutDocument
+  C ()
+  M OnePdf.PdfDocument ToPdfDocument(OnePdf.PdfDocumentWriterOptions options)
+  M System.Byte[] ToBytes(OnePdf.PdfDocumentWriterOptions options)
+  M System.Int32 Render(OnePdf.PdfDocument target)
+  M System.Int32 Render(OnePdf.PdfDocumentWriter writer)
+  M System.Void Save(System.IO.Stream output, OnePdf.PdfDocumentWriterOptions options)
+  M System.Void Save(System.IO.Stream output, OnePdf.PdfSaveOptions save, OnePdf.PdfDocumentWriterOptions options)
+  M System.Void Save(System.String path, OnePdf.PdfDocumentWriterOptions options)
+  M System.Void SetKeywords(System.Collections.Generic.IEnumerable<System.String> keywords)
+  M static OnePdf.Layout.LayoutDocument Compose(System.Action<OnePdf.Layout.DocumentComposer> compose)
+  P OnePdf.Layout.LayoutDirection Direction { get; set; }
+  P OnePdf.Layout.LayoutOptions Options { get; }
+  P OnePdf.Layout.PrintSetup Print { get; set; }
+  P OnePdf.PdfViewerPreferences ViewerPreferences { get; set; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Layout.LayoutDiagnostic> Diagnostics { get; }
+  P System.Collections.Generic.List<OnePdf.Layout.LayoutPage> Pages { get; }
+  P System.String Author { get; set; }
+  P System.String Keywords { get; set; }
+  P System.String Language { get; set; }
+  P System.String Subject { get; set; }
+  P System.String Title { get; set; }
+T class OnePdf.Layout.LayoutGradient
+  M System.String ToString()
+  M static OnePdf.Layout.LayoutGradient Circle(System.ReadOnlySpan<OnePdf.Layout.LayoutGradientStop> stops, System.Double centerX, System.Double centerY, OnePdf.Layout.RadialExtent extent)
+  M static OnePdf.Layout.LayoutGradient Horizontal(System.ReadOnlySpan<OnePdf.Layout.LayoutGradientStop> stops)
+  M static OnePdf.Layout.LayoutGradient Linear(System.Double angleDegrees, OnePdf.Layout.LayoutColor from, OnePdf.Layout.LayoutColor to)
+  M static OnePdf.Layout.LayoutGradient Linear(System.Double angleDegrees, System.ReadOnlySpan<OnePdf.Layout.LayoutGradientStop> stops)
+  M static OnePdf.Layout.LayoutGradient Vertical(System.ReadOnlySpan<OnePdf.Layout.LayoutGradientStop> stops)
+  P OnePdf.Layout.RadialExtent Extent { get; }
+  P System.Boolean IsRadial { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfGradientStop> Stops { get; }
+  P System.Double AngleDegrees { get; }
+  P System.Double CenterX { get; }
+  P System.Double CenterY { get; }
+T struct OnePdf.Layout.LayoutGradientStop
+  C (System.Double Position, OnePdf.PdfGradientColor Color)
+  C (System.Double position, OnePdf.Layout.LayoutColor color)
+  M System.Boolean Equals(OnePdf.Layout.LayoutGradientStop other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Position, OnePdf.PdfGradientColor& Color)
+  P OnePdf.PdfGradientColor Color { get; init; }
+  P System.Double Position { get; init; }
+T class OnePdf.Layout.LayoutOptions
+  C ()
+  P OnePdf.Layout.ColorPalette ColorPalette { get; set; }
+  P OnePdf.Layout.KnuthPlassOptions KnuthPlass { get; set; }
+  P OnePdf.Layout.LineBreakMode LineBreakMode { get; set; }
+  P OnePdf.Layout.TextFontRegistry Fonts { get; set; }
+  P System.Boolean Debug { get; set; }
+  P System.Boolean Tagged { get; set; }
+  P System.Int32 MaxPages { get; set; }
+  P System.Int32 Orphans { get; set; }
+  P System.Int32 Widows { get; set; }
+  P System.Nullable<System.Boolean> TableOfContents { get; set; }
+T class OnePdf.Layout.LayoutPage
+  C ()
+  P OnePdf.Layout.Element Background { get; set; }
+  P OnePdf.Layout.Element Content { get; set; }
+  P OnePdf.Layout.Element EvenFooter { get; set; }
+  P OnePdf.Layout.Element EvenHeader { get; set; }
+  P OnePdf.Layout.Element FirstFooter { get; set; }
+  P OnePdf.Layout.Element FirstHeader { get; set; }
+  P OnePdf.Layout.Element Footer { get; set; }
+  P OnePdf.Layout.Element Foreground { get; set; }
+  P OnePdf.Layout.Element Header { get; set; }
+  P OnePdf.Layout.Insets Margin { get; set; }
+  P OnePdf.Layout.NumberingStyle NumberStyle { get; set; }
+  P OnePdf.Layout.PageOrientation Orientation { get; set; }
+  P OnePdf.Layout.PageSize Size { get; set; }
+  P OnePdf.Layout.PrintSetup Print { get; set; }
+  P System.Nullable<OnePdf.Layout.LayoutDirection> Direction { get; set; }
+  P System.Nullable<System.Int32> StartNumber { get; set; }
+  P System.String LabelPrefix { get; set; }
+T enum OnePdf.Layout.LineBreakMode
+  V Greedy = 0
+  V KnuthPlass = 1
+T class OnePdf.Layout.Link
+  C ()
+  P System.String Destination { get; set; }
+  P System.String Uri { get; set; }
+T class OnePdf.Layout.ListDescriptor
+  M OnePdf.Layout.ListDescriptor Bullet(System.String bullet)
+  M OnePdf.Layout.ListDescriptor Bulleted()
+  M OnePdf.Layout.ListDescriptor MarkerColor(OnePdf.Layout.LayoutColor color)
+  M OnePdf.Layout.ListDescriptor MarkerFont(System.String family)
+  M OnePdf.Layout.ListDescriptor MarkerFormat(System.Func<System.Int32,System.String> format)
+  M OnePdf.Layout.ListDescriptor MarkerGap(System.Double points)
+  M OnePdf.Layout.ListDescriptor MarkerSize(System.Double size)
+  M OnePdf.Layout.ListDescriptor MarkerWidth(System.Double points)
+  M OnePdf.Layout.ListDescriptor Numbered(OnePdf.Layout.NumberingStyle style)
+  M OnePdf.Layout.ListDescriptor Spacing(System.Double points)
+  M OnePdf.Layout.ListDescriptor Start(System.Int32 number)
+  M OnePdf.Layout.ListDescriptor Suffix(System.String suffix)
+  M OnePdf.Layout.Slot Item(System.String marker)
+T class OnePdf.Layout.ListItem
+  C (OnePdf.Layout.Element content)
+  P OnePdf.Layout.Element Content { get; }
+  P OnePdf.Layout.Element Marker { get; set; }
+  P System.String MarkerText { get; set; }
+T enum OnePdf.Layout.ListKind
+  V Bulleted = 0
+  V Numbered = 1
+T class OnePdf.Layout.Marker
+  C ()
+  P System.String Key { get; set; }
+  P System.String Text { get; set; }
+T class OnePdf.Layout.MultiColumn
+  C ()
+  F static System.Int32 MaxColumns
+  P OnePdf.Layout.ColumnFill Fill { get; set; }
+  P OnePdf.Layout.LayoutColor RuleColor { get; set; }
+  P System.Collections.Generic.List<OnePdf.Layout.Element> Items { get; }
+  P System.Double Gap { get; set; }
+  P System.Double RuleWidth { get; set; }
+  P System.Double Spacing { get; set; }
+  P System.Int32 Count { get; set; }
+T class OnePdf.Layout.MultiColumnDescriptor
+  M OnePdf.Layout.MultiColumnDescriptor Balanced()
+  M OnePdf.Layout.MultiColumnDescriptor ColumnBreak()
+  M OnePdf.Layout.MultiColumnDescriptor Count(System.Int32 columns)
+  M OnePdf.Layout.MultiColumnDescriptor Gap(System.Double points)
+  M OnePdf.Layout.MultiColumnDescriptor Rule(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color)
+  M OnePdf.Layout.MultiColumnDescriptor Sequential()
+  M OnePdf.Layout.MultiColumnDescriptor Spacing(System.Double points)
+  M OnePdf.Layout.Slot Item()
+T enum OnePdf.Layout.NumberingStyle
+  V Arabic = 0
+  V LowerLetters = 1
+  V UpperLetters = 2
+  V LowerRoman = 3
+  V UpperRoman = 4
+T class OnePdf.Layout.PageBreak
+  C ()
+T class OnePdf.Layout.PageComposer
+  M OnePdf.Layout.PageComposer DefaultTextStyle(System.Action<OnePdf.Layout.DefaultTextStyleDescriptor> style)
+  M OnePdf.Layout.PageComposer Direction(OnePdf.Layout.LayoutDirection direction)
+  M OnePdf.Layout.PageComposer LabelPrefix(System.String prefix)
+  M OnePdf.Layout.PageComposer Landscape()
+  M OnePdf.Layout.PageComposer Margin(System.Double horizontal, System.Double vertical)
+  M OnePdf.Layout.PageComposer Margin(System.Double points)
+  M OnePdf.Layout.PageComposer Margin(System.Double top, System.Double right, System.Double bottom, System.Double left)
+  M OnePdf.Layout.PageComposer NumberStyle(OnePdf.Layout.NumberingStyle style)
+  M OnePdf.Layout.PageComposer Portrait()
+  M OnePdf.Layout.PageComposer Print(OnePdf.Layout.PrintSetup setup)
+  M OnePdf.Layout.PageComposer Print(OnePdf.PdfPrintMargins bleed, OnePdf.PdfPrintMargins slug, OnePdf.PdfPrinterMarks marks)
+  M OnePdf.Layout.PageComposer Print(System.Double bleed, System.Double slug)
+  M OnePdf.Layout.PageComposer Print(System.Double bleed, System.Double slug, OnePdf.PdfPrinterMarks marks)
+  M OnePdf.Layout.PageComposer RightToLeft()
+  M OnePdf.Layout.PageComposer Size(OnePdf.Layout.PageSize size)
+  M OnePdf.Layout.PageComposer Size(System.Double width, System.Double height)
+  M OnePdf.Layout.PageComposer StartNumber(System.Int32 number)
+  M OnePdf.Layout.Slot Background()
+  M OnePdf.Layout.Slot Content()
+  M OnePdf.Layout.Slot EvenPageFooter()
+  M OnePdf.Layout.Slot EvenPageHeader()
+  M OnePdf.Layout.Slot FirstPageFooter()
+  M OnePdf.Layout.Slot FirstPageHeader()
+  M OnePdf.Layout.Slot Footer()
+  M OnePdf.Layout.Slot Foreground()
+  M OnePdf.Layout.Slot Header()
+T class OnePdf.Layout.PageNumber
+  C ()
+  P OnePdf.Layout.HorizontalAlignment Alignment { get; set; }
+  P OnePdf.Layout.LayoutColor Color { get; set; }
+  P OnePdf.Layout.PageNumberKind Kind { get; set; }
+  P System.Double LineSpacing { get; set; }
+  P System.Double Size { get; set; }
+  P System.Int32 ReservedDigits { get; set; }
+  P System.Int32 Weight { get; set; }
+  P System.String FontName { get; set; }
+T class OnePdf.Layout.PageNumberDescriptor
+  M OnePdf.Layout.PageNumberDescriptor FontFamily(System.String family)
+  M OnePdf.Layout.PageNumberDescriptor ReservedDigits(System.Int32 digits)
+T enum OnePdf.Layout.PageNumberKind
+  V Current = 0
+  V DocumentTotal = 1
+  V SectionTotal = 2
+T class OnePdf.Layout.PageNumberText
+  C ()
+  P OnePdf.Layout.HorizontalAlignment Alignment { get; set; }
+  P OnePdf.Layout.LayoutColor Color { get; set; }
+  P System.Boolean Italic { get; set; }
+  P System.Double LetterSpacing { get; set; }
+  P System.Double LineSpacing { get; set; }
+  P System.Double Size { get; set; }
+  P System.Int32 ReservedDigits { get; set; }
+  P System.Int32 Weight { get; set; }
+  P System.Nullable<OnePdf.Layout.ColorPalette> Palette { get; set; }
+  P System.String FontName { get; set; }
+  P System.String Format { get; set; }
+T class OnePdf.Layout.PageNumberTextDescriptor
+  M OnePdf.Layout.PageNumberTextDescriptor AlignCenter()
+  M OnePdf.Layout.PageNumberTextDescriptor AlignEnd()
+  M OnePdf.Layout.PageNumberTextDescriptor AlignLeft()
+  M OnePdf.Layout.PageNumberTextDescriptor AlignRight()
+  M OnePdf.Layout.PageNumberTextDescriptor AlignStart()
+  M OnePdf.Layout.PageNumberTextDescriptor FontFamily(System.String family)
+  M OnePdf.Layout.PageNumberTextDescriptor Italic()
+  M OnePdf.Layout.PageNumberTextDescriptor LetterSpacing(System.Double points)
+  M OnePdf.Layout.PageNumberTextDescriptor LineHeight(System.Double factor)
+  M OnePdf.Layout.PageNumberTextDescriptor ReservedDigits(System.Int32 digits)
+T enum OnePdf.Layout.PageOrientation
+  V Portrait = 0
+  V Landscape = 1
+T struct OnePdf.Layout.PagePosition
+  C (System.Int32 Index, System.Int32 Section, System.Int32 IndexInSection, System.Int64 Number)
+  M System.Boolean Equals(OnePdf.Layout.PagePosition other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& Index, System.Int32& Section, System.Int32& IndexInSection, System.Int64& Number)
+  P System.Boolean IsEvenNumber { get; }
+  P System.Boolean IsFirstInSection { get; }
+  P System.Boolean IsFirstPage { get; }
+  P System.Int32 Index { get; init; }
+  P System.Int32 IndexInSection { get; init; }
+  P System.Int32 Section { get; init; }
+  P System.Int64 Number { get; init; }
+T struct OnePdf.Layout.PageSize
+  C (System.Double Width, System.Double Height)
+  M OnePdf.Layout.PageSize Oriented(OnePdf.Layout.PageOrientation orientation)
+  M System.Boolean Equals(OnePdf.Layout.PageSize other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Width, System.Double& Height)
+  P System.Double Height { get; init; }
+  P System.Double Width { get; init; }
+  P static OnePdf.Layout.PageSize A0 { get; }
+  P static OnePdf.Layout.PageSize A1 { get; }
+  P static OnePdf.Layout.PageSize A2 { get; }
+  P static OnePdf.Layout.PageSize A3 { get; }
+  P static OnePdf.Layout.PageSize A4 { get; }
+  P static OnePdf.Layout.PageSize A5 { get; }
+  P static OnePdf.Layout.PageSize A6 { get; }
+  P static OnePdf.Layout.PageSize B4 { get; }
+  P static OnePdf.Layout.PageSize B5 { get; }
+  P static OnePdf.Layout.PageSize Executive { get; }
+  P static OnePdf.Layout.PageSize Legal { get; }
+  P static OnePdf.Layout.PageSize Letter { get; }
+  P static OnePdf.Layout.PageSize Tabloid { get; }
+T class OnePdf.Layout.PageValues
+  M System.Decimal BroughtForward(System.String account)
+  M System.Decimal Sum(System.String account)
+  M System.Decimal Total(System.String account)
+  M System.String Current(System.String key)
+  M System.String Entering(System.String key)
+  M System.String First(System.String key)
+  M System.String Last(System.String key)
+  P System.Int32 PageIndex { get; }
+  P System.Int32 SectionIndex { get; }
+  P System.Int64 PageNumber { get; }
+  P System.String PageLabel { get; }
+T enum OnePdf.Layout.ParagraphDirection
+  V Auto = 0
+  V LeftToRight = 1
+  V RightToLeft = 2
+T class OnePdf.Layout.ParagraphLayout
+  M System.Double HeightOf(System.Int32 first, System.Int32 count)
+  M System.ValueTuple<OnePdf.Layout.ParagraphLayout,OnePdf.Layout.ParagraphLayout> Split(System.Int32 lineCount)
+  P OnePdf.Layout.ShapedParagraph Paragraph { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Layout.ParagraphLine> Lines { get; }
+  P System.Double Height { get; }
+  P System.Double Width { get; }
+T class OnePdf.Layout.ParagraphLine
+  P System.Boolean EndsWithHyphen { get; }
+  P System.Boolean IsParagraphEnd { get; }
+  P System.Boolean Overflows { get; }
+  P System.Double Baseline { get; }
+  P System.Double Height { get; }
+  P System.Double Top { get; }
+  P System.Double Width { get; }
+  P System.Double X { get; }
+  P System.Int32 Index { get; }
+  P System.Int32 TextEnd { get; }
+  P System.Int32 TextStart { get; }
+T class OnePdf.Layout.PdfBarcodeException
+  C (OnePdf.Layout.BarcodeSymbology symbology, System.String message)
+  P OnePdf.Layout.BarcodeSymbology Symbology { get; }
+T static class OnePdf.Layout.PdfDocumentLayoutExtensions
+  M static OnePdf.Layout.LayoutDocument Compose(System.Action<OnePdf.Layout.DocumentComposer> compose)
+T class OnePdf.Layout.PdfFontNotRegisteredException
+  C (System.Collections.Generic.IReadOnlyList<System.String> requestedFamilies, System.String defaultFamily)
+  P System.Collections.Generic.IReadOnlyList<System.String> RequestedFamilies { get; }
+  P System.String DefaultFamily { get; }
+T class OnePdf.Layout.PdfLayoutException
+  C (System.String elementPath, System.Double availableWidth, System.Double availableHeight, System.Double requestedWidth, System.Double requestedHeight, System.String reason)
+  P System.Double AvailableHeight { get; }
+  P System.Double AvailableWidth { get; }
+  P System.Double RequestedHeight { get; }
+  P System.Double RequestedWidth { get; }
+  P System.String ElementPath { get; }
+T class OnePdf.Layout.PrintSetup
+  C ()
+  P OnePdf.PdfBoxColorInfo ArtBoxColor { get; set; }
+  P OnePdf.PdfBoxColorInfo BleedBoxColor { get; set; }
+  P OnePdf.PdfBoxColorInfo CropBoxColor { get; set; }
+  P OnePdf.PdfBoxColorInfo TrimBoxColor { get; set; }
+  P OnePdf.PdfPrinterMarks Marks { get; set; }
+  P System.Boolean BleedBackground { get; set; }
+  P System.Double Bleed { get; set; }
+  P System.Double Slug { get; set; }
+  P System.Nullable<OnePdf.PdfPrintMargins> BleedSides { get; set; }
+  P System.Nullable<OnePdf.PdfPrintMargins> SlugSides { get; set; }
+  P System.Nullable<OnePdf.PdfRectangle> ArtBox { get; set; }
+  P System.Nullable<OnePdf.PdfRectangle> CropBox { get; set; }
+T enum OnePdf.Layout.QrCharacterSet
+  V Utf8 = 0
+  V Utf8WithEci = 1
+  V Latin1 = 2
+T enum OnePdf.Layout.QrErrorCorrection
+  V Low = 0
+  V Medium = 1
+  V Quartile = 2
+  V High = 3
+T enum OnePdf.Layout.RadialExtent
+  V ClosestSide = 0
+  V FarthestSide = 1
+  V ClosestCorner = 2
+  V FarthestCorner = 3
+T class OnePdf.Layout.Rotate
+  C ()
+  P System.Double Degrees { get; set; }
+T class OnePdf.Layout.Row
+  C ()
+  P OnePdf.Layout.VerticalAlignment Alignment { get; set; }
+  P System.Boolean Compact { get; set; }
+  P System.Collections.Generic.List<OnePdf.Layout.RowItem> Items { get; }
+  P System.Double Spacing { get; set; }
+T class OnePdf.Layout.RowDescriptor
+  M OnePdf.Layout.RowDescriptor AlignBottom()
+  M OnePdf.Layout.RowDescriptor AlignMiddle()
+  M OnePdf.Layout.RowDescriptor AlignTop()
+  M OnePdf.Layout.RowDescriptor Spacing(System.Double points)
+  M OnePdf.Layout.Slot AutoItem()
+  M OnePdf.Layout.Slot ConstantItem(System.Double width)
+  M OnePdf.Layout.Slot RelativeItem(System.Double weight)
+T class OnePdf.Layout.RowItem
+  C (OnePdf.Layout.Element content)
+  M static OnePdf.Layout.RowItem Constant(System.Double width, OnePdf.Layout.Element content)
+  M static OnePdf.Layout.RowItem Relative(System.Double weight, OnePdf.Layout.Element content)
+  P OnePdf.Layout.Element Content { get; }
+  P OnePdf.Layout.RowItemWidth WidthKind { get; set; }
+  P System.Double Value { get; set; }
+T enum OnePdf.Layout.RowItemWidth
+  V Auto = 0
+  V Constant = 1
+  V Relative = 2
+T class OnePdf.Layout.Scale
+  C ()
+  P System.Double X { get; set; }
+  P System.Double Y { get; set; }
+T class OnePdf.Layout.ScaleToFit
+  C ()
+  P System.Double MinScale { get; set; }
+T enum OnePdf.Layout.ScriptPosition
+  V Normal = 0
+  V Superscript = 1
+  V Subscript = 2
+T class OnePdf.Layout.ShapedParagraph
+  M OnePdf.Layout.ParagraphLayout Layout(System.Double width)
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.Double MaxContentWidth { get; }
+  P System.Double MinContentWidth { get; }
+  P System.String Text { get; }
+T class OnePdf.Layout.ShowIf
+  C ()
+  P System.Boolean Condition { get; set; }
+  P System.Func<OnePdf.Layout.PagePosition,System.Boolean> Predicate { get; set; }
+T class OnePdf.Layout.ShowOnce
+  C ()
+T class OnePdf.Layout.Shrink
+  C ()
+T abstract class OnePdf.Layout.SingleChildElement
+  C ()
+  P OnePdf.Layout.Element Child { get; set; }
+T class OnePdf.Layout.SkipOnce
+  C ()
+T class OnePdf.Layout.Slot
+  M OnePdf.Layout.BarcodeDescriptor Barcode(OnePdf.Layout.BarcodeSymbology symbology, System.String value)
+  M OnePdf.Layout.BarcodeDescriptor QrCode(System.String value)
+  M OnePdf.Layout.DynamicTextDescriptor DynamicText(System.Func<OnePdf.Layout.PageValues,System.String> format)
+  M OnePdf.Layout.ImageDescriptor Image(OnePdf.PdfCreatedImage image)
+  M OnePdf.Layout.ImageDescriptor Image(System.ReadOnlyMemory<System.Byte> data)
+  M OnePdf.Layout.ImageDescriptor Image(System.String path)
+  M OnePdf.Layout.PageNumberTextDescriptor PageNumberText(System.String format)
+  M OnePdf.Layout.Slot Accumulate(System.String account, System.Decimal amount)
+  M OnePdf.Layout.Slot AlignBottom()
+  M OnePdf.Layout.Slot AlignCenter()
+  M OnePdf.Layout.Slot AlignEnd()
+  M OnePdf.Layout.Slot AlignLeft()
+  M OnePdf.Layout.Slot AlignMiddle()
+  M OnePdf.Layout.Slot AlignRight()
+  M OnePdf.Layout.Slot AlignStart()
+  M OnePdf.Layout.Slot AlignTop()
+  M OnePdf.Layout.Slot AltText(System.String description)
+  M OnePdf.Layout.Slot Anchor(System.String id)
+  M OnePdf.Layout.Slot Artifact()
+  M OnePdf.Layout.Slot Aside()
+  M OnePdf.Layout.Slot AspectRatio(System.Double ratio)
+  M OnePdf.Layout.Slot Background(OnePdf.Layout.LayoutColor color)
+  M OnePdf.Layout.Slot Background(OnePdf.Layout.LayoutGradient gradient)
+  M OnePdf.Layout.Slot Bookmark(System.String title, System.Int32 level)
+  M OnePdf.Layout.Slot Border(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.Slot BorderBottom(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.Slot BorderEnd(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.Slot BorderLeft(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.Slot BorderRight(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.Slot BorderStart(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.Slot BorderTop(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.Slot Direction(OnePdf.Layout.LayoutDirection direction)
+  M OnePdf.Layout.Slot EnsureSpace(System.Double height)
+  M OnePdf.Layout.Slot ExpandHeight()
+  M OnePdf.Layout.Slot Footnote()
+  M OnePdf.Layout.Slot Group(System.String type)
+  M OnePdf.Layout.Slot Heading(System.Int32 level)
+  M OnePdf.Layout.Slot Heading(System.Int32 level, System.Boolean inToc, System.String tocTitle)
+  M OnePdf.Layout.Slot Height(System.Double value)
+  M OnePdf.Layout.Slot Hyperlink(System.String uri)
+  M OnePdf.Layout.Slot KeepTogether()
+  M OnePdf.Layout.Slot KeepWithNext()
+  M OnePdf.Layout.Slot Language(System.String tag)
+  M OnePdf.Layout.Slot LeftToRight()
+  M OnePdf.Layout.Slot LinkToAnchor(System.String anchorId)
+  M OnePdf.Layout.Slot Margin(System.Double horizontal, System.Double vertical)
+  M OnePdf.Layout.Slot Margin(System.Double top, System.Double right, System.Double bottom, System.Double left)
+  M OnePdf.Layout.Slot Margin(System.Double value)
+  M OnePdf.Layout.Slot MarginBottom(System.Double value)
+  M OnePdf.Layout.Slot MarginEnd(System.Double value)
+  M OnePdf.Layout.Slot MarginLeft(System.Double value)
+  M OnePdf.Layout.Slot MarginRight(System.Double value)
+  M OnePdf.Layout.Slot MarginStart(System.Double value)
+  M OnePdf.Layout.Slot MarginTop(System.Double value)
+  M OnePdf.Layout.Slot Marker(System.String key, System.String text)
+  M OnePdf.Layout.Slot MaxHeight(System.Double value)
+  M OnePdf.Layout.Slot MaxWidth(System.Double value)
+  M OnePdf.Layout.Slot MinHeight(System.Double value)
+  M OnePdf.Layout.Slot MinWidth(System.Double value)
+  M OnePdf.Layout.Slot Name(System.String name)
+  M OnePdf.Layout.Slot Opacity(System.Double value)
+  M OnePdf.Layout.Slot Padding(System.Double horizontal, System.Double vertical)
+  M OnePdf.Layout.Slot Padding(System.Double top, System.Double right, System.Double bottom, System.Double left)
+  M OnePdf.Layout.Slot Padding(System.Double value)
+  M OnePdf.Layout.Slot PaddingBottom(System.Double value)
+  M OnePdf.Layout.Slot PaddingEnd(System.Double value)
+  M OnePdf.Layout.Slot PaddingLeft(System.Double value)
+  M OnePdf.Layout.Slot PaddingRight(System.Double value)
+  M OnePdf.Layout.Slot PaddingStart(System.Double value)
+  M OnePdf.Layout.Slot PaddingTop(System.Double value)
+  M OnePdf.Layout.Slot RightToLeft()
+  M OnePdf.Layout.Slot Rotate(System.Double degrees)
+  M OnePdf.Layout.Slot Rounded(System.Double radius)
+  M OnePdf.Layout.Slot Scale(System.Double factor)
+  M OnePdf.Layout.Slot Scale(System.Double x, System.Double y)
+  M OnePdf.Layout.Slot ScaleToFit(System.Double minScale)
+  M OnePdf.Layout.Slot ShowIf(System.Boolean condition)
+  M OnePdf.Layout.Slot ShowIf(System.Func<OnePdf.Layout.PagePosition,System.Boolean> predicate)
+  M OnePdf.Layout.Slot ShowOnce()
+  M OnePdf.Layout.Slot Shrink()
+  M OnePdf.Layout.Slot SkipOnce()
+  M OnePdf.Layout.Slot Title()
+  M OnePdf.Layout.Slot TocEntry(System.String title, System.Int32 level)
+  M OnePdf.Layout.Slot Translate(System.Double x, System.Double y)
+  M OnePdf.Layout.Slot Unconstrained(OnePdf.Layout.UnconstrainedSpace space)
+  M OnePdf.Layout.Slot Width(System.Double value)
+  M OnePdf.Layout.SvgDescriptor Svg(OnePdf.Layout.SvgImage svg)
+  M OnePdf.Layout.SvgDescriptor Svg(System.ReadOnlySpan<System.Byte> data)
+  M OnePdf.Layout.SvgDescriptor Svg(System.String svg)
+  M OnePdf.Layout.TextDescriptor Text(System.String content)
+  M System.Void Canvas(System.Double height, System.Action<OnePdf.Layout.CanvasSurface> paint, System.Nullable<System.Double> width)
+  M System.Void Column(System.Action<OnePdf.Layout.ColumnDescriptor> compose)
+  M System.Void Component(OnePdf.Layout.IComponent component)
+  M System.Void Component<T>()
+  M System.Void Content(System.Action<OnePdf.Layout.Slot> compose)
+  M System.Void Element(OnePdf.Layout.Element element)
+  M System.Void Layers(System.Action<OnePdf.Layout.LayersDescriptor> compose)
+  M System.Void List(System.Action<OnePdf.Layout.ListDescriptor> compose)
+  M System.Void MultiColumn(System.Action<OnePdf.Layout.MultiColumnDescriptor> compose)
+  M System.Void PageBreak()
+  M System.Void Row(System.Action<OnePdf.Layout.RowDescriptor> compose)
+  M System.Void Spacer(System.Double height, System.Nullable<System.Double> width)
+  M System.Void Table(System.Action<OnePdf.Layout.TableDescriptor> compose)
+  M System.Void TableOfContents(System.Action<OnePdf.Layout.TocDescriptor> compose)
+  M System.Void Text(System.Action<OnePdf.Layout.TextDescriptor> compose)
+T class OnePdf.Layout.Spacer
+  C ()
+  P System.Double Height { get; set; }
+  P System.Nullable<System.Double> Width { get; set; }
+T class OnePdf.Layout.StructureGroup
+  C ()
+  P System.String Type { get; set; }
+T class OnePdf.Layout.SvgDescriptor
+  M OnePdf.Layout.SvgDescriptor Align(OnePdf.Layout.HorizontalAlignment horizontal, OnePdf.Layout.VerticalAlignment vertical)
+  M OnePdf.Layout.SvgDescriptor AltText(System.String description)
+  M OnePdf.Layout.SvgDescriptor Artifact()
+  M OnePdf.Layout.SvgDescriptor Contain()
+  M OnePdf.Layout.SvgDescriptor Cover()
+  M OnePdf.Layout.SvgDescriptor Dpi(System.Double dpi)
+  M OnePdf.Layout.SvgDescriptor FitHeight()
+  M OnePdf.Layout.SvgDescriptor FitWidth()
+  M OnePdf.Layout.SvgDescriptor Stretch()
+T class OnePdf.Layout.SvgDrawOptions
+  C ()
+  P OnePdf.Layout.HorizontalAlignment HorizontalAlignment { get; set; }
+  P OnePdf.Layout.ImageFit Fit { get; set; }
+  P OnePdf.Layout.TextFontRegistry Fonts { get; set; }
+  P OnePdf.Layout.VerticalAlignment VerticalAlignment { get; set; }
+  P System.Threading.CancellationToken CancellationToken { get; set; }
+T class OnePdf.Layout.SvgImage
+  M System.Collections.Generic.IReadOnlyList<System.String> Draw(OnePdf.PdfContentBuilder builder, System.Double x, System.Double y, System.Double width, System.Double height, OnePdf.Layout.SvgDrawOptions options)
+  M static OnePdf.Layout.SvgImage Parse(System.ReadOnlySpan<System.Byte> data, OnePdf.Layout.SvgLimits limits)
+  M static OnePdf.Layout.SvgImage Parse(System.String text, OnePdf.Layout.SvgLimits limits)
+  P System.Double Height { get; }
+  P System.Double Width { get; }
+  P System.String Description { get; }
+  P System.String Title { get; }
+T class OnePdf.Layout.SvgLimits
+  C ()
+  P System.Int32 MaxAttributesPerElement { get; init; }
+  P System.Int32 MaxCssBytes { get; init; }
+  P System.Int32 MaxCssRules { get; init; }
+  P System.Int32 MaxDepth { get; init; }
+  P System.Int32 MaxDocumentBytes { get; init; }
+  P System.Int32 MaxElements { get; init; }
+  P System.Int32 MaxImageBytes { get; init; }
+  P System.Int32 MaxInstances { get; init; }
+  P System.Int32 MaxLayerDepth { get; init; }
+  P System.Int32 MaxNameLength { get; init; }
+  P System.Int32 MaxNamespaceBindings { get; init; }
+  P System.Int32 MaxPathSegments { get; init; }
+  P System.Int32 MaxReferenceDepth { get; init; }
+  P System.Int32 MaxRootTagScanBytes { get; init; }
+  P System.Int32 MaxTextCharacters { get; init; }
+  P System.Int64 MaxCssMatchSteps { get; init; }
+  P System.Int64 MaxTotalImageBytes { get; init; }
+  P static OnePdf.Layout.SvgLimits Default { get; }
+T class OnePdf.Layout.SvgPicture
+  C ()
+  P OnePdf.Layout.HorizontalAlignment HorizontalAlignment { get; set; }
+  P OnePdf.Layout.ImageFit Fit { get; set; }
+  P OnePdf.Layout.SvgImage Source { get; set; }
+  P OnePdf.Layout.VerticalAlignment VerticalAlignment { get; set; }
+  P System.Double Dpi { get; set; }
+T class OnePdf.Layout.Table
+  C ()
+  P OnePdf.Layout.Border CellBorder { get; set; }
+  P OnePdf.Layout.Insets CellPadding { get; set; }
+  P System.Collections.Generic.List<OnePdf.Layout.TableColumn> Columns { get; }
+  P System.Collections.Generic.List<OnePdf.Layout.TableRow> FooterRows { get; }
+  P System.Collections.Generic.List<OnePdf.Layout.TableRow> HeaderRows { get; }
+  P System.Collections.Generic.List<OnePdf.Layout.TableRow> Rows { get; }
+  P System.Func<System.Int32,System.Nullable<OnePdf.Layout.LayoutColor>> RowBackground { get; set; }
+  P System.Nullable<System.Int32> MeasuredRows { get; set; }
+T class OnePdf.Layout.TableCell
+  C (OnePdf.Layout.Element content)
+  P OnePdf.Layout.Element Content { get; }
+  P OnePdf.Layout.LayoutGradient BackgroundGradient { get; set; }
+  P OnePdf.Layout.VerticalAlignment VerticalAlignment { get; set; }
+  P System.Boolean IsHeader { get; set; }
+  P System.Int32 ColumnSpan { get; set; }
+  P System.Int32 RowSpan { get; set; }
+  P System.Nullable<OnePdf.Layout.Border> BorderBottom { get; set; }
+  P System.Nullable<OnePdf.Layout.Border> BorderEnd { get; set; }
+  P System.Nullable<OnePdf.Layout.Border> BorderStart { get; set; }
+  P System.Nullable<OnePdf.Layout.Border> BorderTop { get; set; }
+  P System.Nullable<OnePdf.Layout.Insets> Padding { get; set; }
+  P System.Nullable<OnePdf.Layout.LayoutColor> Background { get; set; }
+T class OnePdf.Layout.TableCellSlot
+  M OnePdf.Layout.TableCellSlot CellAlign(OnePdf.Layout.VerticalAlignment alignment)
+  M OnePdf.Layout.TableCellSlot CellBackground(OnePdf.Layout.LayoutColor color)
+  M OnePdf.Layout.TableCellSlot CellBackground(OnePdf.Layout.LayoutGradient gradient)
+  M OnePdf.Layout.TableCellSlot CellBorder(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.TableCellSlot CellBorderBottom(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.TableCellSlot CellBorderEnd(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.TableCellSlot CellBorderStart(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.TableCellSlot CellBorderTop(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.TableCellSlot CellPadding(System.Double points)
+  M OnePdf.Layout.TableCellSlot CellPadding(System.Double top, System.Double right, System.Double bottom, System.Double left)
+  M OnePdf.Layout.TableCellSlot RowHeader()
+  M OnePdf.Layout.TableCellSlot Span(System.Int32 columns, System.Int32 rows)
+T class OnePdf.Layout.TableColumn
+  C ()
+  M static OnePdf.Layout.TableColumn Auto()
+  M static OnePdf.Layout.TableColumn Constant(System.Double width)
+  M static OnePdf.Layout.TableColumn Relative(System.Double weight)
+  P OnePdf.Layout.RowItemWidth WidthKind { get; set; }
+  P System.Double Value { get; set; }
+T class OnePdf.Layout.TableColumnsDescriptor
+  M OnePdf.Layout.TableColumnsDescriptor Auto()
+  M OnePdf.Layout.TableColumnsDescriptor Constant(System.Double width)
+  M OnePdf.Layout.TableColumnsDescriptor Relative(System.Double weight)
+T class OnePdf.Layout.TableDescriptor
+  M OnePdf.Layout.TableDescriptor CellBorder(System.Double width, System.Nullable<OnePdf.Layout.LayoutColor> color, OnePdf.Layout.BorderStyle style)
+  M OnePdf.Layout.TableDescriptor CellPadding(System.Double points)
+  M OnePdf.Layout.TableDescriptor Columns(System.Action<OnePdf.Layout.TableColumnsDescriptor> define)
+  M OnePdf.Layout.TableDescriptor FooterRow(System.Action<OnePdf.Layout.TableRowDescriptor> define)
+  M OnePdf.Layout.TableDescriptor HeaderRow(System.Action<OnePdf.Layout.TableRowDescriptor> define)
+  M OnePdf.Layout.TableDescriptor MeasuredRows(System.Int32 count)
+  M OnePdf.Layout.TableDescriptor Row(System.Action<OnePdf.Layout.TableRowDescriptor> define)
+  M OnePdf.Layout.TableDescriptor RowBackground(System.Func<System.Int32,System.Nullable<OnePdf.Layout.LayoutColor>> choose)
+T class OnePdf.Layout.TableOfContents
+  C ()
+  M OnePdf.Layout.TocLevelStyle LevelStyle(System.Int32 level)
+  P OnePdf.Layout.TocLevelStyle Style { get; }
+  P System.Double Gap { get; set; }
+  P System.Double Indent { get; set; }
+  P System.Double Spacing { get; set; }
+  P System.Int32 MaxLevel { get; set; }
+  P System.Int32 MinLevel { get; set; }
+  P System.String Leader { get; set; }
+T class OnePdf.Layout.TableRow
+  C ()
+  P OnePdf.Layout.LayoutGradient BackgroundGradient { get; set; }
+  P System.Boolean KeepTogether { get; set; }
+  P System.Collections.Generic.List<OnePdf.Layout.TableCell> Cells { get; }
+  P System.Nullable<OnePdf.Layout.LayoutColor> Background { get; set; }
+T class OnePdf.Layout.TableRowDescriptor
+  M OnePdf.Layout.TableCellSlot Cell()
+  M OnePdf.Layout.TableRowDescriptor Background(OnePdf.Layout.LayoutColor color)
+  M OnePdf.Layout.TableRowDescriptor Background(OnePdf.Layout.LayoutGradient gradient)
+  M OnePdf.Layout.TableRowDescriptor KeepTogether()
+T class OnePdf.Layout.Text
+  C ()
+  P OnePdf.Layout.HorizontalAlignment Alignment { get; set; }
+  P OnePdf.Layout.IHyphenator Hyphenator { get; set; }
+  P OnePdf.Layout.KnuthPlassOptions KnuthPlass { get; set; }
+  P OnePdf.Layout.LayoutColor Color { get; set; }
+  P System.Boolean Italic { get; set; }
+  P System.Boolean Justify { get; set; }
+  P System.Collections.Generic.IList<OnePdf.Layout.TextSpan> Spans { get; }
+  P System.Double FirstLineIndent { get; set; }
+  P System.Double LineSpacing { get; set; }
+  P System.Double Size { get; set; }
+  P System.Int32 Weight { get; set; }
+  P System.Nullable<OnePdf.Layout.ColorPalette> Palette { get; set; }
+  P System.Nullable<OnePdf.Layout.LineBreakMode> LineBreakMode { get; set; }
+  P System.String Content { get; set; }
+  P System.String FontName { get; set; }
+T enum OnePdf.Layout.TextAlignment
+  V Start = 0
+  V End = 1
+  V Left = 2
+  V Right = 3
+  V Center = 4
+  V Justify = 5
+T class OnePdf.Layout.TextDescriptor
+  M OnePdf.Layout.InlineDescriptor Inline(System.Action<OnePdf.Layout.Slot> compose)
+  M OnePdf.Layout.InlineDescriptor InlineCanvas(System.Double width, System.Double height, System.Action<OnePdf.Layout.CanvasSurface> paint)
+  M OnePdf.Layout.InlineDescriptor InlineImage(OnePdf.PdfCreatedImage image, System.Double width, System.Double height)
+  M OnePdf.Layout.InlineDescriptor InlineImage(System.ReadOnlyMemory<System.Byte> data, System.Double width, System.Double height)
+  M OnePdf.Layout.PageNumberDescriptor CurrentPageNumber()
+  M OnePdf.Layout.PageNumberDescriptor SectionPages()
+  M OnePdf.Layout.PageNumberDescriptor TotalPages()
+  M OnePdf.Layout.TextDescriptor AlignCenter()
+  M OnePdf.Layout.TextDescriptor AlignEnd()
+  M OnePdf.Layout.TextDescriptor AlignLeft()
+  M OnePdf.Layout.TextDescriptor AlignRight()
+  M OnePdf.Layout.TextDescriptor AlignStart()
+  M OnePdf.Layout.TextDescriptor Feature(System.String tag, System.Boolean on)
+  M OnePdf.Layout.TextDescriptor Feature(System.String tag, System.Int32 value)
+  M OnePdf.Layout.TextDescriptor FirstLineIndent(System.Double points)
+  M OnePdf.Layout.TextDescriptor FontFamily(System.String[] families)
+  M OnePdf.Layout.TextDescriptor GreedyLineBreaks()
+  M OnePdf.Layout.TextDescriptor Hyphenator(OnePdf.Layout.IHyphenator hyphenator)
+  M OnePdf.Layout.TextDescriptor Italic()
+  M OnePdf.Layout.TextDescriptor Justify()
+  M OnePdf.Layout.TextDescriptor Kerning(System.Boolean on)
+  M OnePdf.Layout.TextDescriptor Language(System.String tag)
+  M OnePdf.Layout.TextDescriptor LetterSpacing(System.Double points)
+  M OnePdf.Layout.TextDescriptor Ligatures(System.Boolean on)
+  M OnePdf.Layout.TextDescriptor LineHeight(System.Double factor)
+  M OnePdf.Layout.TextDescriptor OptimalLineBreaks(OnePdf.Layout.KnuthPlassOptions options)
+  M OnePdf.Layout.TextDescriptor Strike()
+  M OnePdf.Layout.TextDescriptor Underline()
+  M OnePdf.Layout.TextSpanDescriptor Line(System.String text)
+  M OnePdf.Layout.TextSpanDescriptor Span(System.String text)
+T struct OnePdf.Layout.TextFeature
+  C (System.String tag, System.Int32 value)
+  M System.Boolean Equals(OnePdf.Layout.TextFeature other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M static OnePdf.Layout.TextFeature Off(System.String tag)
+  M static OnePdf.Layout.TextFeature On(System.String tag)
+  P System.Int32 Value { get; }
+  P System.String Tag { get; }
+T class OnePdf.Layout.TextFontRegistry
+  C ()
+  M System.Void Add(System.Byte[] fontData, System.String family, System.Nullable<System.Int32> weight, System.Nullable<System.Boolean> italic, System.Int32 width, System.Int32 faceIndex)
+  M System.Void AddAlias(System.String alias, System.String family)
+  M System.Void UseSystemFonts(OnePdf.IPdfFontProvider provider)
+  M static OnePdf.Layout.TextFontRegistry CreateDefault()
+  P System.Collections.Generic.IList<System.String> FallbackFamilies { get; }
+  P System.String DefaultFamily { get; set; }
+  P static OnePdf.Layout.TextFontRegistry Shared { get; }
+T abstract class OnePdf.Layout.TextFormatDescriptor`1
+  M TSelf Bold()
+  M TSelf FontColor(OnePdf.Layout.LayoutColor color)
+  M TSelf FontSize(System.Double points)
+  M TSelf Palette(OnePdf.Layout.ColorPalette palette)
+  M TSelf Weight(System.Int32 weight)
+T struct OnePdf.Layout.TextLinkArea
+  C (System.String Target, System.Double X, System.Double Y, System.Double Width, System.Double Height)
+  M System.Boolean Equals(OnePdf.Layout.TextLinkArea other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& Target, System.Double& X, System.Double& Y, System.Double& Width, System.Double& Height)
+  P System.Double Height { get; init; }
+  P System.Double Width { get; init; }
+  P System.Double X { get; init; }
+  P System.Double Y { get; init; }
+  P System.String Target { get; init; }
+T class OnePdf.Layout.TextParagraph
+  C (System.Collections.Generic.IEnumerable<OnePdf.Layout.TextSpan> spans)
+  C (System.String text, OnePdf.Layout.TextStyle style)
+  F static System.Int32 MaxLength
+  M OnePdf.Layout.ShapedParagraph Shape(OnePdf.Layout.TextFontRegistry fonts)
+  P OnePdf.Layout.IHyphenator Hyphenator { get; init; }
+  P OnePdf.Layout.KnuthPlassOptions KnuthPlass { get; init; }
+  P OnePdf.Layout.LineBreakMode LineBreakMode { get; init; }
+  P OnePdf.Layout.ParagraphDirection Direction { get; init; }
+  P OnePdf.Layout.TextAlignment Alignment { get; init; }
+  P OnePdf.Layout.TextStyle DefaultStyle { get; init; }
+  P System.Boolean JustifyWithLetterSpacing { get; init; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Layout.TextSpan> Spans { get; }
+  P System.Double FirstLineIndent { get; init; }
+T class OnePdf.Layout.TextRenderer
+  C (OnePdf.PdfDocument document)
+  C (OnePdf.PdfDocumentWriter writer)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.Layout.TextLinkArea> Draw(OnePdf.PdfContentBuilder builder, OnePdf.Layout.ParagraphLayout layout, System.Double x, System.Double top, System.Int32 firstLine, System.Int32 count)
+T class OnePdf.Layout.TextSpan
+  C (System.String Text, OnePdf.Layout.TextStyle Style)
+  M OnePdf.Layout.TextSpan <Clone>$()
+  M System.Boolean Equals(OnePdf.Layout.TextSpan other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& Text, OnePdf.Layout.TextStyle& Style)
+  M static OnePdf.Layout.TextSpan ForInline(OnePdf.Layout.InlineObject inline, OnePdf.Layout.TextStyle style)
+  P OnePdf.Layout.InlineObject Inline { get; init; }
+  P OnePdf.Layout.TextStyle Style { get; init; }
+  P System.String Text { get; init; }
+T class OnePdf.Layout.TextSpanDescriptor
+  M OnePdf.Layout.TextSpanDescriptor Feature(System.String tag, System.Boolean on)
+  M OnePdf.Layout.TextSpanDescriptor Feature(System.String tag, System.Int32 value)
+  M OnePdf.Layout.TextSpanDescriptor FontFamily(System.String[] families)
+  M OnePdf.Layout.TextSpanDescriptor Hyperlink(System.String uri)
+  M OnePdf.Layout.TextSpanDescriptor Italic()
+  M OnePdf.Layout.TextSpanDescriptor Kerning(System.Boolean on)
+  M OnePdf.Layout.TextSpanDescriptor Language(System.String tag)
+  M OnePdf.Layout.TextSpanDescriptor LetterSpacing(System.Double points)
+  M OnePdf.Layout.TextSpanDescriptor Ligatures(System.Boolean on)
+  M OnePdf.Layout.TextSpanDescriptor LineHeight(System.Double factor)
+  M OnePdf.Layout.TextSpanDescriptor LinkToAnchor(System.String anchorId)
+  M OnePdf.Layout.TextSpanDescriptor Strike()
+  M OnePdf.Layout.TextSpanDescriptor Subscript()
+  M OnePdf.Layout.TextSpanDescriptor Superscript()
+  M OnePdf.Layout.TextSpanDescriptor Underline()
+T class OnePdf.Layout.TextStyle
+  C ()
+  M OnePdf.Layout.TextStyle <Clone>$()
+  M System.Boolean Equals(OnePdf.Layout.TextStyle other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P OnePdf.Layout.LayoutColor Color { get; init; }
+  P OnePdf.Layout.ScriptPosition Position { get; init; }
+  P System.Boolean Italic { get; init; }
+  P System.Boolean Strike { get; init; }
+  P System.Boolean Underline { get; init; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Layout.TextFeature> Features { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Families { get; init; }
+  P System.Double LetterSpacing { get; init; }
+  P System.Double Size { get; init; }
+  P System.Int32 Weight { get; init; }
+  P System.Int32 Width { get; init; }
+  P System.Nullable<OnePdf.Layout.ColorPalette> Palette { get; init; }
+  P System.Nullable<System.Double> LineHeight { get; init; }
+  P System.String Language { get; init; }
+  P System.String Link { get; init; }
+T class OnePdf.Layout.TocDescriptor
+  M OnePdf.Layout.TocDescriptor Gap(System.Double points)
+  M OnePdf.Layout.TocDescriptor Indent(System.Double points)
+  M OnePdf.Layout.TocDescriptor Leader(System.String leader)
+  M OnePdf.Layout.TocDescriptor Level(System.Int32 level, System.Action<OnePdf.Layout.TocLevelStyle> style)
+  M OnePdf.Layout.TocDescriptor Levels(System.Int32 min, System.Int32 max)
+  M OnePdf.Layout.TocDescriptor Spacing(System.Double points)
+  M OnePdf.Layout.TocDescriptor Style(System.Action<OnePdf.Layout.TocLevelStyle> style)
+T class OnePdf.Layout.TocEntry
+  C ()
+  P System.Int32 Level { get; set; }
+  P System.String Title { get; set; }
+T class OnePdf.Layout.TocLevelStyle
+  C ()
+  P System.Nullable<OnePdf.Layout.LayoutColor> Color { get; set; }
+  P System.Nullable<System.Boolean> Italic { get; set; }
+  P System.Nullable<System.Double> LineSpacing { get; set; }
+  P System.Nullable<System.Double> Size { get; set; }
+  P System.Nullable<System.Double> SpaceBefore { get; set; }
+  P System.Nullable<System.Int32> Weight { get; set; }
+  P System.String FontName { get; set; }
+T class OnePdf.Layout.Translate
+  C ()
+  P System.Double X { get; set; }
+  P System.Double Y { get; set; }
+T class OnePdf.Layout.Unconstrained
+  C ()
+  P OnePdf.Layout.UnconstrainedSpace Space { get; set; }
+T enum OnePdf.Layout.UnconstrainedSpace
+  V None = 0
+  V Offered = 1
+T static class OnePdf.Layout.UnitExtensions
+  M static System.Double Cm(System.Double value)
+  M static System.Double Cm(System.Int32 value)
+  M static System.Double Inch(System.Double value)
+  M static System.Double Inch(System.Int32 value)
+  M static System.Double Mm(System.Double value)
+  M static System.Double Mm(System.Int32 value)
+T static class OnePdf.Layout.Units
+  M static System.Double Cm(System.Double value)
+  M static System.Double Inch(System.Double value)
+  M static System.Double Mm(System.Double value)
+T enum OnePdf.Layout.VerticalAlignment
+  V Top = 0
+  V Middle = 1
+  V Bottom = 2
