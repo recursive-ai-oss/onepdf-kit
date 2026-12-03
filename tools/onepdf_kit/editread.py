@@ -113,37 +113,6 @@ def _pdftotext_pages(pdf: bytes) -> list[str]:
         return [" ".join(x.split()) for x in r.stdout.decode("utf-8", "replace").split("\f")][:-1] or [""]
 
 
-PDFIUM_SCRIPT = r"""
-import json, sys
-import pypdfium2 as pdfium
-req = json.loads(sys.argv[2])
-doc = pdfium.PdfDocument(sys.argv[1])
-out = {"text": [], "samples": [], "search": []}
-for i in range(len(doc)):
-    tp = doc[i].get_textpage()
-    out["text"].append(tp.get_text_range())
-renders = {}
-for page, x, y in req.get("samples", []):
-    if page not in renders:
-        pg = doc[page]
-        w, h = pg.get_size()
-        renders[page] = (pg.render(scale=1).to_pil().convert("RGB"), h)
-    img, h = renders[page]
-    px = img.getpixel((min(max(int(x), 0), img.width - 1), min(max(int(round(h - y)), 0), img.height - 1)))
-    out["samples"].append(list(px))
-for page, needle in req.get("search", []):
-    tp = doc[page].get_textpage()
-    found = tp.search(needle)
-    hit = found.get_next()
-    if hit is None:
-        out["search"].append(None)
-    else:
-        l, b, r, t = tp.get_charbox(hit[0])
-        out["search"].append([l, b, r, t])
-print(json.dumps(out))
-"""
-
-
 def pdfium_run(pdf: bytes, request: dict) -> dict:
     key = (hashlib.sha256(pdf).hexdigest(), json.dumps(request, sort_keys=True))
     if key not in _PDFIUM:
@@ -152,15 +121,7 @@ def pdfium_run(pdf: bytes, request: dict) -> dict:
 
 
 def _pdfium_run(pdf: bytes, request: dict) -> dict:
-    py = cache_dir() / "venv" / "bin" / "python"
-    if not py.exists():
-        raise ToolMissing("the pypdfium2 venv is not installed: run tools/fetch-tools.sh (docs/running.md)")
-    t, p = _file(pdf)
-    with t:
-        r = subprocess.run([str(py), "-c", PDFIUM_SCRIPT, p, json.dumps(request)], capture_output=True)
-        if r.returncode:
-            raise RuntimeError("pdfium could not read the file: " + r.stderr.decode("utf-8", "replace")[-300:])
-        return json.loads(r.stdout)
+    raise NotImplementedError
 
 
 def pdfium_pages(pdf: bytes) -> list[str]:
