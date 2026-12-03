@@ -575,6 +575,11 @@ func (b *lcBuilder) kind(k string, v any, node map[string]any) layout.Element {
 		return &layout.TableOfContents{}
 	case "probe":
 		return lcProbeElem{h: lcLen(spec["height"]), p: lcCurrentProbe}
+	case "canvas":
+		return b.canvas(spec)
+	}
+	if e, ok := b.mediaKind(k, v); ok {
+		return e
 	}
 	lcFail("element kind %s", k)
 	return nil
@@ -869,6 +874,7 @@ func (b *lcBuilder) cellCall(c *layout.TableCell, name string, a []any) {
 
 func (b *lcBuilder) text(spec map[string]any) layout.Element {
 	tb := &layout.TextBlock{}
+	var inl []*lcInlineElem
 	tb.Paragraph.Breaking = b.breaking
 	tb.Paragraph.KnuthPlass = b.kp
 	if n := len(b.hasAlign); n > 0 && b.hasAlign[n-1] {
@@ -877,10 +883,13 @@ func (b *lcBuilder) text(spec map[string]any) layout.Element {
 	if lcHas(spec, "spans") {
 		for _, s := range lcArr(spec["spans"]) {
 			sm := lcObj(s)
-			for _, k := range []string{"inline", "inline_canvas", "inline_image"} {
-				if lcHas(sm, k) {
-					lcFail("inline objects in text (%s)", k)
+			if sp, el, ok := b.inlineSpan(sm); ok {
+				if el != nil {
+					el.index = len(tb.Paragraph.Spans)
+					inl = append(inl, el)
 				}
+				tb.Paragraph.Spans = append(tb.Paragraph.Spans, sp)
+				continue
 			}
 			var sp layout.Span
 			if lcHas(sm, "line") {
@@ -939,10 +948,14 @@ func (b *lcBuilder) text(spec map[string]any) layout.Element {
 	if link != nil {
 		tb.Paragraph.Style.Link = link
 	}
-	if artifact {
-		return layout.Artifact{Child: tb}
+	var res layout.Element = tb
+	if len(inl) > 0 {
+		res = &lcInlineText{tb: tb, elems: inl}
 	}
-	return tb
+	if artifact {
+		return layout.Artifact{Child: res}
+	}
+	return res
 }
 
 func (b *lcBuilder) formatSpan(st *layout.TextStyle, f any) {

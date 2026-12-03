@@ -216,6 +216,10 @@ func lcErrorResult(err error) result {
 	switch {
 	case errors.Is(err, layout.ErrOverflow):
 		msg = "PdfLayoutException: " + msg
+	case errors.Is(err, layout.ErrLimit):
+		return errorResult("limit", msg)
+	case errors.Is(err, layout.ErrSVG), errors.Is(err, layout.ErrImage):
+		return errorResult("format", msg)
 	}
 	return errorResult("other", msg)
 }
