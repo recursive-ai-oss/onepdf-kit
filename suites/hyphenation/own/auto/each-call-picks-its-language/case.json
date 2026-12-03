@@ -1,0 +1,105 @@
+{
+ "id": "own:hyphenation/auto/each-call-picks-its-language",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Hyphenators.Auto(options, defaultLanguage) dispatches on the language of each word's style; no language, no hyphenation",
+  "package XML documentation of OnePdf.Hyphenation"
+ ],
+ "tags": [
+  "feature:hyphenation.auto"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "auto",
+   "calls": [
+    {
+     "word": "hyphenation",
+     "language": "en"
+    },
+    {
+     "word": "hyphenation",
+     "language": "de"
+    },
+    {
+     "word": "hyphenation",
+     "language": "fr"
+    },
+    {
+     "word": "développement",
+     "language": "fr"
+    },
+    {
+     "word": "Straßenbahn",
+     "language": "de"
+    },
+    {
+     "word": "programmeren",
+     "language": "nl"
+    },
+    {
+     "word": "hipopótamo",
+     "language": "es"
+    },
+    {
+     "word": "międzynarodowy",
+     "language": "pl"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "value": [
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7,
+    9
+   ],
+   [
+    2,
+    5,
+    7
+   ],
+   [
+    2,
+    4,
+    7,
+    9
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    3,
+    7,
+    9
+   ],
+   [
+    2,
+    4,
+    6,
+    8
+   ],
+   [
+    3,
+    6,
+    8,
+    10,
+    12
+   ]
+  ]
+ }
+}

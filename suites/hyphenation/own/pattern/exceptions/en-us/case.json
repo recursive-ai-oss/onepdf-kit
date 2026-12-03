@@ -1,0 +1,100 @@
+{
+ "id": "own:hyphenation/pattern/exceptions/en-us",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own",
+  "the language's \\hyphenation list: the entry replaces the patterns"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "en-us",
+   "words": [
+    "associate",
+    "associates",
+    "declination",
+    "obligatory",
+    "philanthropic",
+    "present",
+    "presents",
+    "project",
+    "projects",
+    "reciprocity",
+    "recognizance",
+    "reformation",
+    "retribution",
+    "table"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "en-us",
+   "left_min": 2,
+   "right_min": 3,
+   "breaks": {
+    "associate": [
+     2,
+     4
+    ],
+    "associates": [
+     2,
+     4
+    ],
+    "declination": [
+     3,
+     5,
+     7
+    ],
+    "obligatory": [
+     5,
+     6
+    ],
+    "philanthropic": [
+     4,
+     6
+    ],
+    "present": [],
+    "presents": [],
+    "project": [],
+    "projects": [],
+    "reciprocity": [
+     4
+    ],
+    "recognizance": [
+     2,
+     5,
+     7
+    ],
+    "reformation": [
+     3,
+     5,
+     7
+    ],
+    "retribution": [
+     3,
+     5,
+     7
+    ],
+    "table": [
+     2
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}

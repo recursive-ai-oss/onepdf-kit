@@ -124,3 +124,21 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
 - **veraPDF 1.28.2** (greenfield, https://software.verapdf.org/rel/1.28/verapdf-greenfield-1.28.2-installer.zip, SHA-256
   `d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89`), installed by `tools/fetch-tools.sh` (needs a Java runtime) and read through
   `tools/onepdf_kit/verapdf.py`. GPL-3.0-or-later or MPL-2.0; run as a black box, never linked or vendored.
+
+## hyphenation suite
+
+- `tools/gen/data/hyphenation/`: the pattern files (`hyph-<language>.pat.txt`) and exception files (`hyph-<language>.hyp.txt`) of the hyph-utf8
+  collection, https://github.com/hyphenation/tex-hyphen at commit `5684c0f51c0b81133db2efbe60a408b4155a3ff5`, copied unmodified for the 26
+  languages the library bundles (nb and nn share the patterns of the Norwegian file, which is why there is one pattern file for the three;
+  `hyph-no.hyp.txt` is the word list of the `\hyphenation` block of `hyph-no.tex`). SHA-256 of every file in `SHA256SUMS`; `fetch.sh` recreates
+  them from the pinned commit and checks the sums. Each file is under its own permissive licence, recorded in `NOTICES.txt` (the leading comment
+  of each source file, verbatim; some offer MIT beside LPPL or GPL alternatives we do not rely on): MIT for British English, German (1996, 1901, Swiss 1901), French, Spanish, Italian, Dutch, Polish, Danish,
+  Slovak, Slovenian, Lithuanian, Estonian, Ukrainian, Greek (monotonic), Latin, Welsh and Irish; "copying and distribution permitted in any
+  medium provided the notice is preserved" for American English and the Norwegian files; BSD 3-clause for Portuguese; the author's BSD-style terms
+  for Bulgarian; the Unlicense for Galician. The licence of a language is read from its file's header, never from the library under test.
+  The Swedish, Finnish, Icelandic, Catalan, Croatian, Russian, Turkish, Esperanto, Czech, Hungarian, Latvian and Romanian files are not used: their
+  terms are not permissive enough.
+- `suites/hyphenation/own/`: written by `tools/gen/hyph_cases.py` and `tools/gen/hyph_layout.py` (CC0). Expected break points are computed by
+  `tools/gen/hyph_ref.py`, a small implementation of Liang's algorithm (F. M. Liang, "Word Hy-phen-a-tion by Com-put-er", Stanford 1983, and the
+  pattern rules of The TeXbook, appendix H), applied to the files above; the default minimums are those the files' headers state. No library's
+  answer is used. The words of each language are ordinary vocabulary chosen in the generator plus the exception words of the pattern files.

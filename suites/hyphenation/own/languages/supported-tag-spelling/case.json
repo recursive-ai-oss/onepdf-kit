@@ -1,0 +1,46 @@
+{
+ "id": "own:hyphenation/languages/supported-tag-spelling",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Hyphenation: Tags are case-insensitive and may use _; every other tag is matched by its primary subtag; de-CH-1996 is reformed; el is monotonic Greek"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "supported",
+   "tags": [
+    "en",
+    "EN-us",
+    "en_GB",
+    "pt_BR",
+    "de-CH",
+    "",
+    "x",
+    "english"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "en": true,
+   "EN-us": true,
+   "en_GB": true,
+   "pt_BR": true,
+   "de-CH": true,
+   "": false,
+   "x": false,
+   "english": false
+  }
+ }
+}

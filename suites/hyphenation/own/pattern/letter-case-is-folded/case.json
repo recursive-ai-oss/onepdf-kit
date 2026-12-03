@@ -1,0 +1,78 @@
+{
+ "id": "own:hyphenation/pattern/letter-case-is-folded",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own",
+  "The TeXbook, appendix H: words are matched in lower case"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "en-us",
+   "words": [
+    "hyphenation",
+    "Hyphenation",
+    "HYPHENATION",
+    "hYpHeNaTiOn",
+    "international",
+    "INTERNATIONAL",
+    "International"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "en-us",
+   "left_min": 2,
+   "right_min": 3,
+   "breaks": {
+    "hyphenation": [
+     2,
+     6
+    ],
+    "Hyphenation": [
+     2,
+     6
+    ],
+    "HYPHENATION": [
+     2,
+     6
+    ],
+    "hYpHeNaTiOn": [
+     2,
+     6
+    ],
+    "international": [
+     2,
+     5,
+     7
+    ],
+    "INTERNATIONAL": [
+     2,
+     5,
+     7
+    ],
+    "International": [
+     2,
+     5,
+     7
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}

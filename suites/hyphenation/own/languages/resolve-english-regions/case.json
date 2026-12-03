@@ -1,0 +1,52 @@
+{
+ "id": "own:hyphenation/languages/resolve-english-regions",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Resolve maps a tag to one of them (`en` is American unless the region is GB, AU, NZ, IE, ZA, IN, SG or HK; `de` is the 1996 spelling, `de-1901` the traditional one, `de-CH` the Swiss traditional patterns; `pt-BR` is `pt`)"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "resolve",
+   "tags": [
+    "en",
+    "en-US",
+    "en-CA",
+    "en-GB",
+    "en-AU",
+    "en-NZ",
+    "en-IE",
+    "en-ZA",
+    "en-IN",
+    "en-SG",
+    "en-HK"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "en": "en-us",
+   "en-US": "en-us",
+   "en-CA": "en-us",
+   "en-GB": "en-gb",
+   "en-AU": "en-gb",
+   "en-NZ": "en-gb",
+   "en-IE": "en-gb",
+   "en-ZA": "en-gb",
+   "en-IN": "en-gb",
+   "en-SG": "en-gb",
+   "en-HK": "en-gb"
+  }
+ }
+}

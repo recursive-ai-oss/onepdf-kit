@@ -41,6 +41,7 @@ SUITES = [
     "sign",
     "pdfa",
     "convert",
+    "hyphenation",
 ]
 
 
@@ -114,6 +115,9 @@ def all_specs(suites: list[str]) -> list:
     if "sign" in suites:
         from gen import sign_cases
         out += sign_cases.cases()
+    if "hyphenation" in suites:
+        from gen import hyph_cases
+        out += hyph_cases.cases()
     return out
 
 

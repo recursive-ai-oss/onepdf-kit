@@ -1,0 +1,99 @@
+{
+ "id": "own:hyphenation/options/en-us/right-min-1",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; at least LeftMin letters stay before a hyphen and RightMin after it; all three are set through HyphenationOptions",
+  "package XML documentation of OnePdf.Hyphenation"
+ ],
+ "tags": [
+  "feature:hyphenation.options"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "en-us",
+   "words": [
+    "tab",
+    "table",
+    "tablet",
+    "tabulate",
+    "hyphenation",
+    "recognition",
+    "mathematics",
+    "typography",
+    "understanding",
+    "internationalization",
+    "electroencephalography"
+   ],
+   "options": {
+    "right_min": 1
+   }
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "en-us",
+   "left_min": 2,
+   "right_min": 1,
+   "breaks": {
+    "tab": [],
+    "table": [
+     2
+    ],
+    "tablet": [],
+    "tabulate": [
+     3,
+     4
+    ],
+    "hyphenation": [
+     2,
+     6
+    ],
+    "recognition": [
+     5,
+     7
+    ],
+    "mathematics": [
+     4,
+     5,
+     8,
+     10
+    ],
+    "typography": [
+     2,
+     5,
+     7
+    ],
+    "understanding": [
+     2,
+     5,
+     10
+    ],
+    "internationalization": [
+     2,
+     5,
+     7,
+     11,
+     13,
+     16
+    ],
+    "electroencephalography": [
+     4,
+     9,
+     17,
+     19
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}
