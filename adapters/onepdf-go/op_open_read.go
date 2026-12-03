@@ -1,22 +1,41 @@
 package main
 
-import "io"
+import (
+	"io"
+
+	"recursiveai.org/go/onepdf"
+)
 
 func init() {
 	register(&operation{name: "open_read", caps: []string{"open_read:edit"}, run: opOpenRead})
 }
 
-// opOpenRead reports the original bytes of the document. Edits go through the mutable
-// view, which the library does not have yet, so a case that edits first is declined.
+// opOpenRead reports the original bytes of the document after the edit the case asks for: an
+// edit never changes what Source returns.
 func opOpenRead(c *call) result {
-	if e := argString(c.req.Args, "edit"); e != "" && e != "none" {
-		return unsupported("the library has no editing view yet (edit " + e + ")")
+	edit := argString(c.req.Args, "edit")
+	var opts []onepdf.Option
+	if edit != "" && edit != "none" {
+		opts = append(opts, onepdf.WithEditing())
 	}
-	doc, closeFn, err := openFrom(c.input, nil)
+	doc, err := onepdf.OpenBytes(c.input, opts...)
 	if err != nil {
 		return fromError(err)
 	}
-	defer closeFn()
+	switch edit {
+	case "", "none":
+	case "set_info":
+		err = doc.SetInfo("Title", "Changed after opening")
+	case "remove_object":
+		err = doc.RemoveObject(int(argInt(c.req.Args, "object", 0)))
+	case "set_object":
+		err = doc.SetObject(int(argInt(c.req.Args, "object", 0)), onepdf.Int(42))
+	default:
+		return unsupported("edit " + edit)
+	}
+	if err != nil {
+		return fromError(err)
+	}
 	b, err := io.ReadAll(doc.Source())
 	if err != nil {
 		return fromError(err)
