@@ -24,25 +24,4 @@
 ,{"case": "own:create/writer/save-reproducible-again-in-the-process", "suite": "create", "category": "library-bug", "reason": "embedded fonts are not built yet: the case needs an embedded font program, which the font-embedding work provides behind the builder-font interface"}
 ,{"case": "own:create/writer/save-reproducible-fresh-process-object-streams", "suite": "create", "category": "library-bug", "reason": "embedded fonts are not built yet: the case needs an embedded font program, which the font-embedding work provides behind the builder-font interface"}
 ,{"case": "own:create/writer/save-reproducible-fresh-process-table", "suite": "create", "category": "library-bug", "reason": "embedded fonts are not built yet: the case needs an embedded font program, which the font-embedding work provides behind the builder-font interface"}
-,{"case": "own:safety/limits/appearance/quads-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/appearance/quads-past-the-limit-are-left-out-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/appearance/text-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/appearance/text-past-the-limit-is-cut-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/metadata/xmp-past-the-limit-is-ignored-with-a-warning", "suite": "safety", "category": "library-bug", "reason": "The XMP size bound (MaxMetadata) is applied by the document model, which is not built yet"}
-,{"case": "own:safety/limits/operators/100-operators-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/operators/102-operators-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/operators/several-content-streams-count-together", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/pixels/declared-size-of-a-hundred-thousand-squared", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/pixels/image-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/pixels/image-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/annotation-appearance-that-draws-itself", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/form-that-draws-itself", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/forms-nested-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/forms-nested-within-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/pattern-that-paints-with-itself", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/two-forms-that-draw-each-other", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/type3-glyph-that-shows-its-own-font", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/type4/long-program-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/type4/long-program-under-the-default", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/type4/short-program-under-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ]}

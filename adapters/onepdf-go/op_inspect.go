@@ -9,7 +9,7 @@ import (
 )
 
 func init() {
-	register(&operation{name: "inspect", caps: []string{"inspect:diagnostics", "inspect:encryption", "inspect:metadata", "inspect:pages", "inspect:limits"}, run: opInspect})
+	register(&operation{name: "inspect", caps: []string{"inspect:diagnostics", "inspect:encryption", "inspect:metadata", "inspect:pages", "inspect:limits", "inspect:interpret"}, run: opInspect})
 }
 
 // limitFields maps the kit's limit names to the library's Limits fields.
@@ -244,14 +244,15 @@ func opInspect(c *call) result {
 		}
 		res["limits"] = out
 	}
+	if spec, ok := c.req.Args["interpret"]; ok {
+		res["interpret"] = inspectInterpret(doc, spec)
+	}
 	want = false
 	if json.Unmarshal(c.req.Args["metadata"], &want); want {
 		m := map[string]any{"present": false, "bytes": 0}
-		if cat := doc.Catalog(); cat != nil {
-			if s := cat.Stream("Metadata"); s != nil {
-				b, _ := s.Decode()
-				m["present"], m["bytes"] = true, len(b)
-			}
+		// The library's XMP reader applies the metadata bound; a packet past it reads as absent.
+		if x := doc.XMP(); x != nil {
+			m["present"], m["bytes"] = true, len(x.Raw)
 		}
 		res["metadata"] = m
 	}
