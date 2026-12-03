@@ -20,6 +20,11 @@ func opInterpret(c *call) result {
 	}
 	page := int(argInt(args, "page", 0))
 	opts := interpretOptions(args)
+	if raw, ok := args["decoders"]; ok {
+		if err := registerDecoders(raw); err != nil {
+			return errorResult("other", "bad decoders: "+err.Error())
+		}
+	}
 	doc, closeFn, err := openFrom(c.input, args)
 	if err != nil {
 		return fromError(err)
@@ -29,7 +34,7 @@ func opInterpret(c *call) result {
 	if err != nil {
 		return fromError(err)
 	}
-	rec := displaylist.NewRecorder()
+	rec := &imageTee{Recorder: displaylist.NewRecorder()}
 	if err := pg.Interpret(rec, opts...); err != nil {
 		return fromError(err)
 	}
@@ -63,6 +68,12 @@ func opInterpret(c *call) result {
 		second := displaylist.NewRecorder()
 		list.Replay(second, clip)
 		res["replay_text"] = second.List().Text()
+	}
+	if raw, ok := args["registry_ops"]; ok {
+		res["registry_results"] = registryOps(c.input, pg, rec.names, raw)
+	}
+	if argBool(args, "decoder_calls") {
+		res["decoder_calls"] = decoderCalls()
 	}
 	if argBool(args, "meshes") {
 		cd := &meshDevice{}
@@ -290,9 +301,17 @@ func (d *meshDevice) PaintShading(sh *device.Shading, _ *device.State) {
 	for i, t := range m.Triangles {
 		tris[i] = t
 	}
+	pp := make([]any, len(m.PatchPoints))
+	for i, v := range m.PatchPoints {
+		pp[i] = v
+	}
+	pa := make([]any, len(m.PatchParameters))
+	for i, v := range m.PatchParameters {
+		pa[i] = v
+	}
 	d.meshes = append(d.meshes, map[string]any{
 		"stride": 2 + nc, "vertex_count": m.NumVertices(), "triangle_count": m.NumTriangles(),
 		"patch_count": m.Patches, "patch_divisions": m.Div, "truncated": m.Truncated,
-		"vertices": verts, "triangles": tris,
+		"vertices": verts, "triangles": tris, "patch_points": pp, "patch_parameters": pa,
 	})
 }
