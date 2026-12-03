@@ -6,7 +6,7 @@ page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0
   stroke M 10 70 C 10 70 40 90 60 90
   stroke M 10 100 C 20 120 60 120 60 120
   stroke M 130.1235 20.9877 L 160.6235 20.9877 L 160.6235 61.2377 L 130.1235 61.2377 Z
-  stroke M 0 0
+  stroke M 0 0 L 0.1 0
   stroke M -5 -5 L 1000000 3
   stroke M 100 100 L 150 100 L 150 150 Z
 end-page

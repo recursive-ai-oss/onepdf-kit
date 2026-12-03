@@ -19,7 +19,7 @@ stream
 endstream
 endobj
 5 0 obj
-<< FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1] /Length 34 >>
+<< /FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1] /Length 34 >>
 stream
 { 2 copy add 2 div 3 1 roll exch }
 endstream
@@ -35,5 +35,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-901
+902
 %%EOF

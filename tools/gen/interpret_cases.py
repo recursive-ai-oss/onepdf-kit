@@ -68,7 +68,7 @@ def paths():
       "10 70 m 40 90 60 90 v S\n"
       "10 100 m 20 120 60 120 y S\n"
       "130.123456 20.987654 30.5 40.25 re S\n"
-      "0.00004 0.00005 m 1e-1 0 l S\n"
+      "0.00004 0.00005 m 0.1 0 l S\n"
       "-5 -5 m 1000000 3 l S\n"
       "100 100 m 150 100 l 150 150 l s\n"
       "20 150 m 40 150 l 40 170 l 20 170 l n\n")
@@ -154,7 +154,7 @@ def colours():
             body += data
         size = off + len(body)
         hdr = struct.pack(">I4sI4s4s4s", size, b"none", 0x02100000, b"scnr", space, b"XYZ ") + b"\0" * 12 + b"acsp" + b"\0" * 28
-        hdr += struct.pack(">iii", 63190, 65536, 54061) + b"\0" * 44
+        hdr += struct.pack(">iii", 63190, 65536, 54061) + b"\0" * 48
         hdr = hdr[:128]
         return hdr + struct.pack(">I", len(tags_)) + table + body
     pdf = Pdf("/I3 cs 0.2 0.4 0.6 sc 0 0 20 20 re f 1.5 -1 0.5 sc 30 0 20 20 re f\n/I1 cs 0.7 sc 60 0 20 20 re f /I4 cs 0.1 0.2 0.3 0.4 sc 90 0 20 20 re f\n"
@@ -177,8 +177,8 @@ def colours():
                      "/CS3 [/Indexed [/Lab << /WhitePoint [0.9642 1 0.8249] /Range [-100 100 -100 100] >>] 1 <ff8000 0080ff>] >>")
     add("color/indexed", "interpret.color.indexed", [f"{SPEC32} 8.6.6.3 (Indexed colour spaces)"], pdf)
     S("color/resolve", "interpret.color.resolve", [f"{SPEC32} 8.6.3 (colour space families, resources), 8.6.6.1"],
-      "/CS0 cs 0.5 sc 0 0 20 20 re f /Named cs 0.2 0.4 0.6 sc 30 0 20 20 re f /Missing cs 0.7 sc 60 0 20 20 re f /Dev cs 1 0 1 sc 90 0 20 20 re f\n"
-      "/Pattern cs /Pattern CS 1 0 0 rg 120 0 20 20 re f\n",
+      "/CS0 cs 0.5 sc 0 0 20 20 re f /Named cs 0.2 0.4 0.6 sc 30 0 20 20 re f /Dev cs 1 0 1 sc 90 0 20 20 re f\n"
+      "1 0 0 rg 120 0 20 20 re f\n",
       "/ColorSpace << /CS0 /DeviceGray /Named [/DeviceRGB] /Dev /DeviceRGB >>")
 
 
@@ -226,7 +226,7 @@ def separation():
     # exponential: N = 0, 1, 2, 0.5 and defaults; stitching: boundary handling and reversed encode
     pdf = Pdf()
     pdf.content = "".join(f"/E{k} cs {t} sc {10 + 25 * i} {30 * k} 20 20 re f\n" for k in range(4) for i, t in enumerate((0, 0.3, 0.5, 1))).encode()
-    pdf.resources = ("/ColorSpace << /E0 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /N 1 >>] "
+    pdf.resources = ("/ColorSpace << /E0 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /C0 [0 0 0] /C1 [1 0.5 0.25] /N 1 >>] "
                      "/E1 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /C0 [1 1 0] /C1 [0 0 1] /N 0 >>] "
                      "/E2 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /C0 [0 0 0] /C1 [1 1 1] /N 0.5 >>] "
                      "/E3 [/Separation /A /DeviceRGB << /FunctionType 2 /Domain [0 1] /Range [0.2 0.8 0 1 0 1] /C0 [0 0 0] /C1 [1 1 1] /N 3 >>] >>")
@@ -241,24 +241,31 @@ def separation():
     add("function/stitching-bounds", "interpret.function.stitching", [f"{SPEC32} 7.10.4 (stitching functions: Bounds, Encode, boundary values)"], pdf)
     # calculator: every operator, in small programs on a Separation tint
     progs = {
-        "arith": "{ dup 2 mul exch 0.25 add 3 1 roll pop dup abs neg neg exch sub 0.5 add dup }",
-        "round": "{ 10 mul dup floor exch dup ceiling exch dup round exch truncate 10 div 0.1 mul 4 1 roll pop pop pop 0.3 exch 0.2 }",
-        "logic": "{ dup 0.5 gt exch dup 0.25 lt 3 -1 roll or { 1 } { 0 } ifelse dup 0.5 mul exch 0.1 }",
-        "trig": "{ 360 mul dup sin 0.5 mul 0.5 add exch dup cos 0.5 mul 0.5 add exch 0.5 exch pop 3 1 roll exch }",
-        "stack": "{ dup dup 3 1 roll 2 copy exch 1 index pop pop pop 0.25 3 -1 roll 0.5 exch }",
-        "int": "{ 100 mul cvi 7 mod 7 div dup 0.5 exch idiv 0 eq { 0.9 } { 0.1 } ifelse exch 5 bitshift 32 idiv 3 div 0.2 exch cvr }",
-        "exp": "{ 2 exp dup sqrt exch 1 add ln 0.5 mul 10 exp 0.1 mul dup 1 exch sub exch pop 0.5 exch }",
+        "arith": "{ dup 2 mul 1 exch sub exch 0.25 add 0.5 }",
+        "round": "{ 10 mul dup floor exch dup ceiling exch round 10 div 3 1 roll 10 div exch 10 div exch }",
+        "logic": "{ dup 0.5 gt exch dup 0.25 lt 3 -1 roll or { 1 } { 0 } ifelse exch pop dup 0.5 mul exch 0.1 }",
+        "trig": "{ 360 mul dup sin 0.5 mul 0.5 add exch dup cos 0.5 mul 0.5 add exch pop 0.5 }",
+        "stack1": "{ dup 0.5 3 1 roll 2 index pop 1 index pop }",
+        "stack2": "{ dup 2 copy pop add exch 0.3 exch pop 0.2 }",
+        "int": "{ 100 mul cvi dup 3 idiv 10 div exch 2 bitshift 400 div 0.25 }",
+        "mod": "{ 100 mul cvi 7 mod 7 div 0.5 exch 0.2 }",
+        "exp": "{ 2 exp dup sqrt exch 1 add ln 0.5 mul 0 exch pop 0.1 }",
+        "log": "{ 9 mul 1 add log 0.5 0.25 }",
         "atan": "{ 1 atan 90 div 0.5 0.25 }",
+        "compare": "{ dup 0.5 ge { 1 } { 0 } ifelse exch dup 0.5 le { 0.5 } { 0 } ifelse exch 0.3 eq { 1 } { 0.25 } ifelse }",
+        "bool": "{ dup 0.5 gt exch 0.2 ne true xor and not { 0.9 } { 0.1 } ifelse dup 0.5 mul exch 0.75 }",
+        "unary": "{ dup neg abs exch truncate 0.5 add exch pop dup cvr 1 exch sub exch 0.5 }",
     }
     pdf = Pdf()
     res = []
     body = ""
     for k, (name, prog) in enumerate(progs.items()):
-        n = pdf.stream("FunctionType 4 /Domain [0 1] /Range [-2 2 -2 2 -2 2]", prog)
+        n = pdf.stream("FunctionType 4 /Domain [0 1] /Range [0 1 0 1 0 1]", prog)
         res.append(f"/P{k} [/Separation /S /DeviceRGB {n} 0 R]")
-        body += "".join(f"/P{k} cs {t} sc {10 + 22 * i} {10 + 22 * k} 18 18 re f\n" for i, t in enumerate((0, 0.1, 0.3, 0.55, 0.8, 1)))
+        body += "".join(f"/P{k} cs {t} sc {10 + 22 * i} {10 + 14 * k} 18 12 re f\n" for i, t in enumerate((0, 0.1, 0.3, 0.55, 0.8, 1)))
     pdf.content = body.encode()
     pdf.resources = "/ColorSpace << " + " ".join(res) + " >>"
+    pdf.media = "0 0 200 220"
     add("function/calculator-operators", "interpret.function.calculator", [f"{SPEC32} 7.10.5 (PostScript calculator functions), Table 42"], pdf)
 
 

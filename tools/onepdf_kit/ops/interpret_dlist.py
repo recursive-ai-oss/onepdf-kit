@@ -56,6 +56,8 @@ def parse(text: str):
 
 
 def masked(line: str, mask: set) -> str:
+    # The format text puts `tk=0` after `op=`; the C# library writes it before. Both are accepted.
+    line = re.sub(r" (tk=0)( op=\d\d\d)", r"\2 \1", line)
     if "glyph_ids" in mask and line.startswith("text "):
         line = re.sub(r":g\d+", "", line)
     if "mesh_hash" in mask and line.startswith("shading "):
@@ -98,8 +100,8 @@ def compare(expected: str, actual: str, mask: set) -> str | None:
         if e[0] != a[0]:
             return f"record {k + 1}: expected `{e[1][:100]}`, got `{a[1][:100]}`"
         why = same(masked(e[1], mask), masked(a[1], mask))
-        if why is None and e[2] != a[2]:
-            why = same(e[2], a[2])
+        if why is None and masked(e[2], mask) != masked(a[2], mask):
+            why = same(masked(e[2], mask), masked(a[2], mask))
             if why:
                 why = "graphics state " + why
                 return f"record {k + 1} (`{e[1][:50]}`): {why}\n  expected {e[2]}\n  got      {a[2]}"

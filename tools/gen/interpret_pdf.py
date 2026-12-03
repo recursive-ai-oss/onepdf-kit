@@ -37,6 +37,8 @@ class Pdf:
     def stream(self, dict_body: str, data: bytes | str, flate: bool = False, number: int | None = None) -> int:
         """A stream object; `dict_body` is the entries between << and >> (no /Length)."""
         raw = data.encode("latin-1") if isinstance(data, str) else data
+        if dict_body and not dict_body.startswith("/"):
+            dict_body = "/" + dict_body
         if flate:
             raw = zlib.compress(raw, 9)
             dict_body += " /Filter /FlateDecode"

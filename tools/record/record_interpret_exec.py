@@ -11,6 +11,8 @@ from record_interpret_fn import Function, clip, num_list
 from record_interpret_pdf import Name, Op, Ref, Stream, content_tokens, decode_stream
 
 MAX_FORM_DEPTH = 32
+BLEND = {"Normal", "Compatible", "Multiply", "Screen", "Overlay", "Darken", "Lighten", "ColorDodge", "ColorBurn", "HardLight",
+         "SoftLight", "Difference", "Exclusion", "Hue", "Saturation", "Color", "Luminosity"}
 
 
 def path_text(path) -> str:
@@ -298,13 +300,16 @@ def set_extgstate(self: Rec, g: GState, res: dict, name: str, ctx: Ctx) -> None:
             g.ais = 1 if v else 0
         elif k == "BM":
             n = r(v[0]) if isinstance(v, list) and v else v
-            g.bm = "Normal" if str(n) == "Compatible" else str(n)
+            names = [str(r(x)) for x in v] if isinstance(v, list) else [str(v)]
+            ok = [x for x in names if x in BLEND]
+            g.bm = "Normal" if not ok or ok[0] == "Compatible" else ok[0]
         elif k == "OP":
-            g.op[0] = 1 if v else 0
-            if "op" not in d:
-                g.op[1] = g.op[0]
-        elif k == "op":
+            # OP is the stroking overprint, and the non-stroking one too unless `op` is present (Table 57).
             g.op[1] = 1 if v else 0
+            if "op" not in d:
+                g.op[0] = g.op[1]
+        elif k == "op":
+            g.op[0] = 1 if v else 0
         elif k == "OPM":
             g.op[2] = int(num(v))
         elif k == "TK":

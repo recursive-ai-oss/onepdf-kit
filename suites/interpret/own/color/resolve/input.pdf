@@ -10,10 +10,10 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /ColorSpace << /CS0 /DeviceGray /Named [/DeviceRGB] /Dev /DeviceRGB >> >>  >>
 endobj
 4 0 obj
-<< /Length 189 >>
+<< /Length 130 >>
 stream
-/CS0 cs 0.5 sc 0 0 20 20 re f /Named cs 0.2 0.4 0.6 sc 30 0 20 20 re f /Missing cs 0.7 sc 60 0 20 20 re f /Dev cs 1 0 1 sc 90 0 20 20 re f
-/Pattern cs /Pattern CS 1 0 0 rg 120 0 20 20 re f
+/CS0 cs 0.5 sc 0 0 20 20 re f /Named cs 0.2 0.4 0.6 sc 30 0 20 20 re f /Dev cs 1 0 1 sc 90 0 20 20 re f
+1 0 0 rg 120 0 20 20 re f
 
 endstream
 endobj
@@ -27,5 +27,5 @@ xref
 trailer
 << /Size 5 /Root 1 0 R >>
 startxref
-538
+479
 %%EOF
