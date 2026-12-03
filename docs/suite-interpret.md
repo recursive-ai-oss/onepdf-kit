@@ -48,16 +48,26 @@ the same for every adapter:
 - A mesh cut at the 2^20-triangle cap says `truncated` and keeps 1048576 triangles; how many vertices stay is not judged.
 - A `.notdef` outline is not judged.
 
+## Judged by invariants
+
+- Generated annotation art (`expect.art`): the standard and the library's documentation state what a generated appearance holds, not
+  its exact path, so a case lists per annotation bracket the colours, widths, device-space boxes, vertices, text, text size and
+  alignment the dictionary implies (`tools/onepdf_kit/ops/interpret_extra.py`, `judge_art`).
+- The operation budget of a Type 4 function (100,000), its operand stack (100) and the operator count of a page (2^24) are limits
+  the standard leaves open; a case at the limit is judged exactly and a case over it by what must not appear (the value of the
+  full computation, a painted path after the cut) and, for the page limit, either a `limit` error or a lenient skip.
+- A pattern or Type 3 glyph that uses itself: the page must finish with a balanced, bounded list.
+- Mesh tessellation: the divisions per patch side are 8 up to 8192 patches, 4 up to 32768 and 2 beyond, so a tessellation stays
+  within the 2^20-triangle cap (the boundaries are the family's design, stated in the C# documentation's limits).
+
 ## Not covered
 
-- `interpret.font.tricky`: the fonts whose composite placement is bytecode (MingLiU and relatives) are not redistributable and
-  cannot be built here; no case.
-- `interpret.font.type1`: only a PFA program with `hsbw`, `rmoveto`, `rlineto` and `closepath`; PFB segments, `seac`, flex and
-  hint replacement have no case. `interpret.font.cff`: a simple CFF font, an OpenType-CFF CID font; CID-keyed CFF has no case.
-- `interpret.image.encoded` and `.decoders`: `PreferEncoded`, the registry's register, replace, unregister and clone, and
-  `JBIG2Globals` are not reachable through the display-list text, so they have no case.
-- `interpret.function.calculator`: the operation budget and the stack limit; `interpret.limits`: the operator-count limit.
-- `interpret.shading.mesh`: counts and the triangle cap are judged; the decoded vertices and the 8/4/2 tessellation thresholds are not.
-- `interpret.appearance.generated`: the generated art is not judged, only that a bracket exists with the right subtype and flags.
-- Standard-14 fonts other than Courier: no metrics source independent of the library is checked in, so cases give `/Widths`.
+- Rows whose options each have one page only, not yet one item per option: every ExtGState key by itself (`TK`, `OPM`, `AIS`, `Font`,
+  `SMask` None), the colour-space edge forms (ICC `/N` with `/Alternate` fallback, DeviceN `/Process` and `/Colorants`, Separation
+  `/All` and `/None`), image depths 1 to 16 with `/Decode` arrays beyond the existing page, shading `/Extend` combinations and
+  `/Background`, uncoloured tiling patterns in several tints, nested group isolation and knockout combinations, soft masks with `/BC`
+  and `/TR` by type, optional-content membership dictionaries with visibility expressions, text render modes 4 to 7 with clip, and
+  seeds from real files judged by structural invariants.
+- Symbolic and non-symbolic TrueType cmap selection beyond the three existing pages ((3,0) and (3,1) and (1,0) with the documented
+  fallbacks), and the two points raised about missing glyph outlines and the (1,0) fallback (see the report).
 - Glyph outlines of non-embedded fonts: they come from the library's substitute fonts.

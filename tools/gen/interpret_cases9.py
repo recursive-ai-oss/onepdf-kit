@@ -142,8 +142,6 @@ def build(m) -> None:
         art.append({"subtype": "Widget", "shapes": [{"kind": "paint", "fill": "rgb(0 0 1)", "within": box(20 + 30 * i, 160, 40 + 30 * i, 180)}], "count": {"text": 0}})
     annots.append(W("20 120 40 140", "/FT /Btn /T (off) /AS /Off /V /Off /MK << /CA (4) >> /DA (/ZaDb 0 Tf 0 g)"))
     art.append({"subtype": "Widget", "count": {"*": 0}})
-    annots.append(W("50 120 70 140", "/FT /Btn /T (z) /AS /Yes /V /Yes /MK << /CA (3) >> /DA (/ZaDb 0 Tf 0 g)"))
-    art.append({"subtype": "Widget", "shapes": [{"kind": "text", "text": "3"}]})
     annots.append(W("80 120 100 140", "/FT /Btn /T (r) /Ff 32768 /AS /On /V /On /MK << /BC [0 0 0] /CA (l) >> /DA (/ZaDb 0 Tf 0 g)"))
     art.append({"subtype": "Widget", "shapes": [{"kind": "paint", "stroke": ["rgb(0 0 0)", "gray(0)"], "within": box(80, 120, 100, 140), "min": 1}, {"kind": "paint", "fill": ["rgb(0 0 0)", "gray(0)"], "within": box(82, 122, 98, 138)}]})
     annots.append(W("110 120 130 140", "/FT /Btn /T (r2) /Ff 32768 /AS /Off /V /Off /MK << /BC [0 0 0] >> /DA (/ZaDb 0 Tf 0 g)"))
@@ -152,6 +150,9 @@ def build(m) -> None:
     art.append({"subtype": "Widget", "shapes": [{"kind": "text", "text": "Go", "size": 12, "size_tol": 12, "align": {"q": 1, "span": [20, 120]}}]})
     page(annots, "annotation/generated-widget-buttons", gen, [f"{SPEC} 12.7.4.2; {DOC}: check boxes and radio buttons are drawn when on; the mark of /MK /CA is a vector for the ZapfDingbats check (4), cross (8), circle (l), diamond (u) and square (n) and text for other "
                                                                    "characters; radio buttons use circles; a push button's caption is centred"], art)
+    page([W("50 120 70 140", "/FT /Btn /T (z) /AS /Yes /V /Yes /MK << /CA (3) >> /DA (/ZaDb 0 Tf 0 g)")], "annotation/generated-widget-check-text", gen,
+         [f"{SPEC} 12.7.4.2; {DOC}: a check box mark that is not one of the vector shapes is drawn as ZapfDingbats text (code 51, the light check mark)"],
+         [{"subtype": "Widget", "shapes": [{"kind": "text", "text": "3"}]}])
     # comb, combo, list, signature
     cm = W("20 160 120 180", "/FT /Tx /T (m) /Ff 16777216 /MaxLen 5 /V (ABC) /DA (/Helv 12 Tf 0 g) /MK << /BC [0 0 0] >>")
     co = W("20 130 120 150", "/FT /Ch /T (o) /Ff 131072 /Opt [[(a) (Apple)] [(b) (Banana)]] /V (b) /DA (/Helv 12 Tf 0 g)")

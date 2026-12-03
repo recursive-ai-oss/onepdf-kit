@@ -16,7 +16,7 @@ stream
 endstream
 endobj
 5 0 obj
-[<< /Type /Annot /Subtype /Widget /Rect [20 160 40 180] /F 4 /FT /Btn /T (c0) /AS /Yes /V /Yes /MK << /CA (4) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [50 160 70 180] /F 4 /FT /Btn /T (c1) /AS /Yes /V /Yes /MK << /CA (8) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [80 160 100 180] /F 4 /FT /Btn /T (c2) /AS /Yes /V /Yes /MK << /CA (l) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [110 160 130 180] /F 4 /FT /Btn /T (c3) /AS /Yes /V /Yes /MK << /CA (u) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [140 160 160 180] /F 4 /FT /Btn /T (c4) /AS /Yes /V /Yes /MK << /CA (n) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [20 120 40 140] /F 4 /FT /Btn /T (off) /AS /Off /V /Off /MK << /CA (4) >> /DA (/ZaDb 0 Tf 0 g) >> << /Type /Annot /Subtype /Widget /Rect [50 120 70 140] /F 4 /FT /Btn /T (z) /AS /Yes /V /Yes /MK << /CA (3) >> /DA (/ZaDb 0 Tf 0 g) >> << /Type /Annot /Subtype /Widget /Rect [80 120 100 140] /F 4 /FT /Btn /T (r) /Ff 32768 /AS /On /V /On /MK << /BC [0 0 0] /CA (l) >> /DA (/ZaDb 0 Tf 0 g) >> << /Type /Annot /Subtype /Widget /Rect [110 120 130 140] /F 4 /FT /Btn /T (r2) /Ff 32768 /AS /Off /V /Off /MK << /BC [0 0 0] >> /DA (/ZaDb 0 Tf 0 g) >> << /Type /Annot /Subtype /Widget /Rect [20 80 120 100] /F 4 /FT /Btn /T (p) /Ff 65536 /MK << /BG [0.8 0.8 0.8] /BC [0 0 0] /CA (Go) >> /DA (/Helv 0 Tf 0 g) >>]
+[<< /Type /Annot /Subtype /Widget /Rect [20 160 40 180] /F 4 /FT /Btn /T (c0) /AS /Yes /V /Yes /MK << /CA (4) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [50 160 70 180] /F 4 /FT /Btn /T (c1) /AS /Yes /V /Yes /MK << /CA (8) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [80 160 100 180] /F 4 /FT /Btn /T (c2) /AS /Yes /V /Yes /MK << /CA (l) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [110 160 130 180] /F 4 /FT /Btn /T (c3) /AS /Yes /V /Yes /MK << /CA (u) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [140 160 160 180] /F 4 /FT /Btn /T (c4) /AS /Yes /V /Yes /MK << /CA (n) >> /DA (/ZaDb 0 Tf 0 0 1 rg) >> << /Type /Annot /Subtype /Widget /Rect [20 120 40 140] /F 4 /FT /Btn /T (off) /AS /Off /V /Off /MK << /CA (4) >> /DA (/ZaDb 0 Tf 0 g) >> << /Type /Annot /Subtype /Widget /Rect [80 120 100 140] /F 4 /FT /Btn /T (r) /Ff 32768 /AS /On /V /On /MK << /BC [0 0 0] /CA (l) >> /DA (/ZaDb 0 Tf 0 g) >> << /Type /Annot /Subtype /Widget /Rect [110 120 130 140] /F 4 /FT /Btn /T (r2) /Ff 32768 /AS /Off /V /Off /MK << /BC [0 0 0] >> /DA (/ZaDb 0 Tf 0 g) >> << /Type /Annot /Subtype /Widget /Rect [20 80 120 100] /F 4 /FT /Btn /T (p) /Ff 65536 /MK << /BG [0.8 0.8 0.8] /BC [0 0 0] /CA (Go) >> /DA (/Helv 0 Tf 0 g) >>]
 endobj
 xref
 0 6
@@ -29,5 +29,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1887
+1752
 %%EOF

@@ -21,6 +21,7 @@ def em(pts):
 
 def build(m) -> None:
     limits(m)
+    recursion(m)
     calculator(m)
     Pdf, add = m.Pdf, m.add
     doc = ("library docs (pdf-fonts, Tricky TrueType fonts): fonts whose composite glyphs are placed by their own instructions are recognised by the "
@@ -92,3 +93,27 @@ def calculator(m) -> None:
     case("function/calculator-over-budget", "{ " + "0 pop " * 250000 + "dup dup }", False, ["fill=rgb(0.5 0.5 0.5)", "fill=rgb(0.25 0.25 0.25)"])
     case("function/calculator-stack-100", "{ " + "0 " * 99 + "pop " * 97 + "}", True)
     case("function/calculator-stack-over-100", "{ " + "0 " * 150 + "pop " * 147 + "}", False, ["fill=rgb(0.5 0 0)", "fill=rgb(0.25 0 0)"])
+
+
+def recursion(m) -> None:
+    """Patterns and Type 3 glyphs that use themselves: the interpreter stops them (the output of a runaway is not specified, so the case judges that the page
+    finishes with a balanced, bounded list)."""
+    Pdf, add = m.Pdf, m.add
+    ref = ["library docs: PdfLimits.MaxRecursionDepth (32) bounds the chain of form XObjects, patterns, Type 3 glyphs and annotations, with cycle detection",
+           "ISO 32000-2 8.7.3.3 (a pattern's content stream shall not paint with itself), 9.6.5 (Type 3 glyph procedures)"]
+    pdf = Pdf()
+    n = pdf.reserve()
+    pdf.stream("Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 /BBox [0 0 20 20] /XStep 20 /YStep 20 /Resources << /Pattern << /P %d 0 R >> >>" % n,
+               "0 0 1 rg 0 0 10 10 re f /Pattern cs /P scn 10 10 10 10 re f", number=n)
+    pdf.content = b"/Pattern cs /P scn 20 20 150 150 re f\n"
+    pdf.resources = f"/Pattern << /P {n} 0 R >>"
+    add("limits/pattern-cycle", "interpret.limits", ref, pdf, expect_extra={"invariants_only": True, "records_max": 4000})
+    pdf = Pdf()
+    g = pdf.reserve()
+    f = pdf.reserve()
+    pdf.stream("", "600 0 0 0 500 700 d1 0 0 400 600 re f BT /F1 1 Tf (A) Tj ET", number=g)
+    pdf.put(f, f"<< /Type /Font /Subtype /Type3 /FontBBox [0 0 800 800] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << /sq {g} 0 R >> /Encoding << /Type /Encoding /Differences [65 /sq] >> "
+               f"/FirstChar 65 /LastChar 65 /Widths [600] /Resources << /Font << /F1 {f} 0 R >> >> >>")
+    pdf.content = b"BT /F1 20 Tf 10 100 Td (AA) Tj ET\n"
+    pdf.resources = f"/Font << /F1 {f} 0 R >>"
+    add("limits/type3-cycle", "interpret.limits", ref, pdf, expect_extra={"invariants_only": True, "records_max": 4000})

@@ -128,15 +128,6 @@
     "subtype": "Widget",
     "shapes": [
      {
-      "kind": "text",
-      "text": "3"
-     }
-    ]
-   },
-   {
-    "subtype": "Widget",
-    "shapes": [
-     {
       "kind": "paint",
       "stroke": [
        "rgb(0 0 0)",

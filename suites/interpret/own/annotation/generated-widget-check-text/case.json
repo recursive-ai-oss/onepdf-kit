@@ -1,0 +1,43 @@
+{
+ "id": "own:interpret/annotation/generated-widget-check-text",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.7.4.2; docs/appearance-generation.md: a check box mark that is not one of the vector shapes is drawn as ZapfDingbats text (code 51, the light check mark)"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "3"
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

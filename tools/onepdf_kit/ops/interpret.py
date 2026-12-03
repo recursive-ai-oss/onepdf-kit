@@ -30,7 +30,7 @@ def check(case) -> None:
     ex = case.expect
     if "bounds_ops" in case.operation.get("args", {}):
         return
-    if ex.get("status") == "ok" and "file" not in ex:
+    if ex.get("status") == "ok" and "file" not in ex and not ex.get("invariants_only"):
         raise CaseError(f"{case.where}: expect.file names the recorded display list")
     if "file" in ex:
         read_ref(case.base, {"file": ex["file"]})
@@ -65,6 +65,8 @@ def judge(case, resp) -> str | None:
     text = resp.get("text")
     if not isinstance(text, str):
         return "the answer has no display list text"
+    if ex.get("invariants_only"):
+        return judge_invariants(ex, text)
     expected = read_ref(case.base, {"file": ex["file"]}).decode("utf-8")
     why = dl.compare(expected, text, set(ex.get("mask", [])))
     if why:
@@ -80,6 +82,25 @@ def judge(case, resp) -> str | None:
         n = sum(1 for d in resp.get("diagnostics", []) if d.get("severity") in ("warning", "error"))
         if n < w.get("min", 0) or n > w.get("max", 10**9):
             return f"diagnostics: {n} warnings, expected {w}"
+    return None
+
+
+def judge_invariants(ex, text: str):
+    """Cases whose exact output the standard leaves open (a runaway recursion): the list is well formed and bounded."""
+    lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
+    if not lines or lines[0] != "onepdf-display-list 6" or lines[-1] != "end-page":
+        return "the display list is not a complete page"
+    if len(lines) > ex.get("records_max", 10**9):
+        return f"{len(lines)} records, expected at most {ex['records_max']}"
+    depth = 0
+    for ln in lines:
+        k = ln.split(" ", 1)[0]
+        depth += 1 if k in dl.OPEN or k in ("clip", "text-clip", "begin-mc", "page") else 0
+        depth -= 1 if k in dl.CLOSERS or k in ("pop-clip", "end-mc", "end-page") else 0
+        if depth < 0:
+            return "a bracket is closed that was not opened"
+    if depth != 0:
+        return "the display list leaves a bracket open"
     return None
 
 

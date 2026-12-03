@@ -32,8 +32,9 @@ def add(cid: str, rows, refs, pdf: Pdf, args: dict | None = None, mask=None, war
     a = dict(args or {})
     if outlines is not None:
         a["outlines"] = True
-    text = recorder.record(data, a)
-    expect = {"status": "ok", "file": "expected.txt"}
+    runaway = bool(expect_extra and expect_extra.get("invariants_only"))      # nothing to record: the output of a runaway recursion is not specified
+    text = "" if runaway else recorder.record(data, a)
+    expect = {"status": "ok"} if runaway else {"status": "ok", "file": "expected.txt"}
     if mask:
         expect["mask"] = mask
     if warnings:
@@ -43,7 +44,7 @@ def add(cid: str, rows, refs, pdf: Pdf, args: dict | None = None, mask=None, war
         expect["outlines"] = interpret_cases4.outlines_expect(text, **outlines)
     if expect_extra:
         expect.update(expect_extra)
-    files = {"input.pdf": data, "expected.txt": text.encode("utf-8")}
+    files = {"input.pdf": data} if runaway else {"input.pdf": data, "expected.txt": text.encode("utf-8")}
     files.update(extra_files or {})
     SPECS.append(Spec(
         id=f"own:interpret/{cid}", suite="interpret", refs=list(refs), expect=expect, args=a, op="interpret",
