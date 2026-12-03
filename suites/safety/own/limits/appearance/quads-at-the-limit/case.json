@@ -1,0 +1,46 @@
+{
+ "id": "own:safety/limits/appearance/quads-at-the-limit",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfLimits.MaxAppearanceItems: most items a generated appearance draws"
+ ],
+ "tags": [
+  "feature:limits.appearance",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:interpret",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "interpret": {
+    "page": 0
+   },
+   "open": {
+    "limits": {
+     "max_appearance_items": 40
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "interpret": {
+   "status": "ok",
+   "fills": 40
+  }
+ }
+}

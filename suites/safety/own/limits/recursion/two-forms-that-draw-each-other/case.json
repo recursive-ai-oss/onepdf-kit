@@ -1,0 +1,45 @@
+{
+ "id": "own:safety/limits/recursion/two-forms-that-draw-each-other",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "ISO 32000-2 8.10"
+ ],
+ "tags": [
+  "feature:limits.recursion",
+  "feature:open.limits",
+  "feature:limits.defaults"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "interpret": {
+    "page": 0
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "interpret": {
+   "status": [
+    "limit",
+    "ok"
+   ],
+   "fills_at_most": 33,
+   "diagnostic_if_ok": true
+  }
+ }
+}

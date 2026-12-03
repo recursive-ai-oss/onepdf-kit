@@ -31,6 +31,10 @@ SUITES = [
     "pages",
     "create",
     "fonts",
+    "extract",
+    "repair",
+    "decrypt",
+    "safety",
 ]
 
 
@@ -41,6 +45,15 @@ def all_specs(suites: list[str]) -> list:
         out += syntax_structure.cases() + syntax_lexical.cases() + syntax_streams.cases() + open_cases.cases()
         from gen import syntax_gaps
         out += access_cases.cases() + syntax_gaps.cases()
+    if "safety" in suites:
+        from gen import limits_cases
+        out += limits_cases.cases()
+    if "decrypt" in suites:
+        from gen import decrypt_cases
+        out += decrypt_cases.cases()
+    if "repair" in suites:
+        from gen import repair_cases, repair_filters, repair_pages_cases, repair_syntax_cases
+        out += repair_cases.cases() + repair_syntax_cases.cases() + repair_pages_cases.cases() + repair_filters.cases()
     if "model" in suites:
         from gen import model_pages, model_meta, model_nav, model_data
         out += model_pages.cases() + model_meta.cases() + model_nav.cases() + model_data.cases()
@@ -62,6 +75,9 @@ def all_specs(suites: list[str]) -> list:
     if "fonts" in suites:
         from gen import fonts_cases
         out += fonts_cases.cases()
+    if "extract" in suites:
+        from gen import extract_cases
+        out += extract_cases.cases()
     return out
 
 
@@ -155,6 +171,9 @@ def main() -> int:
                             print("   ", p)
                 print(f"ccitt witness: {n} pictures decoded by pdfium (and libtiff where it has the mode), {bad2} disagree")
                 bad += bad2
+        if "extract" in suites:
+            from gen import extract_witness
+            bad += extract_witness.run()
         rc |= 1 if bad else 0
     if a.write:
         for suite in suites:

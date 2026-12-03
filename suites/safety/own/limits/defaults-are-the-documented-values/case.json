@@ -1,0 +1,48 @@
+{
+ "id": "own:safety/limits/defaults-are-the-documented-values",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "the documented limits: Limits: the starting values"
+ ],
+ "tags": [
+  "feature:limits.defaults",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "limits": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "limits": {
+   "max_objects": 8388608,
+   "max_nesting_depth": 256,
+   "max_recursion_depth": 32,
+   "max_decoded_stream_bytes": 268435456,
+   "max_expansion_ratio": 1100,
+   "expansion_check_threshold": 16777216,
+   "max_operators_per_page": 16777216,
+   "max_type4_operations": 100000,
+   "max_image_pixels": 268435456,
+   "max_metadata_bytes": 67108864,
+   "max_appearance_items": 65536,
+   "max_appearance_text": 65536
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "own:safety/limits/appearance/text-past-the-limit-is-cut-with-a-diagnostic",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfLimits.MaxAppearanceText: the rest is cut off with a diagnostic"
+ ],
+ "tags": [
+  "feature:limits.appearance",
+  "feature:open.limits",
+  "feature:open.diagnostics"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:interpret",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "interpret": {
+    "page": 0
+   },
+   "open": {
+    "limits": {
+     "max_appearance_text": 100
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "interpret": {
+   "status": "ok",
+   "glyphs": 100
+  },
+  "diagnostics": {
+   "has": [
+    {
+     "severity": "warning"
+    }
+   ]
+  }
+ }
+}

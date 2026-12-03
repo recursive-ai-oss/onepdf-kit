@@ -1,0 +1,304 @@
+{
+ "id": "own:extract/option/folding-off",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Clean-up, before layout): Kangxi and CJK radicals, CJK compatibility ideographs, Hebrew and Arabic presentation forms are folded",
+  "Unicode UnicodeData.txt (compatibility decompositions of U+2E80-2FDF, F900-FAFF, FB1D-FB4F, FB50-FDFF, FE70-FEFF)"
+ ],
+ "tags": [
+  "feature:extract.option.folding",
+  "feature:extract.glyph"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "foldCompatibilityForms": false
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 400,
+    "used_structure_tree": false,
+    "glyphs": [
+     {
+      "text": "⼀",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       385.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       382.6,
+       26.0,
+       395.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "⼈",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       355.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       352.6,
+       26.0,
+       365.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "豈",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       325.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       322.6,
+       26.0,
+       335.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "⺁",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       295.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       292.6,
+       26.0,
+       305.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "שׁ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       265.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       262.6,
+       26.0,
+       275.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "תּ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       235.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       232.6,
+       26.0,
+       245.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "ﺱ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       205.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       202.6,
+       26.0,
+       215.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "ﺍ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       175.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       172.6,
+       26.0,
+       185.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "ﻡ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       145.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       142.6,
+       26.0,
+       155.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "ﷲ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       12.0,
+       0.0,
+       0.0,
+       12,
+       20.0,
+       115.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       20.0,
+       112.6,
+       26.0,
+       125.8
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     }
+    ]
+   }
+  ]
+ }
+}

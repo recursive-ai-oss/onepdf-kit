@@ -1,0 +1,57 @@
+{
+ "id": "own:extract/vertical/stacked-by-horizontal-producer",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Reading direction: ideographs stacked by a horizontal producer are read downward, columns right to left)"
+ ],
+ "tags": [
+  "feature:extract.order.vertical",
+  "feature:extract.line"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "日本語\n文字列",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "lines": [
+       {
+        "text": "日本語",
+        "cells": [
+         0
+        ]
+       },
+       {
+        "text": "文字列",
+        "cells": [
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

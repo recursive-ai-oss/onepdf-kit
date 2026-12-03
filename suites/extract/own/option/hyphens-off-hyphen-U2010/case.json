@@ -1,0 +1,466 @@
+{
+ "id": "own:extract/option/hyphens-off-hyphen-U2010",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Plain text modes: JoinHyphenatedWords, default off)"
+ ],
+ "tags": [
+  "feature:extract.option.hyphens"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "a long exam‐\nple of hyphenation\nkeep well‐\nKnown as is\nrange 3‐\nx stays\nready‐\nmade goods",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       84.6,
+       122.0,
+       195.8
+      ],
+      "lines": [
+       {
+        "text": "a long exam‐",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         182.6,
+         86.0,
+         195.8
+        ],
+        "words": [
+         {
+          "text": "a",
+          "bounds": [
+           20.0,
+           182.6,
+           26.0,
+           195.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0
+          ]
+         },
+         {
+          "text": "long",
+          "bounds": [
+           29.0,
+           182.6,
+           53.0,
+           195.8
+          ],
+          "visible": true,
+          "glyphs": [
+           2,
+           3,
+           4,
+           5
+          ]
+         },
+         {
+          "text": "exam‐",
+          "bounds": [
+           56.0,
+           182.6,
+           86.0,
+           195.8
+          ],
+          "visible": true,
+          "glyphs": [
+           7,
+           8,
+           9,
+           10,
+           11
+          ]
+         }
+        ]
+       },
+       {
+        "text": "ple of hyphenation",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         168.6,
+         122.0,
+         181.8
+        ],
+        "words": [
+         {
+          "text": "ple",
+          "bounds": [
+           20.0,
+           168.6,
+           38.0,
+           181.8
+          ],
+          "visible": true,
+          "glyphs": [
+           12,
+           13,
+           14
+          ]
+         },
+         {
+          "text": "of",
+          "bounds": [
+           41.0,
+           168.6,
+           53.0,
+           181.8
+          ],
+          "visible": true,
+          "glyphs": [
+           16,
+           17
+          ]
+         },
+         {
+          "text": "hyphenation",
+          "bounds": [
+           56.0,
+           168.6,
+           122.0,
+           181.8
+          ],
+          "visible": true,
+          "glyphs": [
+           19,
+           20,
+           21,
+           22,
+           23,
+           24,
+           25,
+           26,
+           27,
+           28,
+           29
+          ]
+         }
+        ]
+       },
+       {
+        "text": "keep well‐",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         154.6,
+         77.0,
+         167.8
+        ],
+        "words": [
+         {
+          "text": "keep",
+          "bounds": [
+           20.0,
+           154.6,
+           44.0,
+           167.8
+          ],
+          "visible": true,
+          "glyphs": [
+           30,
+           31,
+           32,
+           33
+          ]
+         },
+         {
+          "text": "well‐",
+          "bounds": [
+           47.0,
+           154.6,
+           77.0,
+           167.8
+          ],
+          "visible": true,
+          "glyphs": [
+           35,
+           36,
+           37,
+           38,
+           39
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Known as is",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         140.6,
+         80.0,
+         153.8
+        ],
+        "words": [
+         {
+          "text": "Known",
+          "bounds": [
+           20.0,
+           140.6,
+           50.0,
+           153.8
+          ],
+          "visible": true,
+          "glyphs": [
+           40,
+           41,
+           42,
+           43,
+           44
+          ]
+         },
+         {
+          "text": "as",
+          "bounds": [
+           53.0,
+           140.6,
+           65.0,
+           153.8
+          ],
+          "visible": true,
+          "glyphs": [
+           46,
+           47
+          ]
+         },
+         {
+          "text": "is",
+          "bounds": [
+           68.0,
+           140.6,
+           80.0,
+           153.8
+          ],
+          "visible": true,
+          "glyphs": [
+           49,
+           50
+          ]
+         }
+        ]
+       },
+       {
+        "text": "range 3‐",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         126.6,
+         65.0,
+         139.8
+        ],
+        "words": [
+         {
+          "text": "range",
+          "bounds": [
+           20.0,
+           126.6,
+           50.0,
+           139.8
+          ],
+          "visible": true,
+          "glyphs": [
+           51,
+           52,
+           53,
+           54,
+           55
+          ]
+         },
+         {
+          "text": "3‐",
+          "bounds": [
+           53.0,
+           126.6,
+           65.0,
+           139.8
+          ],
+          "visible": true,
+          "glyphs": [
+           57,
+           58
+          ]
+         }
+        ]
+       },
+       {
+        "text": "x stays",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         112.6,
+         59.0,
+         125.8
+        ],
+        "words": [
+         {
+          "text": "x",
+          "bounds": [
+           20.0,
+           112.6,
+           26.0,
+           125.8
+          ],
+          "visible": true,
+          "glyphs": [
+           59
+          ]
+         },
+         {
+          "text": "stays",
+          "bounds": [
+           29.0,
+           112.6,
+           59.0,
+           125.8
+          ],
+          "visible": true,
+          "glyphs": [
+           61,
+           62,
+           63,
+           64,
+           65
+          ]
+         }
+        ]
+       },
+       {
+        "text": "ready‐",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         98.6,
+         56.0,
+         111.8
+        ],
+        "words": [
+         {
+          "text": "ready‐",
+          "bounds": [
+           20.0,
+           98.6,
+           56.0,
+           111.8
+          ],
+          "visible": true,
+          "glyphs": [
+           66,
+           67,
+           68,
+           69,
+           70,
+           71
+          ]
+         }
+        ]
+       },
+       {
+        "text": "made goods",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         84.6,
+         77.0,
+         97.8
+        ],
+        "words": [
+         {
+          "text": "made",
+          "bounds": [
+           20.0,
+           84.6,
+           44.0,
+           97.8
+          ],
+          "visible": true,
+          "glyphs": [
+           72,
+           73,
+           74,
+           75
+          ]
+         },
+         {
+          "text": "goods",
+          "bounds": [
+           47.0,
+           84.6,
+           77.0,
+           97.8
+          ],
+          "visible": true,
+          "glyphs": [
+           77,
+           78,
+           79,
+           80,
+           81
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "id": "own:extract/api/page-selected",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.10 (extraction of text content)"
+ ],
+ "tags": [
+  "feature:extract.page"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "via": "page",
+   "pages": [
+    2
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 340,
+    "height": 220,
+    "used_structure_tree": false,
+    "text": "Third page here",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       147.6,
+       104.0,
+       160.8
+      ],
+      "lines": [
+       {
+        "text": "Third page here",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         147.6,
+         104.0,
+         160.8
+        ],
+        "words": [
+         {
+          "text": "Third",
+          "bounds": [
+           20.0,
+           147.6,
+           50.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2,
+           3,
+           4
+          ]
+         },
+         {
+          "text": "page",
+          "bounds": [
+           53.0,
+           147.6,
+           77.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": [
+           6,
+           7,
+           8,
+           9
+          ]
+         },
+         {
+          "text": "here",
+          "bounds": [
+           80.0,
+           147.6,
+           104.0,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": [
+           11,
+           12,
+           13,
+           14
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "index": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "own:extract/modes/layout-blank-lines",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Plain text modes) (Layout: a gap between baselines over 1.6 line pitches adds up to 3 blank lines)"
+ ],
+ "tags": [
+  "feature:extract.mode.layout"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "texts": [
+    "layout"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {}
+  ],
+  "texts": [
+   {
+    "layout": "first line\nsecond line\nthird line\nfourth line\n\nafter two pitches\n\n\n\nafter four pitches"
+   }
+  ]
+ }
+}

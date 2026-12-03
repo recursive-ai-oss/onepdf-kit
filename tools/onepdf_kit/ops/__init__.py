@@ -13,7 +13,9 @@ def handlers() -> dict:
     from . import access
     from . import create
     from . import dump
+    from . import extract
     from . import fonts
+    from . import inspect
     from . import interpret
     from . import model
     from . import open_read
@@ -29,7 +31,9 @@ def handlers() -> dict:
         "access": access,
         "compose": create,
         "dump": dump,
+        "extract": extract,
         "fontwork": fonts,
+        "inspect": inspect,
         "interpret": interpret,
         "model": model,
         "open_read": open_read,
