@@ -1,0 +1,50 @@
+{
+ "id": "own:syntax/reference/chain-and-loop",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10: an indirect object's value is not a reference, so a chain has no defined value (null, or the object it ends at); a loop has no value at all and reads as null"
+ ],
+ "tags": [
+  "feature:cos.reference.chain"
+ ],
+ "requires": [
+  "resolve"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "resolve",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "get": [
+    [
+     10,
+     "Chain"
+    ],
+    [
+     10,
+     "Loop"
+    ]
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "got": [
+   {
+    "any_of": [
+     null,
+     {
+      "string": "656e64206f662074686520636861696e"
+     }
+    ]
+   },
+   null
+  ]
+ }
+}

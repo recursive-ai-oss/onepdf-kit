@@ -1,0 +1,559 @@
+{
+ "id": "seed:syntax/verapdf/verapdf-test-suite-6-2-9-t06-fail-d",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_A-4/6.2 Graphics/6.2.9 Transparency/veraPDF test suite 6-2-9-t06-fail-d.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "9a8342591bc12ea16496615beb1b6bab232666734a49ef545521fbd926d0a98d",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    19
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Metadata": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Outlines": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "PageMode": {
+       "name": "UseOutlines"
+      },
+      "Pages": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 6,
+      "First": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 882,
+       "sha256": "c758453fd1edf89a65fc104599ed4eb185199a142e3107fdbd81d8ca8f359113"
+      },
+      "decoded": {
+       "length": 882,
+       "sha256": "c758453fd1edf89a65fc104599ed4eb185199a142e3107fdbd81d8ca8f359113"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 5,
+      "First": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "veraPDF test suite: 6-2-9-t06-fail-d"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "CropBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "MediaBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Pattern": {
+         "dict": {
+          "P0": {
+           "ref": [
+            10,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "clause 6-2-9"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected message: A Type 1 Pattern uses an ExtGState, which contains the /SMask and is used for rendering on the page. The page blending color space is not defined; the document contains no GTS_PDFA1 OutputIntent"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 40,
+       "sha256": "cbe27cc2b560ee07184f66f79b7d6aca77edc76c23150812b3e6bc0bdf338d6e"
+      },
+      "decoded": {
+       "length": 40,
+       "sha256": "cbe27cc2b560ee07184f66f79b7d6aca77edc76c23150812b3e6bc0bdf338d6e"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        80,
+        80
+       ],
+       "PaintType": 1,
+       "PatternType": 1,
+       "Resources": {
+        "dict": {
+         "ExtGState": {
+          "dict": {
+           "GS0": {
+            "ref": [
+             13,
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "TilingType": 1,
+       "Type": {
+        "name": "Pattern"
+       },
+       "XStep": 15,
+       "YStep": 15
+      },
+      "raw": {
+       "length": 506,
+       "sha256": "0f80c971d3f6da4a87bdad2ace1198185861c5a76d9c9d7119d2c1b65b979c3a"
+      },
+      "decoded": {
+       "length": 506,
+       "sha256": "0f80c971d3f6da4a87bdad2ace1198185861c5a76d9c9d7119d2c1b65b979c3a"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "topic 06"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected result: fail"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "SMask": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "Type": {
+       "name": "ExtGState"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "instance d"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "G": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "S": {
+       "name": "Luminosity"
+      },
+      "Type": {
+       "name": "Mask"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        450,
+        450
+       ],
+       "FormType": 1,
+       "Group": {
+        "dict": {
+         "CS": {
+          "name": "DeviceGray"
+         },
+         "S": {
+          "name": "Transparency"
+         }
+        }
+       },
+       "Resources": {
+        "dict": {
+         "Shading": {
+          "dict": {
+           "SH0": {
+            "ref": [
+             17,
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 7,
+       "sha256": "e87899da2c4a6dba445abf8c1b98b305e96fd743186d19a48097f3603c98cc6a"
+      },
+      "decoded": {
+       "length": 7,
+       "sha256": "e87899da2c4a6dba445abf8c1b98b305e96fd743186d19a48097f3603c98cc6a"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "ColorSpace": {
+       "name": "DeviceRGB"
+      },
+      "Coords": [
+       36,
+       716,
+       500,
+       500
+      ],
+      "Extend": [
+       true,
+       true
+      ],
+      "Function": {
+       "ref": [
+        18,
+        0
+       ]
+      },
+      "ShadingType": 2
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C0": [
+       1,
+       {
+        "real": 0.78431
+       },
+       0
+      ],
+      "C1": [
+       0,
+       0,
+       1
+      ],
+      "Domain": [
+       0,
+       1
+      ],
+      "FunctionType": 2,
+      "N": 1
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "own:syntax/open-read/set-info",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "The original source bytes are what OpenRead yields, whatever edits the mutable view has made"
+ ],
+ "tags": [
+  "feature:open.openread"
+ ],
+ "requires": [
+  "open_read",
+  "open_read:edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "open_read",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "edit": "set_info"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "length": 492,
+  "sha256": "618170fbdd2fda980a3028827295921c52766d82c36082a78c452285f43d76d2"
+ }
+}

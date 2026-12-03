@@ -1,0 +1,348 @@
+{
+ "id": "seed:syntax/pdf20examples/simple-pdf-2.0-file",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/pdf20examples/Simple PDF 2.0 file.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "296d2a0b2ce19b606f29265694f194a754fbc61783982b5b8d730e8637482236",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    10
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Metadata": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 2351,
+       "sha256": "c30624af19dfa1edb66dc1e695544cd364acf5efe9b29a5b3b3a2f1e227b1cdc"
+      },
+      "decoded": {
+       "length": 2351,
+       "sha256": "c30624af19dfa1edb66dc1e695544cd364acf5efe9b29a5b3b3a2f1e227b1cdc"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         4,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ],
+      "MediaBox": [
+       0,
+       0,
+       612,
+       396
+      ],
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            7,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 746,
+       "sha256": "3c920462f48972c0e0265ecf21222b2fd3104b96c9bdb124e6593032a4a2e69a"
+      },
+      "decoded": {
+       "length": 746,
+       "sha256": "3c920462f48972c0e0265ecf21222b2fd3104b96c9bdb124e6593032a4a2e69a"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 165,
+       "sha256": "a48a3d3a5c5bad4468c563509058b1dbbb91d44eb29eaa27c6e1eeff948beaf4"
+      },
+      "decoded": {
+       "length": 165,
+       "sha256": "a48a3d3a5c5bad4468c563509058b1dbbb91d44eb29eaa27c6e1eeff948beaf4"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "FirstChar": 33,
+      "FontDescriptor": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "LastChar": 126,
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": {
+       "ref": [
+        8,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": [
+     278,
+     355,
+     556,
+     556,
+     889,
+     667,
+     222,
+     333,
+     333,
+     389,
+     584,
+     278,
+     333,
+     278,
+     278,
+     556,
+     556,
+     556,
+     556,
+     556,
+     556,
+     556,
+     556,
+     556,
+     556,
+     278,
+     278,
+     584,
+     584,
+     584,
+     556,
+     1015,
+     667,
+     667,
+     722,
+     722,
+     667,
+     611,
+     778,
+     722,
+     278,
+     500,
+     667,
+     556,
+     833,
+     722,
+     778,
+     667,
+     778,
+     722,
+     667,
+     611,
+     722,
+     667,
+     944,
+     667,
+     667,
+     611,
+     278,
+     278,
+     278,
+     469,
+     556,
+     222,
+     556,
+     556,
+     500,
+     556,
+     556,
+     278,
+     556,
+     556,
+     222,
+     222,
+     500,
+     222,
+     833,
+     556,
+     556,
+     556,
+     556,
+     333,
+     500,
+     278,
+     556,
+     500,
+     722,
+     500,
+     500,
+     500,
+     334,
+     260,
+     334,
+     584
+    ]
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 718,
+      "CapHeight": 718,
+      "Descent": -207,
+      "Flags": 32,
+      "FontBBox": [
+       -166,
+       -225,
+       1000,
+       931
+      ],
+      "FontName": {
+       "name": "Helvetica"
+      },
+      "ItalicAngle": 0,
+      "MissingWidth": 0,
+      "StemV": 88,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

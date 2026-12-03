@@ -1,0 +1,28 @@
+{
+ "id": "own:syntax/text-string/decode-utf16le-bom",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.2.2 (text string type) and Annex D.2 (PDFDocEncoding) (the byte-order mark FF FE selects little-endian)"
+ ],
+ "tags": [
+  "feature:cos.string.text"
+ ],
+ "requires": [
+  "text_string"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "text_string",
+  "args": {
+   "decode_hex": "fffe48006900"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "text": "Hi"
+ }
+}

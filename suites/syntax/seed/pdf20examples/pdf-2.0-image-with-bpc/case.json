@@ -1,0 +1,500 @@
+{
+ "id": "seed:syntax/pdf20examples/pdf-2.0-image-with-bpc",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/pdf20examples/PDF 2.0 image with BPC.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "fc517dd0d4c72d1b11e3449acc3e816d2719dc14e69a7e14b84da02808103370",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    12
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Metadata": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": [
+       {
+        "ref": [
+         8,
+         0
+        ]
+       }
+      ],
+      "MediaBox": [
+       0,
+       0,
+       612,
+       396
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "ColorSpace": {
+         "dict": {
+          "CS1": {
+           "ref": [
+            5,
+            0
+           ]
+          }
+         }
+        },
+        "ExtGState": {
+         "dict": {
+          "GS1": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        },
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            9,
+            0
+           ]
+          }
+         }
+        },
+        "XObject": {
+         "dict": {
+          "Im1": {
+           "ref": [
+            6,
+            0
+           ]
+          },
+          "Im2": {
+           "ref": [
+            7,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "RI": {
+       "name": "Perceptual"
+      },
+      "Type": {
+       "name": "ExtGState"
+      },
+      "UseBlackPtComp": {
+       "name": "ON"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": [
+     {
+      "name": "CalRGB"
+     },
+     {
+      "dict": {
+       "Gamma": [
+        {
+         "real": 2.2
+        },
+        {
+         "real": 2.2
+        },
+        {
+         "real": 2.2
+        }
+       ],
+       "Matrix": [
+        {
+         "real": 0.7161
+        },
+        {
+         "real": 0.2582
+        },
+        {
+         "real": 0.0
+        },
+        {
+         "real": 0.1009
+        },
+        {
+         "real": 0.7249
+        },
+        {
+         "real": 0.0518
+        },
+        {
+         "real": 0.1472
+        },
+        {
+         "real": 0.0168
+        },
+        {
+         "real": 0.7734
+        }
+       ],
+       "WhitePoint": [
+        {
+         "real": 0.9643
+        },
+        {
+         "real": 1.0
+        },
+        {
+         "real": 0.8251
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "ColorSpace": {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       "Filter": {
+        "name": "DCTDecode"
+       },
+       "Height": 72,
+       "Subtype": {
+        "name": "Image"
+       },
+       "Type": {
+        "name": "XObject"
+       },
+       "Width": 72
+      },
+      "raw": {
+       "length": 1466,
+       "sha256": "75458a170b972a71b8e8ebbd14468e6aaf5119f521fbee091c53bc0f24aeab5c"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Filter": {
+        "name": "DCTDecode"
+       },
+       "Height": 72,
+       "Subtype": {
+        "name": "Image"
+       },
+       "Type": {
+        "name": "XObject"
+       },
+       "Width": 72
+      },
+      "raw": {
+       "length": 1466,
+       "sha256": "75458a170b972a71b8e8ebbd14468e6aaf5119f521fbee091c53bc0f24aeab5c"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 520,
+       "sha256": "b5adce797cb7abba5f09f1ce927622bf893b808ec16fc5a053760799c5ff6ce4"
+      },
+      "decoded": {
+       "length": 520,
+       "sha256": "b5adce797cb7abba5f09f1ce927622bf893b808ec16fc5a053760799c5ff6ce4"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "FirstChar": 33,
+      "FontDescriptor": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "LastChar": 126,
+      "Name": {
+       "name": "F1"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       278,
+       355,
+       556,
+       556,
+       889,
+       667,
+       222,
+       333,
+       333,
+       389,
+       584,
+       278,
+       333,
+       278,
+       278,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       278,
+       278,
+       584,
+       584,
+       584,
+       556,
+       1015,
+       667,
+       667,
+       722,
+       722,
+       667,
+       611,
+       778,
+       722,
+       278,
+       500,
+       667,
+       556,
+       833,
+       722,
+       778,
+       667,
+       778,
+       722,
+       667,
+       611,
+       722,
+       667,
+       944,
+       667,
+       667,
+       611,
+       278,
+       278,
+       278,
+       469,
+       556,
+       222,
+       556,
+       556,
+       500,
+       556,
+       556,
+       278,
+       556,
+       556,
+       222,
+       222,
+       500,
+       222,
+       833,
+       556,
+       556,
+       556,
+       556,
+       333,
+       500,
+       278,
+       556,
+       500,
+       722,
+       500,
+       500,
+       500,
+       334,
+       260,
+       334,
+       584
+      ]
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 850,
+      "AvgWidth": 500,
+      "CapHeight": 718,
+      "Descent": -207,
+      "Flags": 4,
+      "FontBBox": [
+       -166,
+       -225,
+       1000,
+       931
+      ],
+      "FontName": {
+       "name": "Helvetica"
+      },
+      "ItalicAngle": 0,
+      "MaxWidth": 944,
+      "MissingWidth": 278,
+      "StemH": 45,
+      "StemV": 88,
+      "Type": {
+       "name": "FontDescriptor"
+      },
+      "YHeight": 523
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 2508,
+       "sha256": "a7faa0d52bb8810ad9c496a35aafe30abf45eb48f8bdda801e6244a9eb149302"
+      },
+      "decoded": {
+       "length": 2508,
+       "sha256": "a7faa0d52bb8810ad9c496a35aafe30abf45eb48f8bdda801e6244a9eb149302"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

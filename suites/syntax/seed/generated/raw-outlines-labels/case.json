@@ -1,0 +1,587 @@
+{
+ "id": "seed:syntax/generated/raw-outlines-labels",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-outlines-labels.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "e39dd977c2eb826e6e673a73716584a0eb044c7a689bd6d4654525fbd74f596d",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    18
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Outlines": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "PageLabels": {
+       "dict": {
+        "Nums": [
+         0,
+         {
+          "dict": {
+           "S": {
+            "name": "r"
+           }
+          }
+         },
+         2,
+         {
+          "dict": {
+           "P": {
+            "string_text": "A-"
+           },
+           "S": {
+            "name": "D"
+           },
+           "St": 1
+          }
+         }
+        ]
+       }
+      },
+      "PageMode": {
+       "name": "UseOutlines"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 4,
+      "Kids": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       },
+       {
+        "ref": [
+         8,
+         0
+        ]
+       },
+       {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       {
+        "ref": [
+         12,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "OnePdf"
+      },
+      "CreationDate": {
+       "string_text": "D:20260101000000Z"
+      },
+      "Producer": {
+       "string_text": "hand-assembled"
+      },
+      "Title": {
+       "string_text": "OnePdf test document"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 78,
+       "sha256": "91fd47b5365bae68caa7edefc7497165170763e7b2ac335ca2a765fdb3f9cba6"
+      },
+      "decoded": {
+       "length": 78,
+       "sha256": "91fd47b5365bae68caa7edefc7497165170763e7b2ac335ca2a765fdb3f9cba6"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 77,
+       "sha256": "8ce4cb6b7cfdd2bf5f306a604ced5b84be4310a7909fe3637ecb19c83b96568e"
+      },
+      "decoded": {
+       "length": 77,
+       "sha256": "8ce4cb6b7cfdd2bf5f306a604ced5b84be4310a7909fe3637ecb19c83b96568e"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 63,
+       "sha256": "b1a9bc8be78b186fba884eb728df6fdf715fbcf80e2b55720dfc187c7f99652e"
+      },
+      "decoded": {
+       "length": 63,
+       "sha256": "b1a9bc8be78b186fba884eb728df6fdf715fbcf80e2b55720dfc187c7f99652e"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 63,
+       "sha256": "bce238226eb554ef6b001503676c0c30684188e3ed6e50af990ba63cb9856979"
+      },
+      "decoded": {
+       "length": 63,
+       "sha256": "bce238226eb554ef6b001503676c0c30684188e3ed6e50af990ba63cb9856979"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 4,
+      "First": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        17,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Dest": [
+       {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "First": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "Next": {
+       "ref": [
+        17,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Chapter 1"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "Next": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Section 1.1"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       1,
+       0,
+       0
+      ],
+      "Dest": [
+       {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "F": 2,
+      "Parent": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Section 1.2"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "Parent": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Chapter 2"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

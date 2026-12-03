@@ -1,0 +1,2265 @@
+{
+ "id": "seed:syntax/generated/chrome-links-outline-objstm",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.objstm",
+  "feature:xref.stream"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/chrome-links-outline-objstm.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "516f64ea26ef7cdcd977ab3eb3d73f500dea14d8aba8e0079c446a8c5469f794",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    59
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "First": 384,
+       "N": 50,
+       "Type": {
+        "name": "ObjStm"
+       }
+      },
+      "raw": {
+       "length": 1874,
+       "sha256": "7508c856075c25de863fa94ef4f8cde859a880b177f1d9da1ebf7f0d3587d18f"
+      },
+      "decoded": {
+       "length": 5946,
+       "sha256": "1fe5916ea204a9e11f977b9681b48a6e1e287793dfcf2f6a9b6b0071e8fe9a7b"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "CreationDate": {
+       "string_text": "D:20261022185312+00'00'"
+      },
+      "Creator": {
+       "string_text": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36"
+      },
+      "ModDate": {
+       "string_text": "D:20261022185312+00'00'"
+      },
+      "Producer": {
+       "string_text": "Skia/PDF m149"
+      },
+      "Title": {
+       "string_text": "chrome-links-outline"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         7,
+         0
+        ]
+       },
+       {
+        "ref": [
+         8,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        52,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       {
+        "real": 594.95996
+       },
+       {
+        "real": 841.91998
+       }
+      ],
+      "Parent": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "ExtGState": {
+         "dict": {
+          "G3": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        },
+        "Font": {
+         "dict": {
+          "F4": {
+           "ref": [
+            5,
+            0
+           ]
+          },
+          "F5": {
+           "ref": [
+            6,
+            0
+           ]
+          }
+         }
+        },
+        "ProcSet": [
+         {
+          "name": "PDF"
+         },
+         {
+          "name": "Text"
+         },
+         {
+          "name": "ImageB"
+         },
+         {
+          "name": "ImageC"
+         },
+         {
+          "name": "ImageI"
+         }
+        ]
+       }
+      },
+      "StructParents": 0,
+      "Tabs": {
+       "name": "S"
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BM": {
+       "name": "Normal"
+      },
+      "ca": 1
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "AAAAAA+LiberationSerif-Bold"
+      },
+      "DescendantFonts": [
+       {
+        "ref": [
+         49,
+         0
+        ]
+       }
+      ],
+      "Encoding": {
+       "name": "Identity-H"
+      },
+      "Subtype": {
+       "name": "Type0"
+      },
+      "ToUnicode": {
+       "ref": [
+        53,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "BAAAAA+LiberationSerif"
+      },
+      "DescendantFonts": [
+       {
+        "ref": [
+         51,
+         0
+        ]
+       }
+      ],
+      "Encoding": {
+       "name": "Identity-H"
+      },
+      "Subtype": {
+       "name": "Type0"
+      },
+      "ToUnicode": {
+       "ref": [
+        54,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "dict": {
+        "S": {
+         "name": "URI"
+        },
+        "Type": {
+         "name": "Action"
+        },
+        "URI": {
+         "string_text": "https://example.com/start"
+        }
+       }
+      },
+      "Border": [
+       0,
+       0,
+       0
+      ],
+      "F": 4,
+      "Rect": [
+       {
+        "real": 113.25
+       },
+       {
+        "real": 704.66998
+       },
+       177,
+       {
+        "real": 717.41998
+       }
+      ],
+      "StructParent": 1,
+      "Subtype": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Border": [
+       0,
+       0,
+       0
+      ],
+      "Dest": {
+       "name": "details"
+      },
+      "F": 4,
+      "Rect": [
+       {
+        "real": 233.25
+       },
+       {
+        "real": 704.66998
+       },
+       282,
+       {
+        "real": 717.41998
+       }
+      ],
+      "StructParent": 2,
+      "Subtype": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        55,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       {
+        "real": 594.95996
+       },
+       {
+        "real": 841.91998
+       }
+      ],
+      "Parent": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "ExtGState": {
+         "dict": {
+          "G3": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        },
+        "Font": {
+         "dict": {
+          "F4": {
+           "ref": [
+            5,
+            0
+           ]
+          },
+          "F5": {
+           "ref": [
+            6,
+            0
+           ]
+          }
+         }
+        },
+        "ProcSet": [
+         {
+          "name": "PDF"
+         },
+         {
+          "name": "Text"
+         },
+         {
+          "name": "ImageB"
+         },
+         {
+          "name": "ImageC"
+         },
+         {
+          "name": "ImageI"
+         }
+        ]
+       }
+      },
+      "StructParents": 3,
+      "Tabs": {
+       "name": "S"
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "ref": [
+         9,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "details": [
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       6,
+       {
+        "real": 826.16998
+       },
+       0
+      ]
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "ParentTree": {
+       "ref": [
+        40,
+        0
+       ]
+      },
+      "ParentTreeNextKey": 4,
+      "Type": {
+       "name": "StructTreeRoot"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         14,
+         0
+        ]
+       },
+       {
+        "ref": [
+         16,
+         0
+        ]
+       },
+       {
+        "ref": [
+         24,
+         0
+        ]
+       },
+       {
+        "ref": [
+         26,
+         0
+        ]
+       },
+       {
+        "ref": [
+         28,
+         0
+        ]
+       },
+       {
+        "ref": [
+         30,
+         0
+        ]
+       },
+       {
+        "ref": [
+         32,
+         0
+        ]
+       },
+       {
+        "ref": [
+         34,
+         0
+        ]
+       },
+       {
+        "ref": [
+         36,
+         0
+        ]
+       }
+      ],
+      "Lang": {
+       "string_text": "en"
+      },
+      "P": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "S": {
+       "name": "Document"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "H1"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 0,
+      "P": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         17,
+         0
+        ]
+       },
+       {
+        "ref": [
+         18,
+         0
+        ]
+       },
+       {
+        "ref": [
+         20,
+         0
+        ]
+       },
+       {
+        "ref": [
+         21,
+         0
+        ]
+       },
+       {
+        "ref": [
+         23,
+         0
+        ]
+       }
+      ],
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "P"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 1,
+      "P": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         19,
+         0
+        ]
+       },
+       {
+        "dict": {
+         "Obj": {
+          "ref": [
+           7,
+           0
+          ]
+         },
+         "Pg": {
+          "ref": [
+           3,
+           0
+          ]
+         },
+         "Type": {
+          "name": "OBJR"
+         }
+        }
+       }
+      ],
+      "P": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "S": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 2,
+      "P": {
+       "ref": [
+        18,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 3,
+      "P": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         22,
+         0
+        ]
+       },
+       {
+        "dict": {
+         "Obj": {
+          "ref": [
+           8,
+           0
+          ]
+         },
+         "Pg": {
+          "ref": [
+           3,
+           0
+          ]
+         },
+         "Type": {
+          "name": "OBJR"
+         }
+        }
+       }
+      ],
+      "P": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "S": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 4,
+      "P": {
+       "ref": [
+        21,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 5,
+      "P": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 24,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        25,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "H2"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 25,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 6,
+      "P": {
+       "ref": [
+        24,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 26,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        27,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "P"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 27,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 7,
+      "P": {
+       "ref": [
+        26,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 28,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        29,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "H1"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 29,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 0,
+      "P": {
+       "ref": [
+        28,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        31,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "H2"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 31,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 1,
+      "P": {
+       "ref": [
+        30,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 32,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        33,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "P"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 33,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 2,
+      "P": {
+       "ref": [
+        32,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 34,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        35,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "H2"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 35,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 3,
+      "P": {
+       "ref": [
+        34,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 36,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        37,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "S": {
+       "name": "P"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 37,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 4,
+      "P": {
+       "ref": [
+        36,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "S": {
+       "name": "NonStruct"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 38,
+    "generation": 0,
+    "value": [
+     {
+      "ref": [
+       15,
+       0
+      ]
+     },
+     {
+      "ref": [
+       17,
+       0
+      ]
+     },
+     {
+      "ref": [
+       19,
+       0
+      ]
+     },
+     {
+      "ref": [
+       20,
+       0
+      ]
+     },
+     {
+      "ref": [
+       22,
+       0
+      ]
+     },
+     {
+      "ref": [
+       23,
+       0
+      ]
+     },
+     {
+      "ref": [
+       25,
+       0
+      ]
+     },
+     {
+      "ref": [
+       27,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "number": 39,
+    "generation": 0,
+    "value": [
+     {
+      "ref": [
+       29,
+       0
+      ]
+     },
+     {
+      "ref": [
+       31,
+       0
+      ]
+     },
+     {
+      "ref": [
+       33,
+       0
+      ]
+     },
+     {
+      "ref": [
+       35,
+       0
+      ]
+     },
+     {
+      "ref": [
+       37,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "number": 40,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Nums": [
+       0,
+       {
+        "ref": [
+         38,
+         0
+        ]
+       },
+       1,
+       {
+        "ref": [
+         18,
+         0
+        ]
+       },
+       2,
+       {
+        "ref": [
+         21,
+         0
+        ]
+       },
+       3,
+       {
+        "ref": [
+         39,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "ParentTree"
+      }
+     }
+    }
+   },
+   {
+    "number": 41,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 5,
+      "First": {
+       "ref": [
+        42,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        44,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 42,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Dest": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       {
+        "real": 63.410156
+       },
+       {
+        "real": 761.07233
+       },
+       0
+      ],
+      "First": {
+       "ref": [
+        43,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        43,
+        0
+       ]
+      },
+      "Next": {
+       "ref": [
+        44,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        41,
+        0
+       ]
+      },
+      "SE": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Handbook"
+      }
+     }
+    }
+   },
+   {
+    "number": 43,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       {
+        "real": 63.878906
+       },
+       {
+        "real": 681.90924
+       },
+       0
+      ],
+      "Parent": {
+       "ref": [
+        42,
+        0
+       ]
+      },
+      "SE": {
+       "ref": [
+        24,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Overview"
+      }
+     }
+    }
+   },
+   {
+    "number": 44,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Dest": [
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       {
+        "real": 63.421875
+       },
+       {
+        "real": 761.07233
+       },
+       0
+      ],
+      "First": {
+       "ref": [
+        45,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        46,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        41,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        42,
+        0
+       ]
+      },
+      "SE": {
+       "ref": [
+        28,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Details"
+      }
+     }
+    }
+   },
+   {
+    "number": 45,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       {
+        "real": 63.307617
+       },
+       {
+        "real": 713.40924
+       },
+       0
+      ],
+      "Next": {
+       "ref": [
+        46,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        44,
+        0
+       ]
+      },
+      "SE": {
+       "ref": [
+        30,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "First detail"
+      }
+     }
+    }
+   },
+   {
+    "number": 46,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       {
+        "real": 63.958008
+       },
+       {
+        "real": 642.15924
+       },
+       0
+      ],
+      "Parent": {
+       "ref": [
+        44,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        45,
+        0
+       ]
+      },
+      "SE": {
+       "ref": [
+        34,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Second detail"
+      }
+     }
+    }
+   },
+   {
+    "number": 47,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dests": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Lang": {
+       "string_text": "en"
+      },
+      "MarkInfo": {
+       "dict": {
+        "Marked": true,
+        "Type": {
+         "name": "MarkInfo"
+        }
+       }
+      },
+      "Outlines": {
+       "ref": [
+        41,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "StructTreeRoot": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      },
+      "ViewerPreferences": {
+       "dict": {
+        "DisplayDocTitle": true,
+        "Type": {
+         "name": "ViewerPreferences"
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "number": 48,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": {
+       "real": 891.11328
+      },
+      "CapHeight": {
+       "real": -654.78516
+      },
+      "Descent": {
+       "real": -216.30859
+      },
+      "Flags": 6,
+      "FontBBox": [
+       {
+        "real": -543.94531
+       },
+       {
+        "real": -303.22266
+       },
+       {
+        "real": 1344.23828
+       },
+       {
+        "real": 1007.8125
+       }
+      ],
+      "FontFile2": {
+       "ref": [
+        56,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "AAAAAA+LiberationSerif-Bold"
+      },
+      "ItalicAngle": 0,
+      "StemV": {
+       "real": 83.984375
+      },
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 49,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "AAAAAA+LiberationSerif-Bold"
+      },
+      "CIDSystemInfo": {
+       "dict": {
+        "Ordering": {
+         "string_text": "Identity"
+        },
+        "Registry": {
+         "string_text": "Adobe"
+        },
+        "Supplement": 0
+       }
+      },
+      "CIDToGIDMap": {
+       "name": "Identity"
+      },
+      "DW": 500,
+      "FontDescriptor": {
+       "ref": [
+        48,
+        0
+       ]
+      },
+      "Subtype": {
+       "name": "CIDFontType2"
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "W": [
+       0,
+       [
+        {
+         "real": 777.83203
+        },
+        0,
+        0,
+        250
+       ],
+       39,
+       [
+        {
+         "real": 722.16797
+        },
+        0,
+        {
+         "real": 610.83984
+        }
+       ],
+       43,
+       50,
+       {
+        "real": 777.83203
+       },
+       54,
+       [
+        {
+         "real": 556.15234
+        }
+       ],
+       69,
+       [
+        {
+         "real": 556.15234
+        },
+        {
+         "real": 443.84766
+        },
+        {
+         "real": 556.15234
+        },
+        {
+         "real": 443.84766
+        },
+        0,
+        0,
+        0,
+        {
+         "real": 277.83203
+        },
+        0,
+        {
+         "real": 556.15234
+        },
+        {
+         "real": 277.83203
+        },
+        0,
+        {
+         "real": 556.15234
+        }
+       ],
+       85,
+       [
+        {
+         "real": 443.84766
+        },
+        {
+         "real": 389.16016
+        },
+        {
+         "real": 333.00781
+        }
+       ],
+       90,
+       [
+        {
+         "real": 722.16797
+        }
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "number": 50,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": {
+       "real": 891.11328
+      },
+      "CapHeight": {
+       "real": -654.78516
+      },
+      "Descent": {
+       "real": -216.30859
+      },
+      "Flags": 6,
+      "FontBBox": [
+       {
+        "real": -543.94531
+       },
+       {
+        "real": -303.22266
+       },
+       {
+        "real": 1278.32031
+       },
+       {
+        "real": 981.44531
+       }
+      ],
+      "FontFile2": {
+       "ref": [
+        57,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "BAAAAA+LiberationSerif"
+      },
+      "ItalicAngle": 0,
+      "StemV": {
+       "real": 68.847656
+      },
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 51,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "BAAAAA+LiberationSerif"
+      },
+      "CIDSystemInfo": {
+       "dict": {
+        "Ordering": {
+         "string_text": "Identity"
+        },
+        "Registry": {
+         "string_text": "Adobe"
+        },
+        "Supplement": 0
+       }
+      },
+      "CIDToGIDMap": {
+       "name": "Identity"
+      },
+      "DW": 500,
+      "FontDescriptor": {
+       "ref": [
+        50,
+        0
+       ]
+      },
+      "Subtype": {
+       "name": "CIDFontType2"
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "W": [
+       0,
+       [
+        {
+         "real": 777.83203
+        }
+       ],
+       3,
+       17,
+       250,
+       54,
+       [
+        {
+         "real": 556.15234
+        },
+        {
+         "real": 610.83984
+        }
+       ],
+       68,
+       [
+        {
+         "real": 443.84766
+        }
+       ],
+       70,
+       [
+        {
+         "real": 443.84766
+        }
+       ],
+       72,
+       [
+        {
+         "real": 443.84766
+        },
+        {
+         "real": 333.00781
+        }
+       ],
+       76,
+       77,
+       {
+        "real": 277.83203
+       },
+       79,
+       [
+        {
+         "real": 277.83203
+        },
+        {
+         "real": 777.83203
+        }
+       ],
+       85,
+       [
+        {
+         "real": 333.00781
+        },
+        {
+         "real": 389.16016
+        },
+        {
+         "real": 277.83203
+        }
+       ],
+       90,
+       [
+        {
+         "real": 722.16797
+        }
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "number": 52,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 535,
+       "sha256": "41625ab0515aec0ab4fe259718cf77b7b075ddaa91c35aaf738ca1c71fa62c1d"
+      },
+      "decoded": {
+       "length": 1912,
+       "sha256": "538d575c15b94a40b04e8263f56a1f9e865aec9a3c7eadfcee52747a43c2ef6f"
+      }
+     }
+    }
+   },
+   {
+    "number": 53,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 309,
+       "sha256": "9e8da9fb9c1ee5c44971b0c38b84418a7b6d28e35d9fbb5f7b42bc98f96a2ac2"
+      },
+      "decoded": {
+       "length": 553,
+       "sha256": "6ba74848de31752671d1642faa32e7a09a1b3484886782db28459df918150725"
+      }
+     }
+    }
+   },
+   {
+    "number": 54,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 282,
+       "sha256": "e8278813b44e19ae91be591e9b4a2d675ef296c31ba5e8bf20ddf05c3d343e03"
+      },
+      "decoded": {
+       "length": 469,
+       "sha256": "c5b60ec897244361b278bbf8f07607538a04cd41aa0aa0d38539f1da3457ea1d"
+      }
+     }
+    }
+   },
+   {
+    "number": 55,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 321,
+       "sha256": "90b771ee152209e554977aa2d593bd9ea412fb41a196278051e78cbb71884a47"
+      },
+      "decoded": {
+       "length": 932,
+       "sha256": "c3574900ab0afd4172d7cb048eb464f7ace543ca90de9ad58fab5b70a100a0cc"
+      }
+     }
+    }
+   },
+   {
+    "number": 56,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 10016
+      },
+      "raw": {
+       "length": 6393,
+       "sha256": "d1a7bc57349e17a058e8f7604ee7a59b8447a7d962f7786f3fda85812bbf9208"
+      },
+      "decoded": {
+       "length": 10016,
+       "sha256": "b74fc8274df1e562ec3b839f80e4adcad89354b8a3c6590cf53e2bda318876df"
+      }
+     }
+    }
+   },
+   {
+    "number": 57,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 12808
+      },
+      "raw": {
+       "length": 7803,
+       "sha256": "39665f116db26e150027fcc977707b5dc73af63ad07361be1564ddece58f6115"
+      },
+      "decoded": {
+       "length": 12808,
+       "sha256": "badef8feffdc92d3763ec4a1593a5e2f018c3e575abb6a719450263a7c32b61e"
+      }
+     }
+    }
+   },
+   {
+    "number": 58,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 4,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "bf16320413ef251478b9b73aee515ae4"
+        },
+        {
+         "string": "bf16320413ef251478b9b73aee515ae4"
+        }
+       ],
+       "Info": {
+        "ref": [
+         2,
+         0
+        ]
+       },
+       "Root": {
+        "ref": [
+         47,
+         0
+        ]
+       },
+       "Size": 59,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        1
+       ]
+      },
+      "raw": {
+       "length": 52,
+       "sha256": "c2432f90432dd617aca0155d1898637834a541156c4ffd0ce7e1d076ec9c5cdc"
+      },
+      "decoded": {
+       "length": 236,
+       "sha256": "4c56702dee26721bd620314b8f9635ae7e7cd4b762eb05b0a044858f56659620"
+      }
+     }
+    }
+   }
+  ]
+ }
+}
