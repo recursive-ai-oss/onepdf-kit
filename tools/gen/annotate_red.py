@@ -11,6 +11,7 @@ from .forms_common import nums
 
 DOC = "docs/redaction.md"
 S1223 = "ISO 32000-2 12.5.6.23 (redaction annotations)"
+NOCHECK = "qpdf --check is off for this case: the saved file keeps the input page whose content stream cannot be decoded, so qpdf rejects the input itself (checked: qpdf 12.3.2 exits 2 on input.pdf)"
 RULE = "ISO 32000-2 14.8 and 12.5.6.23: content removed by redaction is not recoverable from the file"
 DATA = Path(__file__).resolve().parent / "data"
 ERR_ARG = {"error": {"type": {"in": ["ArgumentException", "ArgumentOutOfRangeException"]}}}
@@ -387,8 +388,8 @@ def cases() -> list:
         {"deterministic": True, "bytes_absent": ["ALPHASECRET"]}, ["annotate.redact.regions"], ["docs/writing.md (identical input and a fixed document ID give identical bytes)"],
         save={"mode": "full", "document_id": "00112233445566778899aabbccddeeff"})
     add("failclosed/unreadable-page-stops-the-call-and-changes-nothing", None, [redact([region(0, A(L1, "ALPHASECRET")), region(1, [0, 0, 100, 100])])],
-        [{"error": {"type": "PdfRedactionException", "page": 1}}], {"text": {"contains": [[0, "ALPHASECRET"], [0, "BETASECRET"]]}, "bytes_present": ["ALPHASECRET"]},
-        ["annotate.redact.failclosed"], [DOC + " (a page whose content cannot be read completely stops the call with the page index; the document is unchanged)"], expect_extra={"is_redacted": False})
+        [{"error": {"type": "PdfRedactionException", "page": 1}}], {"text": {"contains": [[0, "ALPHASECRET"], [0, "BETASECRET"]]}, "bytes_present": ["ALPHASECRET"], "check": False},
+        ["annotate.redact.failclosed"], [DOC + " (a page whose content cannot be read completely stops the call with the page index; the document is unchanged)", NOCHECK], expect_extra={"is_redacted": False})
     # the broken page: a Flate stream whose data is not Flate
     bad = AnnotDoc(pages=2, content=[TEXT, None])
     bad.shared_content[1] = bad.p.stream("/Filter /FlateDecode", b"this is not flate data at all")
@@ -401,8 +402,8 @@ def cases() -> list:
     add("failclosed/form-that-uses-itself", loop, [redact([region(0, A(L1, "ALPHASECRET"))])], [{"error": {"type": "PdfRedactionException", "page": 0}}],
         {"text": {"contains": [[0, "ALPHASECRET"]]}}, ["annotate.redact.failclosed"], [DOC + " (a form XObject that uses itself fails the call)"], expect_extra={"is_redacted": False})
     add("failclosed/later-call-still-works", C[-2].files["input.pdf"], [redact([region(0, A(L1, "ALPHASECRET")), region(1, [0, 0, 100, 100])]), redact([region(0, A(L1, "ALPHASECRET"))])],
-        [{"error": {"type": "PdfRedactionException", "page": 1}}, {"result": {"glyphs_removed": 11}}], {"text": {"absent": [[0, "ALPHASECRET"]], "contains": [[0, "BETASECRET"]]}},
-        ["annotate.redact.failclosed"], [DOC + " (the document is unchanged after a failure, so the next call works on it)"])
+        [{"error": {"type": "PdfRedactionException", "page": 1}}, {"result": {"glyphs_removed": 11}}], {"text": {"absent": [[0, "ALPHASECRET"]], "contains": [[0, "BETASECRET"]]}, "check": False},
+        ["annotate.redact.failclosed"], [DOC + " (the document is unchanged after a failure, so the next call works on it)", NOCHECK])
     add("errors/empty-rectangle-is-refused", text_doc(), [redact([region(0, [10, 10, 10, 50])])], [ERR_ARG], None, ["annotate.redact.regions"],
         [DOC.replace("redaction", "redaction") + " (an empty or non-finite rectangle is refused)"])
     add("errors/not-editable", text_doc(), [redact([region(0, A(L1, "ALPHASECRET"))])], [{"error": {"type": "InvalidOperationException"}}], {"text": {"contains": [[0, "ALPHASECRET"]]}},

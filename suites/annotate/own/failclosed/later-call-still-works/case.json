@@ -3,7 +3,8 @@
  "suite": "annotate",
  "origin": "own",
  "refs": [
-  "docs/redaction.md (the document is unchanged after a failure, so the next call works on it)"
+  "docs/redaction.md (the document is unchanged after a failure, so the next call works on it)",
+  "qpdf --check is off for this case: the saved file keeps the input page whose content stream cannot be decoded, so qpdf rejects the input itself (checked: qpdf 12.3.2 exits 2 on input.pdf)"
  ],
  "tags": [
   "feature:annotate.redact.failclosed"
@@ -94,7 +95,8 @@
       "BETASECRET"
      ]
     ]
-   }
+   },
+   "check": false
   }
  }
 }

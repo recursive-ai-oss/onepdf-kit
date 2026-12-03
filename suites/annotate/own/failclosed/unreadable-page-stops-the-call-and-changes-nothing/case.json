@@ -3,7 +3,8 @@
  "suite": "annotate",
  "origin": "own",
  "refs": [
-  "docs/redaction.md (a page whose content cannot be read completely stops the call with the page index; the document is unchanged)"
+  "docs/redaction.md (a page whose content cannot be read completely stops the call with the page index; the document is unchanged)",
+  "qpdf --check is off for this case: the saved file keeps the input page whose content stream cannot be decoded, so qpdf rejects the input itself (checked: qpdf 12.3.2 exits 2 on input.pdf)"
  ],
  "tags": [
   "feature:annotate.redact.failclosed"
@@ -76,7 +77,8 @@
    },
    "bytes_present": [
     "ALPHASECRET"
-   ]
+   ],
+   "check": false
   },
   "is_redacted": false
  }
