@@ -1,0 +1,75 @@
+{
+ "id": "own:annotate/signatures/redaction-says-signatures-are-invalid",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (signatures are invalid once the document is saved; SignaturesInvalidated and a warning say so)",
+  "ISO 32000-2 12.8.1"
+ ],
+ "tags": [
+  "feature:annotate.redact.signatures"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        20.5,
+        359.0,
+        55.5,
+        368.0
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "signatures_invalidated": true,
+     "warnings": {
+      "nonempty": true
+     }
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "absent": [
+     [
+      0,
+      "Signed"
+     ]
+    ],
+    "contains": [
+     [
+      0,
+      "page text"
+     ]
+    ]
+   }
+  }
+ }
+}

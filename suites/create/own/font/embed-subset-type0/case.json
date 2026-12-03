@@ -1,0 +1,106 @@
+{
+ "id": "own:create/font/embed-subset-type0",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Fonts (embedded): a Type 0 font with Identity-H, /W and /ToUnicode",
+  "ISO 32000-2 9.6.4 (font subsets), 9.7.4 (CIDFontType2)"
+ ],
+ "tags": [
+  "feature:create.font.embed",
+  "feature:create.font.embed.subset"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "font",
+     "file": "f",
+     "as": "f"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "f",
+       "size": 12
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        20,
+        100
+       ],
+       "text": "Hello Kit 42"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "ptext": [
+     {
+      "page": 0,
+      "equals": "Hello Kit 42"
+     }
+    ],
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "subtype": "Type0",
+        "encoding": "Identity-H",
+        "descendant_subtype": "CIDFontType2",
+        "has_tag": true,
+        "base_font": "re:^[A-Z]{6}\\+KitText(-Identity-H)?$",
+        "descriptor": {
+         "file_key": "FontFile2"
+        },
+        "program": {
+         "kind": "truetype",
+         "has_name": false,
+         "advances_match_widths": true,
+         "nonempty_count": 10
+        },
+        "to_unicode": {}
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

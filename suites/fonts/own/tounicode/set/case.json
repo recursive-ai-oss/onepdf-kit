@@ -1,0 +1,70 @@
+{
+ "id": "own:fonts/tounicode/set",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents)",
+  "ISO 32000-2 9.10.3 (ToUnicode CMaps)"
+ ],
+ "tags": [
+  "feature:fonts.tounicode.set"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_to_unicode",
+     "font": {
+      "page": 0,
+      "name": "F1"
+     },
+     "entries": {
+      "65": "x",
+      "66": "yz"
+     },
+     "code_length": 1
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "to_unicode": {
+         "65": "x",
+         "66": "yz"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "changed": true
+   }
+  }
+ }
+}

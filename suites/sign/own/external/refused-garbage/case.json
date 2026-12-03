@@ -1,0 +1,53 @@
+{
+ "id": "own:sign/external/refused-garbage",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "docs/signatures.md (the value is checked with the certificate's public key and a wrong one is refused)"
+ ],
+ "tags": [
+  "feature:sign.sign.external",
+  "feature:sign.sign.errors"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "sign",
+     "credential": {
+      "external": {
+       "who": "rsa",
+       "mode": "garbage"
+      },
+      "chain": [
+       "inter",
+       "root"
+      ]
+     },
+     "options": {
+      "field_name": "Approval",
+      "signing_time": "2024-06-01T12:00:00Z"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "failure": "signer_failed"
+   }
+  ]
+ }
+}

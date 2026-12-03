@@ -1,0 +1,73 @@
+{
+ "id": "own:forms/appearance-style/parent-restyles-every-terminal-field",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.3 Table 228 (/DA: the default appearance string: font, size and colour operators) is inheritable (12.7.4.3)",
+  "docs/forms.md (each terminal field in scope gets its own /DA; signatures below a parent are skipped)"
+ ],
+ "tags": [
+  "feature:forms.appearance.style"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "appearance",
+     "field": "g",
+     "font_size": 20
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "count": 2
+   }
+  ],
+  "output": {
+   "widgets": {
+    "g.a": [
+     {
+      "da_own": true,
+      "da_regex": [
+       "/Helv 20 Tf"
+      ]
+     }
+    ],
+    "g.b": [
+     {
+      "da_own": true,
+      "da_regex": [
+       "/Helv 20 Tf"
+      ]
+     }
+    ],
+    "c": [
+     {
+      "da_own": false,
+      "da_regex": [
+       "/Helv 12 Tf"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

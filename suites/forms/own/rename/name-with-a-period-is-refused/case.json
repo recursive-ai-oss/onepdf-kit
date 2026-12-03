@@ -1,0 +1,49 @@
+{
+ "id": "own:forms/rename/name-with-a-period-is-refused",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.2 (partial names; full names are unique): the period separates the parts of a full name"
+ ],
+ "tags": [
+  "feature:forms.fill.errors",
+  "feature:forms.rename"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "rename",
+     "field": "notes",
+     "name": "a.b"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "PdfFormValueException",
+     "reason": "InvalidName",
+     "field": "notes"
+    }
+   }
+  ]
+ }
+}

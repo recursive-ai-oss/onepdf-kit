@@ -10,7 +10,7 @@ for line in sys.stdin:
     req = json.loads(line)
     if req["type"] == "hello":
         print(json.dumps({"type": "hello", "protocol": 2, "name": "fake", "version": "0", "language": "python",
-                          "capabilities": ["dump", "dump:revisions"]}), flush=True)
+                          "capabilities": ["dump", "dump:revisions", "survive"]}), flush=True)
     elif req["type"] == "bye":
         break
     else:

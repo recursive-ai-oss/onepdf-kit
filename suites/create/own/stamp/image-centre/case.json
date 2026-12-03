@@ -1,0 +1,68 @@
+{
+ "id": "own:create/stamp/image-centre",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Builders (Stamps)",
+  "ISO 32000-2 8.3.4"
+ ],
+ "tags": [
+  "feature:create.stamp.image"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "raw_image",
+     "width": 2,
+     "height": 1,
+     "color": "gray",
+     "samples": "2060",
+     "as": "i"
+    },
+    {
+     "do": "image_stamp",
+     "image": "i",
+     "width": 40,
+     "height": 20,
+     "options": {}
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt",
+      "mask": [
+       "image_encoding"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

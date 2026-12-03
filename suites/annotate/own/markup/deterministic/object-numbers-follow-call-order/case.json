@@ -1,0 +1,116 @@
+{
+ "id": "own:annotate/markup/deterministic/object-numbers-follow-call-order",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/markup-annotations.md (new objects take the next free numbers in call order: the annotation, its appearance, its pop-up)",
+  "ISO 32000-2 7.5.6 (an incremental update appends objects)"
+ ],
+ "tags": [
+  "feature:annotate.markup.deterministic"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "a",
+     "popup": {
+      "rect": [
+       150,
+       250,
+       290,
+       350
+      ],
+      "open": false
+     }
+    },
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "underline",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "b",
+     "popup": {
+      "rect": [
+       150,
+       100,
+       290,
+       200
+      ],
+      "open": false
+     }
+    }
+   ],
+   "save": {
+    "mode": "incremental"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null
+  ],
+  "output": {
+   "prefix": true,
+   "pages": [
+    {
+     "annots": [
+      {
+       "number": 7,
+       "ap_number": 8,
+       "subtype": "Highlight"
+      },
+      {
+       "number": 9,
+       "subtype": "Popup"
+      },
+      {
+       "number": 10,
+       "ap_number": 11,
+       "subtype": "Underline"
+      },
+      {
+       "number": 12,
+       "subtype": "Popup"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -22,4 +22,4 @@ judge the bound (`fills_at_most`, `diagnostic_if_ok`).
 ## Not covered
 
 - The exact boundary of `MaxObjects` (whether entry 0 counts) and of `MaxRecursionDepth` (whether the page counts) are not defined; cases stay well on each side.
-- Wall-clock bounds, total allocation and survival: `safety` (later).
+- Wall-clock bounds, total allocation and survival: the hostile files of `docs/suite-safety.md`.

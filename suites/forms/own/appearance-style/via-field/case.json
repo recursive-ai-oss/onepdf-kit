@@ -1,0 +1,63 @@
+{
+ "id": "own:forms/appearance-style/via-field",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.19 Table 192 (/MK: /BG background, /BC border colour)"
+ ],
+ "tags": [
+  "feature:forms.appearance.style"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "appearance",
+     "field": "name",
+     "background": {
+      "gray": 0.5
+     },
+     "via": "field"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "count": 1
+   }
+  ],
+  "output": {
+   "widgets": {
+    "name": [
+     {
+      "mk": {
+       "BG": [
+        0.5
+       ]
+      },
+      "content_regex": [
+       "0?\\.50* g\\b"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "id": "own:create/font/embed-name-option",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Fonts (embedded): a Type 0 font with Identity-H, /W and /ToUnicode"
+ ],
+ "tags": [
+  "feature:create.font.embed.name"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "font",
+     "file": "f",
+     "as": "f",
+     "base_font_name": "MyFace"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "f",
+       "size": 12
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        20,
+        100
+       ],
+       "text": "Hi"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "base_font": "re:^[A-Z]{6}\\+MyFace(-Identity-H)?$"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "1": {
+    "base_font": "re:MyFace"
+   }
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "own:fonts/embed/program-whole",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents)",
+  "docs/fonts.md: Subset = false keeps every glyph of the program"
+ ],
+ "tags": [
+  "feature:fonts.embed.subset"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_program",
+     "font": {
+      "page": 0,
+      "name": "F1"
+     },
+     "file": "f",
+     "options": {
+      "subset": false,
+      "widths": "keep_program"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "program": {
+         "glyph_count": 70,
+         "nonempty_count": 69
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

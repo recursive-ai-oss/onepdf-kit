@@ -39,8 +39,22 @@ def render(results: dict) -> str:
         for row in sorted(results["features"]):
             r = results["features"][row]
             out.append(f"| {row} | {sum(r.values())} | " + " | ".join(str(r.get(c, 0)) for c in STATUSES) + " |")
+    if results.get("measurements"):
+        out += _measurements(results["measurements"])
     if results["unsupported"]:
         total = sum(u["count"] for u in results["unsupported"])
         out += ["", f"## Unsupported ({total})", ""]
         out += [f"- {u['count']} x {u['suite']}/{u['op']}: {u['reason']}" for u in results["unsupported"]]
     return "\n".join(out) + "\n"
+
+
+def _measurements(rows: list) -> list[str]:
+    """What the kit measured around isolated requests: how the answers split, and the heaviest and slowest cases."""
+    answers: dict[str, int] = {}
+    for r in rows:
+        answers[r["answer"]] = answers.get(r["answer"], 0) + 1
+    out = ["", f"## Measured requests ({len(rows)})", "", "Answers: " + ", ".join(f"{k} {v}" for k, v in sorted(answers.items())) + ".", ""]
+    for title, key in (("Slowest", "seconds"), ("Most memory (peak resident MiB)", "peak_mb")):
+        top = sorted(rows, key=lambda r: (-r[key], r["id"]))[:10]
+        out += [f"{title}:", ""] + [f"- `{r['id']}`: {r['seconds']} s, {r['peak_mb']} MiB, {r['answer']}" for r in top] + [""]
+    return out[:-1]

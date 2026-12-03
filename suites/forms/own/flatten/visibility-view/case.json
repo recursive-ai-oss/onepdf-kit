@@ -1,0 +1,74 @@
+{
+ "id": "own:forms/flatten/visibility-view",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.3 Table 167 (NoView, Print flags)",
+  "docs/forms.md (flattening) (View: not Hidden and not NoView)"
+ ],
+ "tags": [
+  "feature:forms.flatten.visibility"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten",
+     "options": {
+      "visibility": "view"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 2,
+     "removed": 3
+    }
+   }
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 0
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "AAAprint"
+     ],
+     [
+      0,
+      "BBBplain"
+     ]
+    ],
+    "absent": [
+     [
+      0,
+      "CCCnoview"
+     ]
+    ]
+   }
+  }
+ }
+}

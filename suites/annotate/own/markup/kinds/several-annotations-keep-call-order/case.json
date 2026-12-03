@@ -1,0 +1,110 @@
+{
+ "id": "own:annotate/markup/kinds/several-annotations-keep-call-order",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.10 (text markup annotations)",
+  "docs/markup-annotations.md (annotations are appended to the page in call order)"
+ ],
+ "tags": [
+  "feature:annotate.markup.deterministic",
+  "feature:annotate.markup.kinds"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "one"
+    },
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "underline",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "two"
+    },
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "strikeout",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "three"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 3,
+     "annots": [
+      {
+       "subtype": "Highlight",
+       "nm": "one"
+      },
+      {
+       "subtype": "Underline",
+       "nm": "two"
+      },
+      {
+       "subtype": "StrikeOut",
+       "nm": "three"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

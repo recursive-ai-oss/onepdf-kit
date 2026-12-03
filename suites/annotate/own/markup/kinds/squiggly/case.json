@@ -1,0 +1,92 @@
+{
+ "id": "own:annotate/markup/kinds/squiggly",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.10 (text markup annotations)",
+  "ISO 32000-2 12.5.2 Table 168 and 12.5.6.10 Table 181 (the keys of annotations and text markup annotations)",
+  "docs/markup-annotations.md (a wavy line along the bottom edge)",
+  "/QuadPoints are written upper left, upper right, lower left, lower right, the order viewers produce and read (ISO 32000-2 Table 181 describes counterclockwise order, files contain this one)"
+ ],
+ "tags": [
+  "feature:annotate.markup.kinds"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "squiggly",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 1,
+     "annots": [
+      {
+       "subtype": "Squiggly",
+       "rect_contains": [
+        20,
+        358,
+        110,
+        372
+       ],
+       "quad_points": [
+        20,
+        372,
+        110,
+        372,
+        20,
+        358,
+        110,
+        358
+       ],
+       "f": 4,
+       "ap": {
+        "bbox_equals_rect": true,
+        "coords_in_bbox": true,
+        "regex": [
+         "\\bS\\b",
+         "(?s)(\\bl\\b.*){4}"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

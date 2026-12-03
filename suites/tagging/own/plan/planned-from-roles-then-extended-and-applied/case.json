@@ -1,0 +1,217 @@
+{
+ "id": "own:tagging/plan/planned-from-roles-then-extended-and-applied",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "tagging doc: PlanTagging returns the plan without touching the document; elements can be added before ApplyTagging"
+ ],
+ "tags": [
+  "feature:tagging.plan"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_from_roles",
+     "roles": {
+      "default": "P",
+      "blocks": {
+       "0:0": "H1",
+       "0:2": "LI",
+       "0:3": "TABLE"
+      }
+     }
+    },
+    {
+     "do": "plan_add",
+     "role": "Figure",
+     "alt": "A grey box",
+     "content": [
+      {
+       "kind": "graphics",
+       "page": 0,
+       "rect": [
+        95,
+        145,
+        165,
+        195
+       ]
+      }
+     ]
+    },
+    {
+     "do": "plan_info"
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "asked": [
+     "0:0",
+     "0:1",
+     "0:2",
+     "0:3"
+    ]
+   },
+   null,
+   null,
+   null
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "H1",
+        "k": [
+         "0|Heading one"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|A paragraph of text",
+         "0|second line here"
+        ]
+       },
+       {
+        "t": "L",
+        "k": [
+         {
+          "t": "LI",
+          "k": [
+           {
+            "t": "Lbl",
+            "k": [
+             "0|1."
+            ]
+           },
+           {
+            "t": "LBody",
+            "k": [
+             "0|first item"
+            ]
+           }
+          ]
+         },
+         {
+          "t": "LI",
+          "k": [
+           {
+            "t": "Lbl",
+            "k": [
+             "0|2."
+            ]
+           },
+           {
+            "t": "LBody",
+            "k": [
+             "0|second item"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "Table",
+        "k": [
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TH",
+            "scope": "Column",
+            "k": [
+             "0|Name"
+            ]
+           },
+           {
+            "t": "TH",
+            "scope": "Column",
+            "k": [
+             "0|Age"
+            ]
+           }
+          ]
+         },
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TD",
+            "k": [
+             "0|Bob"
+            ]
+           },
+           {
+            "t": "TD",
+            "k": [
+             "0|42"
+            ]
+           }
+          ]
+         },
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TD",
+            "k": [
+             "0|Ann"
+            ]
+           },
+           {
+            "t": "TD",
+            "k": [
+             "0|37"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "Figure",
+        "alt": "A grey box",
+        "k": [
+         "0|<gfx>"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

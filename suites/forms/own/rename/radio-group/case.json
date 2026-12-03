@@ -1,0 +1,55 @@
+{
+ "id": "own:forms/rename/radio-group",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.2 (partial names; full names are unique)"
+ ],
+ "tags": [
+  "feature:forms.rename"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "rename",
+     "field": "size",
+     "name": "shirt"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "field_names": [
+    "applicant.name",
+    "applicant.email",
+    "notes",
+    "pwd",
+    "zip",
+    "agree",
+    "shirt",
+    "country",
+    "langs"
+   ]
+  }
+ }
+}

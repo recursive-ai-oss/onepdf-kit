@@ -1,0 +1,83 @@
+{
+ "id": "own:pdfa/xmp/identification/from-info",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.6.2.3 (XMP properties agree with Info)",
+  "ISO 19005-2:2011 6.6.4"
+ ],
+ "tags": [
+  "feature:pdfa.prepare",
+  "feature:pdfa.save",
+  "feature:pdfa.xmp"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "XMP is written from the Info dictionary; the in-memory document reports its identification after prepare"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "xmp"
+    },
+    {
+     "do": "prepare",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    },
+    {
+     "do": "xmp"
+    },
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "reports": {
+   "0": {
+    "present": false
+   },
+   "2": {
+    "present": true,
+    "well_formed": true,
+    "part": 2,
+    "conformance": "B",
+    "title": "Quarterly report"
+   }
+  },
+  "outputs": [
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B",
+     "title": "Quarterly report",
+     "creator": "Ada Lovelace",
+     "description": "Figures for Q3",
+     "keywords": "q3, finance",
+     "creator_tool": "Kit writer",
+     "producer": "Kit generator"
+    },
+    "header_version": "1.7"
+   }
+  ]
+ }
+}

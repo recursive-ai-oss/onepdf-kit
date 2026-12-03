@@ -1,0 +1,101 @@
+{
+ "id": "own:fonts/embed/symbolic-program",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (symbolic fonts: codes reach glyphs through a (3,0) character map and /Encoding is removed)",
+  "ISO 32000-2 9.6.5.4"
+ ],
+ "tags": [
+  "feature:fonts.embed.program"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "s": {
+    "file": "kit-symbolic.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_program",
+     "font": {
+      "page": 0,
+      "name": "F1"
+     },
+     "file": "s",
+     "options": {
+      "codes": [
+       65,
+       66,
+       67
+      ]
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "encoding": null,
+        "descriptor": {
+         "flags": 4
+        },
+        "program": {
+         "bounds_of": {
+          "65": [
+           30,
+           0,
+           190,
+           400
+          ],
+          "66": [
+           30,
+           0,
+           250,
+           450
+          ],
+          "67": [
+           30,
+           0,
+           310,
+           500
+          ]
+         },
+         "advances_match_widths": true
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "symbolic": true
+   }
+  }
+ }
+}

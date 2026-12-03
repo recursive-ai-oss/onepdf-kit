@@ -1,0 +1,51 @@
+{
+ "id": "own:pdfa/save/level-a/no-language-anywhere-is-refused",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.7.4 (natural language)"
+ ],
+ "tags": [
+  "feature:pdfa.level-a",
+  "feature:pdfa.options.language"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "documented library rule (PdfAOptions.Language: a missing language is reported); veraPDF accepts the input, so the rule is the library's own"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "A"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "failures": [
+   {
+    "step": 0,
+    "kind": "pdfa"
+   }
+  ],
+  "outputs": [],
+  "input_verapdf": {
+   "flavour": "2a",
+   "compliant": true
+  }
+ }
+}

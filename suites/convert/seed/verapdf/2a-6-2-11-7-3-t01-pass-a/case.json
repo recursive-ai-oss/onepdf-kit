@@ -1,0 +1,42 @@
+{
+ "id": "seed:convert/verapdf/2a-6-2-11-7-3-t01-pass-a",
+ "suite": "convert",
+ "origin": "collection",
+ "refs": [
+  "ISO 19005-2:2011 and ISO 19005-3:2012: a converted file satisfies every clause; a file that cannot be converted is refused with reasons"
+ ],
+ "tags": [
+  "feature:convert.document",
+  "feature:convert.refuse",
+  "feature:convert.options.conformance"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_A-2a/6.2 Graphics/6.2.11 Fonts/6.2.11.7 Unicode character maps/6.2.11.7.3 Level A conformance/veraPDF test suite 6-2-11-7-3-t01-pass-a.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "24face2a1adc5cbe4717c706a93ae61ffd76f522c849026bc14d2ec745423a4e",
+  "expectation": "veraPDF 1.28.2 --flavour 2b on the converted file; no library under test was consulted"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "part": 2,
+    "conformance": "B",
+    "provider": "package"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "either": true,
+  "output": {
+   "verapdf": "2b",
+   "header_version": "1.7"
+  }
+ }
+}

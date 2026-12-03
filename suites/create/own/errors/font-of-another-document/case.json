@@ -1,0 +1,72 @@
+{
+ "id": "own:create/errors/font-of-another-document",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md: a builder draws only with the objects of its own document"
+ ],
+ "tags": [
+  "feature:create.content.errors"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "new_doc",
+     "as": "other"
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "f",
+     "doc": "other"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "f",
+       "size": 10
+      }
+     ],
+     "commit": false
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "failures": [
+   {
+    "step": 3,
+    "kind": "argument"
+   }
+  ]
+ }
+}

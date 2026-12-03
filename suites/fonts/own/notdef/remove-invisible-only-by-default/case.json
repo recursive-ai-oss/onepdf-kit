@@ -1,0 +1,146 @@
+{
+ "id": "own:fonts/notdef/remove-invisible-only-by-default",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (.notdef text) (the default Scope removes only text that is not visible)"
+ ],
+ "tags": [
+  "feature:fonts.notdef.remove",
+  "feature:fonts.notdef.scope"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "remove_notdef"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   },
+   "open": {
+    "editing": true
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "shown": {
+     "page": [
+      [
+       65,
+       255,
+       67
+      ],
+      [
+       66
+      ],
+      [
+       67
+      ]
+     ],
+     "forms": [
+      [
+       [
+        65,
+        255
+       ]
+      ]
+     ],
+     "annots": [
+      [
+       [
+        66,
+        255
+       ]
+      ]
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "glyphs_removed": 2,
+    "operators_changed": 2,
+    "streams_changed": 1,
+    "removed": [
+     {
+      "page": 0,
+      "font": "KitText",
+      "font_resource": "F1",
+      "codes": [
+       255
+      ],
+      "notdef_text": "ÿ",
+      "source": "PageContent",
+      "render_mode": "Invisible",
+      "visible": false,
+      "oc_visible": true,
+      "shown_codes": [
+       255,
+       66
+      ],
+      "text": "ÿB",
+      "groups": []
+     },
+     {
+      "page": 0,
+      "font": "KitText",
+      "font_resource": "F1",
+      "codes": [
+       255
+      ],
+      "notdef_text": "ÿ",
+      "source": "PageContent",
+      "render_mode": "Fill",
+      "visible": false,
+      "oc_visible": false,
+      "shown_codes": [
+       67,
+       255
+      ],
+      "text": "Cÿ",
+      "groups": [
+       "Hidden"
+      ]
+     }
+    ],
+    "kept": [
+     {
+      "reason": "Visible",
+      "font": "KitText",
+      "page": 0,
+      "text": "AÿC"
+     },
+     {
+      "reason": "Visible",
+      "font": "KitText",
+      "page": 0,
+      "text": "Aÿ"
+     },
+     {
+      "reason": "Visible",
+      "font": "KitText",
+      "page": 0,
+      "text": "Bÿ"
+     }
+    ]
+   }
+  }
+ }
+}

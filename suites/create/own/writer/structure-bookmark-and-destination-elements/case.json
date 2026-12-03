@@ -1,0 +1,107 @@
+{
+ "id": "own:create/writer/structure-bookmark-and-destination-elements",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "ISO 32000-2 7.5 (file structure)"
+ ],
+ "tags": [
+  "feature:create.writer.structure"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "begin_struct",
+     "type": "Document",
+     "as": "d"
+    },
+    {
+     "do": "begin_struct",
+     "type": "H1",
+     "as": "h",
+     "parent": "d"
+    },
+    {
+     "do": "end_struct",
+     "element": "h"
+    },
+    {
+     "do": "end_struct",
+     "element": "d"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": []
+    },
+    {
+     "do": "bookmark",
+     "title": "Heading",
+     "level": 0,
+     "page": 0
+    },
+    {
+     "do": "named_dest",
+     "name": "top",
+     "page": 0
+    },
+    {
+     "do": "set_bookmark_element",
+     "index": 0,
+     "element": "h"
+    },
+    {
+     "do": "set_dest_element",
+     "name": "top",
+     "element": "h"
+    }
+   ],
+   "writer": {},
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "struct": {
+     "types": [
+      "Document",
+      "H1"
+     ],
+     "pages": []
+    },
+    "outlines": [
+     {
+      "title": "Heading",
+      "page": 1,
+      "kids": []
+     }
+    ],
+    "named_dests": {
+     "top": 1
+    }
+   }
+  ]
+ }
+}

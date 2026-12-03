@@ -1,0 +1,60 @@
+{
+ "id": "own:forms/flatten/placement-scale",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (algorithm for appearance streams: the transformed /BBox is fitted onto /Rect) (algorithm 8.1: the matrix A that maps the transformed box onto /Rect)"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 0,
+     "content": {
+      "cm": [
+       [
+        2,
+        0,
+        0,
+        1,
+        10,
+        100
+       ]
+      ],
+      "q_balanced": true
+     }
+    }
+   ]
+  }
+ }
+}

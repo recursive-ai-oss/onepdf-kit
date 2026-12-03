@@ -1,0 +1,68 @@
+{
+ "id": "own:annotate/errors/not-editable",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.5,
+        329.0,
+        121.5,
+        338.0
+       ]
+      }
+     ]
+    }
+   ],
+   "open": {
+    "allow_editing": false
+   },
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "InvalidOperationException"
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "contains": [
+     [
+      0,
+      "ALPHASECRET"
+     ]
+    ]
+   }
+  }
+ }
+}

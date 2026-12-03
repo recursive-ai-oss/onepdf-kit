@@ -1,0 +1,75 @@
+{
+ "id": "own:create/writer/save-keeps-existing-id",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Reproducible output",
+  "ISO 32000-2 14.4: the identifier is created when the file is first written and kept when it is rewritten"
+ ],
+ "tags": [
+  "feature:create.output.deterministic"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "rect",
+       "a": [
+        100,
+        100,
+        20,
+        20
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "times": 2,
+    "options": {
+     "compress": true
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "id": [
+     "0123456789abcdef0123456789abcdef",
+     "fedcba9876543210fedcba9876543210"
+    ]
+   },
+   {
+    "id": [
+     "0123456789abcdef0123456789abcdef",
+     "fedcba9876543210fedcba9876543210"
+    ]
+   }
+  ],
+  "repeat": "fresh",
+  "outputs_equal": true
+ }
+}

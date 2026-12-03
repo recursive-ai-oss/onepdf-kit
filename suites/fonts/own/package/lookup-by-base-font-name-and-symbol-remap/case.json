@@ -1,0 +1,260 @@
+{
+ "id": "own:fonts/package/lookup-by-base-font-name-and-symbol-remap",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Which face each font gets)",
+  "ISO 32000-2 Annex D.5; Unicode charts, Miscellaneous Technical (U+2300 block)"
+ ],
+ "tags": [
+  "feature:fonts.package.lookup"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "package",
+     "find": [
+      "Helvetica",
+      "Helvetica-BoldOblique",
+      "Arial",
+      "ArialMT",
+      "Arial-BoldMT",
+      "Arial,Bold",
+      "Arial-ItalicMT",
+      "Arial-BoldItalicMT",
+      "Times-Roman",
+      "TimesNewRoman",
+      "TimesNewRomanPS-BoldMT",
+      "Courier",
+      "Courier-Oblique",
+      "CourierNew",
+      "CourierNewPSMT",
+      "Symbol",
+      "ZapfDingbats",
+      "ABCDEF+Arial",
+      "arial",
+      "Verdana",
+      "Arial-Black"
+     ],
+     "remap": [
+      65,
+      945,
+      8226,
+      63718,
+      63719,
+      63723,
+      63742,
+      63194,
+      63720
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "0": {
+    "found": [
+     {
+      "name": "Helvetica",
+      "found": true,
+      "face": "LiberationSans-Regular",
+      "chain": [
+       "LiberationSans-Regular"
+      ]
+     },
+     {
+      "name": "Helvetica-BoldOblique",
+      "found": true,
+      "face": "LiberationSans-BoldItalic",
+      "chain": [
+       "LiberationSans-BoldItalic"
+      ]
+     },
+     {
+      "name": "Arial",
+      "found": true,
+      "face": "LiberationSans-Regular",
+      "chain": [
+       "LiberationSans-Regular"
+      ]
+     },
+     {
+      "name": "ArialMT",
+      "found": true,
+      "face": "LiberationSans-Regular",
+      "chain": [
+       "LiberationSans-Regular"
+      ]
+     },
+     {
+      "name": "Arial-BoldMT",
+      "found": true,
+      "face": "LiberationSans-Bold",
+      "chain": [
+       "LiberationSans-Bold"
+      ]
+     },
+     {
+      "name": "Arial,Bold",
+      "found": true,
+      "face": "LiberationSans-Bold",
+      "chain": [
+       "LiberationSans-Bold"
+      ]
+     },
+     {
+      "name": "Arial-ItalicMT",
+      "found": true,
+      "face": "LiberationSans-Italic",
+      "chain": [
+       "LiberationSans-Italic"
+      ]
+     },
+     {
+      "name": "Arial-BoldItalicMT",
+      "found": true,
+      "face": "LiberationSans-BoldItalic",
+      "chain": [
+       "LiberationSans-BoldItalic"
+      ]
+     },
+     {
+      "name": "Times-Roman",
+      "found": true,
+      "face": "LiberationSerif-Regular",
+      "chain": [
+       "LiberationSerif-Regular"
+      ]
+     },
+     {
+      "name": "TimesNewRoman",
+      "found": true,
+      "face": "LiberationSerif-Regular",
+      "chain": [
+       "LiberationSerif-Regular"
+      ]
+     },
+     {
+      "name": "TimesNewRomanPS-BoldMT",
+      "found": true,
+      "face": "LiberationSerif-Bold",
+      "chain": [
+       "LiberationSerif-Bold"
+      ]
+     },
+     {
+      "name": "Courier",
+      "found": true,
+      "face": "LiberationMono-Regular",
+      "chain": [
+       "LiberationMono-Regular"
+      ]
+     },
+     {
+      "name": "Courier-Oblique",
+      "found": true,
+      "face": "LiberationMono-Italic",
+      "chain": [
+       "LiberationMono-Italic"
+      ]
+     },
+     {
+      "name": "CourierNew",
+      "found": true,
+      "face": "LiberationMono-Regular",
+      "chain": [
+       "LiberationMono-Regular"
+      ]
+     },
+     {
+      "name": "CourierNewPSMT",
+      "found": true,
+      "face": "LiberationMono-Regular",
+      "chain": [
+       "LiberationMono-Regular"
+      ]
+     },
+     {
+      "name": "Symbol",
+      "found": true,
+      "face": "NotoSansMath-Regular",
+      "chain": [
+       "NotoSansMath-Regular",
+       "LiberationSerif-Regular"
+      ]
+     },
+     {
+      "name": "ZapfDingbats",
+      "found": true,
+      "face": "NotoSansSymbols2-Regular",
+      "chain": [
+       "NotoSansSymbols2-Regular",
+       "NotoSansMath-Regular",
+       "NotoSansSymbols-Regular"
+      ]
+     },
+     {
+      "name": "ABCDEF+Arial",
+      "found": true,
+      "face": "LiberationSans-Regular",
+      "chain": [
+       "LiberationSans-Regular"
+      ]
+     },
+     {
+      "name": "arial",
+      "found": true,
+      "face": "LiberationSans-Regular",
+      "chain": [
+       "LiberationSans-Regular"
+      ]
+     },
+     {
+      "name": "Verdana",
+      "found": false,
+      "face": null,
+      "chain": []
+     },
+     {
+      "name": "Arial-Black",
+      "found": false,
+      "face": null,
+      "chain": []
+     }
+    ],
+    "remapped": [
+     65,
+     945,
+     8226,
+     9168,
+     9135,
+     9115,
+     9133,
+     174,
+     174
+    ]
+   }
+  }
+ }
+}

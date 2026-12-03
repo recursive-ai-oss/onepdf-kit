@@ -1,0 +1,95 @@
+{
+ "id": "own:create/content/path/line-curve-close",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.5 (path construction and painting) 8.5.2.1, 8.5.2.2"
+ ],
+ "tags": [
+  "feature:create.content.path"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "move_to",
+       "a": [
+        20,
+        20
+       ]
+      },
+      {
+       "op": "line_to",
+       "a": [
+        120,
+        30
+       ]
+      },
+      {
+       "op": "curve_to",
+       "a": [
+        150,
+        60,
+        160,
+        120,
+        100,
+        150
+       ]
+      },
+      {
+       "op": "line_to",
+       "a": [
+        30,
+        100
+       ]
+      },
+      {
+       "op": "close_path"
+      },
+      {
+       "op": "stroke"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt"
+     }
+    ]
+   }
+  ]
+ }
+}

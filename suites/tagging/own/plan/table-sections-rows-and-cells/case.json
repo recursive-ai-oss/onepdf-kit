@@ -1,0 +1,280 @@
+{
+ "id": "own:tagging/plan/table-sections-rows-and-cells",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "ISO 32000-2 14.8.4.3.3 (table elements), Table 351 (Scope, RowSpan, ColSpan)"
+ ],
+ "tags": [
+  "feature:tagging.content",
+  "feature:tagging.plan.elements"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_add",
+     "role": "Table",
+     "as": "t"
+    },
+    {
+     "do": "plan_add",
+     "role": "THead",
+     "parent": "t",
+     "as": "th"
+    },
+    {
+     "do": "plan_add",
+     "role": "TR",
+     "parent": "th",
+     "as": "r0"
+    },
+    {
+     "do": "plan_add",
+     "role": "TH",
+     "parent": "r0",
+     "scope": "Column",
+     "content": [
+      {
+       "kind": "cell",
+       "page": 0,
+       "block": 0,
+       "line": 0,
+       "cell": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "TH",
+     "parent": "r0",
+     "scope": "Both",
+     "content": [
+      {
+       "kind": "cell",
+       "page": 0,
+       "block": 0,
+       "line": 0,
+       "cell": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "TBody",
+     "parent": "t",
+     "as": "tb"
+    },
+    {
+     "do": "plan_add",
+     "role": "TR",
+     "parent": "tb",
+     "as": "r1"
+    },
+    {
+     "do": "plan_add",
+     "role": "TD",
+     "parent": "r1",
+     "row_span": 2,
+     "col_span": 1,
+     "content": [
+      {
+       "kind": "cell",
+       "page": 0,
+       "block": 0,
+       "line": 1,
+       "cell": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "TD",
+     "parent": "r1",
+     "content": [
+      {
+       "kind": "cell",
+       "page": 0,
+       "block": 0,
+       "line": 1,
+       "cell": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "TFoot",
+     "parent": "t",
+     "as": "tf"
+    },
+    {
+     "do": "plan_add",
+     "role": "TR",
+     "parent": "tf",
+     "as": "r2"
+    },
+    {
+     "do": "plan_add",
+     "role": "TD",
+     "parent": "r2",
+     "content": [
+      {
+       "kind": "cell",
+       "page": 0,
+       "block": 0,
+       "line": 2,
+       "cell": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "TD",
+     "parent": "r2",
+     "content": [
+      {
+       "kind": "cell",
+       "page": 0,
+       "block": 0,
+       "line": 2,
+       "cell": 1
+      }
+     ]
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "Table",
+        "k": [
+         {
+          "t": "THead",
+          "k": [
+           {
+            "t": "TR",
+            "k": [
+             {
+              "t": "TH",
+              "scope": "Column",
+              "k": [
+               "0|Head one"
+              ]
+             },
+             {
+              "t": "TH",
+              "scope": "Both",
+              "k": [
+               "0|Head two"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "TBody",
+          "k": [
+           {
+            "t": "TR",
+            "k": [
+             {
+              "t": "TD",
+              "rowspan": 2,
+              "k": [
+               "0|Cell a"
+              ]
+             },
+             {
+              "t": "TD",
+              "k": [
+               "0|Cell b"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "t": "TFoot",
+          "k": [
+           {
+            "t": "TR",
+            "k": [
+             {
+              "t": "TD",
+              "k": [
+               "0|Foot x"
+              ]
+             },
+             {
+              "t": "TD",
+              "k": [
+               "0|Foot y"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
