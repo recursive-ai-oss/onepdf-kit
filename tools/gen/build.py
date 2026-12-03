@@ -95,11 +95,11 @@ def all_specs(suites: list[str]) -> list:
         from gen import create_cases
         out += create_cases.cases()
     if "pdfa" in suites:
-        from gen import pdfa_cases, pdfa_cases2
-        out += pdfa_cases.cases() + pdfa_cases2.cases()
+        from gen import pdfa_cases, pdfa_cases2, pdfa_more
+        out += pdfa_cases.cases() + pdfa_cases2.cases() + pdfa_more.cases()
     if "convert" in suites:
-        from gen import convert_cases
-        out += convert_cases.cases()
+        from gen import convert_cases, convert_more
+        out += convert_cases.cases() + convert_more.cases()
     if "fonts" in suites:
         from gen import fonts_cases
         out += fonts_cases.cases()

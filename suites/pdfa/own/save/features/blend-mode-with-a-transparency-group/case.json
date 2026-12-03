@@ -1,0 +1,60 @@
+{
+ "id": "own:pdfa/save/features/blend-mode-with-a-transparency-group",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.2.10 (blend modes from the list, a page group colour space with transparency)",
+  "ISO 32000-1 11.3.5"
+ ],
+ "tags": [
+  "feature:pdfa.save"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "a standard blend mode and a page group are kept as they are"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "input_verapdf": {
+   "flavour": "2b",
+   "compliant": true
+  },
+  "outputs": [
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B"
+    },
+    "header_version": "1.7",
+    "grep": {
+     "present": [
+      "/BM\\s*/Multiply",
+      "/S\\s*/Transparency"
+     ]
+    }
+   }
+  ]
+ }
+}

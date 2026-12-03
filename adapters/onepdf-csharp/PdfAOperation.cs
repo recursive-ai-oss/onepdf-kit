@@ -187,7 +187,15 @@ internal sealed class PdfAOperation : IOperation
                 {
                     PdfSaveOptions so = SaveOptions(step);
                     using var ms = new MemoryStream();
-                    doc.Save(ms, so);
+                    if (step.TryGetProperty("incremental", out JsonElement inc) && inc.ValueKind == JsonValueKind.True)
+                    {
+                        doc.SaveIncremental(ms, so);
+                    }
+                    else
+                    {
+                        doc.Save(ms, so);
+                    }
+
                     outputs.Add(ms.ToArray());
                     w.WriteNumber("output", outputs.Count - 1);
                     break;
