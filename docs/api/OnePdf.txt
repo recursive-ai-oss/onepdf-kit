@@ -1,0 +1,2658 @@
+# OnePdf 1.25.2.0
+T class OnePdf.DocumentInfo
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Collections.Generic.IReadOnlyDictionary<System.String,System.String> Entries { get; }
+  P System.Nullable<System.DateTimeOffset> CreationDate { get; }
+  P System.Nullable<System.DateTimeOffset> ModificationDate { get; }
+  P System.String Author { get; }
+  P System.String Creator { get; }
+  P System.String Keywords { get; }
+  P System.String Producer { get; }
+  P System.String Subject { get; }
+  P System.String Title { get; }
+  P System.String Trapped { get; }
+T interface OnePdf.IPdfDevice
+  M System.Void BeginAnnotation(OnePdf.PdfAnnotationInfo& annotation)
+  M System.Void BeginGroup(OnePdf.PdfGroupInfo& group, OnePdf.PdfGraphicsState& state)
+  M System.Void BeginMarkedContent(System.String tag, OnePdf.PdfDictionary properties)
+  M System.Void BeginPage(OnePdf.PdfPageInfo& page)
+  M System.Void BeginSoftMask(OnePdf.PdfSoftMaskInfo& mask, OnePdf.PdfGraphicsState& state)
+  M System.Void BeginType3Glyph(OnePdf.PdfType3GlyphInfo& glyph, OnePdf.PdfGraphicsState& state)
+  M System.Void DrawImage(OnePdf.PdfImage& image, OnePdf.PdfGraphicsState& state)
+  M System.Void EndAnnotation()
+  M System.Void EndGroup()
+  M System.Void EndMarkedContent()
+  M System.Void EndPage()
+  M System.Void EndSoftMask()
+  M System.Void EndType3Glyph()
+  M System.Void FillPath(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void FillStrokePath(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void PaintShading(OnePdf.PdfShading shading, OnePdf.PdfGraphicsState& state)
+  M System.Void PopClip()
+  M System.Void PushClip(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void PushTextClip(OnePdf.PdfGraphicsState& state)
+  M System.Void ShowGlyphRun(OnePdf.PdfGlyphRun& run, OnePdf.PdfGraphicsState& state)
+  M System.Void StrokePath(OnePdf.PdfPath& path, OnePdf.PdfGraphicsState& state)
+T interface OnePdf.IPdfFontProvider
+  M OnePdf.PdfSubstituteFont FindFont(OnePdf.PdfFontRequest request)
+T interface OnePdf.IPdfImageDecoder
+  M OnePdf.PdfDecodedImage Decode(OnePdf.PdfImageDecodeRequest& request, System.Threading.CancellationToken cancellationToken)
+T interface OnePdf.Layout.IHyphenator
+  M System.Collections.Generic.IReadOnlyList<System.Int32> GetBreaks(System.String word, System.String language)
+T static class OnePdf.Library
+  P static System.String Name { get; }
+T class OnePdf.PdfAChange
+  M System.String ToString()
+  P OnePdf.PdfAChangeKind Kind { get; }
+  P System.Int32 Count { get; }
+  P System.String Description { get; }
+T enum OnePdf.PdfAChangeKind
+  V EncryptionRemoved = 0
+  V ActionsRemoved = 1
+  V AnnotationsRemoved = 2
+  V EmbeddedFilesRemoved = 3
+  V EmbeddedFilesCompleted = 4
+  V ExternalReferencesRemoved = 5
+  V StreamsRecompressed = 6
+  V MetadataRemoved = 7
+  V FontsEmbedded = 8
+  V FontsRepaired = 9
+  V OutputIntentAdded = 10
+  V ColourSpacesAdded = 11
+  V ForbiddenEntriesRemoved = 12
+  V MetadataWritten = 13
+  V Other = 14
+T enum OnePdf.PdfAConformance
+  V B = 0
+  V U = 1
+  V A = 2
+T class OnePdf.PdfAConversionOptions
+  C ()
+  P OnePdf.IPdfFontProvider FontProvider { get; init; }
+  P OnePdf.PdfAConformance Conformance { get; init; }
+  P OnePdf.PdfAPart Part { get; init; }
+  P System.Boolean EmbedSubstituteFonts { get; init; }
+  P System.Boolean RemoveForbiddenFeatures { get; init; }
+  P System.Boolean SubstituteUnknownFonts { get; init; }
+  P System.Byte[] DocumentId { get; init; }
+  P System.String Language { get; init; }
+  P System.String Password { get; init; }
+T class OnePdf.PdfAConversionResult
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfAChange> Changes { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.String Profile { get; }
+T static class OnePdf.PdfAConverter
+  M static OnePdf.PdfAConversionResult Convert(System.IO.Stream input, System.IO.Stream output, OnePdf.PdfAConversionOptions options, System.Threading.CancellationToken cancellationToken)
+  M static OnePdf.PdfAConversionResult Convert(System.String inputPath, System.String outputPath, OnePdf.PdfAConversionOptions options, System.Threading.CancellationToken cancellationToken)
+T class OnePdf.PdfAException
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfAViolation> Violations { get; }
+T class OnePdf.PdfAOptions
+  C ()
+  P OnePdf.PdfAConformance Conformance { get; init; }
+  P OnePdf.PdfAPart Part { get; init; }
+  P System.Boolean EmbedLibraryFonts { get; init; }
+  P System.Boolean EmbedSubstituteFonts { get; init; }
+  P System.String Language { get; init; }
+  P System.String Name { get; }
+T enum OnePdf.PdfAPart
+  V Part2 = 2
+  V Part3 = 3
+T class OnePdf.PdfAViolation
+  M System.String ToString()
+  P System.Int32 ObjectNumber { get; }
+  P System.Int32 PageIndex { get; }
+  P System.String Clause { get; }
+  P System.String Message { get; }
+T enum OnePdf.PdfAccessLevel
+  V NotEncrypted = 0
+  V User = 1
+  V Owner = 2
+T class OnePdf.PdfAcroForm
+  M OnePdf.PdfFormField FindField(System.String fullName)
+  M System.Int32 GenerateMissingAppearances(System.Threading.CancellationToken cancellationToken)
+  M System.Int32 ResetAll(OnePdf.PdfFillOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Int32 SetFieldAppearance(System.String fullName, OnePdf.PdfFieldAppearance appearance, System.Threading.CancellationToken cancellationToken)
+  M System.Nullable<System.ReadOnlyMemory<System.Byte>> GetXfaXml(System.Threading.CancellationToken cancellationToken)
+  M System.Void RenameField(System.String oldFullName, System.String newName)
+  M System.Void SetChecked(System.String fullName, System.Boolean isChecked, OnePdf.PdfFillOptions options)
+  M System.Void SetValue(System.String fullName, System.String value, OnePdf.PdfFillOptions options)
+  M System.Void SetValues(System.String fullName, System.Collections.Generic.IReadOnlyList<System.String> values, OnePdf.PdfFillOptions options)
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Boolean HasXfa { get; }
+  P System.Boolean NeedAppearances { get; }
+  P System.Collections.Generic.IEnumerable<OnePdf.PdfFormField> TerminalFields { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfFormField> AllFields { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfFormField> Fields { get; }
+  P System.Int32 SignatureFlags { get; }
+T class OnePdf.PdfAction
+  P OnePdf.PdfDestination Destination { get; }
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfAction> Next { get; }
+  P System.String ActionType { get; }
+  P System.String FileName { get; }
+  P System.String JavaScript { get; }
+  P System.String NamedAction { get; }
+  P System.String Uri { get; }
+T class OnePdf.PdfAnnotation
+  M OnePdf.PdfGeneratedAppearance GenerateAppearance(System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfStream GetAppearanceStream(OnePdf.PdfAppearanceKind kind)
+  P OnePdf.PdfAction Action { get; }
+  P OnePdf.PdfAnnotationOptions Flags { get; }
+  P OnePdf.PdfDestination Destination { get; }
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfDictionary Popup { get; }
+  P OnePdf.PdfEmbeddedFile AttachedFile { get; }
+  P OnePdf.PdfPage Page { get; }
+  P OnePdf.PdfRectangle Rect { get; }
+  P System.Boolean HasAppearance { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Color { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> QuadPoints { get; }
+  P System.Nullable<System.DateTimeOffset> ModifiedDate { get; }
+  P System.String Contents { get; }
+  P System.String Name { get; }
+  P System.String Subtype { get; }
+  P System.String Title { get; }
+  P System.String Uri { get; }
+T struct OnePdf.PdfAnnotationInfo
+  C (OnePdf.PdfDictionary Annotation, System.String Subtype, OnePdf.PdfBounds Rect, System.Int32 Flags)
+  M System.Boolean Equals(OnePdf.PdfAnnotationInfo other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfDictionary& Annotation, System.String& Subtype, OnePdf.PdfBounds& Rect, System.Int32& Flags)
+  P OnePdf.PdfBounds Rect { get; init; }
+  P OnePdf.PdfDictionary Annotation { get; init; }
+  P System.Int32 Flags { get; init; }
+  P System.String Subtype { get; init; }
+T enum OnePdf.PdfAnnotationMode
+  V View = 0
+  V Print = 1
+  V None = 2
+T enum OnePdf.PdfAnnotationOptions
+  V None = 0
+  V Invisible = 1
+  V Hidden = 2
+  V Print = 4
+  V NoZoom = 8
+  V NoRotate = 16
+  V NoView = 32
+  V ReadOnly = 64
+  V Locked = 128
+  V ToggleNoView = 256
+  V LockedContents = 512
+T enum OnePdf.PdfAppearanceKind
+  V Normal = 0
+  V Rollover = 1
+  V Down = 2
+T class OnePdf.PdfArray
+  C ()
+  M OnePdf.PdfObject GetRaw(System.Int32 index)
+  M System.Double GetDouble(System.Int32 index, System.Double defaultValue)
+  M System.Int64 GetInt(System.Int32 index, System.Int64 defaultValue)
+  M System.String GetName(System.Int32 index)
+  M System.Void Append(OnePdf.PdfObject value)
+  M System.Void Clear()
+  M System.Void Insert(System.Int32 index, OnePdf.PdfObject value)
+  M System.Void RemoveAt(System.Int32 index)
+  M System.Void SetItem(System.Int32 index, OnePdf.PdfObject value)
+  P OnePdf.PdfObject Item[System.Int32] { get; }
+  P System.Collections.Generic.IEnumerable<OnePdf.PdfObject> Items { get; }
+  P System.Int32 Count { get; }
+T enum OnePdf.PdfArtifactKind
+  V Plain = 0
+  V Header = 1
+  V Footer = 2
+  V Watermark = 3
+  V Layout = 4
+  V Page = 5
+T class OnePdf.PdfArtifactPageResult
+  C ()
+  P System.Int32 FormsLeft { get; }
+  P System.Int32 PageIndex { get; }
+  P System.Int32 UntaggedTextOperators { get; }
+  P System.Int32 Wrapped { get; }
+T class OnePdf.PdfArtifactResult
+  C ()
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfArtifactPageResult> Pages { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.Int32 FormsLeft { get; }
+  P System.Int32 StreamsChanged { get; }
+  P System.Int32 UntaggedTextOperators { get; }
+  P System.Int32 Wrapped { get; }
+T enum OnePdf.PdfArtifactSubtype
+  V None = 0
+  V Header = 1
+  V Footer = 2
+  V Watermark = 3
+T enum OnePdf.PdfArtifactType
+  V None = 0
+  V Pagination = 1
+  V Layout = 2
+  V Page = 3
+  V Background = 4
+T class OnePdf.PdfAttachmentOptions
+  C ()
+  P OnePdf.PdfAttachmentRelationship Relationship { get; init; }
+  P System.Nullable<System.DateTimeOffset> CreationDate { get; init; }
+  P System.Nullable<System.DateTimeOffset> ModificationDate { get; init; }
+  P System.String Description { get; init; }
+  P System.String MimeType { get; init; }
+T enum OnePdf.PdfAttachmentRelationship
+  V Source = 0
+  V Data = 1
+  V Alternative = 2
+  V Supplement = 3
+  V FormData = 4
+  V Schema = 5
+  V Unspecified = 6
+T enum OnePdf.PdfBlendMode
+  V Normal = 0
+  V Multiply = 1
+  V Screen = 2
+  V Overlay = 3
+  V Darken = 4
+  V Lighten = 5
+  V ColorDodge = 6
+  V ColorBurn = 7
+  V HardLight = 8
+  V SoftLight = 9
+  V Difference = 10
+  V Exclusion = 11
+T enum OnePdf.PdfBlockKind
+  V Artifact = 0
+  V Heading = 1
+  V Paragraph = 2
+  V ListItem = 3
+  V Table = 4
+  V TableContinued = 5
+  V Figure = 6
+T struct OnePdf.PdfBlockRole
+  M System.Boolean Equals(OnePdf.PdfBlockRole other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M static OnePdf.PdfBlockRole Figure(System.String alt)
+  M static OnePdf.PdfBlockRole Heading(System.Int32 level)
+  P OnePdf.PdfBlockKind Kind { get; }
+  P System.Int32 Level { get; }
+  P System.String Alt { get; }
+  P static OnePdf.PdfBlockRole Artifact { get; }
+  P static OnePdf.PdfBlockRole ListItem { get; }
+  P static OnePdf.PdfBlockRole Paragraph { get; }
+  P static OnePdf.PdfBlockRole Table { get; }
+  P static OnePdf.PdfBlockRole TableContinued { get; }
+T class OnePdf.PdfBoolean
+  C (System.Boolean value)
+  P System.Boolean Value { get; }
+T struct OnePdf.PdfBounds
+  C (System.Double Left, System.Double Bottom, System.Double Right, System.Double Top)
+  M OnePdf.PdfBounds Inflate(System.Double amount)
+  M OnePdf.PdfBounds Union(OnePdf.PdfBounds& o)
+  M System.Boolean Equals(OnePdf.PdfBounds other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Boolean Intersects(OnePdf.PdfBounds& other)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Left, System.Double& Bottom, System.Double& Right, System.Double& Top)
+  M static OnePdf.PdfBounds FromCorners(System.Double x0, System.Double y0, System.Double x1, System.Double y1)
+  P System.Boolean IsFinite { get; }
+  P System.Double Bottom { get; init; }
+  P System.Double Height { get; }
+  P System.Double Left { get; init; }
+  P System.Double Right { get; init; }
+  P System.Double Top { get; init; }
+  P System.Double Width { get; }
+  P static OnePdf.PdfBounds Unbounded { get; }
+T class OnePdf.PdfBoxColorInfo
+  C ()
+  M OnePdf.PdfBoxColorInfo <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfBoxColorInfo other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P OnePdf.PdfBoxLineStyle Style { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Dash { get; init; }
+  P System.Double Blue { get; init; }
+  P System.Double Green { get; init; }
+  P System.Double LineWidth { get; init; }
+  P System.Double Red { get; init; }
+T enum OnePdf.PdfBoxLineStyle
+  V Solid = 0
+  V Dashed = 1
+T enum OnePdf.PdfByteRangeStatus
+  V Valid = 0
+  V Missing = 1
+  V Malformed = 2
+  V DoesNotStartAtZero = 3
+  V OverlapOrGap = 4
+  V OutsideFile = 5
+  V ContentsMismatch = 6
+  V DoesNotCoverRevision = 7
+T enum OnePdf.PdfCaretSymbol
+  V None = 0
+  V Paragraph = 1
+T enum OnePdf.PdfCertificationLevel
+  V NoChanges = 1
+  V FormFilling = 2
+  V FormFillingAndAnnotations = 3
+T class OnePdf.PdfChainElement
+  C (System.Security.Cryptography.X509Certificates.X509Certificate2 Certificate, System.Collections.Generic.IReadOnlyList<System.String> Problems)
+  M OnePdf.PdfChainElement <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfChainElement other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Security.Cryptography.X509Certificates.X509Certificate2& Certificate, System.Collections.Generic.IReadOnlyList<System.String>& Problems)
+  P System.Collections.Generic.IReadOnlyList<System.String> Problems { get; init; }
+  P System.Security.Cryptography.X509Certificates.X509Certificate2 Certificate { get; init; }
+T enum OnePdf.PdfChainStatus
+  V Trusted = 0
+  V UntrustedRoot = 1
+  V Expired = 2
+  V NotYetValid = 3
+  V Incomplete = 4
+  V Revoked = 5
+  V Invalid = 6
+  V NotChecked = 7
+T enum OnePdf.PdfChangeCategory
+  V FormFieldValue = 0
+  V NewSignature = 1
+  V Annotation = 2
+  V PageContent = 3
+  V ValidationData = 4
+  V Other = 5
+T enum OnePdf.PdfCheckStatus
+  V Valid = 0
+  V Invalid = 1
+  V NotChecked = 2
+T enum OnePdf.PdfCipher
+  V None = 0
+  V Rc4 = 1
+  V Aes128 = 2
+  V Aes256 = 3
+T struct OnePdf.PdfColor
+  C (OnePdf.PdfColorSpace Space, System.Double C0, System.Double C1, System.Double C2, System.Double C3, OnePdf.PdfPattern Pattern)
+  M System.Boolean Equals(OnePdf.PdfColor other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfColorSpace& Space, System.Double& C0, System.Double& C1, System.Double& C2, System.Double& C3, OnePdf.PdfPattern& Pattern)
+  P OnePdf.PdfColorSpace Space { get; init; }
+  P OnePdf.PdfPattern Pattern { get; init; }
+  P System.Double C0 { get; init; }
+  P System.Double C1 { get; init; }
+  P System.Double C2 { get; init; }
+  P System.Double C3 { get; init; }
+  P System.Double Item[System.Int32] { get; }
+  P System.Int32 ComponentCount { get; }
+  P static OnePdf.PdfColor Black { get; }
+T class OnePdf.PdfColorSpace
+  M System.String ToString()
+  M System.ValueTuple<System.Double,System.Double> GetComponentRange(System.Int32 index)
+  M System.Void GetDefaultDecode(System.Int32 bitsPerComponent, System.Span<System.Double> decode)
+  M System.Void GetInitialColor(System.Span<System.Double> initial)
+  M System.Void ToFinal(System.ReadOnlySpan<System.Double> components, System.Span<System.Double> final)
+  M static OnePdf.PdfColorSpace Resolve(OnePdf.PdfDocument document, OnePdf.PdfObject colorSpace, OnePdf.PdfDictionary resources)
+  P OnePdf.PdfColorSpace Alternate { get; }
+  P OnePdf.PdfColorSpace BaseSpace { get; }
+  P OnePdf.PdfColorSpace FinalSpace { get; }
+  P OnePdf.PdfColorSpace PatternBase { get; }
+  P OnePdf.PdfColorSpaceKind Kind { get; }
+  P System.Boolean IsFinal { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> BlackPoint { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Gamma { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Matrix { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Range { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> WhitePoint { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Colorants { get; }
+  P System.Int32 ComponentCount { get; }
+  P System.Int32 FinalComponentCount { get; }
+  P System.Int32 HiVal { get; }
+  P System.ReadOnlyMemory<System.Byte> IccProfile { get; }
+  P System.ReadOnlyMemory<System.Byte> Lookup { get; }
+  P System.String Name { get; }
+  P static OnePdf.PdfColorSpace Cmyk { get; }
+  P static OnePdf.PdfColorSpace Gray { get; }
+  P static OnePdf.PdfColorSpace Rgb { get; }
+T enum OnePdf.PdfColorSpaceKind
+  V DeviceGray = 0
+  V DeviceRgb = 1
+  V DeviceCmyk = 2
+  V CalGray = 3
+  V CalRgb = 4
+  V Lab = 5
+  V IccBased = 6
+  V Indexed = 7
+  V Separation = 8
+  V DeviceN = 9
+  V Pattern = 10
+T abstract class OnePdf.PdfContentBuilder
+  M System.Collections.Generic.IReadOnlyList<System.String> WrapText(System.String text, System.Double width)
+  M System.Double DrawGlyphRun(System.Double x, System.Double y, System.ReadOnlySpan<OnePdf.PdfShapedGlyph> glyphs, System.ReadOnlySpan<System.Char> text)
+  M System.Double MeasureText(System.String text)
+  M System.String DrawTextBox(System.String text, System.Double x, System.Double y, System.Double width, System.Double height, OnePdf.PdfTextAlignment alignment, System.Double lineSpacing)
+  M System.Void BeginArtifact(OnePdf.PdfArtifactType type, OnePdf.PdfArtifactSubtype subtype, System.Nullable<OnePdf.PdfRectangle> boundingBox)
+  M System.Void BeginMarkedContent(System.String tag)
+  M System.Void BeginMarkedContent(System.String tag, System.Int32 mcid)
+  M System.Void BeginSpan(System.String actualText, System.String alternateText, System.String language, System.String expansion)
+  M System.Void ClearSoftMask()
+  M System.Void Clip(System.Boolean evenOdd)
+  M System.Void ClosePath()
+  M System.Void CurveTo(System.Double x1, System.Double y1, System.Double x2, System.Double y2, System.Double x3, System.Double y3)
+  M System.Void Dispose()
+  M System.Void DrawForm(OnePdf.PdfFormXObject form)
+  M System.Void DrawForm(OnePdf.PdfStream form)
+  M System.Void DrawImage(OnePdf.PdfCreatedImage image, System.Double x, System.Double y, System.Double width, System.Double height)
+  M System.Void DrawImage(OnePdf.PdfImage image, System.Double x, System.Double y, System.Double width, System.Double height)
+  M System.Void DrawText(System.String text, System.Double a, System.Double b, System.Double c, System.Double d, System.Double e, System.Double f)
+  M System.Void DrawText(System.String text, System.Double x, System.Double y)
+  M System.Void DrawTextAligned(System.String text, System.Double x, System.Double y, System.Double width, OnePdf.PdfTextAlignment alignment)
+  M System.Void Ellipse(System.Double x, System.Double y, System.Double width, System.Double height)
+  M System.Void EndMarkedContent()
+  M System.Void EndPath()
+  M System.Void Fill(System.Boolean evenOdd)
+  M System.Void FillAndStroke(System.Boolean evenOdd)
+  M System.Void FillRectangle(System.Double x, System.Double y, System.Double width, System.Double height, OnePdf.PdfGradient gradient)
+  M System.Void LineTo(System.Double x, System.Double y)
+  M System.Void MoveTo(System.Double x, System.Double y)
+  M System.Void PaintGradient(OnePdf.PdfGradient gradient)
+  M System.Void Rectangle(System.Double x, System.Double y, System.Double width, System.Double height)
+  M System.Void Restore()
+  M System.Void Rotate(System.Double degrees)
+  M System.Void Save()
+  M System.Void Scale(System.Double sx, System.Double sy)
+  M System.Void SetBlendMode(OnePdf.PdfBlendMode mode)
+  M System.Void SetCharacterSpacing(System.Double spacing)
+  M System.Void SetDash(System.ReadOnlySpan<System.Double> lengths, System.Double phase)
+  M System.Void SetFillCmyk(System.Double cyan, System.Double magenta, System.Double yellow, System.Double black)
+  M System.Void SetFillGray(System.Double gray)
+  M System.Void SetFillOpacity(System.Double opacity)
+  M System.Void SetFillRegistration()
+  M System.Void SetFillRgb(System.Double red, System.Double green, System.Double blue)
+  M System.Void SetFont(OnePdf.PdfCreatedFont font, System.Double size)
+  M System.Void SetLineCap(OnePdf.PdfLineCap cap)
+  M System.Void SetLineJoin(OnePdf.PdfLineJoin join)
+  M System.Void SetLineWidth(System.Double width)
+  M System.Void SetMiterLimit(System.Double limit)
+  M System.Void SetOpacity(System.Double opacity)
+  M System.Void SetSoftMask(OnePdf.PdfFormXObject mask, OnePdf.PdfSoftMaskKind kind)
+  M System.Void SetStrokeCmyk(System.Double cyan, System.Double magenta, System.Double yellow, System.Double black)
+  M System.Void SetStrokeGray(System.Double gray)
+  M System.Void SetStrokeOpacity(System.Double opacity)
+  M System.Void SetStrokeRegistration()
+  M System.Void SetStrokeRgb(System.Double red, System.Double green, System.Double blue)
+  M System.Void SetTextRenderMode(OnePdf.PdfTextRenderMode mode)
+  M System.Void SetWordSpacing(System.Double spacing)
+  M System.Void Stroke()
+  M System.Void Transform(System.Double a, System.Double b, System.Double c, System.Double d, System.Double e, System.Double f)
+  M System.Void Translate(System.Double x, System.Double y)
+  P OnePdf.PdfCreatedFont Font { get; }
+  P OnePdf.PdfDocument Document { get; }
+  P System.Boolean IsClosed { get; }
+  P System.Double FontSize { get; }
+  P System.Int32 MarkedContentDepth { get; }
+T enum OnePdf.PdfContentPlacement
+  V Overlay = 0
+  V Underlay = 1
+T abstract class OnePdf.PdfCreatedFont
+  M System.Double MeasureText(System.String text, System.Double fontSize)
+  P OnePdf.PdfDocument Document { get; }
+  P OnePdf.PdfReference Reference { get; }
+  P System.Double Ascent { get; }
+  P System.Double Descent { get; }
+  P System.String BaseFontName { get; }
+T class OnePdf.PdfCreatedImage
+  P OnePdf.PdfDocument Document { get; }
+  P OnePdf.PdfReference Reference { get; }
+  P System.Boolean HasAlpha { get; }
+  P System.Int32 Height { get; }
+  P System.Int32 Width { get; }
+T static class OnePdf.PdfDate
+  M static System.Boolean TryParse(System.String text, System.DateTimeOffset& value)
+T class OnePdf.PdfDecodedImage
+  C (System.Int32 width, System.Int32 height, System.Int32 components, System.Int32 bitsPerComponent, System.ReadOnlyMemory<System.Byte> samples)
+  P OnePdf.PdfColorSpace ColorSpace { get; init; }
+  P System.Boolean HasAlpha { get; init; }
+  P System.Int32 BitsPerComponent { get; }
+  P System.Int32 Components { get; }
+  P System.Int32 Height { get; }
+  P System.Int32 Width { get; }
+  P System.Nullable<System.Int32> AdobeTransform { get; init; }
+  P System.ReadOnlyMemory<System.Byte> Samples { get; }
+T class OnePdf.PdfDestination
+  P OnePdf.PdfDictionary Page { get; }
+  P OnePdf.PdfDictionary StructureElement { get; }
+  P System.Boolean IsRemotePage { get; }
+  P System.Boolean IsStructureDestination { get; }
+  P System.Int32 PageIndex { get; }
+  P System.Nullable<System.Double> Bottom { get; }
+  P System.Nullable<System.Double> Left { get; }
+  P System.Nullable<System.Double> Right { get; }
+  P System.Nullable<System.Double> Top { get; }
+  P System.Nullable<System.Double> Zoom { get; }
+  P System.String FitType { get; }
+  P System.String Name { get; }
+T abstract class OnePdf.PdfDevice
+  C ()
+  M System.Void BeginAnnotation(OnePdf.PdfAnnotationInfo& annotation)
+  M System.Void BeginGroup(OnePdf.PdfGroupInfo& group, OnePdf.PdfGraphicsState& state)
+  M System.Void BeginMarkedContent(System.String tag, OnePdf.PdfDictionary properties)
+  M System.Void BeginPage(OnePdf.PdfPageInfo& page)
+  M System.Void BeginSoftMask(OnePdf.PdfSoftMaskInfo& mask, OnePdf.PdfGraphicsState& state)
+  M System.Void BeginType3Glyph(OnePdf.PdfType3GlyphInfo& glyph, OnePdf.PdfGraphicsState& state)
+  M System.Void DrawImage(OnePdf.PdfImage& image, OnePdf.PdfGraphicsState& state)
+  M System.Void EndAnnotation()
+  M System.Void EndGroup()
+  M System.Void EndMarkedContent()
+  M System.Void EndPage()
+  M System.Void EndSoftMask()
+  M System.Void EndType3Glyph()
+  M System.Void FillPath(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void FillStrokePath(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void PaintShading(OnePdf.PdfShading shading, OnePdf.PdfGraphicsState& state)
+  M System.Void PopClip()
+  M System.Void PushClip(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void PushTextClip(OnePdf.PdfGraphicsState& state)
+  M System.Void ShowGlyphRun(OnePdf.PdfGlyphRun& run, OnePdf.PdfGraphicsState& state)
+  M System.Void StrokePath(OnePdf.PdfPath& path, OnePdf.PdfGraphicsState& state)
+T class OnePdf.PdfDiagnostic
+  C (OnePdf.PdfSeverity Severity, System.Int32 ObjectNumber, System.Int64 Offset, System.String Message)
+  M OnePdf.PdfDiagnostic <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfDiagnostic other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfSeverity& Severity, System.Int32& ObjectNumber, System.Int64& Offset, System.String& Message)
+  P OnePdf.PdfSeverity Severity { get; init; }
+  P System.Int32 ObjectNumber { get; init; }
+  P System.Int64 Offset { get; init; }
+  P System.String Message { get; init; }
+T class OnePdf.PdfDictionary
+  C ()
+  M OnePdf.PdfArray GetArray(System.String key)
+  M OnePdf.PdfDictionary GetDictionary(System.String key)
+  M OnePdf.PdfObject Get(System.String key)
+  M OnePdf.PdfObject GetRaw(System.String key)
+  M OnePdf.PdfStream GetStream(System.String key)
+  M OnePdf.PdfString GetString(System.String key)
+  M System.Boolean ContainsKey(System.String key)
+  M System.Boolean GetBool(System.String key, System.Boolean defaultValue)
+  M System.Boolean RemoveEntry(System.String key)
+  M System.Double GetDouble(System.String key, System.Double defaultValue)
+  M System.Int64 GetInt(System.String key, System.Int64 defaultValue)
+  M System.String GetName(System.String key)
+  M System.Void SetEntry(System.String key, OnePdf.PdfObject value)
+  P OnePdf.PdfObject Item[System.String] { get; }
+  P System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String,OnePdf.PdfObject>> Entries { get; }
+  P System.Collections.Generic.IEnumerable<System.String> Keys { get; }
+  P System.Int32 Count { get; }
+T class OnePdf.PdfDisplayList
+  C ()
+  M OnePdf.PdfBounds GetItemBounds(System.Int32 index)
+  M System.String GetItemKind(System.Int32 index)
+  M System.String ToText()
+  M System.Void BeginAnnotation(OnePdf.PdfAnnotationInfo& annotation)
+  M System.Void BeginGroup(OnePdf.PdfGroupInfo& group, OnePdf.PdfGraphicsState& state)
+  M System.Void BeginMarkedContent(System.String tag, OnePdf.PdfDictionary properties)
+  M System.Void BeginPage(OnePdf.PdfPageInfo& page)
+  M System.Void BeginSoftMask(OnePdf.PdfSoftMaskInfo& mask, OnePdf.PdfGraphicsState& state)
+  M System.Void BeginType3Glyph(OnePdf.PdfType3GlyphInfo& glyph, OnePdf.PdfGraphicsState& state)
+  M System.Void DrawImage(OnePdf.PdfImage& image, OnePdf.PdfGraphicsState& state)
+  M System.Void EndAnnotation()
+  M System.Void EndGroup()
+  M System.Void EndMarkedContent()
+  M System.Void EndPage()
+  M System.Void EndSoftMask()
+  M System.Void EndType3Glyph()
+  M System.Void FillPath(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void FillStrokePath(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void PaintShading(OnePdf.PdfShading shading, OnePdf.PdfGraphicsState& state)
+  M System.Void PopClip()
+  M System.Void PushClip(OnePdf.PdfPath& path, System.Boolean evenOdd, OnePdf.PdfGraphicsState& state)
+  M System.Void PushTextClip(OnePdf.PdfGraphicsState& state)
+  M System.Void Replay(OnePdf.IPdfDevice device, System.Nullable<OnePdf.PdfBounds> clipRect)
+  M System.Void ShowGlyphRun(OnePdf.PdfGlyphRun& run, OnePdf.PdfGraphicsState& state)
+  M System.Void StrokePath(OnePdf.PdfPath& path, OnePdf.PdfGraphicsState& state)
+  P System.Int32 ItemCount { get; }
+T class OnePdf.PdfDocument
+  M OnePdf.PdfAConversionResult ConvertToPdfA(System.IO.Stream output, OnePdf.PdfAConversionOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfAConversionResult ConvertToPdfA(System.String path, OnePdf.PdfAConversionOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfArtifactResult ArtifactUntaggedGraphics(System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfCreatedFont AddFont(OnePdf.PdfFontSource source, OnePdf.PdfEmbedFontOptions options)
+  M OnePdf.PdfCreatedFont AddFont(System.ReadOnlyMemory<System.Byte> fontData, OnePdf.PdfEmbedFontOptions options)
+  M OnePdf.PdfCreatedFont AddStandardFont(System.String name)
+  M OnePdf.PdfCreatedImage AddJpegImage(System.ReadOnlyMemory<System.Byte> jpeg)
+  M OnePdf.PdfCreatedImage AddPngImage(System.ReadOnlyMemory<System.Byte> png)
+  M OnePdf.PdfCreatedImage AddRawImage(System.Int32 width, System.Int32 height, OnePdf.PdfImageColor color, System.ReadOnlySpan<System.Byte> samples, System.ReadOnlySpan<System.Byte> alpha)
+  M OnePdf.PdfDestination GetNamedDestination(System.String name)
+  M OnePdf.PdfFlattenResult Flatten(OnePdf.PdfFlattenOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfFontEmbedResult EmbedFontProgram(OnePdf.PdfDictionary font, OnePdf.PdfFontFile program, OnePdf.PdfFontEmbedOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfFormContentBuilder BeginForm(OnePdf.PdfRectangle boundingBox)
+  M OnePdf.PdfNotdefRemoval RemoveNotdefText(OnePdf.PdfNotdefRemoveOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfObject GetObject(System.Int32 objectNumber)
+  M OnePdf.PdfObject Resolve(OnePdf.PdfObject obj)
+  M OnePdf.PdfPage DuplicatePage(System.Int32 index)
+  M OnePdf.PdfPage InsertBlankPage(System.Int32 index, System.Double width, System.Double height)
+  M OnePdf.PdfRedactionResult ApplyRedactAnnotations(OnePdf.PdfRedactionOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfRedactionResult Redact(System.Collections.Generic.IEnumerable<OnePdf.PdfRedactionRegion> regions, OnePdf.PdfRedactionOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfReference AddObject(OnePdf.PdfObject value)
+  M OnePdf.PdfReference AttachFile(System.String fileName, System.ReadOnlyMemory<System.Byte> data, OnePdf.PdfAttachmentOptions options)
+  M OnePdf.PdfRemoveTagsResult RemoveTags(OnePdf.PdfRemoveTagsOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfSignaturePlaceholder AddSignaturePlaceholder(System.IO.Stream output, OnePdf.PdfSigningOptions options, System.Int32 contentsReserve, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfSignaturePlaceholder AddSignaturePlaceholder(System.String path, OnePdf.PdfSigningOptions options, System.Int32 contentsReserve, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfSignatureReport VerifySignatures(OnePdf.PdfSignatureVerifyOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfSigningResult AddDocumentTimestamp(System.IO.Stream output, OnePdf.PdfTimestampCallback timestamp, OnePdf.PdfTimestampOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfSigningResult Sign(System.IO.Stream output, OnePdf.PdfSigningCredential credential, OnePdf.PdfSigningOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfSigningResult Sign(System.String path, OnePdf.PdfSigningCredential credential, OnePdf.PdfSigningOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfStream CreateStream(System.ReadOnlySpan<System.Byte> data, System.Boolean compress)
+  M OnePdf.PdfStructureTree RefreshStructureTree()
+  M OnePdf.PdfSubstituteEmbedReport EmbedSubstituteFonts(OnePdf.PdfSubstituteEmbedOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfTaggingPlan CreateTaggingPlan()
+  M OnePdf.PdfTaggingPlan PlanTagging(System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfPageText> text, System.Func<OnePdf.PdfTagBlock,System.Nullable<OnePdf.PdfBlockRole>> role, OnePdf.PdfTagOptions options)
+  M OnePdf.PdfTaggingResult ApplyTagging(OnePdf.PdfTaggingPlan plan, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfTaggingResult Tag(System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfPageText> text, System.Func<OnePdf.PdfTagBlock,System.Nullable<OnePdf.PdfBlockRole>> role, OnePdf.PdfTagOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfToUnicodeReport AddMissingToUnicode(OnePdf.PdfToUnicodeOptions options, System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfToUnicodeReport AddMissingToUnicode(System.Threading.CancellationToken cancellationToken)
+  M OnePdf.PdfWidthMatchReport MatchEmbeddedFontWidths(OnePdf.PdfWidthMatchOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Boolean SetToUnicode(OnePdf.PdfDictionary font, System.Collections.Generic.IReadOnlyDictionary<System.Int32,System.String> entries, System.Boolean overrideExisting, System.Int32 codeLength)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfAViolation> CheckPdfA(OnePdf.PdfAOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfAViolation> PreparePdfA(OnePdf.PdfAOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfEmbeddedFile> GetAllEmbeddedFiles(System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfNotdefRun> FindNotdefText(System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfPage> ImportPages(OnePdf.PdfDocument source, System.Collections.Generic.IEnumerable<System.Int32> pageIndexes, System.Int32 insertAt, OnePdf.PdfImportOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfSignature> GetSignatures()
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfUAViolation> CheckPdfUA(OnePdf.PdfUAPart part, System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfUAViolation> CheckPdfUA(System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfUAViolation> PreparePdfUA(OnePdf.PdfUAOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfPageText> ExtractText(OnePdf.Text.PdfTextOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.IO.Stream OpenRead()
+  M System.Void AddImageStamp(OnePdf.PdfCreatedImage image, System.Double width, System.Double height, OnePdf.PdfStampOptions options, System.Collections.Generic.IEnumerable<System.Int32> pageIndexes)
+  M System.Void AddTextStamp(System.String text, OnePdf.PdfCreatedFont font, System.Double fontSize, OnePdf.PdfStampOptions options, System.Collections.Generic.IEnumerable<System.Int32> pageIndexes)
+  M System.Void Dispose()
+  M System.Void MovePage(System.Int32 fromIndex, System.Int32 toIndex)
+  M System.Void RemoveObject(System.Int32 number)
+  M System.Void RemovePage(System.Int32 index)
+  M System.Void RemovePages(System.Collections.Generic.IEnumerable<System.Int32> indexes)
+  M System.Void ReorderPages(System.Collections.Generic.IReadOnlyList<System.Int32> newOrder)
+  M System.Void RotatePage(System.Int32 index, System.Int32 degrees)
+  M System.Void Save(System.IO.Stream output, OnePdf.PdfSaveOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Void Save(System.String path, OnePdf.PdfSaveOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Void SaveIncremental(System.IO.Stream output, OnePdf.PdfSaveOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Void SetInfo(System.String key, System.String value)
+  M System.Void SetObject(System.Int32 number, OnePdf.PdfObject value)
+  M System.Void SetPageRotation(System.Int32 index, System.Int32 degrees)
+  M System.Void SetPrintGeometry(OnePdf.PdfPrintMargins bleed, OnePdf.PdfPrintMargins slug, OnePdf.PdfPrinterMarks marks)
+  M System.Void SetPrintGeometry(System.Double bleed)
+  M System.Void SetPrintGeometry(System.Double bleed, System.Double slug)
+  M System.Void SetPrintGeometry(System.Double bleed, System.Double slug, OnePdf.PdfPrinterMarks marks)
+  M System.Void SetPrintPreferences(System.Nullable<OnePdf.PdfPrintScaling> scaling, System.Nullable<OnePdf.PdfDuplex> duplex, System.Nullable<System.Int32> copies, System.Collections.Generic.IReadOnlyList<OnePdf.PdfPrintPageRange> pageRanges)
+  M System.Void SetViewerPreferences(OnePdf.PdfViewerPreferences preferences)
+  M System.Void SetXmp(System.ReadOnlySpan<System.Byte> xml)
+  M static OnePdf.PdfDocument CreateEmpty(OnePdf.PdfOpenOptions options)
+  M static OnePdf.PdfDocument Merge(System.Collections.Generic.IEnumerable<OnePdf.PdfDocument> sources, OnePdf.PdfImportOptions options, System.Threading.CancellationToken cancellationToken)
+  M static OnePdf.PdfDocument Open(System.IO.Stream stream, OnePdf.PdfOpenOptions options)
+  M static OnePdf.PdfDocument Open(System.ReadOnlyMemory<System.Byte> data, OnePdf.PdfOpenOptions options)
+  M static OnePdf.PdfDocument Open(System.String path, OnePdf.PdfOpenOptions options)
+  M static System.Boolean TryOpen(System.IO.Stream stream, OnePdf.PdfDocument& document, OnePdf.PdfException& error, OnePdf.PdfOpenOptions options)
+  M static System.Boolean TryOpen(System.ReadOnlyMemory<System.Byte> data, OnePdf.PdfDocument& document, OnePdf.PdfException& error, OnePdf.PdfOpenOptions options)
+  M static System.Boolean TryOpen(System.String path, OnePdf.PdfDocument& document, OnePdf.PdfException& error, OnePdf.PdfOpenOptions options)
+  M static System.Collections.Generic.IReadOnlyList<OnePdf.PdfDocument> Split(OnePdf.PdfDocument source, System.Collections.Generic.IEnumerable<OnePdf.PdfPageRange> ranges, System.Threading.CancellationToken cancellationToken)
+  M static System.Collections.Generic.IReadOnlyList<OnePdf.PdfDocument> Split(OnePdf.PdfDocument source, System.Int32 pagesPerPart, System.Threading.CancellationToken cancellationToken)
+  M static System.Threading.Tasks.Task<OnePdf.PdfDocument> OpenAsync(System.IO.Stream stream, OnePdf.PdfOpenOptions options, System.Threading.CancellationToken cancellationToken)
+  P OnePdf.DocumentInfo Info { get; }
+  P OnePdf.IPdfFontProvider FontProvider { get; set; }
+  P OnePdf.PdfAccessLevel AccessLevel { get; }
+  P OnePdf.PdfAcroForm Form { get; }
+  P OnePdf.PdfDictionary Catalog { get; }
+  P OnePdf.PdfDictionary StructureTreeRoot { get; }
+  P OnePdf.PdfDictionary Trailer { get; }
+  P OnePdf.PdfEncryptionInfo Encryption { get; }
+  P OnePdf.PdfLimits Limits { get; }
+  P OnePdf.PdfPageCollection Pages { get; }
+  P OnePdf.PdfPageLabels PageLabels { get; }
+  P OnePdf.PdfPermissions Permissions { get; }
+  P OnePdf.PdfStructureTree StructureTree { get; }
+  P OnePdf.PdfViewerPreferences ViewerPreferences { get; }
+  P OnePdf.XmpMetadata Xmp { get; }
+  P System.Boolean IsEditable { get; }
+  P System.Boolean IsEncrypted { get; }
+  P System.Boolean IsRedacted { get; }
+  P System.Boolean IsTagged { get; }
+  P System.Collections.Generic.IReadOnlyCollection<System.String> NamedDestinationNames { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfDiagnostic> Diagnostics { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfEmbeddedFile> EmbeddedFiles { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfJavaScript> JavaScript { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfLostPage> LostPages { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfOptionalContentGroup> OptionalContentGroups { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfOutlineItem> Outline { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfRevision> Revisions { get; }
+  P System.Int32 ObjectCount { get; }
+  P System.Int32 PageCount { get; }
+  P System.String Language { get; }
+  P System.String Version { get; }
+T class OnePdf.PdfDocumentWriter
+  C (System.IO.Stream output, OnePdf.PdfDocumentWriterOptions options)
+  M OnePdf.PdfCreatedFont AddFont(OnePdf.PdfFontSource source, OnePdf.PdfEmbedFontOptions options)
+  M OnePdf.PdfCreatedFont AddFont(System.ReadOnlyMemory<System.Byte> fontData, OnePdf.PdfEmbedFontOptions options)
+  M OnePdf.PdfCreatedFont AddStandardFont(System.String name)
+  M OnePdf.PdfCreatedImage AddJpegImage(System.ReadOnlyMemory<System.Byte> jpeg)
+  M OnePdf.PdfCreatedImage AddPngImage(System.ReadOnlyMemory<System.Byte> png)
+  M OnePdf.PdfCreatedImage AddRawImage(System.Int32 width, System.Int32 height, OnePdf.PdfImageColor color, System.ReadOnlySpan<System.Byte> samples, System.ReadOnlySpan<System.Byte> alpha)
+  M OnePdf.PdfFormContentBuilder BeginForm(OnePdf.PdfFormXObject reserved)
+  M OnePdf.PdfFormContentBuilder BeginForm(OnePdf.PdfRectangle boundingBox)
+  M OnePdf.PdfFormXObject ReserveForm(OnePdf.PdfRectangle boundingBox)
+  M OnePdf.PdfStreamPageBuilder BeginPage(System.Double width, System.Double height, System.Int32 rotate)
+  M OnePdf.PdfStreamPageBuilder BeginPrintPage(System.Double trimWidth, System.Double trimHeight, OnePdf.PdfPrintMargins bleed, OnePdf.PdfPrintMargins slug, System.Int32 rotate, OnePdf.PdfPrinterMarks marks)
+  M OnePdf.PdfStreamPageBuilder BeginPrintPage(System.Double trimWidth, System.Double trimHeight, System.Double bleed, System.Double slug, System.Int32 rotate)
+  M OnePdf.PdfStreamPageBuilder BeginPrintPage(System.Double trimWidth, System.Double trimHeight, System.Double bleed, System.Double slug, System.Int32 rotate, OnePdf.PdfPrinterMarks marks)
+  M OnePdf.PdfStreamPageBuilder BeginPrintPage(System.Double trimWidth, System.Double trimHeight, System.Double bleed, System.Int32 rotate)
+  M OnePdf.PdfStructureElement BeginStructureElement(OnePdf.PdfStructureElement parent, System.String type, OnePdf.PdfStructureElementOptions options)
+  M OnePdf.PdfStructureElement BeginStructureElement(System.String type, OnePdf.PdfStructureElementOptions options)
+  M System.Void AddBookmark(System.String title, System.Int32 level, System.Int32 pageIndex, System.Double top)
+  M System.Void AddNamedDestination(System.String name, System.Int32 pageIndex, System.Double top)
+  M System.Void AddPageLabelRange(System.Int32 firstPageIndex, OnePdf.PdfPageLabelStyle style, System.String prefix, System.Int32 start)
+  M System.Void Dispose()
+  M System.Void EndStructureElement()
+  M System.Void EndStructureElement(OnePdf.PdfStructureElement element)
+  M System.Void Finish(System.Threading.CancellationToken cancellationToken)
+  M System.Void MapRole(System.String customType, System.String standardType)
+  M System.Void SetBookmarkElement(System.Int32 bookmarkIndex, OnePdf.PdfStructureElement element)
+  M System.Void SetDestinationElement(System.String name, OnePdf.PdfStructureElement element)
+  M System.Void SetInfo(System.String key, System.String value)
+  P OnePdf.PdfStructureElement CurrentStructureElement { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfDiagnostic> Diagnostics { get; }
+  P System.Int32 BookmarkCount { get; }
+  P System.Int32 PageCount { get; }
+  P System.Int64 BytesWritten { get; }
+T class OnePdf.PdfDocumentWriterOptions
+  C ()
+  P OnePdf.PdfLimits Limits { get; init; }
+  P OnePdf.PdfViewerPreferences ViewerPreferences { get; init; }
+  P OnePdf.PdfXrefFormat XrefFormat { get; init; }
+  P System.Boolean CompressStreams { get; init; }
+  P System.Boolean DisplayDocumentTitle { get; init; }
+  P System.Boolean LeaveOpen { get; init; }
+  P System.Byte[] DocumentId { get; init; }
+  P System.String Language { get; init; }
+  P System.String Version { get; init; }
+T enum OnePdf.PdfDuplex
+  V Simplex = 0
+  V DuplexFlipShortEdge = 1
+  V DuplexFlipLongEdge = 2
+T class OnePdf.PdfEmbedFontOptions
+  C ()
+  P System.Boolean IgnoreEmbeddingRestrictions { get; init; }
+  P System.Boolean Subset { get; init; }
+  P System.Int32 FaceIndex { get; init; }
+  P System.String BaseFontName { get; init; }
+T class OnePdf.PdfEmbeddedFile
+  M System.ReadOnlyMemory<System.Byte> ReadContent(System.Threading.CancellationToken cancellationToken)
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfStream Stream { get; }
+  P System.Boolean HasContent { get; }
+  P System.Int32 PageIndex { get; }
+  P System.Nullable<System.DateTimeOffset> CreationDate { get; }
+  P System.Nullable<System.DateTimeOffset> ModificationDate { get; }
+  P System.Nullable<System.Int64> Size { get; }
+  P System.Nullable<System.ReadOnlyMemory<System.Byte>> CheckSum { get; }
+  P System.String Description { get; }
+  P System.String MimeType { get; }
+  P System.String Name { get; }
+  P System.String Relationship { get; }
+T enum OnePdf.PdfEncryptionAction
+  V Keep = 0
+  V Remove = 1
+  V Set = 2
+T class OnePdf.PdfEncryptionException
+  C (System.String message)
+  C (System.String message, System.Exception innerException)
+T class OnePdf.PdfEncryptionInfo
+  P OnePdf.PdfAccessLevel AccessLevel { get; }
+  P OnePdf.PdfCipher Cipher { get; }
+  P System.Boolean EncryptMetadata { get; }
+  P System.Int32 KeyLengthBits { get; }
+  P System.Int32 RawPermissions { get; }
+  P System.Int32 Revision { get; }
+  P System.Int32 Version { get; }
+  P System.Nullable<System.Boolean> PermsEntryValid { get; }
+T class OnePdf.PdfEncryptionOptions
+  C ()
+  P OnePdf.PdfCipher Cipher { get; init; }
+  P OnePdf.PdfPermissions Permissions { get; init; }
+  P System.Boolean EncryptMetadata { get; init; }
+  P System.String OwnerPassword { get; init; }
+  P System.String UserPassword { get; init; }
+T class OnePdf.PdfException
+  C (System.String message)
+  C (System.String message, System.Exception innerException)
+  P System.Int32 ObjectNumber { get; init; }
+  P System.Int64 Offset { get; init; }
+T delegate OnePdf.PdfExternalSigner
+  C (System.Object object, System.IntPtr method)
+  M System.Byte[] EndInvoke(System.IAsyncResult result)
+  M System.Byte[] Invoke(OnePdf.PdfSignRequest request)
+  M System.IAsyncResult BeginInvoke(OnePdf.PdfSignRequest request, System.AsyncCallback callback, System.Object object)
+T class OnePdf.PdfFieldAppearance
+  C ()
+  P System.Nullable<OnePdf.PdfFieldColor> Background { get; init; }
+  P System.Nullable<OnePdf.PdfFieldColor> BorderColor { get; init; }
+  P System.Nullable<OnePdf.PdfFieldColor> TextColor { get; init; }
+  P System.Nullable<System.Double> FontSize { get; init; }
+T struct OnePdf.PdfFieldColor
+  M System.Boolean Equals(OnePdf.PdfFieldColor other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M static OnePdf.PdfFieldColor Cmyk(System.Double c, System.Double m, System.Double y, System.Double k)
+  M static OnePdf.PdfFieldColor Gray(System.Double gray)
+  M static OnePdf.PdfFieldColor Rgb(System.Double r, System.Double g, System.Double b)
+  P System.Boolean IsTransparent { get; }
+  P System.Double[] Components { get; }
+  P static OnePdf.PdfFieldColor Transparent { get; }
+T enum OnePdf.PdfFieldKind
+  V Unknown = 0
+  V Text = 1
+  V CheckBox = 2
+  V RadioButton = 3
+  V PushButton = 4
+  V ComboBox = 5
+  V ListBox = 6
+  V Signature = 7
+T class OnePdf.PdfFieldOption
+  C (System.String Export, System.String Display)
+  M OnePdf.PdfFieldOption <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfFieldOption other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& Export, System.String& Display)
+  P System.String Display { get; init; }
+  P System.String Export { get; init; }
+T class OnePdf.PdfFillOptions
+  C ()
+  P System.Boolean GenerateAppearances { get; init; }
+  P System.Boolean OverrideReadOnly { get; init; }
+  P System.Boolean TruncateToMaxLength { get; init; }
+T class OnePdf.PdfFlattenOptions
+  C ()
+  P OnePdf.PdfAnnotationMode Visibility { get; init; }
+  P System.Boolean Fields { get; init; }
+  P System.Boolean GenerateAppearances { get; init; }
+  P System.Boolean IncludeMarkup { get; init; }
+  P System.Collections.Generic.IReadOnlyCollection<System.String> FieldNames { get; init; }
+T class OnePdf.PdfFlattenResult
+  P System.Boolean FormRemoved { get; }
+  P System.Int32 Drawn { get; }
+  P System.Int32 FieldsRemoved { get; }
+  P System.Int32 Removed { get; }
+  P System.Int32 SignedKept { get; }
+T class OnePdf.PdfFontEmbedException
+  C (OnePdf.PdfFontEmbedFailure reason, System.String message, System.Collections.Generic.IReadOnlyList<System.Int32> codes)
+  P OnePdf.PdfFontEmbedFailure Reason { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> Codes { get; }
+T enum OnePdf.PdfFontEmbedFailure
+  V NoGlyphForCode = 0
+  V ProgramForbidsEmbedding = 1
+  V AlreadyEmbedded = 2
+  V Type3Font = 3
+  V UnsupportedFont = 4
+  V UnsupportedProgram = 5
+  V WidthMismatch = 6
+  V TooLarge = 7
+T class OnePdf.PdfFontEmbedOptions
+  C ()
+  P OnePdf.PdfFontWidthPolicy Widths { get; init; }
+  P OnePdf.PdfMissingGlyphPolicy MissingGlyphs { get; init; }
+  P System.Boolean CidsAreGlyphIds { get; init; }
+  P System.Boolean IgnoreEmbeddingRestrictions { get; init; }
+  P System.Boolean OverrideToUnicode { get; init; }
+  P System.Boolean Replace { get; init; }
+  P System.Boolean Subset { get; init; }
+  P System.Boolean WriteToUnicode { get; init; }
+  P System.Collections.Generic.IReadOnlyCollection<System.Int32> Codes { get; init; }
+  P System.Collections.Generic.IReadOnlyDictionary<System.Int32,System.String> CodeToUnicode { get; init; }
+  P System.Double MaxWidthDifference { get; init; }
+  P System.Func<System.Int32,System.Int32> GlyphForCode { get; init; }
+T class OnePdf.PdfFontEmbedResult
+  P OnePdf.PdfReference FontFile { get; }
+  P System.Boolean Symbolic { get; }
+  P System.Boolean ToUnicodeWritten { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfFontWidthChange> WidthChanges { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> CodesWithoutUnicode { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> EmbeddedCodes { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> MissingCodes { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> WidthConflicts { get; }
+  P System.String BaseFont { get; }
+T class OnePdf.PdfFontEmbeddingException
+  C (System.String message)
+  C (System.String message, System.Exception innerException)
+T enum OnePdf.PdfFontEmbeddingRights
+  V Installable = 0
+  V Editable = 1
+  V PreviewAndPrint = 2
+  V Restricted = 3
+  V BitmapOnly = 4
+T class OnePdf.PdfFontFile
+  M System.Boolean TryGetAdvanceWidth(System.Int32 glyph, System.Double& width)
+  M System.Double GetAdvanceWidth(System.Int32 glyph)
+  M System.Int32 GetGlyphForName(System.String name)
+  M System.Int32 GetGlyphForSymbolicCode(System.Int32 code)
+  M System.Int32 GetGlyphForUnicode(System.Int32 codePoint)
+  M System.String GetGlyphName(System.Int32 glyph)
+  M static OnePdf.PdfFontFile Open(System.ReadOnlyMemory<System.Byte> data, System.Int32 faceIndex)
+  P OnePdf.PdfFontEmbeddingRights EmbeddingRights { get; }
+  P OnePdf.PdfFontFileKind Kind { get; }
+  P System.Boolean AllowsEmbedding { get; }
+  P System.Boolean AllowsSubsetting { get; }
+  P System.Boolean HasGlyphNames { get; }
+  P System.Boolean HasSymbolicCmap { get; }
+  P System.Boolean HasUnicodeCmap { get; }
+  P System.Int32 FsType { get; }
+  P System.Int32 GlyphCount { get; }
+  P System.Int32 UnitsPerEm { get; }
+  P System.ReadOnlyMemory<System.Byte> Data { get; }
+  P System.String PostScriptName { get; }
+T enum OnePdf.PdfFontFileKind
+  V TrueType = 0
+  V OpenTypeCff = 1
+  V Cff = 2
+T static class OnePdf.PdfFontProviders
+  M static System.Void Register(OnePdf.IPdfFontProvider provider)
+  P static OnePdf.IPdfFontProvider Default { get; }
+  P static System.Boolean UseSystemFonts { get; set; }
+T class OnePdf.PdfFontRequest
+  C ()
+  P System.Boolean IsBold { get; init; }
+  P System.Boolean IsFixedPitch { get; init; }
+  P System.Boolean IsItalic { get; init; }
+  P System.Boolean IsSerif { get; init; }
+  P System.Boolean IsSymbolic { get; init; }
+  P System.Boolean IsVertical { get; init; }
+  P System.String CidOrdering { get; init; }
+  P System.String FamilyName { get; init; }
+  P System.String FontName { get; init; }
+  P System.String StandardName { get; init; }
+T class OnePdf.PdfFontSource
+  M static OnePdf.PdfFontSource Load(System.ReadOnlyMemory<System.Byte> fontData, System.Int32 faceIndex)
+T struct OnePdf.PdfFontWidthChange
+  C (System.Int32 Code, System.Double PdfWidth, System.Double ProgramWidth)
+  M System.Boolean Equals(OnePdf.PdfFontWidthChange other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& Code, System.Double& PdfWidth, System.Double& ProgramWidth)
+  P System.Double PdfWidth { get; init; }
+  P System.Double ProgramWidth { get; init; }
+  P System.Int32 Code { get; init; }
+T enum OnePdf.PdfFontWidthPolicy
+  V AdjustProgram = 0
+  V KeepProgram = 1
+  V Refuse = 2
+T class OnePdf.PdfFormContentBuilder
+  M OnePdf.PdfFormXObject Commit()
+  M System.Void SetTransparencyGroup(System.Boolean isolated, System.Boolean knockout)
+T class OnePdf.PdfFormField
+  M OnePdf.PdfSignature GetSignature()
+  M System.Int32 SetAppearance(OnePdf.PdfFieldAppearance appearance, System.Threading.CancellationToken cancellationToken)
+  M System.Void Rename(System.String newName)
+  M System.Void Reset(OnePdf.PdfFillOptions options)
+  M System.Void SetChecked(System.Boolean isChecked, OnePdf.PdfFillOptions options)
+  M System.Void SetValue(System.String value, OnePdf.PdfFillOptions options)
+  M System.Void SetValues(System.Collections.Generic.IReadOnlyList<System.String> values, OnePdf.PdfFillOptions options)
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfFieldKind Kind { get; }
+  P OnePdf.PdfFormField Parent { get; }
+  P OnePdf.PdfObject RawValue { get; }
+  P System.Boolean IsMultiSelect { get; }
+  P System.Boolean IsMultiline { get; }
+  P System.Boolean IsPassword { get; }
+  P System.Boolean IsReadOnly { get; }
+  P System.Boolean IsRequired { get; }
+  P System.Boolean IsSigned { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfDictionary> Widgets { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfFieldOption> Options { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfFormField> Children { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Values { get; }
+  P System.Int64 Flags { get; }
+  P System.Nullable<System.Int32> MaxLength { get; }
+  P System.String DefaultValue { get; }
+  P System.String FullName { get; }
+  P System.String PartialName { get; }
+  P System.String Value { get; }
+T enum OnePdf.PdfFormValueError
+  V UnknownField = 0
+  V WrongType = 1
+  V ReadOnly = 2
+  V NotInOptions = 3
+  V TooLong = 4
+  V NotMultiSelect = 5
+  V NotTerminal = 6
+  V InvalidName = 7
+  V NameInUse = 8
+T class OnePdf.PdfFormValueException
+  C (OnePdf.PdfFormValueError reason, System.String fieldName, System.String message)
+  P OnePdf.PdfFormValueError Reason { get; }
+  P System.String FieldName { get; }
+T class OnePdf.PdfFormXObject
+  P OnePdf.PdfDocument Document { get; }
+  P OnePdf.PdfRectangle BoundingBox { get; }
+  P OnePdf.PdfReference Reference { get; }
+T class OnePdf.PdfFormatException
+  C (System.String message)
+  C (System.String message, System.Exception innerException)
+T class OnePdf.PdfGeneratedAppearance
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfRectangle Rect { get; }
+  P System.ReadOnlyMemory<System.Byte> Content { get; }
+  P System.String Description { get; }
+T struct OnePdf.PdfGlyph
+  C (System.Int32 Code, System.Int32 ByteLength, System.Double OffsetX, System.Double OffsetY, System.Double Width, System.Int32 GlyphId, System.String Unicode, OnePdf.PdfPath Outline, System.Double VectorX, System.Double VectorY, System.Double VerticalAdvance)
+  M System.Boolean Equals(OnePdf.PdfGlyph other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& Code, System.Int32& ByteLength, System.Double& OffsetX, System.Double& OffsetY, System.Double& Width, System.Int32& GlyphId, System.String& Unicode, OnePdf.PdfPath& Outline, System.Double& VectorX, System.Double& VectorY, System.Double& VerticalAdvance)
+  P OnePdf.PdfPath Outline { get; init; }
+  P System.Double OffsetX { get; init; }
+  P System.Double OffsetY { get; init; }
+  P System.Double VectorX { get; init; }
+  P System.Double VectorY { get; init; }
+  P System.Double VerticalAdvance { get; init; }
+  P System.Double Width { get; init; }
+  P System.Int32 ByteLength { get; init; }
+  P System.Int32 Code { get; init; }
+  P System.Int32 GlyphId { get; init; }
+  P System.String Unicode { get; init; }
+T struct OnePdf.PdfGlyphRun
+  C (System.String FontName, OnePdf.PdfDictionary Font, System.Double FontSize, OnePdf.PdfTextRenderMode RenderMode, System.Double CharSpacing, System.Double WordSpacing, System.Double HorizontalScale, System.Double Rise, OnePdf.PdfMatrix TextMatrix, System.Boolean IsVertical, System.ReadOnlyMemory<System.Byte> Codes, System.ReadOnlyMemory<OnePdf.PdfGlyph> Glyphs, System.Double AdvanceX, System.Double AdvanceY)
+  M OnePdf.PdfMatrix GlyphMatrix(System.Int32 index)
+  M System.Boolean Equals(OnePdf.PdfGlyphRun other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& FontName, OnePdf.PdfDictionary& Font, System.Double& FontSize, OnePdf.PdfTextRenderMode& RenderMode, System.Double& CharSpacing, System.Double& WordSpacing, System.Double& HorizontalScale, System.Double& Rise, OnePdf.PdfMatrix& TextMatrix, System.Boolean& IsVertical, System.ReadOnlyMemory<System.Byte>& Codes, System.ReadOnlyMemory<OnePdf.PdfGlyph>& Glyphs, System.Double& AdvanceX, System.Double& AdvanceY)
+  P OnePdf.PdfDictionary Font { get; init; }
+  P OnePdf.PdfMatrix TextMatrix { get; init; }
+  P OnePdf.PdfTextRenderMode RenderMode { get; init; }
+  P System.Boolean IsVertical { get; init; }
+  P System.Double AdvanceX { get; init; }
+  P System.Double AdvanceY { get; init; }
+  P System.Double CharSpacing { get; init; }
+  P System.Double FontSize { get; init; }
+  P System.Double HorizontalScale { get; init; }
+  P System.Double Rise { get; init; }
+  P System.Double WordSpacing { get; init; }
+  P System.ReadOnlyMemory<OnePdf.PdfGlyph> Glyphs { get; init; }
+  P System.ReadOnlyMemory<System.Byte> Codes { get; init; }
+  P System.String FontName { get; init; }
+T class OnePdf.PdfGradient
+  M System.String ToString()
+  M static OnePdf.PdfGradient Axial(System.Double x0, System.Double y0, System.Double x1, System.Double y1, System.ReadOnlySpan<OnePdf.PdfGradientStop> stops, System.Boolean extendStart, System.Boolean extendEnd)
+  M static OnePdf.PdfGradient Radial(System.Double x0, System.Double y0, System.Double r0, System.Double x1, System.Double y1, System.Double r1, System.ReadOnlySpan<OnePdf.PdfGradientStop> stops, System.Boolean extendStart, System.Boolean extendEnd)
+  P OnePdf.PdfGradientColorSpace ColorSpace { get; }
+  P System.Boolean ExtendEnd { get; }
+  P System.Boolean ExtendStart { get; }
+  P System.Boolean IsRadial { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfGradientStop> Stops { get; }
+  P System.Double R0 { get; }
+  P System.Double R1 { get; }
+  P System.Double X0 { get; }
+  P System.Double X1 { get; }
+  P System.Double Y0 { get; }
+  P System.Double Y1 { get; }
+T struct OnePdf.PdfGradientColor
+  M System.Boolean Equals(OnePdf.PdfGradientColor other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M static OnePdf.PdfGradientColor Cmyk(System.Double cyan, System.Double magenta, System.Double yellow, System.Double black)
+  M static OnePdf.PdfGradientColor Gray(System.Double gray)
+  M static OnePdf.PdfGradientColor Rgb(System.Double red, System.Double green, System.Double blue)
+  P OnePdf.PdfGradientColorSpace Space { get; }
+  P System.Double C0 { get; }
+  P System.Double C1 { get; }
+  P System.Double C2 { get; }
+  P System.Double C3 { get; }
+  P System.Int32 ComponentCount { get; }
+T enum OnePdf.PdfGradientColorSpace
+  V DeviceGray = 0
+  V DeviceRgb = 1
+  V DeviceCmyk = 2
+T struct OnePdf.PdfGradientStop
+  C (System.Double Position, OnePdf.PdfGradientColor Color)
+  M System.Boolean Equals(OnePdf.PdfGradientStop other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Position, OnePdf.PdfGradientColor& Color)
+  P OnePdf.PdfGradientColor Color { get; init; }
+  P System.Double Position { get; init; }
+T struct OnePdf.PdfGraphicsState
+  C (OnePdf.PdfMatrix Ctm, OnePdf.PdfColor FillColor, OnePdf.PdfColor StrokeColor, System.Double LineWidth, System.Int32 LineCap, System.Int32 LineJoin, System.Double MiterLimit, System.ReadOnlyMemory<System.Double> Dash, System.Double DashPhase, System.Double Flatness, System.String RenderingIntent, System.Double FillAlpha, System.Double StrokeAlpha, System.String BlendMode, System.Int32 SoftMaskId, System.Boolean AlphaIsShape, System.Boolean FillOverprint, System.Boolean StrokeOverprint, System.Int32 OverprintMode)
+  M System.Boolean Equals(OnePdf.PdfGraphicsState other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfMatrix& Ctm, OnePdf.PdfColor& FillColor, OnePdf.PdfColor& StrokeColor, System.Double& LineWidth, System.Int32& LineCap, System.Int32& LineJoin, System.Double& MiterLimit, System.ReadOnlyMemory<System.Double>& Dash, System.Double& DashPhase, System.Double& Flatness, System.String& RenderingIntent, System.Double& FillAlpha, System.Double& StrokeAlpha, System.String& BlendMode, System.Int32& SoftMaskId, System.Boolean& AlphaIsShape, System.Boolean& FillOverprint, System.Boolean& StrokeOverprint, System.Int32& OverprintMode)
+  P OnePdf.PdfColor FillColor { get; init; }
+  P OnePdf.PdfColor StrokeColor { get; init; }
+  P OnePdf.PdfMatrix Ctm { get; init; }
+  P System.Boolean AlphaIsShape { get; init; }
+  P System.Boolean FillOverprint { get; init; }
+  P System.Boolean StrokeOverprint { get; init; }
+  P System.Boolean TextKnockout { get; init; }
+  P System.Double DashPhase { get; init; }
+  P System.Double FillAlpha { get; init; }
+  P System.Double Flatness { get; init; }
+  P System.Double LineWidth { get; init; }
+  P System.Double MiterLimit { get; init; }
+  P System.Double StrokeAlpha { get; init; }
+  P System.Int32 LineCap { get; init; }
+  P System.Int32 LineJoin { get; init; }
+  P System.Int32 OverprintMode { get; init; }
+  P System.Int32 SoftMaskId { get; init; }
+  P System.ReadOnlyMemory<System.Double> Dash { get; init; }
+  P System.String BlendMode { get; init; }
+  P System.String RenderingIntent { get; init; }
+T struct OnePdf.PdfGroupInfo
+  C (OnePdf.PdfBounds Bounds, System.Boolean Isolated, System.Boolean Knockout, OnePdf.PdfObject ColorSpace)
+  M System.Boolean Equals(OnePdf.PdfGroupInfo other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfBounds& Bounds, System.Boolean& Isolated, System.Boolean& Knockout, OnePdf.PdfObject& ColorSpace)
+  P OnePdf.PdfBounds Bounds { get; init; }
+  P OnePdf.PdfObject ColorSpace { get; init; }
+  P System.Boolean Isolated { get; init; }
+  P System.Boolean Knockout { get; init; }
+T struct OnePdf.PdfImage
+  M OnePdf.PdfImageData GetData(OnePdf.PdfImageOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.ReadOnlyMemory<System.Byte> GetEncodedData()
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfStream Stream { get; }
+  P System.Boolean IsInline { get; }
+  P System.Int32 TargetHeight { get; }
+  P System.Int32 TargetWidth { get; }
+  P System.ReadOnlyMemory<System.Byte> InlineData { get; }
+  P System.String Name { get; }
+T class OnePdf.PdfImageAlpha
+  P System.Int32 Height { get; }
+  P System.Int32 Width { get; }
+  P System.ReadOnlyMemory<System.Byte> Values { get; }
+T enum OnePdf.PdfImageColor
+  V Gray = 1
+  V Rgb = 3
+  V Cmyk = 4
+T class OnePdf.PdfImageData
+  M static OnePdf.PdfImageData FromInline(OnePdf.PdfDocument document, OnePdf.PdfDictionary dictionary, System.ReadOnlyMemory<System.Byte> data, OnePdf.PdfDictionary resources, OnePdf.PdfImageOptions options, System.Threading.CancellationToken cancellationToken)
+  M static OnePdf.PdfImageData FromXObject(OnePdf.PdfDocument document, OnePdf.PdfStream stream, OnePdf.PdfDictionary resources, OnePdf.PdfImageOptions options, System.Threading.CancellationToken cancellationToken)
+  P OnePdf.PdfColorSpace ColorSpace { get; }
+  P OnePdf.PdfImageAlpha Alpha { get; }
+  P OnePdf.PdfImageSemantics Semantics { get; }
+  P System.Boolean Interpolate { get; }
+  P System.Boolean IsDecoded { get; }
+  P System.Boolean IsStencil { get; }
+  P System.Int32 Height { get; }
+  P System.Int32 Width { get; }
+  P System.ReadOnlyMemory<System.Byte> EncodedData { get; }
+  P System.ReadOnlyMemory<System.Byte> EncodedGlobals { get; }
+  P System.ReadOnlyMemory<System.Byte> Samples { get; }
+  P System.String EncodedFilter { get; }
+  P System.String RenderingIntent { get; }
+T struct OnePdf.PdfImageDecodeRequest
+  C (System.String filter, System.ReadOnlyMemory<System.Byte> data, System.Int32 declaredWidth, System.Int32 declaredHeight)
+  P System.Int32 DeclaredBitsPerComponent { get; init; }
+  P System.Int32 DeclaredHeight { get; }
+  P System.Int32 DeclaredWidth { get; }
+  P System.Int32 TargetHeight { get; init; }
+  P System.Int32 TargetWidth { get; init; }
+  P System.Nullable<System.Int32> ColorTransform { get; init; }
+  P System.ReadOnlyMemory<System.Byte> Data { get; }
+  P System.ReadOnlyMemory<System.Byte> Globals { get; init; }
+  P System.String Filter { get; }
+T class OnePdf.PdfImageDecoderRegistry
+  C ()
+  M OnePdf.PdfImageDecoderRegistry Clone()
+  M System.Boolean TryGet(System.String filter, OnePdf.IPdfImageDecoder& decoder)
+  M System.Boolean Unregister(System.String filter)
+  M System.Void Register(System.String filter, OnePdf.IPdfImageDecoder decoder)
+  P static OnePdf.PdfImageDecoderRegistry Default { get; }
+T class OnePdf.PdfImageOptions
+  C ()
+  M OnePdf.PdfImageOptions <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfImageOptions other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P OnePdf.PdfImageDecoderRegistry Decoders { get; init; }
+  P System.Boolean PreferEncoded { get; init; }
+  P static OnePdf.PdfImageOptions Default { get; }
+T class OnePdf.PdfImageSemantics
+  P OnePdf.PdfColorSpace ColorSpace { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Decode { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Matte { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> ColorKeyMask { get; }
+  P System.Int32 BitsPerComponent { get; }
+  P System.Int32 SMaskInData { get; }
+  P System.Nullable<System.Int32> ColorTransform { get; }
+T class OnePdf.PdfImportOptions
+  C ()
+  M OnePdf.PdfImportOptions <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfImportOptions other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P System.Boolean ImportFormFields { get; init; }
+  P System.Boolean ImportOutlines { get; init; }
+  P System.Boolean ImportStructure { get; init; }
+T class OnePdf.PdfInteger
+  C (System.Int64 value)
+  P System.Int64 Value { get; }
+T class OnePdf.PdfInterpretOptions
+  C ()
+  M OnePdf.PdfInterpretOptions <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfInterpretOptions other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P OnePdf.PdfAnnotationMode Annotations { get; init; }
+  P OnePdf.PdfPageBox Box { get; init; }
+  P System.Boolean ApplyRotation { get; init; }
+  P System.Boolean ApplyUserUnit { get; init; }
+  P System.Boolean GenerateAppearances { get; init; }
+  P System.Boolean GlyphOutlines { get; init; }
+  P System.Double Dpi { get; init; }
+  P System.Double Scale { get; init; }
+  P System.Func<OnePdf.PdfDictionary,System.Nullable<System.Boolean>> OptionalContentOverride { get; init; }
+T class OnePdf.PdfJavaScript
+  C (System.String Name, System.String Script)
+  M OnePdf.PdfJavaScript <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfJavaScript other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& Name, System.String& Script)
+  P System.String Name { get; init; }
+  P System.String Script { get; init; }
+T class OnePdf.PdfLimitException
+  C (System.String message)
+  C (System.String message, System.Exception innerException)
+T class OnePdf.PdfLimits
+  C ()
+  M OnePdf.PdfLimits <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfLimits other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P System.Int32 MaxAppearanceItems { get; init; }
+  P System.Int32 MaxAppearanceText { get; init; }
+  P System.Int32 MaxMetadataBytes { get; init; }
+  P System.Int32 MaxNestingDepth { get; init; }
+  P System.Int32 MaxObjects { get; init; }
+  P System.Int32 MaxRecursionDepth { get; init; }
+  P System.Int64 ExpansionCheckThreshold { get; init; }
+  P System.Int64 MaxDecodedStreamBytes { get; init; }
+  P System.Int64 MaxExpansionRatio { get; init; }
+  P System.Int64 MaxImagePixels { get; init; }
+  P System.Int64 MaxOperatorsPerPage { get; init; }
+  P System.Int64 MaxType4Operations { get; init; }
+  P static OnePdf.PdfLimits Default { get; }
+  P static OnePdf.PdfLimits Unrestricted { get; }
+T enum OnePdf.PdfLineCap
+  V Butt = 0
+  V Round = 1
+  V ProjectingSquare = 2
+T enum OnePdf.PdfLineJoin
+  V Miter = 0
+  V Round = 1
+  V Bevel = 2
+T enum OnePdf.PdfLockAction
+  V All = 0
+  V Include = 1
+  V Exclude = 2
+T class OnePdf.PdfLostPage
+  M System.String ToString()
+  P OnePdf.PdfLostPageReason Reason { get; }
+  P System.Int32 Index { get; }
+  P System.Nullable<System.Int32> ObjectNumber { get; }
+  P System.Nullable<System.Int32> ParentObjectNumber { get; }
+T enum OnePdf.PdfLostPageReason
+  V Null = 0
+  V MissingObject = 1
+  V NotADictionary = 2
+  V NotAPage = 3
+  V Repeated = 4
+  V TooDeep = 5
+T class OnePdf.PdfMarkedContentReference
+  P OnePdf.PdfStream Stream { get; }
+  P System.Int32 Mcid { get; }
+  P System.Int32 PageIndex { get; }
+T enum OnePdf.PdfMarkedContentRemoval
+  V Drop = 0
+  V ConvertToBmc = 1
+T class OnePdf.PdfMarkupAnnotationOptions
+  C ()
+  P OnePdf.PdfAnnotationOptions Flags { get; init; }
+  P OnePdf.PdfCaretSymbol CaretSymbol { get; init; }
+  P OnePdf.PdfMarkupKind Kind { get; init; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfMarkupQuad> Quads { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Color { get; init; }
+  P System.Nullable<OnePdf.PdfMarkupPopup> Popup { get; init; }
+  P System.Nullable<OnePdf.PdfRectangle> Rectangle { get; init; }
+  P System.Nullable<OnePdf.PdfRectangle> RectangleDifferences { get; init; }
+  P System.Nullable<System.DateTimeOffset> ModifiedDate { get; init; }
+  P System.Nullable<System.Double> Opacity { get; init; }
+  P System.String Contents { get; init; }
+  P System.String Name { get; init; }
+  P System.String Title { get; init; }
+T enum OnePdf.PdfMarkupKind
+  V Highlight = 0
+  V StrikeOut = 1
+  V Underline = 2
+  V Squiggly = 3
+  V Caret = 4
+T struct OnePdf.PdfMarkupPopup
+  C (OnePdf.PdfRectangle Rectangle, System.Boolean Open)
+  M System.Boolean Equals(OnePdf.PdfMarkupPopup other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfRectangle& Rectangle, System.Boolean& Open)
+  P OnePdf.PdfRectangle Rectangle { get; init; }
+  P System.Boolean Open { get; init; }
+T struct OnePdf.PdfMarkupQuad
+  C (System.Double UpperLeftX, System.Double UpperLeftY, System.Double UpperRightX, System.Double UpperRightY, System.Double LowerLeftX, System.Double LowerLeftY, System.Double LowerRightX, System.Double LowerRightY)
+  M System.Boolean Equals(OnePdf.PdfMarkupQuad other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& UpperLeftX, System.Double& UpperLeftY, System.Double& UpperRightX, System.Double& UpperRightY, System.Double& LowerLeftX, System.Double& LowerLeftY, System.Double& LowerRightX, System.Double& LowerRightY)
+  M static OnePdf.PdfMarkupQuad FromRectangle(OnePdf.PdfRectangle rectangle)
+  P System.Double LowerLeftX { get; init; }
+  P System.Double LowerLeftY { get; init; }
+  P System.Double LowerRightX { get; init; }
+  P System.Double LowerRightY { get; init; }
+  P System.Double UpperLeftX { get; init; }
+  P System.Double UpperLeftY { get; init; }
+  P System.Double UpperRightX { get; init; }
+  P System.Double UpperRightY { get; init; }
+T struct OnePdf.PdfMatrix
+  C (System.Double A, System.Double B, System.Double C, System.Double D, System.Double E, System.Double F)
+  M OnePdf.PdfBounds TransformBounds(OnePdf.PdfBounds& r)
+  M OnePdf.PdfMatrix Then(OnePdf.PdfMatrix& next)
+  M System.Boolean Equals(OnePdf.PdfMatrix other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.ValueTuple<System.Double,System.Double> Transform(System.Double x, System.Double y)
+  M System.Void Deconstruct(System.Double& A, System.Double& B, System.Double& C, System.Double& D, System.Double& E, System.Double& F)
+  M static OnePdf.PdfMatrix Translation(System.Double tx, System.Double ty)
+  P System.Boolean IsFinite { get; }
+  P System.Double A { get; init; }
+  P System.Double B { get; init; }
+  P System.Double C { get; init; }
+  P System.Double D { get; init; }
+  P System.Double Determinant { get; }
+  P System.Double E { get; init; }
+  P System.Double F { get; init; }
+  P static OnePdf.PdfMatrix Identity { get; }
+T enum OnePdf.PdfMissingGlyphPolicy
+  V Refuse = 0
+  V UseNotdef = 1
+T class OnePdf.PdfName
+  C (System.String value)
+  M System.String ToString()
+  P System.String Value { get; }
+T enum OnePdf.PdfNotdefKeepReason
+  V Visible = 0
+  V ExcludedByCaller = 1
+  V SharedFormDisagrees = 2
+  V CannotRewrite = 3
+T class OnePdf.PdfNotdefKept
+  P OnePdf.PdfNotdefKeepReason Reason { get; }
+  P OnePdf.PdfNotdefRun Run { get; }
+T class OnePdf.PdfNotdefRemoval
+  C ()
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfNotdefKept> Kept { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfNotdefRun> Removed { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.Int32 GlyphsRemoved { get; }
+  P System.Int32 OperatorsChanged { get; }
+  P System.Int32 StreamsChanged { get; }
+T class OnePdf.PdfNotdefRemoveOptions
+  C ()
+  P OnePdf.PdfNotdefScope Scope { get; init; }
+  P System.Boolean DryRun { get; init; }
+  P System.Func<OnePdf.PdfNotdefRun,System.Boolean> Include { get; init; }
+T class OnePdf.PdfNotdefRun
+  M System.String ToString()
+  P OnePdf.PdfNotdefSource Source { get; }
+  P OnePdf.PdfTextRenderMode RenderMode { get; }
+  P System.Boolean IsVisible { get; }
+  P System.Boolean OptionalContentVisible { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> Codes { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> ShownCodes { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> OptionalContentGroups { get; }
+  P System.Int32 FontObject { get; }
+  P System.Int32 Offset { get; }
+  P System.Int32 PageIndex { get; }
+  P System.Int32 StreamObject { get; }
+  P System.String BaseFont { get; }
+  P System.String FontResource { get; }
+  P System.String NotdefText { get; }
+  P System.String Text { get; }
+T enum OnePdf.PdfNotdefScope
+  V Invisible = 0
+  V All = 1
+T enum OnePdf.PdfNotdefSource
+  V PageContent = 0
+  V Form = 1
+  V AnnotationAppearance = 2
+T class OnePdf.PdfNull
+  P static OnePdf.PdfNull Instance { get; }
+T abstract class OnePdf.PdfObject
+  P OnePdf.PdfReference Reference { get; }
+  P System.Int32 ContainerObjectNumber { get; }
+  P System.Int64 SourceOffset { get; }
+T class OnePdf.PdfObjectReference
+  P OnePdf.PdfObject Target { get; }
+  P System.Boolean IsAnnotation { get; }
+  P System.Int32 PageIndex { get; }
+T class OnePdf.PdfOpenOptions
+  C ()
+  M OnePdf.PdfOpenOptions <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfOpenOptions other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P OnePdf.PdfLimits Limits { get; init; }
+  P System.Boolean AllowEditing { get; init; }
+  P System.Boolean LeaveOpen { get; init; }
+  P System.Boolean Strict { get; init; }
+  P System.Int64 ObjectCacheBytes { get; init; }
+  P System.String Password { get; init; }
+T class OnePdf.PdfOptionalContentGroup
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Boolean IsVisibleByDefault { get; }
+  P System.String Name { get; }
+T class OnePdf.PdfOutlineItem
+  P OnePdf.PdfAction Action { get; }
+  P OnePdf.PdfDestination Destination { get; }
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Boolean IsBold { get; }
+  P System.Boolean IsItalic { get; }
+  P System.Boolean IsOpen { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfOutlineItem> Children { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Color { get; }
+  P System.String Title { get; }
+T class OnePdf.PdfPage
+  M OnePdf.PdfAnnotation AddMarkupAnnotation(OnePdf.PdfMarkupAnnotationOptions options)
+  M OnePdf.PdfBoxColorInfo GetBoxColorInfo(OnePdf.PdfPageBox box)
+  M OnePdf.PdfPageContentBuilder BeginContent(OnePdf.PdfContentPlacement placement)
+  M OnePdf.PdfPageSize GetDisplaySize(OnePdf.PdfPageBox box, System.Boolean applyRotate, System.Boolean applyUserUnit)
+  M OnePdf.PdfRectangle GetBox(OnePdf.PdfPageBox box)
+  M OnePdf.Text.PdfPageText ExtractText(OnePdf.Text.PdfTextOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.Boolean HasExplicitBox(OnePdf.PdfPageBox box)
+  M System.Void ClearArtBox()
+  M System.Void ClearBleedBox()
+  M System.Void ClearCropBox()
+  M System.Void ClearRotate()
+  M System.Void ClearTrimBox()
+  M System.Void ClearUserUnit()
+  M System.Void SetArtBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetBleedBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetBoxColorInfo(OnePdf.PdfPageBox box, OnePdf.PdfBoxColorInfo info)
+  M System.Void SetCropBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetMediaBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetPrintGeometry(OnePdf.PdfRectangle trim, OnePdf.PdfPrintMargins bleed, OnePdf.PdfPrintMargins slug, OnePdf.PdfPrinterMarks marks)
+  M System.Void SetPrintGeometry(OnePdf.PdfRectangle trim, System.Double bleed)
+  M System.Void SetPrintGeometry(OnePdf.PdfRectangle trim, System.Double bleed, System.Double slug)
+  M System.Void SetPrintGeometry(OnePdf.PdfRectangle trim, System.Double bleed, System.Double slug, OnePdf.PdfPrinterMarks marks)
+  M System.Void SetRotate(System.Int32 degrees)
+  M System.Void SetTrimBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetUserUnit(System.Double userUnit)
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfDictionary Resources { get; }
+  P OnePdf.PdfDocument Document { get; }
+  P OnePdf.PdfRectangle ArtBox { get; }
+  P OnePdf.PdfRectangle BleedBox { get; }
+  P OnePdf.PdfRectangle CropBox { get; }
+  P OnePdf.PdfRectangle MediaBox { get; }
+  P OnePdf.PdfRectangle TrimBox { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfAnnotation> Annotations { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfAnnotation> Links { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfStream> ContentStreams { get; }
+  P System.Double UserUnit { get; }
+  P System.Int32 Index { get; }
+  P System.Int32 Rotate { get; }
+  P System.String Label { get; }
+T enum OnePdf.PdfPageBox
+  V CropBox = 0
+  V MediaBox = 1
+  V BleedBox = 2
+  V TrimBox = 3
+  V ArtBox = 4
+T class OnePdf.PdfPageCollection
+  M System.Collections.Generic.IEnumerator<OnePdf.PdfPage> GetEnumerator()
+  M System.Int32 IndexOfObject(System.Int32 objectNumber)
+  P OnePdf.PdfPage Item[System.Int32] { get; }
+  P System.Int32 Count { get; }
+T class OnePdf.PdfPageContentBuilder
+  M System.Void Commit()
+  P OnePdf.PdfContentPlacement Placement { get; }
+  P OnePdf.PdfPage Page { get; }
+T struct OnePdf.PdfPageInfo
+  C (OnePdf.PdfBounds Box, OnePdf.PdfPageBox BoxName, System.Int32 Rotation, System.Double UserUnit, System.Double Scale, System.Double Width, System.Double Height, OnePdf.PdfMatrix BaseMatrix, OnePdf.PdfDictionary Page)
+  M System.Boolean Equals(OnePdf.PdfPageInfo other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfBounds& Box, OnePdf.PdfPageBox& BoxName, System.Int32& Rotation, System.Double& UserUnit, System.Double& Scale, System.Double& Width, System.Double& Height, OnePdf.PdfMatrix& BaseMatrix, OnePdf.PdfDictionary& Page)
+  P OnePdf.PdfBounds Box { get; init; }
+  P OnePdf.PdfDictionary Page { get; init; }
+  P OnePdf.PdfMatrix BaseMatrix { get; init; }
+  P OnePdf.PdfPageBox BoxName { get; init; }
+  P System.Double Height { get; init; }
+  P System.Double Scale { get; init; }
+  P System.Double UserUnit { get; init; }
+  P System.Double Width { get; init; }
+  P System.Int32 Rotation { get; init; }
+T static class OnePdf.PdfPageInterpretExtensions
+  M static System.Void Interpret(OnePdf.PdfPage page, OnePdf.IPdfDevice device, OnePdf.PdfInterpretOptions options, System.Threading.CancellationToken cancellationToken)
+T class OnePdf.PdfPageLabelRange
+  C (System.Int32 FirstPage, OnePdf.PdfPageLabelStyle Style, System.String Prefix, System.Int32 Start)
+  M OnePdf.PdfPageLabelRange <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfPageLabelRange other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& FirstPage, OnePdf.PdfPageLabelStyle& Style, System.String& Prefix, System.Int32& Start)
+  P OnePdf.PdfPageLabelStyle Style { get; init; }
+  P System.Int32 FirstPage { get; init; }
+  P System.Int32 Start { get; init; }
+  P System.String Prefix { get; init; }
+T enum OnePdf.PdfPageLabelStyle
+  V None = 0
+  V Arabic = 1
+  V UpperRoman = 2
+  V LowerRoman = 3
+  V UpperLetters = 4
+  V LowerLetters = 5
+T class OnePdf.PdfPageLabels
+  M System.String GetLabel(System.Int32 pageIndex)
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfPageLabelRange> Ranges { get; }
+T struct OnePdf.PdfPageRange
+  C (System.Int32 Start, System.Int32 Count)
+  M System.Boolean Equals(OnePdf.PdfPageRange other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& Start, System.Int32& Count)
+  P System.Int32 Count { get; init; }
+  P System.Int32 End { get; }
+  P System.Int32 Start { get; init; }
+T struct OnePdf.PdfPageSize
+  C (System.Double Width, System.Double Height)
+  M System.Boolean Equals(OnePdf.PdfPageSize other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Width, System.Double& Height)
+  P System.Double Height { get; init; }
+  P System.Double HeightInches { get; }
+  P System.Double HeightMillimeters { get; }
+  P System.Double Width { get; init; }
+  P System.Double WidthInches { get; }
+  P System.Double WidthMillimeters { get; }
+T class OnePdf.PdfPasswordException
+  C (System.String message)
+  C (System.String message, System.Exception innerException)
+T struct OnePdf.PdfPath
+  C (System.ReadOnlyMemory<System.Byte> verbs, System.ReadOnlyMemory<System.Double> points)
+  M OnePdf.PdfBounds ControlBounds()
+  M OnePdf.PdfPath ToOwned()
+  P System.Boolean IsEmpty { get; }
+  P System.ReadOnlyMemory<System.Byte> VerbBytes { get; }
+  P System.ReadOnlyMemory<System.Double> Points { get; }
+T enum OnePdf.PdfPathVerb
+  V Move = 0
+  V Line = 1
+  V Curve = 2
+  V Close = 3
+T abstract class OnePdf.PdfPattern
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfMatrix Matrix { get; }
+  P OnePdf.PdfObject Source { get; }
+  P System.String Name { get; }
+T enum OnePdf.PdfPermissions
+  V None = 0
+  V Print = 4
+  V ModifyContents = 8
+  V CopyContent = 16
+  V ModifyAnnotations = 32
+  V FillForms = 256
+  V ExtractForAccessibility = 512
+  V AssembleDocument = 1024
+  V PrintHighQuality = 2048
+  V All = 3900
+T struct OnePdf.PdfPrintMargins
+  C (System.Double Left, System.Double Bottom, System.Double Right, System.Double Top)
+  C (System.Double all)
+  M System.Boolean Equals(OnePdf.PdfPrintMargins other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Left, System.Double& Bottom, System.Double& Right, System.Double& Top)
+  P System.Boolean IsUniform { get; }
+  P System.Double Bottom { get; init; }
+  P System.Double Left { get; init; }
+  P System.Double Right { get; init; }
+  P System.Double Top { get; init; }
+T struct OnePdf.PdfPrintPageRange
+  C (System.Int32 FirstPage, System.Int32 LastPage)
+  M System.Boolean Equals(OnePdf.PdfPrintPageRange other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& FirstPage, System.Int32& LastPage)
+  P System.Int32 FirstPage { get; init; }
+  P System.Int32 LastPage { get; init; }
+T enum OnePdf.PdfPrintScaling
+  V None = 0
+  V AppDefault = 1
+T class OnePdf.PdfPrinterMarks
+  C ()
+  P System.Boolean CropMarks { get; init; }
+  P System.Boolean RegistrationMarks { get; init; }
+  P System.Double Length { get; init; }
+  P System.Double LineWidth { get; init; }
+  P System.Double MinimumSlug { get; }
+  P System.Double Offset { get; init; }
+  P System.Double RegistrationSize { get; init; }
+T class OnePdf.PdfReal
+  C (System.Double value)
+  P System.Double Value { get; }
+T struct OnePdf.PdfRectangle
+  C (System.Double Left, System.Double Bottom, System.Double Right, System.Double Top)
+  M System.Boolean Equals(OnePdf.PdfRectangle other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.Nullable<OnePdf.PdfRectangle> Intersect(OnePdf.PdfRectangle other)
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& Left, System.Double& Bottom, System.Double& Right, System.Double& Top)
+  P System.Boolean IsEmpty { get; }
+  P System.Double Bottom { get; init; }
+  P System.Double Height { get; }
+  P System.Double Left { get; init; }
+  P System.Double Right { get; init; }
+  P System.Double Top { get; init; }
+  P System.Double Width { get; }
+T enum OnePdf.PdfRedactionAnnotationMode
+  V Remove = 0
+  V KeepRedacted = 1
+T class OnePdf.PdfRedactionException
+  C (System.String message, System.Int32 pageIndex)
+  C (System.String message, System.Int32 pageIndex, System.Exception innerException)
+  P System.Int32 PageIndex { get; }
+T class OnePdf.PdfRedactionOptions
+  C ()
+  P OnePdf.PdfImageDecoderRegistry Decoders { get; init; }
+  P OnePdf.PdfRedactionAnnotationMode Annotations { get; init; }
+  P OnePdf.PdfRedactionOverlay Overlay { get; init; }
+  P OnePdf.PdfRedactionVectorMode VectorMode { get; init; }
+  P System.Boolean FullyContainedOnly { get; init; }
+  P System.Boolean RemoveEmbeddedFiles { get; init; }
+  P System.Boolean RemoveJavaScript { get; init; }
+  P System.Boolean RemoveThumbnails { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.String> MetadataTerms { get; init; }
+T class OnePdf.PdfRedactionOverlay
+  C ()
+  P System.Collections.Generic.IReadOnlyList<System.Double> Color { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> TextColor { get; init; }
+  P System.Double TextSize { get; init; }
+T struct OnePdf.PdfRedactionRegion
+  C (System.Int32 PageIndex, OnePdf.PdfRectangle Rectangle)
+  M System.Boolean Equals(OnePdf.PdfRedactionRegion other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& PageIndex, OnePdf.PdfRectangle& Rectangle)
+  P OnePdf.PdfRectangle Rectangle { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> FillColor { get; init; }
+  P System.Int32 PageIndex { get; init; }
+  P System.String OverlayText { get; init; }
+T class OnePdf.PdfRedactionResult
+  P System.Boolean SignaturesInvalidated { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.Int32 AlternateTextsRemoved { get; }
+  P System.Int32 AnnotationsRemoved { get; }
+  P System.Int32 FieldsCleared { get; }
+  P System.Int32 GlyphsRemoved { get; }
+  P System.Int32 ImagesBlanked { get; }
+  P System.Int32 ImagesRemoved { get; }
+  P System.Int32 MetadataCleared { get; }
+  P System.Int32 PagesProcessed { get; }
+  P System.Int32 PathsRemoved { get; }
+  P System.Int32 RedactAnnotationsApplied { get; }
+T enum OnePdf.PdfRedactionVectorMode
+  V RemovePaths = 0
+  V ClipOut = 1
+T class OnePdf.PdfReference
+  C (System.Int32 number, System.Int32 generation)
+  M System.String ToString()
+  P System.Int32 Generation { get; }
+  P System.Int32 Number { get; }
+T class OnePdf.PdfRemoveTagsOptions
+  C ()
+  P OnePdf.PdfMarkedContentRemoval MarkedContent { get; init; }
+  P System.Boolean DryRun { get; init; }
+  P System.Boolean RemoveArtifactMarks { get; init; }
+T class OnePdf.PdfRemoveTagsResult
+  C ()
+  P System.Boolean MarkInfoRemoved { get; }
+  P System.Boolean StructureTreeRemoved { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.Int32 ActualTextKept { get; }
+  P System.Int32 ArtifactSequencesRemoved { get; }
+  P System.Int32 SequencesRemoved { get; }
+  P System.Int32 StreamsChanged { get; }
+  P System.Int32 StructParentsRemoved { get; }
+T class OnePdf.PdfRevision
+  M OnePdf.PdfObject GetObject(System.Int32 objectNumber)
+  M OnePdf.PdfObject Resolve(OnePdf.PdfObject obj)
+  P OnePdf.PdfDictionary Catalog { get; }
+  P OnePdf.PdfDictionary Trailer { get; }
+  P System.Boolean IsXrefStream { get; }
+  P System.Int32 Index { get; }
+  P System.Int32 PageCount { get; }
+  P System.Int64 EndOffset { get; }
+  P System.Int64 XrefOffset { get; }
+T enum OnePdf.PdfRevocationStatus
+  V NotChecked = 0
+  V Good = 1
+  V Revoked = 2
+  V Unknown = 3
+T enum OnePdf.PdfRsaPadding
+  V Pkcs1 = 0
+  V Pss = 1
+T class OnePdf.PdfSaveOptions
+  C ()
+  P OnePdf.PdfAOptions PdfA { get; init; }
+  P OnePdf.PdfEncryptionAction Encryption { get; init; }
+  P OnePdf.PdfEncryptionOptions NewEncryption { get; init; }
+  P OnePdf.PdfUAOptions PdfUA { get; init; }
+  P OnePdf.PdfXrefFormat XrefFormat { get; init; }
+  P System.Boolean CompressStreams { get; init; }
+  P System.Boolean UseObjectStreams { get; init; }
+  P System.Byte[] DocumentId { get; init; }
+  P System.String MinimumVersion { get; init; }
+T enum OnePdf.PdfSeverity
+  V Info = 0
+  V Warning = 1
+  V Error = 2
+T class OnePdf.PdfShading
+  M System.Boolean EvaluateAt(System.Double x, System.Double y, System.Span<System.Double> color)
+  M System.Boolean TryGetBackground(System.Span<System.Double> color)
+  M System.Boolean TryGetParameter(System.Double x, System.Double y, System.Double& t)
+  M System.Void Evaluate(System.ReadOnlySpan<System.Double> parameters, System.Span<System.Double> color)
+  M static OnePdf.PdfShading Create(OnePdf.PdfDocument document, OnePdf.PdfObject shading, OnePdf.PdfDictionary resources)
+  P OnePdf.PdfColorSpace ColorSpace { get; }
+  P OnePdf.PdfColorSpace FinalSpace { get; }
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfMatrix Matrix { get; }
+  P OnePdf.PdfShadingMesh Mesh { get; }
+  P System.Boolean AntiAlias { get; }
+  P System.Boolean ExtendEnd { get; }
+  P System.Boolean ExtendStart { get; }
+  P System.Boolean HasBackground { get; }
+  P System.Boolean HasFunction { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Coords { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Double> Domain { get; }
+  P System.Int32 ColorComponentCount { get; }
+  P System.Int32 ParameterCount { get; }
+  P System.Int32 ShadingType { get; }
+  P System.Nullable<OnePdf.PdfBounds> BBox { get; }
+T class OnePdf.PdfShadingMesh
+  P System.Boolean IsTruncated { get; }
+  P System.Int32 PatchCount { get; }
+  P System.Int32 PatchDivisions { get; }
+  P System.Int32 TriangleCount { get; }
+  P System.Int32 VertexCount { get; }
+  P System.Int32 VertexStride { get; }
+  P System.ReadOnlyMemory<System.Double> PatchParameters { get; }
+  P System.ReadOnlyMemory<System.Double> PatchPoints { get; }
+  P System.ReadOnlyMemory<System.Double> Vertices { get; }
+  P System.ReadOnlyMemory<System.Int32> Triangles { get; }
+T class OnePdf.PdfShadingPattern
+  P OnePdf.PdfShading Shading { get; }
+T struct OnePdf.PdfShapedGlyph
+  C (System.Int32 GlyphId, System.Int32 Cluster, System.Double Advance, System.Double OffsetX, System.Double OffsetY)
+  M System.Boolean Equals(OnePdf.PdfShapedGlyph other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& GlyphId, System.Int32& Cluster, System.Double& Advance, System.Double& OffsetX, System.Double& OffsetY)
+  P System.Double Advance { get; init; }
+  P System.Double OffsetX { get; init; }
+  P System.Double OffsetY { get; init; }
+  P System.Int32 Cluster { get; init; }
+  P System.Int32 GlyphId { get; init; }
+T class OnePdf.PdfSignRequest
+  P OnePdf.PdfRsaPadding RsaPadding { get; }
+  P OnePdf.PdfSigningKeyType KeyType { get; }
+  P System.ReadOnlyMemory<System.Byte> Hash { get; }
+  P System.Security.Cryptography.HashAlgorithmName HashAlgorithm { get; }
+T class OnePdf.PdfSignature
+  M OnePdf.PdfSignatureVerification Verify(OnePdf.PdfSignatureVerifyOptions options, System.Threading.CancellationToken cancellationToken)
+  M System.IO.Stream OpenSignedData()
+  M System.String ToString()
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P OnePdf.PdfDocument Document { get; }
+  P OnePdf.PdfFormField Field { get; }
+  P OnePdf.PdfSignatureKind Kind { get; }
+  P OnePdf.PdfSignatureLock FieldLock { get; }
+  P System.Boolean HasLaterRevisions { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int64> ByteRange { get; }
+  P System.Int32 CoveredRevision { get; }
+  P System.Nullable<System.DateTimeOffset> SigningTime { get; }
+  P System.Nullable<System.Int32> CertificationLevel { get; }
+  P System.ReadOnlyMemory<System.Byte> Contents { get; }
+  P System.String ContactInfo { get; }
+  P System.String FieldName { get; }
+  P System.String Filter { get; }
+  P System.String Location { get; }
+  P System.String Name { get; }
+  P System.String Reason { get; }
+  P System.String SubFilter { get; }
+T class OnePdf.PdfSignatureAppearance
+  C ()
+  P OnePdf.PdfCreatedImage Image { get; init; }
+  P System.Boolean Border { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Lines { get; init; }
+  P System.Double FontSize { get; init; }
+T class OnePdf.PdfSignatureChange
+  C (System.Int32 ObjectNumber, OnePdf.PdfChangeCategory Category, System.Boolean Allowed, System.String Description)
+  M OnePdf.PdfSignatureChange <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfSignatureChange other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& ObjectNumber, OnePdf.PdfChangeCategory& Category, System.Boolean& Allowed, System.String& Description)
+  P OnePdf.PdfChangeCategory Category { get; init; }
+  P System.Boolean Allowed { get; init; }
+  P System.Int32 ObjectNumber { get; init; }
+  P System.String Description { get; init; }
+T enum OnePdf.PdfSignatureCoverage
+  V WholeDocument = 0
+  V EarlierRevisionAllowedChanges = 1
+  V EarlierRevisionDisallowedChanges = 2
+  V Unknown = 3
+T enum OnePdf.PdfSignatureFormat
+  V PadesBaseline = 0
+  V Pkcs7Detached = 1
+T static class OnePdf.PdfSignatureHole
+  M static System.Byte[] ComputeDigest(System.IO.Stream output, System.Int64 holeStart, System.Int64 holeEnd, System.Security.Cryptography.HashAlgorithmName hash)
+  M static System.Void Fill(System.IO.Stream output, System.Int64 holeStart, System.Int64 holeEnd, System.ReadOnlySpan<System.Byte> cms)
+  M static System.Void Fill(System.String path, System.Int64 holeStart, System.Int64 holeEnd, System.ReadOnlySpan<System.Byte> cms)
+T enum OnePdf.PdfSignatureKind
+  V Signature = 0
+  V DocumentTimestamp = 1
+T class OnePdf.PdfSignatureLock
+  C (OnePdf.PdfLockAction Action, System.Collections.Generic.IReadOnlyList<System.String> Fields, System.Nullable<System.Int32> Permission)
+  M OnePdf.PdfSignatureLock <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfSignatureLock other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfLockAction& Action, System.Collections.Generic.IReadOnlyList<System.String>& Fields, System.Nullable<System.Int32>& Permission)
+  P OnePdf.PdfLockAction Action { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Fields { get; init; }
+  P System.Nullable<System.Int32> Permission { get; init; }
+T class OnePdf.PdfSignaturePlaceholder
+  C (System.String FieldName, System.Int64 HoleStart, System.Int64 HoleEnd, System.Int32 ContentsReserve, System.Int64 SignedLength, System.Security.Cryptography.HashAlgorithmName HashAlgorithm, System.Byte[] Digest)
+  M OnePdf.PdfSignaturePlaceholder <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfSignaturePlaceholder other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& FieldName, System.Int64& HoleStart, System.Int64& HoleEnd, System.Int32& ContentsReserve, System.Int64& SignedLength, System.Security.Cryptography.HashAlgorithmName& HashAlgorithm, System.Byte[]& Digest)
+  M System.Void Fill(System.IO.Stream output, System.ReadOnlySpan<System.Byte> cms)
+  M System.Void Fill(System.String path, System.ReadOnlySpan<System.Byte> cms)
+  P System.Byte[] Digest { get; init; }
+  P System.Int32 ContentsReserve { get; init; }
+  P System.Int64 HoleEnd { get; init; }
+  P System.Int64 HoleStart { get; init; }
+  P System.Int64 SignedLength { get; init; }
+  P System.Security.Cryptography.HashAlgorithmName HashAlgorithm { get; init; }
+  P System.String FieldName { get; init; }
+T class OnePdf.PdfSignatureReport
+  P System.Boolean AllValid { get; }
+  P System.Boolean HasSignatures { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfSignatureVerification> Signatures { get; }
+  P System.String Summary { get; }
+T class OnePdf.PdfSignatureVerification
+  P OnePdf.PdfByteRangeStatus ByteRange { get; }
+  P OnePdf.PdfChainStatus Chain { get; }
+  P OnePdf.PdfCheckStatus Integrity { get; }
+  P OnePdf.PdfCheckStatus KeyUsage { get; }
+  P OnePdf.PdfCheckStatus SignatureCheck { get; }
+  P OnePdf.PdfRevocationStatus Revocation { get; }
+  P OnePdf.PdfSignature Signature { get; }
+  P OnePdf.PdfSignatureCoverage Coverage { get; }
+  P OnePdf.PdfTimestampResult Timestamp { get; }
+  P OnePdf.PdfValidationTimeSource ValidationTimeSource { get; }
+  P System.Boolean HasLaterRevisions { get; }
+  P System.Boolean IsValid { get; }
+  P System.Boolean UsesWeakAlgorithm { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfChainElement> ChainElements { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfSignatureChange> Changes { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.DateTimeOffset ValidationTime { get; }
+  P System.Int32 CoveredRevision { get; }
+  P System.Nullable<System.DateTimeOffset> ClaimedSigningTime { get; }
+  P System.Nullable<System.Int32> DocMdpPermission { get; }
+  P System.Security.Cryptography.X509Certificates.X509Certificate2 SignerCertificate { get; }
+  P System.String DigestAlgorithm { get; }
+  P System.String SignatureAlgorithm { get; }
+T class OnePdf.PdfSignatureVerifyOptions
+  C ()
+  P OnePdf.PdfValidationTimePolicy TimePolicy { get; init; }
+  P System.Boolean AnalyzeModifications { get; init; }
+  P System.Boolean RequireSigningKeyUsage { get; init; }
+  P System.Boolean UseSystemTrustStore { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Security.Cryptography.X509Certificates.X509Certificate2> ExtraCertificates { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Security.Cryptography.X509Certificates.X509Certificate2> TrustAnchors { get; init; }
+  P System.Func<System.Security.Cryptography.X509Certificates.X509Certificate2,System.Security.Cryptography.X509Certificates.X509Certificate2,OnePdf.PdfRevocationStatus> RevocationCheck { get; init; }
+  P System.Nullable<System.DateTimeOffset> ValidationTime { get; init; }
+T class OnePdf.PdfSigningCredential
+  M static OnePdf.PdfSigningCredential FromCertificate(System.Security.Cryptography.X509Certificates.X509Certificate2 certificate, System.Collections.Generic.IEnumerable<System.Security.Cryptography.X509Certificates.X509Certificate2> chain)
+  M static OnePdf.PdfSigningCredential FromExternalSigner(System.Security.Cryptography.X509Certificates.X509Certificate2 certificate, OnePdf.PdfExternalSigner signer, System.Collections.Generic.IEnumerable<System.Security.Cryptography.X509Certificates.X509Certificate2> chain)
+  P System.Collections.Generic.IReadOnlyList<System.Security.Cryptography.X509Certificates.X509Certificate2> Chain { get; }
+  P System.Security.Cryptography.X509Certificates.X509Certificate2 Certificate { get; }
+T enum OnePdf.PdfSigningError
+  V NoPrivateKey = 0
+  V UnsupportedAlgorithm = 1
+  V SignerFailed = 2
+  V TimestampRejected = 3
+  V ContentsTooSmall = 4
+  V BadField = 5
+  V CertificationNotFirst = 6
+  V DocumentUsed = 7
+  V BadHole = 8
+  V NoPage = 9
+  V CertificationForbidsChanges = 10
+T class OnePdf.PdfSigningException
+  C (OnePdf.PdfSigningError reason, System.String message)
+  C (OnePdf.PdfSigningError reason, System.String message, System.Exception innerException)
+  P OnePdf.PdfSigningError Reason { get; }
+  P System.Int32 RequiredBytes { get; init; }
+T enum OnePdf.PdfSigningKeyType
+  V Rsa = 0
+  V Ecdsa = 1
+T class OnePdf.PdfSigningOptions
+  C ()
+  P OnePdf.PdfRsaPadding RsaPadding { get; init; }
+  P OnePdf.PdfSignatureAppearance Appearance { get; init; }
+  P OnePdf.PdfSignatureFormat Format { get; init; }
+  P OnePdf.PdfSignatureLock FieldLock { get; init; }
+  P OnePdf.PdfTimestampCallback Timestamp { get; init; }
+  P System.Boolean AllowBreakingCertification { get; init; }
+  P System.Int32 PageIndex { get; init; }
+  P System.Nullable<OnePdf.PdfCertificationLevel> Certify { get; init; }
+  P System.Nullable<OnePdf.PdfRectangle> Rectangle { get; init; }
+  P System.Nullable<System.DateTimeOffset> SigningTime { get; init; }
+  P System.Nullable<System.Int32> ContentsReserve { get; init; }
+  P System.Security.Cryptography.HashAlgorithmName Hash { get; init; }
+  P System.String ContactInfo { get; init; }
+  P System.String FieldName { get; init; }
+  P System.String Location { get; init; }
+  P System.String Reason { get; init; }
+  P System.String SignerName { get; init; }
+  P System.String SubFilter { get; init; }
+T class OnePdf.PdfSigningResult
+  C (System.String FieldName, System.Int32 ContentsCapacity, System.Int32 ContentsUsed, System.Int64 SignedLength, System.Boolean HasTimestamp)
+  M OnePdf.PdfSigningResult <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfSigningResult other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& FieldName, System.Int32& ContentsCapacity, System.Int32& ContentsUsed, System.Int64& SignedLength, System.Boolean& HasTimestamp)
+  P System.Boolean HasTimestamp { get; init; }
+  P System.Int32 ContentsCapacity { get; init; }
+  P System.Int32 ContentsUsed { get; init; }
+  P System.Int64 SignedLength { get; init; }
+  P System.String FieldName { get; init; }
+T struct OnePdf.PdfSoftMaskInfo
+  C (System.Int32 Id, System.Boolean Luminosity, OnePdf.PdfBounds Bounds, OnePdf.PdfArray Backdrop, OnePdf.PdfObject Transfer)
+  M System.Boolean Equals(OnePdf.PdfSoftMaskInfo other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& Id, System.Boolean& Luminosity, OnePdf.PdfBounds& Bounds, OnePdf.PdfArray& Backdrop, OnePdf.PdfObject& Transfer)
+  P OnePdf.PdfArray Backdrop { get; init; }
+  P OnePdf.PdfBounds Bounds { get; init; }
+  P OnePdf.PdfObject Transfer { get; init; }
+  P System.Boolean Luminosity { get; init; }
+  P System.Byte[] TransferTable { get; init; }
+  P System.Int32 Id { get; init; }
+T enum OnePdf.PdfSoftMaskKind
+  V Alpha = 0
+  V Luminosity = 1
+T class OnePdf.PdfSourceChangedException
+  C (System.String message)
+  C (System.String message, System.Exception innerException)
+T class OnePdf.PdfStampOptions
+  C ()
+  P OnePdf.PdfBlendMode BlendMode { get; init; }
+  P OnePdf.PdfContentPlacement Placement { get; init; }
+  P System.Double Opacity { get; init; }
+  P System.Double RotationDegrees { get; init; }
+  P System.Nullable<System.Double> CenterX { get; init; }
+  P System.Nullable<System.Double> CenterY { get; init; }
+  P System.ValueTuple<System.Double,System.Double,System.Double> Color { get; init; }
+T class OnePdf.PdfStream
+  M System.ReadOnlyMemory<System.Byte> GetDecodedBytes(System.Threading.CancellationToken cancellationToken)
+  M System.ReadOnlyMemory<System.Byte> GetRawBytes()
+  M System.Void SetData(System.ReadOnlySpan<System.Byte> data, System.Boolean compress)
+  M System.Void SetStoredBytes(System.ReadOnlySpan<System.Byte> stored)
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Boolean IsExternal { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> FilterNames { get; }
+  P System.String UndecodedFilter { get; }
+T class OnePdf.PdfStreamPageBuilder
+  M System.Int32 BeginTaggedContent(OnePdf.PdfStructureElement element, System.String tag)
+  M System.Void AddLink(OnePdf.PdfRectangle area, System.String uri, OnePdf.PdfStructureElement element, System.String description)
+  M System.Void AddLinkToDestination(OnePdf.PdfRectangle area, System.String destinationName, OnePdf.PdfStructureElement element, System.String description)
+  M System.Void Commit()
+  M System.Void SetArtBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetBleedBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetBoxColorInfo(OnePdf.PdfPageBox box, OnePdf.PdfBoxColorInfo info)
+  M System.Void SetCropBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetTrimBox(OnePdf.PdfRectangle rectangle)
+  M System.Void SetUserUnit(System.Double userUnit)
+  P OnePdf.PdfReference Reference { get; }
+  P System.Boolean IsCommitted { get; }
+  P System.Double Height { get; }
+  P System.Double Width { get; }
+  P System.Int32 PageIndex { get; }
+T class OnePdf.PdfString
+  C (System.Byte[] bytes)
+  M System.String GetText()
+  M System.String ToString()
+  M static OnePdf.PdfString FromText(System.String text)
+  P System.ReadOnlyMemory<System.Byte> Bytes { get; }
+T static class OnePdf.PdfStructureAttributes
+  M static OnePdf.PdfDictionary List(System.String numbering)
+  M static OnePdf.PdfDictionary Table(System.Int32 columnSpan, System.Int32 rowSpan)
+  M static OnePdf.PdfDictionary TableHeader(System.String scope, System.Int32 columnSpan, System.Int32 rowSpan)
+T class OnePdf.PdfStructureElement
+  P OnePdf.PdfReference Reference { get; }
+  P System.Boolean IsEnded { get; }
+  P System.String Type { get; }
+T class OnePdf.PdfStructureElementOptions
+  C ()
+  P OnePdf.PdfDictionary Attributes { get; init; }
+  P System.String ActualText { get; init; }
+  P System.String AlternateText { get; init; }
+  P System.String Expansion { get; init; }
+  P System.String Id { get; init; }
+  P System.String Language { get; init; }
+  P System.String Title { get; init; }
+T abstract class OnePdf.PdfStructureItem
+  M System.Void MoveTo(OnePdf.PdfStructureNode parent, System.Int32 index)
+  M System.Void Remove(OnePdf.PdfStructureRemoval mode)
+  P OnePdf.PdfStructureNode Parent { get; }
+  P OnePdf.PdfStructureTree Tree { get; }
+  P System.Boolean IsRemoved { get; }
+  P System.Int32 Index { get; }
+  P System.Int32 PageIndex { get; }
+T class OnePdf.PdfStructureNode
+  M OnePdf.PdfObject GetAttribute(System.String owner, System.String key)
+  M OnePdf.PdfStructureNode InsertChild(System.String type, System.Int32 index)
+  M OnePdf.PdfStructureNode WrapChildren(System.String type, System.Int32 first, System.Int32 count)
+  M System.String GetText(System.Threading.CancellationToken cancellationToken)
+  M System.String ToString()
+  M System.Void SetAttribute(System.String owner, System.String key, OnePdf.PdfObject value)
+  M System.Void SetType(OnePdf.PdfTagRole role)
+  M System.Void SetType(System.String type)
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfDictionary> Attributes { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfStructureItem> Children { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Headers { get; }
+  P System.Int32 PageIndex { get; }
+  P System.Nullable<OnePdf.PdfTagScope> Scope { get; set; }
+  P System.Nullable<System.Int32> ColSpan { get; set; }
+  P System.Nullable<System.Int32> RowSpan { get; set; }
+  P System.String ActualText { get; set; }
+  P System.String Alt { get; set; }
+  P System.String Expansion { get; set; }
+  P System.String Id { get; }
+  P System.String Language { get; set; }
+  P System.String ListNumbering { get; set; }
+  P System.String StandardType { get; }
+  P System.String Title { get; set; }
+  P System.String Type { get; }
+T enum OnePdf.PdfStructureRemoval
+  V Unwrap = 0
+  V ToArtifacts = 1
+T class OnePdf.PdfStructureTree
+  M OnePdf.PdfStructureNode WrapChildren(System.String type, System.Int32 first, System.Int32 count)
+  M System.Collections.Generic.IEnumerable<OnePdf.PdfStructureNode> Elements()
+  M System.Collections.Generic.IReadOnlyList<OnePdf.PdfMarkedContentReference> FindMissingContent(System.Threading.CancellationToken cancellationToken)
+  M System.Void MapRole(System.String customType, System.String standardType)
+  P OnePdf.PdfDocument Document { get; }
+  P System.Boolean IsStale { get; }
+  P System.Collections.Generic.IReadOnlyDictionary<System.String,System.String> RoleMap { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfDiagnostic> Diagnostics { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfStructureItem> Children { get; }
+  P System.Int32 ElementCount { get; }
+T class OnePdf.PdfSubstituteEmbedOptions
+  C ()
+  P OnePdf.IPdfFontProvider Provider { get; init; }
+  P OnePdf.PdfFontWidthPolicy Widths { get; init; }
+  P System.Boolean Subset { get; init; }
+  P System.Func<OnePdf.PdfSubstituteRequest,OnePdf.PdfFontFile> FaceForFont { get; init; }
+T class OnePdf.PdfSubstituteEmbedReport
+  P System.Boolean FontProviderMissing { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfSubstituteEntry> Entries { get; }
+  P System.Int32 EmbeddedCount { get; }
+  P System.String ProviderMessage { get; }
+T class OnePdf.PdfSubstituteEntry
+  C (System.Int32 ObjectNumber, System.String BaseFont, OnePdf.PdfSubstituteOutcome Outcome, System.String Substitute, System.Nullable<OnePdf.PdfFontEmbedFailure> Failure, System.String Message)
+  M OnePdf.PdfSubstituteEntry <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfSubstituteEntry other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& ObjectNumber, System.String& BaseFont, OnePdf.PdfSubstituteOutcome& Outcome, System.String& Substitute, System.Nullable<OnePdf.PdfFontEmbedFailure>& Failure, System.String& Message)
+  P OnePdf.PdfSubstituteOutcome Outcome { get; init; }
+  P System.Boolean FromCaller { get; init; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfFontWidthChange> WidthChanges { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> MissingCodes { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> WidthConflicts { get; init; }
+  P System.Int32 ObjectNumber { get; init; }
+  P System.Nullable<OnePdf.PdfFontEmbedFailure> Failure { get; init; }
+  P System.String BaseFont { get; init; }
+  P System.String Message { get; init; }
+  P System.String Substitute { get; init; }
+T class OnePdf.PdfSubstituteFont
+  C (System.Func<System.ReadOnlyMemory<System.Byte>> loader, System.String name, System.String cacheKey, System.Int32 faceIndex)
+  C (System.ReadOnlyMemory<System.Byte> data, System.String name, System.String cacheKey, System.Int32 faceIndex)
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfSubstituteFont> Fallbacks { get; init; }
+  P System.Func<System.Int32,System.Int32> MapCodePoint { get; init; }
+  P System.Int32 FaceIndex { get; }
+  P System.ReadOnlyMemory<System.Byte> Data { get; }
+  P System.String CacheKey { get; }
+  P System.String Name { get; }
+T enum OnePdf.PdfSubstituteOutcome
+  V Embedded = 0
+  V AlreadyEmbedded = 1
+  V NoSubstitute = 2
+  V NoFontProvider = 3
+  V Refused = 4
+T class OnePdf.PdfSubstituteRequest
+  C (System.Int32 ObjectNumber, System.String BaseFont, System.String FontName, System.Boolean IsBold, System.Boolean IsItalic, System.Boolean IsSerif, System.Boolean IsFixedPitch, System.Boolean IsSymbolic, System.Boolean IsComposite)
+  M OnePdf.PdfSubstituteRequest <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfSubstituteRequest other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& ObjectNumber, System.String& BaseFont, System.String& FontName, System.Boolean& IsBold, System.Boolean& IsItalic, System.Boolean& IsSerif, System.Boolean& IsFixedPitch, System.Boolean& IsSymbolic, System.Boolean& IsComposite)
+  P System.Boolean IsBold { get; init; }
+  P System.Boolean IsComposite { get; init; }
+  P System.Boolean IsFixedPitch { get; init; }
+  P System.Boolean IsItalic { get; init; }
+  P System.Boolean IsSerif { get; init; }
+  P System.Boolean IsSymbolic { get; init; }
+  P System.Int32 ObjectNumber { get; init; }
+  P System.String BaseFont { get; init; }
+  P System.String FontName { get; init; }
+T class OnePdf.PdfTagBlock
+  P OnePdf.Text.PdfPageText Page { get; }
+  P OnePdf.Text.PdfTextBlock Block { get; }
+  P System.Int32 BlockIndex { get; }
+  P System.Int32 PageIndex { get; }
+  P System.String Text { get; }
+T class OnePdf.PdfTagContent
+  M static OnePdf.PdfTagContent Annotation(OnePdf.PdfAnnotation annotation)
+  M static OnePdf.PdfTagContent Block(OnePdf.Text.PdfPageText page, OnePdf.Text.PdfTextBlock block)
+  M static OnePdf.PdfTagContent Block(OnePdf.Text.PdfPageText page, System.Int32 blockIndex)
+  M static OnePdf.PdfTagContent Cell(OnePdf.Text.PdfPageText page, OnePdf.Text.PdfTextLine line, System.Int32 cellIndex)
+  M static OnePdf.PdfTagContent Graphics(OnePdf.Text.PdfPageText page, OnePdf.PdfRectangle area)
+  M static OnePdf.PdfTagContent Graphics(System.Int32 pageIndex, OnePdf.PdfRectangle area)
+  M static OnePdf.PdfTagContent Lines(OnePdf.Text.PdfPageText page, OnePdf.Text.PdfTextBlock block, System.Int32 firstLine, System.Int32 count)
+  M static OnePdf.PdfTagContent Words(OnePdf.Text.PdfPageText page, OnePdf.Text.PdfTextLine line, System.Int32 firstWord, System.Int32 count)
+T class OnePdf.PdfTagElement
+  M OnePdf.PdfTagElement Add(OnePdf.PdfTagContent content)
+  M OnePdf.PdfTagElement Add(OnePdf.PdfTagRole role, OnePdf.PdfTagContent[] content)
+  P OnePdf.PdfTagElement Parent { get; }
+  P OnePdf.PdfTagRole Role { get; }
+  P System.Int32 ColSpan { get; set; }
+  P System.Int32 RowSpan { get; set; }
+  P System.Nullable<OnePdf.PdfTagScope> Scope { get; set; }
+  P System.String ActualText { get; set; }
+  P System.String Alt { get; set; }
+  P System.String Lang { get; set; }
+T struct OnePdf.PdfTagFigure
+  C (System.Int32 PageIndex, OnePdf.PdfRectangle Area, System.String Alt)
+  M System.Boolean Equals(OnePdf.PdfTagFigure other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& PageIndex, OnePdf.PdfRectangle& Area, System.String& Alt)
+  P OnePdf.PdfRectangle Area { get; init; }
+  P System.Int32 PageIndex { get; init; }
+  P System.String Alt { get; init; }
+T class OnePdf.PdfTagOptions
+  C ()
+  P OnePdf.PdfTagScope HeaderColumnScope { get; set; }
+  P OnePdf.PdfTagScope HeaderRowScope { get; set; }
+  P System.Action<OnePdf.PdfTagElement,OnePdf.PdfTagBlock> Customize { get; set; }
+  P System.Boolean KeepHeadersAndFooters { get; set; }
+  P System.Boolean SplitListBlocks { get; set; }
+  P System.Boolean SplitListLabels { get; set; }
+  P System.Boolean TagAnnotations { get; set; }
+  P System.Boolean TagLinks { get; set; }
+  P System.Collections.Generic.IList<OnePdf.PdfTagFigure> Figures { get; }
+  P System.Func<System.String,System.Boolean> IsListLabel { get; set; }
+  P System.Int32 TableHeaderColumns { get; set; }
+  P System.Int32 TableHeaderRows { get; set; }
+  P System.String Language { get; set; }
+  P System.String Title { get; set; }
+T enum OnePdf.PdfTagRole
+  V P = 0
+  V H = 1
+  V H1 = 2
+  V H2 = 3
+  V H3 = 4
+  V H4 = 5
+  V H5 = 6
+  V H6 = 7
+  V L = 8
+  V LI = 9
+  V Lbl = 10
+  V LBody = 11
+  V Table = 12
+  V THead = 13
+  V TBody = 14
+  V TFoot = 15
+  V TR = 16
+  V TH = 17
+  V TD = 18
+  V Caption = 19
+  V Figure = 20
+  V Formula = 21
+  V Link = 22
+  V Span = 23
+  V Div = 24
+  V Part = 25
+  V Art = 26
+  V Sect = 27
+  V BlockQuote = 28
+  V Quote = 29
+  V Note = 30
+  V Reference = 31
+  V Code = 32
+  V Form = 33
+  V TOC = 34
+  V TOCI = 35
+  V Annot = 36
+T enum OnePdf.PdfTagScope
+  V Row = 0
+  V Column = 1
+  V Both = 2
+T class OnePdf.PdfTaggingException
+  C (OnePdf.PdfTaggingFailure reason, System.String message, System.Int32 pageIndex)
+  P OnePdf.PdfTaggingFailure Reason { get; }
+  P System.Int32 PageIndex { get; }
+T enum OnePdf.PdfTaggingFailure
+  V AlreadyTagged = 0
+  V ForeignContent = 1
+  V DuplicateContent = 2
+  V InvalidNesting = 3
+  V ContentChanged = 4
+  V ContentUnreadable = 5
+T class OnePdf.PdfTaggingPlan
+  M OnePdf.PdfTagElement Add(OnePdf.PdfTagRole role, OnePdf.PdfTagContent[] content)
+  M OnePdf.PdfTaggingPlan Artifact(OnePdf.PdfTagContent content, OnePdf.PdfArtifactKind kind)
+  M OnePdf.PdfTaggingPlan ArtifactHeadersAndFooters(System.Collections.Generic.IEnumerable<OnePdf.Text.PdfPageText> pages)
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.String Language { get; set; }
+  P System.String Title { get; set; }
+T class OnePdf.PdfTaggingResult
+  C ()
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.Int32 AnnotationsMadeIndirect { get; }
+  P System.Int32 AnnotationsTagged { get; }
+  P System.Int32 ArtifactSequences { get; }
+  P System.Int32 ContentSequences { get; }
+  P System.Int32 ElementsWritten { get; }
+  P System.Int32 FormsCopied { get; }
+  P System.Int32 PagesChanged { get; }
+T enum OnePdf.PdfTextAlignment
+  V Left = 0
+  V Center = 1
+  V Right = 2
+  V Justify = 3
+T enum OnePdf.PdfTextRenderMode
+  V Fill = 0
+  V Stroke = 1
+  V FillStroke = 2
+  V Invisible = 3
+  V FillClip = 4
+  V StrokeClip = 5
+  V FillStrokeClip = 6
+  V Clip = 7
+T class OnePdf.PdfTilingPattern
+  P OnePdf.PdfBounds BBox { get; }
+  P OnePdf.PdfDisplayList Cell { get; }
+  P System.Boolean IsColored { get; }
+  P System.Double XStep { get; }
+  P System.Double YStep { get; }
+  P System.Int32 TilingType { get; }
+T delegate OnePdf.PdfTimestampCallback
+  C (System.Object object, System.IntPtr method)
+  M System.Byte[] EndInvoke(System.IAsyncResult result)
+  M System.Byte[] Invoke(OnePdf.PdfTimestampRequest request)
+  M System.IAsyncResult BeginInvoke(OnePdf.PdfTimestampRequest request, System.AsyncCallback callback, System.Object object)
+T class OnePdf.PdfTimestampOptions
+  C ()
+  P System.Int32 PageIndex { get; init; }
+  P System.Nullable<System.Int32> ContentsReserve { get; init; }
+  P System.Security.Cryptography.HashAlgorithmName Hash { get; init; }
+  P System.String FieldName { get; init; }
+T class OnePdf.PdfTimestampRequest
+  P System.ReadOnlyMemory<System.Byte> MessageImprint { get; }
+  P System.ReadOnlyMemory<System.Byte> Nonce { get; }
+  P System.ReadOnlyMemory<System.Byte> RequestDer { get; }
+  P System.Security.Cryptography.HashAlgorithmName HashAlgorithm { get; }
+T class OnePdf.PdfTimestampResult
+  P OnePdf.PdfChainStatus Chain { get; }
+  P OnePdf.PdfCheckStatus Imprint { get; }
+  P OnePdf.PdfCheckStatus Signature { get; }
+  P System.Boolean IsValid { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfChainElement> ChainElements { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Warnings { get; }
+  P System.Nullable<System.DateTimeOffset> Time { get; }
+  P System.Security.Cryptography.X509Certificates.X509Certificate2 Certificate { get; }
+T class OnePdf.PdfToUnicodeEntry
+  C (System.Int32 ObjectNumber, System.String BaseFont, System.Int32 CodesAdded, System.Collections.Generic.IReadOnlyList<System.Int32> CodesWithoutUnicode)
+  M OnePdf.PdfToUnicodeEntry <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfToUnicodeEntry other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& ObjectNumber, System.String& BaseFont, System.Int32& CodesAdded, System.Collections.Generic.IReadOnlyList<System.Int32>& CodesWithoutUnicode)
+  P OnePdf.PdfDictionary Font { get; init; }
+  P System.Boolean MapRewritten { get; init; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfUnmappedCode> Unmapped { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> CodesWithoutUnicode { get; init; }
+  P System.Int32 CodesAdded { get; init; }
+  P System.Int32 CodesFromCaller { get; init; }
+  P System.Int32 ObjectNumber { get; init; }
+  P System.String BaseFont { get; init; }
+T class OnePdf.PdfToUnicodeOptions
+  C ()
+  P System.Func<OnePdf.PdfUnmappedCode,System.String> CodeToText { get; init; }
+T class OnePdf.PdfToUnicodeReport
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfToUnicodeEntry> Entries { get; }
+  P System.Int32 CodesAdded { get; }
+  P System.Int32 FontsChanged { get; }
+  P System.Int32 FontsWithUnknownCodes { get; }
+T struct OnePdf.PdfType3GlyphInfo
+  C (System.String FontName, OnePdf.PdfDictionary Font, System.Int32 Code, System.String GlyphName, System.String Unicode, System.Double Advance, System.Nullable<OnePdf.PdfBounds> FontBBox)
+  M System.Boolean Equals(OnePdf.PdfType3GlyphInfo other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.String& FontName, OnePdf.PdfDictionary& Font, System.Int32& Code, System.String& GlyphName, System.String& Unicode, System.Double& Advance, System.Nullable<OnePdf.PdfBounds>& FontBBox)
+  P OnePdf.PdfDictionary Font { get; init; }
+  P System.Double Advance { get; init; }
+  P System.Int32 Code { get; init; }
+  P System.Nullable<OnePdf.PdfBounds> FontBBox { get; init; }
+  P System.String FontName { get; init; }
+  P System.String GlyphName { get; init; }
+  P System.String Unicode { get; init; }
+T class OnePdf.PdfUAException
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfUAViolation> Violations { get; }
+T class OnePdf.PdfUAOptions
+  C ()
+  P OnePdf.PdfUAPart Part { get; init; }
+  P System.Boolean EmbedLibraryFonts { get; init; }
+  P System.Boolean EmbedSubstituteFonts { get; init; }
+  P System.Boolean RemoveInvisibleNotdefText { get; init; }
+  P System.String Language { get; init; }
+T enum OnePdf.PdfUAPart
+  V Part1 = 1
+  V Part2 = 2
+T class OnePdf.PdfUAViolation
+  M System.String ToString()
+  P System.Int32 ObjectNumber { get; }
+  P System.Int32 PageIndex { get; }
+  P System.Int32 Part { get; }
+  P System.String Checkpoint { get; }
+  P System.String Clause { get; }
+  P System.String Message { get; }
+T class OnePdf.PdfUnmappedCode
+  C (OnePdf.PdfDictionary Font, System.Int32 ObjectNumber, System.String BaseFont, System.Int32 Code, System.Int32 CodeLength, System.Int32 Cid, System.Int32 GlyphId, System.String GlyphName, System.Double Width)
+  M OnePdf.PdfUnmappedCode <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfUnmappedCode other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(OnePdf.PdfDictionary& Font, System.Int32& ObjectNumber, System.String& BaseFont, System.Int32& Code, System.Int32& CodeLength, System.Int32& Cid, System.Int32& GlyphId, System.String& GlyphName, System.Double& Width)
+  P OnePdf.PdfDictionary Font { get; init; }
+  P System.Double Width { get; init; }
+  P System.Int32 Cid { get; init; }
+  P System.Int32 Code { get; init; }
+  P System.Int32 CodeLength { get; init; }
+  P System.Int32 GlyphId { get; init; }
+  P System.Int32 ObjectNumber { get; init; }
+  P System.String BaseFont { get; init; }
+  P System.String GlyphName { get; init; }
+T enum OnePdf.PdfValidationTimePolicy
+  V Auto = 0
+  V Now = 1
+T enum OnePdf.PdfValidationTimeSource
+  V Timestamp = 0
+  V SigningTime = 1
+  V Now = 2
+  V Explicit = 3
+T enum OnePdf.PdfViewerBox
+  V MediaBox = 0
+  V CropBox = 1
+  V BleedBox = 2
+  V TrimBox = 3
+  V ArtBox = 4
+T class OnePdf.PdfViewerPreferences
+  C ()
+  M static OnePdf.PdfViewerPreferences ForPrint(OnePdf.PdfPrintScaling scaling, System.Nullable<OnePdf.PdfDuplex> duplex, System.Nullable<System.Int32> copies, System.Collections.Generic.IReadOnlyList<OnePdf.PdfPrintPageRange> pageRanges)
+  P OnePdf.PdfDictionary Dictionary { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfPrintPageRange> PrintPageRange { get; set; }
+  P System.Nullable<OnePdf.PdfDuplex> Duplex { get; set; }
+  P System.Nullable<OnePdf.PdfPrintScaling> PrintScaling { get; set; }
+  P System.Nullable<OnePdf.PdfViewerBox> PrintArea { get; set; }
+  P System.Nullable<OnePdf.PdfViewerBox> PrintClip { get; set; }
+  P System.Nullable<OnePdf.PdfViewerBox> ViewArea { get; set; }
+  P System.Nullable<OnePdf.PdfViewerBox> ViewClip { get; set; }
+  P System.Nullable<System.Boolean> CenterWindow { get; set; }
+  P System.Nullable<System.Boolean> DisplayDocTitle { get; set; }
+  P System.Nullable<System.Boolean> FitWindow { get; set; }
+  P System.Nullable<System.Boolean> HideMenubar { get; set; }
+  P System.Nullable<System.Boolean> HideToolbar { get; set; }
+  P System.Nullable<System.Boolean> HideWindowUI { get; set; }
+  P System.Nullable<System.Boolean> PickTrayByPdfSize { get; set; }
+  P System.Nullable<System.Int32> NumCopies { get; set; }
+T class OnePdf.PdfWidthMatchEntry
+  C (System.Int32 ObjectNumber, System.String BaseFont, OnePdf.PdfWidthMatchOutcome Outcome, System.String Note)
+  M OnePdf.PdfWidthMatchEntry <Clone>$()
+  M System.Boolean Equals(OnePdf.PdfWidthMatchEntry other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Int32& ObjectNumber, System.String& BaseFont, OnePdf.PdfWidthMatchOutcome& Outcome, System.String& Note)
+  P OnePdf.PdfWidthMatchOutcome Outcome { get; init; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfFontWidthChange> WidthChanges { get; init; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> WidthConflicts { get; init; }
+  P System.Int32 ObjectNumber { get; init; }
+  P System.String BaseFont { get; init; }
+  P System.String Note { get; init; }
+T class OnePdf.PdfWidthMatchOptions
+  C ()
+  P System.Double Tolerance { get; init; }
+T enum OnePdf.PdfWidthMatchOutcome
+  V Matched = 0
+  V AlreadyMatching = 1
+  V UnsupportedProgram = 2
+  V Refused = 3
+T class OnePdf.PdfWidthMatchReport
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfWidthMatchEntry> Entries { get; }
+  P System.Int32 FontsRewritten { get; }
+T enum OnePdf.PdfXrefFormat
+  V Auto = 0
+  V Table = 1
+  V Stream = 2
+T static class OnePdf.Text.PdfExtractionJson
+  F static System.Int32 Version
+  F static System.String Format
+  M static System.String ToJson(System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfPageText> pages, OnePdf.Text.PdfExtractionJsonOptions options)
+  M static System.Void Write(System.IO.Stream output, System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfPageText> pages, OnePdf.Text.PdfExtractionJsonOptions options)
+T class OnePdf.Text.PdfExtractionJsonOptions
+  C ()
+  P System.Boolean IncludeGlyphs { get; set; }
+  P System.Boolean Indented { get; set; }
+T class OnePdf.Text.PdfPageGlyphs
+  C (System.Int32 pageIndex, System.Double width, System.Double height, System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfTextGlyph> glyphs)
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfTextGlyph> Glyphs { get; }
+  P System.Double Height { get; }
+  P System.Double Width { get; }
+  P System.Int32 PageIndex { get; }
+T class OnePdf.Text.PdfPageText
+  M System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfTextGlyph> ReadGlyphs(System.Threading.CancellationToken cancellationToken)
+  M System.String GetText(OnePdf.Text.PdfTextMode mode)
+  P System.Boolean UsedStructureTree { get; }
+  P System.Collections.Generic.IEnumerable<OnePdf.Text.PdfTextWord> Words { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.PdfDiagnostic> Diagnostics { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfTextBlock> Blocks { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfTextGlyph> Glyphs { get; }
+  P System.Double Height { get; }
+  P System.Double Width { get; }
+  P System.Int32 PageIndex { get; }
+  P System.String Text { get; }
+T struct OnePdf.Text.PdfQuad
+  C (System.Double X0, System.Double Y0, System.Double X1, System.Double Y1, System.Double X2, System.Double Y2, System.Double X3, System.Double Y3)
+  M System.Boolean Equals(OnePdf.Text.PdfQuad other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.Void Deconstruct(System.Double& X0, System.Double& Y0, System.Double& X1, System.Double& Y1, System.Double& X2, System.Double& Y2, System.Double& X3, System.Double& Y3)
+  P System.Double X0 { get; init; }
+  P System.Double X1 { get; init; }
+  P System.Double X2 { get; init; }
+  P System.Double X3 { get; init; }
+  P System.Double Y0 { get; init; }
+  P System.Double Y1 { get; init; }
+  P System.Double Y2 { get; init; }
+  P System.Double Y3 { get; init; }
+T class OnePdf.Text.PdfTextBlock
+  P OnePdf.PdfRectangle Bounds { get; }
+  P OnePdf.Text.PdfTextRole Role { get; }
+  P System.Boolean IsTable { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfTextLine> Lines { get; }
+T enum OnePdf.Text.PdfTextDirection
+  V LeftToRight = 0
+  V RightToLeft = 1
+T class OnePdf.Text.PdfTextExtractor
+  M OnePdf.Text.PdfPageText ExtractPage(System.Int32 pageIndex, System.Threading.CancellationToken cancellationToken)
+  M System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfPageText> ExtractDocument(System.Threading.CancellationToken cancellationToken)
+  M static OnePdf.Text.PdfPageText Analyze(OnePdf.Text.PdfPageGlyphs page, OnePdf.Text.PdfTextOptions options, System.Threading.CancellationToken cancellationToken)
+  M static OnePdf.Text.PdfTextExtractor Create(OnePdf.PdfDocument document, OnePdf.Text.PdfTextOptions options)
+  M static OnePdf.Text.PdfTextExtractor TryCreate(OnePdf.PdfDocument document, OnePdf.Text.PdfTextOptions options)
+  M static System.Void FlagHeadersAndFooters(System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfPageText> pages)
+  P System.Int32 PageCount { get; }
+T struct OnePdf.Text.PdfTextGlyph
+  C ()
+  M OnePdf.Text.PdfTextGlyph WithText(System.String text)
+  M System.String ToString()
+  P OnePdf.PdfRectangle Bounds { get; }
+  P OnePdf.Text.PdfQuad Quad { get; }
+  P OnePdf.Text.PdfTextMatrix Matrix { get; init; }
+  P System.Boolean IsClipped { get; init; }
+  P System.Boolean IsVertical { get; init; }
+  P System.Boolean IsVisible { get; init; }
+  P System.Double Advance { get; init; }
+  P System.Double Ascent { get; init; }
+  P System.Double Descent { get; init; }
+  P System.Double Size { get; }
+  P System.Int32 ActualTextSpan { get; init; }
+  P System.Int32 FillColor { get; init; }
+  P System.Int32 FontId { get; init; }
+  P System.Int32 MarkedContentId { get; init; }
+  P System.Int32 RenderMode { get; init; }
+  P System.String ActualText { get; init; }
+  P System.String FontName { get; init; }
+  P System.String Text { get; init; }
+  P System.ValueTuple<System.Double,System.Double> Origin { get; }
+T class OnePdf.Text.PdfTextLine
+  P OnePdf.PdfRectangle Bounds { get; }
+  P OnePdf.Text.PdfTextDirection Direction { get; }
+  P System.Boolean IsVertical { get; }
+  P System.Collections.Generic.IReadOnlyList<OnePdf.Text.PdfTextWord> Words { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> CellStarts { get; }
+  P System.String Text { get; }
+T struct OnePdf.Text.PdfTextMatrix
+  C (System.Double A, System.Double B, System.Double C, System.Double D, System.Double E, System.Double F)
+  M System.Boolean Equals(OnePdf.Text.PdfTextMatrix other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  M System.ValueTuple<System.Double,System.Double> Apply(System.Double x, System.Double y)
+  M System.Void Deconstruct(System.Double& A, System.Double& B, System.Double& C, System.Double& D, System.Double& E, System.Double& F)
+  P System.Double A { get; init; }
+  P System.Double B { get; init; }
+  P System.Double C { get; init; }
+  P System.Double D { get; init; }
+  P System.Double E { get; init; }
+  P System.Double F { get; init; }
+  P static OnePdf.Text.PdfTextMatrix Identity { get; }
+T enum OnePdf.Text.PdfTextMode
+  V ReadingOrder = 0
+  V ContentOrder = 1
+  V Layout = 2
+T class OnePdf.Text.PdfTextOptions
+  C ()
+  P OnePdf.Text.PdfTextMode Mode { get; set; }
+  P System.Boolean CollapseDuplicates { get; set; }
+  P System.Boolean DecomposeLigatures { get; set; }
+  P System.Boolean DetectHeadersAndFooters { get; set; }
+  P System.Boolean ExcludeHeadersAndFooters { get; set; }
+  P System.Boolean FoldCompatibilityForms { get; set; }
+  P System.Boolean IncludeClippedAndOffPage { get; set; }
+  P System.Boolean JoinHyphenatedWords { get; set; }
+  P System.Boolean RemoveBidiControls { get; set; }
+  P System.Boolean UseStructureTree { get; set; }
+  P System.Int32 MaxDegreeOfParallelism { get; set; }
+  P System.Nullable<System.Boolean> RetainGlyphs { get; set; }
+T enum OnePdf.Text.PdfTextRole
+  V Body = 0
+  V Header = 1
+  V Footer = 2
+T class OnePdf.Text.PdfTextWord
+  P OnePdf.PdfRectangle Bounds { get; }
+  P System.Boolean IsVisible { get; }
+  P System.Collections.Generic.IReadOnlyList<System.Int32> GlyphIndices { get; }
+  P System.String Text { get; }
+T class OnePdf.XmpMetadata
+  P System.Boolean IsWellFormed { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Creators { get; }
+  P System.Collections.Generic.IReadOnlyList<System.String> Subjects { get; }
+  P System.Nullable<System.DateTimeOffset> CreateDate { get; }
+  P System.Nullable<System.DateTimeOffset> MetadataDate { get; }
+  P System.Nullable<System.DateTimeOffset> ModifyDate { get; }
+  P System.Nullable<System.Int32> PdfAPart { get; }
+  P System.Nullable<System.Int32> PdfUAPart { get; }
+  P System.Nullable<System.Int32> PdfUARevision { get; }
+  P System.ReadOnlyMemory<System.Byte> RawBytes { get; }
+  P System.String CreatorTool { get; }
+  P System.String Description { get; }
+  P System.String Keywords { get; }
+  P System.String PdfAConformance { get; }
+  P System.String Producer { get; }
+  P System.String Title { get; }

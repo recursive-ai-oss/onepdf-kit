@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "RecursiveAI.OnePdf": {
+        "type": "Direct",
+        "requested": "[1.25.2, 1.25.2]",
+        "resolved": "1.25.2",
+        "contentHash": "S/Mkj5OJ55gR9OrZ2neMBHqTfiGQdXh6NTy5ttxvmlbvcYwAGzHAo29u4zXh6A8gQMKIDZb8oVmgintBzEm/6g=="
+      },
+      "RecursiveAI.OnePdf.Fonts": {
+        "type": "Direct",
+        "requested": "[1.25.2, 1.25.2]",
+        "resolved": "1.25.2",
+        "contentHash": "6d0KukI4fjqxxBGtwERzAABUp3DQ1rAnDrLCFGpvE71FwAYRaWpxlpAOZRc26Z+O0nV1xwFNpvXk/rY3NRSi5A==",
+        "dependencies": {
+          "RecursiveAI.OnePdf": "1.25.2"
+        }
+      },
+      "RecursiveAI.OnePdf.Hyphenation": {
+        "type": "Direct",
+        "requested": "[1.25.2, 1.25.2]",
+        "resolved": "1.25.2",
+        "contentHash": "I85DR8JGfVvd3SMwsnXbJiS4ij/c6EXZhMug1dIfALHPexDsN6gdQY63UEX36DwsTgYiIBfcsokVXJeZoZ5DRA==",
+        "dependencies": {
+          "RecursiveAI.OnePdf": "1.25.2"
+        }
+      },
+      "RecursiveAI.OnePdf.Layout": {
+        "type": "Direct",
+        "requested": "[1.25.2, 1.25.2]",
+        "resolved": "1.25.2",
+        "contentHash": "DhWO7BUckq5URFkr0FOfABDff2Vqgikxlt/5CATHYkHGaVdWs1WtEY8waQ3eQaXjHuJEirou6yNTVEJUF35pgQ==",
+        "dependencies": {
+          "RecursiveAI.OneFont": "1.1.0",
+          "RecursiveAI.OnePdf": "1.25.2",
+          "RecursiveAI.OnePdf.Fonts": "1.25.2"
+        }
+      },
+      "RecursiveAI.OnePdf.Layout.Core": {
+        "type": "Direct",
+        "requested": "[1.25.2, 1.25.2]",
+        "resolved": "1.25.2",
+        "contentHash": "1kAsIL8tE4maPKOJ0vhtLqqx/TYE4p00UO6gMxfBHoNZNx+DcoSm1wOvpdGORLLZ/3r/NcBJ4QGPfSPWd+JHFg==",
+        "dependencies": {
+          "RecursiveAI.OneFont": "1.1.0",
+          "RecursiveAI.OnePdf": "1.25.2"
+        }
+      },
+      "RecursiveAI.OneFont": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "/73wh/THQV3DUacWy8K7CNVD2LBeTHOFcYjDpCTIuRPStWGuPYbQgodF1W2NHFJSQEejPK12GURVZIFOFRSv7w=="
+      }
+    }
+  }
+}
