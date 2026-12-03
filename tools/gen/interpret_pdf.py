@@ -18,6 +18,7 @@ class Pdf:
         self.page_extra = page_extra
         self.catalog_extra = catalog_extra
         self.content = content.encode("latin-1") if isinstance(content, str) else content
+        self.contents = None        # object numbers of a /Contents array, when the page has several streams
 
     def add(self, body: bytes | str) -> int:
         n = self.next
@@ -45,11 +46,14 @@ class Pdf:
         body = f"<< {dict_body} /Length {len(raw)} >>\nstream\n".encode("latin-1") + raw + b"\nendstream"
         return self.put(number, body) if number else self.add(body)
 
+    def _contents(self) -> str:
+        return "[" + " ".join(f"{n} 0 R" for n in self.contents) + "]" if self.contents else "4 0 R"
+
     def finish(self) -> bytes:
         objs = dict(self.objs)
         objs[1] = f"<< /Type /Catalog /Pages 2 0 R {self.catalog_extra} >>".encode()
         objs[2] = b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>"
-        objs[3] = f"<< /Type /Page /Parent 2 0 R /MediaBox [{self.media}] /Contents 4 0 R /Resources << {self.resources} >> {self.page_extra} >>".encode("latin-1")
+        objs[3] = f"<< /Type /Page /Parent 2 0 R /MediaBox [{self.media}] /Contents {self._contents()} /Resources << {self.resources} >> {self.page_extra} >>".encode("latin-1")
         c = self.content
         objs[4] = b"<< /Length %d >>\nstream\n" % len(c) + c + b"\nendstream"
         out = f"%PDF-{self.version}\n%\xe2\xe3\xcf\xd3\n".encode("latin-1")

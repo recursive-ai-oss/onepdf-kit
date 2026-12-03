@@ -290,4 +290,6 @@ def cases() -> list[Spec]:
     interpret_cases6.build(sys.modules[__name__])
     from gen import interpret_cases7
     interpret_cases7.build(sys.modules[__name__])
+    from gen import interpret_cases8
+    interpret_cases8.build(sys.modules[__name__])
     return list(SPECS)

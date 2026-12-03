@@ -43,6 +43,8 @@ def judge(case, resp) -> str | None:
             return f"expected error {ex['category']!r}, the library interpreted the page"
         cat = resp["error"]["category"]
         return None if cat == ex["category"] else f"expected error category {ex['category']!r}, got {cat!r}"
+    if resp["status"] == "error" and ex.get("also_error") and resp["error"]["category"] == ex["also_error"]:
+        return None       # a page over a limit may be refused with that error or skipped leniently; both are allowed
     if resp["status"] == "error":
         return f"the library refused the page ({resp['error']['category']}): {resp['error'].get('message', '')[:300]}"
     if resp["status"] != "ok":

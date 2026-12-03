@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/limits/operator-count-at-limit",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs: PdfLimits.MaxOperatorsPerPage (2^24 by default) bounds the content operators of one page; past it the page is refused with a limit error or, leniently, the rest is skipped with a diagnostic",
+  "a page with exactly 2^24 operators is within the limit"
+ ],
+ "tags": [
+  "feature:interpret.limits"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

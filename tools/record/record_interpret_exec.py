@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from record_interpret_core import (Color, Ctx, GState, IDENT, Rec, Stop, box_text, fmt, fnv64, inter, mapt, mmul, mtext,
+from record_interpret_core import (OP_LIMIT, OpLimit, Color, Ctx, GState, IDENT, Rec, Stop, box_text, fmt, fnv64, inter, mapt, mmul, mtext,
                                    norm_rect, num, obj_text)
 from record_interpret_cs import CS
 from record_interpret_fn import Function, clip, num_list
@@ -76,6 +76,12 @@ def exec_stream(self: Rec, data: bytes, res: dict, g: GState, ctx: Ctx) -> None:
         pend = None
 
     for op, a in content_tokens(data):
+        self.ops += a[0] if op == "nrun" else 1
+        if self.ops > OP_LIMIT:
+            raise OpLimit()
+        if op == "nrun":
+            finish_path("n")
+            continue
         try:
             if op == "q":
                 gstack.append(g.copy())
