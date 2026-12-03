@@ -6,7 +6,8 @@
   "onepdf-csharp docs/layout.md, Text: Text has Italic, LetterSpacing, Kerning, Ligatures, Feature, FontFamily and Language on the whole block"
  ],
  "tags": [
-  "feature:layouttext.blockstyle"
+  "feature:layouttext.blockstyle",
+  "feature:layouttext.features"
  ],
  "requires": [
   "layout"

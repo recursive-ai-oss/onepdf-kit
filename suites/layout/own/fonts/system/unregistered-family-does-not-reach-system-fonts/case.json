@@ -3,7 +3,7 @@
  "suite": "layout",
  "origin": "own",
  "refs": [
-  "onepdf-csharp docs/layout-text.md, Fonts: system fonts are consulted only after UseSystemFonts(provider)"
+  "onepdf-csharp docs/layout-text.md, Fonts: system fonts are consulted only after UseSystemFonts(provider); family names that are not registered are then looked up in the provider"
  ],
  "tags": [
   "feature:layouttext.fonts.system"
@@ -83,7 +83,7 @@
          ],
          [
           "font_family",
-          "DejaVu Sans"
+          "Kit Serif"
          ]
         ]
        }

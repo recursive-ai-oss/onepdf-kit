@@ -170,12 +170,12 @@ def spans_cases():
     out.append(tc("text/spanstyle/ligature-on-by-default", "layouttext.spanstyle", sr, ser("fi"), [text("fi", 0, 8, x1=7), {"once": {"tokens": ["fi"]}}], **kw))
     out.append(tc("text/spanstyle/ligatures-off", "layouttext.spanstyle", sr, sp([("fi", [["ligatures", False]])]), [text("fi", 0, 8, x1=10), {"glyph_codes": {"run_text": "fi", "glyphs": 2}}], **kw))
     out.append(tc("text/spanstyle/ligature-keeps-the-text", "layouttext.spanstyle", sr, ser("office fine"), [once("office fine")], **kw))
-    out.append(tc("text/spanstyle/feature-by-tag-off", "layouttext.spanstyle", sr, sp([("fi", [["feature", "liga", False]])]), [text("fi", 0, 8, x1=10)], **kw))
-    out.append(tc("text/spanstyle/feature-on", "layouttext.spanstyle", sr, sp([("tt", [["feature", "dlig", True]])]), [text("tt", 0, 8, x1=8)], **kw))
-    out.append(tc("text/spanstyle/feature-with-a-value-picks-an-alternate", "layouttext.spanstyle", sr, sp([("a", [["feature", "salt", 2]])]), [text("a", 0, 8, x1=3)], **kw))
-    out.append(tc("text/spanstyle/feature-value-one", "layouttext.spanstyle", sr, sp([("a", [["feature", "salt", 1]])]), [text("a", 0, 8, x1=4)], **kw))
-    out.append(tc("text/spanstyle/feature-the-font-lacks-is-ignored", "layouttext.spanstyle", sr, sp([("ab", [["feature", "smcp", True]])]), [text("ab", 0, 8, x1=10)], **kw))
-    out.append(tc("text/spanstyle/feature-sups-on-uses-the-form-at-full-size", "layouttext.spanstyle", sr, sp([("x2", [["feature", "sups", True]])]), [text("x2", 0, 8, x1=8, size=10)], **kw))
+    out.append(tc("text/spanstyle/feature-by-tag-off", ["layouttext.spanstyle", "layouttext.features"], sr, sp([("fi", [["feature", "liga", False]])]), [text("fi", 0, 8, x1=10)], **kw))
+    out.append(tc("text/spanstyle/feature-on", ["layouttext.spanstyle", "layouttext.features"], sr, sp([("tt", [["feature", "dlig", True]])]), [text("tt", 0, 8, x1=8)], **kw))
+    out.append(tc("text/spanstyle/feature-with-a-value-picks-an-alternate", ["layouttext.spanstyle", "layouttext.features"], sr, sp([("a", [["feature", "salt", 2]])]), [text("a", 0, 8, x1=3)], **kw))
+    out.append(tc("text/spanstyle/feature-value-one", ["layouttext.spanstyle", "layouttext.features"], sr, sp([("a", [["feature", "salt", 1]])]), [text("a", 0, 8, x1=4)], **kw))
+    out.append(tc("text/spanstyle/feature-the-font-lacks-is-ignored", ["layouttext.spanstyle", "layouttext.features"], sr, sp([("ab", [["feature", "smcp", True]])]), [text("ab", 0, 8, x1=10)], **kw))
+    out.append(tc("text/spanstyle/feature-sups-on-uses-the-form-at-full-size", ["layouttext.spanstyle", "layouttext.features"], sr, sp([("x2", [["feature", "sups", True]])]), [text("x2", 0, 8, x1=8, size=10)], **kw))
     out.append(tc("text/spanstyle/later-feature-replaces-an-earlier-one", "layouttext.spanstyle", sr, sp([("fi", [["feature", "liga", False], ["feature", "liga", True]])]), [text("fi", 0, 8, x1=7)], **kw))
     out.append(tc("text/spanstyle/font-family-of-a-span", "layouttext.spanstyle", sr, spans(["AB", ("AB", [["font_family", "Kit Serif"]])]), [text("AB", 12, 8, x1=22, font_contains="Kit-Serif")], **kw))
     lf = std_fonts([LOCL])
@@ -190,8 +190,8 @@ def spans_cases():
     out.append(tc("text/blockstyle/letter-spacing", "layouttext.blockstyle", br, TX("AB", ["letter_spacing", 2]), [text("AB", 0, 8, x1=14), {"visual": {"baseline": 8, "chars": "AB", "x": [0, 8]}}]))
     out.append(tc("text/blockstyle/kerning-off", "layouttext.blockstyle", br, ser("AV", ["kerning", False]), [text("AV", 0, 8, x1=10)], **kw))
     out.append(tc("text/blockstyle/ligatures-off", "layouttext.blockstyle", br, ser("fi", ["ligatures", False]), [text("fi", 0, 8, x1=10)], **kw))
-    out.append(tc("text/blockstyle/feature", "layouttext.blockstyle", br, ser("a", ["feature", "salt", 2]), [text("a", 0, 8, x1=3)], **kw))
-    out.append(tc("text/blockstyle/feature-off", "layouttext.blockstyle", br, ser("fi", ["feature", "liga", False]), [text("fi", 0, 8, x1=10)], **kw))
+    out.append(tc("text/blockstyle/feature", ["layouttext.blockstyle", "layouttext.features"], br, ser("a", ["feature", "salt", 2]), [text("a", 0, 8, x1=3)], **kw))
+    out.append(tc("text/blockstyle/feature-off", ["layouttext.blockstyle", "layouttext.features"], br, ser("fi", ["feature", "liga", False]), [text("fi", 0, 8, x1=10)], **kw))
     out.append(tc("text/blockstyle/font-family", "layouttext.blockstyle", br, ser("AB"), [text("AB", 0, 8, x1=10, font_contains="Kit-Serif")], **kw))
     out.append(tc("text/blockstyle/language", "layouttext.blockstyle", br + ["OpenType: the language system selects locl substitutions"], TX("ss", ["font_family", "Kit Locl"], ["language", "de"]),
                   [{"visual": {"baseline": 8, "chars": "ss", "x": [0, 3]}}], fonts=lf))
@@ -229,6 +229,10 @@ def fonts_cases():
             continue
         out.append(tc(f"fonts/register/weight-{req}", "layouttext.fonts.register", rr + [f"{DR}, Fonts: nearest weight; an equally near heavier face wins for a requested weight of 500 or more"],
                       TX("AB", ["weight", req]), [text("AB", 0, 8, x1=2 * adv)], fonts=wts()))
+    wd = lambda w300, w900: {"add": [{"input": "w300", "family": "Kit Weights", "weight": 400, "width": w300}, {"input": "w900", "family": "Kit Weights", "weight": 400, "width": w900}]}  # noqa: E731
+    for req, want_adv, name in ((3, 4, "narrow"), (4, 4, "nearer-the-narrow"), (6, 9, "nearer-the-wide"), (7, 9, "wide"), (9, 9, "beyond-the-widest")):
+        out.append(pa(f"fonts/register/width-class-{req}-takes-the-{name}-face", "layouttext.fonts.register", rr + [f"{DR}, Fonts: the face of a family is the one with the right italic flag, then the nearest width class"],
+                      [("ab", {"families": ["Kit Weights"], "size": 10, "width": req})], 100, {"max_content": 2 * want_adv}, fonts=wd(3, 7)))
     out.append(tc("fonts/register/italic-falls-back-to-upright", "layouttext.fonts.register", rr + [f"{DR}, Fonts: weights are never synthesized"], TX("AB", ["italic"], ["weight", 300]), [text("AB", 0, 8, x1=8)], fonts=wts()))
     out.append(tc("fonts/register/face-index-of-a-collection", "layouttext.fonts.register", rr + ["OpenType: a TrueType Collection holds several fonts; faceIndex picks one"],
                      COL(TX("AB", ["font_family", "Face One"]), TX("AB", ["font_family", "Face Zero"])),
@@ -259,8 +263,18 @@ def fonts_cases():
                    {"unembedded_fonts": {"names": ["Helvetica", "Times-Roman"]}}], fonts={}, extra_expect={"overlap_ok": True}))
     out.append(tc("fonts/default/embedded-as-a-subset", "layouttext.fonts.default", [f"{DR}, Fonts: text is shaped and embedded as a subset of the glyphs used (ISO 32000-2 9.6.4, a six-letter tag and a plus sign)"],
                   TX("AB"), [{"subset_fonts": {"names": ["LiberationSans"]}}], fonts={}))
-    out.append(tc("fonts/system/unregistered-family-does-not-reach-system-fonts", "layouttext.fonts.system", [f"{DR}, Fonts: system fonts are consulted only after UseSystemFonts(provider)"],
-                  TX("AB", ["font_family", "DejaVu Sans"]), [text("AB", 0, 8, x1=12, font_contains="Kit-Mono")]))
+    sysr = [f"{DR}, Fonts: system fonts are consulted only after UseSystemFonts(provider); family names that are not registered are then looked up in the provider"]
+    out.append(tc("fonts/system/unregistered-family-does-not-reach-system-fonts", "layouttext.fonts.system", sysr,
+                  TX("AB", ["font_family", "Kit Serif"]), [text("AB", 0, 8, x1=12, font_contains="Kit-Mono")]))
+    out.append(tc("fonts/system/provider-answers-an-unregistered-family", "layouttext.fonts.system", sysr,
+                  TX("AB", ["font_family", "Kit Serif"]), [text("AB", 0, 8, x1=10, font_contains="Kit-Serif")], fonts={**std_fonts([]), "use_system_fonts": {"Kit Serif": "serif"}}, extra_inputs=("serif",)))
+    out.append(tc("fonts/system/registered-family-wins-over-the-provider", "layouttext.fonts.system", sysr,
+                  TX("AB", ["font_family", "Kit Mono"]), [text("AB", 0, 8, x1=12, font_contains="Kit-Mono")], fonts={**std_fonts([]), "use_system_fonts": {"Kit Mono": "serif"}}, extra_inputs=("serif",)))
+    out.append(tc("fonts/system/provider-has-no-such-family", "layouttext.fonts.system", sysr,
+                  TX("AB", ["font_family", "No Such"]), [text("AB", 0, 8, x1=12, font_contains="Kit-Mono")], fonts={**std_fonts([]), "use_system_fonts": {"Kit Serif": "serif"}}, extra_inputs=("serif",)))
+    sh = [f"{DR}, Fonts: TextFontRegistry.Shared holds the default faces and serves documents that set no registry of their own"]
+    out.append(case("fonts/shared/document-without-a-registry-uses-the-default-faces", ["layouttext.fonts.register", "layouttext.fonts.default"], sh,
+                    {"pages": [page(TX("AB", ["bold"]), 200, 200, 0)]}, [{"text": {"text": "AB", "x0": 0, "x1": 14.44, "tol": 0.02, "font_contains": "LiberationSans-Bold", "run": True}}, {"subset_fonts": {"names": ["LiberationSans"]}}], pages=1))
     return out
 
 

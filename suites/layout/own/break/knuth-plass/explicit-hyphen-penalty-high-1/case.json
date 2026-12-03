@@ -1,0 +1,123 @@
+{
+ "id": "own:layout/break/knuth-plass/explicit-hyphen-penalty-high-1",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Knuth-Plass line breaking",
+  "Knuth-Plass: ExplicitHyphenPenalty 10000: a break after a hyphen in the text is avoided"
+ ],
+ "tags": [
+  "feature:layouttext.linebreak.penalties"
+ ],
+ "requires": [
+  "layout_paragraph"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_paragraph",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "fonts": {
+    "add": [
+     {
+      "input": "mono",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "input": "mono_b",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "input": "mono_i",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "input": "mono_bi",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": true
+     }
+    ],
+    "default_family": "Kit Mono"
+   },
+   "empty_registry": true,
+   "width": 72,
+   "spans": [
+    {
+     "text": "aaa­aaa aaa aa aaaaaa-aa aa a aaa aaaa aa-aaa aaa­aaa aaaa a aa aaaa aa aaaa a aaaa aa a",
+     "style": {
+      "families": [
+       "Kit Mono"
+      ],
+      "size": 10
+     }
+    }
+   ],
+   "paragraph": {
+    "alignment": "justify",
+    "line_break_mode": "knuth_plass",
+    "knuth_plass": {
+     "explicit_hyphen_penalty": 10000
+    }
+   }
+  }
+ },
+ "expect": {
+  "lines": [
+   {
+    "text": "aaaaaa aaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aa aaaaaa-aa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aa a aaa aaaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aa-aaa aaa",
+    "ends_with_hyphen": true
+   },
+   {
+    "text": "aaa aaaa a",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aa aaaa aa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aaaa a aaaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aa a",
+    "ends_with_hyphen": false
+   }
+  ]
+ }
+}

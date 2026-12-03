@@ -67,6 +67,10 @@ def engine():
     out.append(eng("engine/normalise/tab-becomes-a-space", row, e, "aa\tbb", 100, [L("aa bb", width=30)], expect={"text": "aa bb"}))
     out.append(eng("engine/normalise/control-characters-are-dropped", row, e, "a\u0001b\u007fc", 100, [L("abc", width=18)], expect={"text": "abc"}))
     out.append(eng("engine/normalise/soft-hyphen-leaves-the-text", row, e, f"ab{SH}cd", 100, [L("abcd", width=24)], expect={"text": "abcd"}))
+    d = [f"{DR}, Measure: TextParagraph.DefaultStyle is the style of spans that give none (default 11 pt, default family, black); a span that gives a style uses that style"]
+    out.append(pa("engine/default-style/applies-to-spans-without-a-style", row, d, [("ab", None)], 100, {"max_content": 24, "height": 20}, paragraph={"default_style": {"families": ["Kit Mono"], "size": 20}}))
+    out.append(pa("engine/default-style/a-span-with-its-own-style-ignores-it", row, d, [("ab", {"families": ["Kit Mono"], "size": 10})], 100, {"max_content": 12, "height": 10}, paragraph={"default_style": {"families": ["Kit Mono"], "size": 20}}))
+    out.append(pa("engine/default-style/own-style-starts-from-the-library-defaults", row, d, [("ab", {"families": ["Kit Mono"], "letter_spacing": 2})], 100, {"max_content": 17.2}, paragraph={"default_style": {"families": ["Kit Mono"], "size": 20}}))
     # Content widths.
     c = [f"{DR}, Measure: MinContentWidth is the widest piece between break opportunities, MaxContentWidth the longest line with nothing wrapped"]
     out.append(eng("engine/content/min-and-max", row, c, "aa bbbb c", 100, [L("aa bbbb c")], expect={"min_content": 24, "max_content": 54}))

@@ -22,6 +22,8 @@ FONT_FILES = {
     "locl": "suites/layout/fonts/kit-locl.ttf",
     "arabic": "suites/layout/fonts/noto/NotoSansArabic-Subset-Regular.ttf",
     "deva": "suites/layout/fonts/noto/NotoSansDevanagari-Subset-Regular.ttf",
+    "bengali": "suites/layout/fonts/noto/NotoSansBengali-Subset-Regular.ttf",
+    "tamil": "suites/layout/fonts/noto/NotoSansTamil-Subset-Regular.ttf",
     "hebrew": "suites/layout/fonts/noto/NotoSansHebrew-Subset-Regular.ttf",
     "thai": "suites/layout/fonts/noto/NotoSansThai-Subset-Regular.ttf",
     "cjk": "suites/layout/fonts/noto/NotoSansCJK-Subset.otf",

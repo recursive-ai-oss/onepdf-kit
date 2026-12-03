@@ -6,7 +6,8 @@
   "onepdf-csharp docs/layout.md, Text: a span has Italic, LetterSpacing, LineHeight, Kerning, Ligatures, Feature, FontFamily and Language"
  ],
  "tags": [
-  "feature:layouttext.spanstyle"
+  "feature:layouttext.spanstyle",
+  "feature:layouttext.features"
  ],
  "requires": [
   "layout"

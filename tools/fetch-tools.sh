@@ -7,6 +7,7 @@ set -eu
 QPDF_VERSION=12.4.2
 PYPDFIUM2_VERSION=5.9.0
 PILLOW_VERSION=11.3.0
+UHARFBUZZ_VERSION=0.57.0   # HarfBuzz 15.0.0: the shaping witness of the layout suite (tools/record/layout_shape.py)
 QPDF_SHA256=db367d897829f22c4198ce1094143c9d467bd6ee7dfabc44ba6f02056b24f8b1
 dir=$(cd "$(dirname "$0")/.." && pwd)
 cache=${KIT_CACHE:-$dir/out/cache}
@@ -32,4 +33,6 @@ fi
   uv pip install --python "$cache/venv/bin/python" "pillow==$PILLOW_VERSION"
 "$cache/venv/bin/python" -c "import fontTools" 2>/dev/null || \
   uv pip install --python "$cache/venv/bin/python" "fonttools==4.55.3"
+"$cache/venv/bin/python" -c "import uharfbuzz" 2>/dev/null || \
+  uv pip install --python "$cache/venv/bin/python" "uharfbuzz==$UHARFBUZZ_VERSION"
 "$cache/venv/bin/python" -c "import pypdfium2; print('pypdfium2', pypdfium2.version.PYPDFIUM_INFO)"

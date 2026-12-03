@@ -32,7 +32,7 @@ SUITES = {
 }
 WITNESSES = {
     "spec", "construction", "readback", "invariant", "recorder", "qpdf", "mutool", "pdfium", "pdftotext",
-    "openssl", "verapdf", "-",
+    "openssl", "verapdf", "harfbuzz", "-",
 }
 BEGIN, END = "<!-- totals:begin -->", "<!-- totals:end -->"
 # Members every type has through the language, not through the library's API.

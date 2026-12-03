@@ -579,6 +579,8 @@ def _judge_paragraph(case, resp):
                 return f"{k}: expected {exp[k]}, got {resp[k]}"
     if "warnings" in exp and exp["warnings"] != (len(resp["warnings"]) > 0):
         return f"warnings: expected {'some' if exp['warnings'] else 'none'}, got {resp['warnings']}"
+    if "line_count" in exp and len(resp["lines"]) != exp["line_count"]:
+        return f"line_count: expected {exp['line_count']}, got {len(resp['lines'])}"
     text = resp["text"]
     for name, got_lines in (("lines", resp["lines"]), ("split_first", resp.get("split", {}).get("first")), ("split_rest", resp.get("split", {}).get("rest"))):
         if name in exp:

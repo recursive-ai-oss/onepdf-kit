@@ -15,7 +15,7 @@ from .layout_common import COL, N, case, doc, pa, page, std_fonts, text
 from .layout_text import DL, DR, LOCL, SYM, TX, tc
 
 HB = json.loads((Path(__file__).parent / "data" / "layout_shape.json").read_text(encoding="utf-8"))
-FAMILY = {"arabic": "Noto Sans Arabic", "deva": "Noto Sans Devanagari", "hebrew": "Noto Sans Hebrew", "thai": "Noto Sans Thai",
+FAMILY = {"arabic": "Noto Sans Arabic", "deva": "Noto Sans Devanagari", "bengali": "Noto Sans Bengali", "tamil": "Noto Sans Tamil", "hebrew": "Noto Sans Hebrew", "thai": "Noto Sans Thai",
           "mark": "Kit Mark", "serif": "Kit Serif"}
 SIZE = 10
 
@@ -42,7 +42,7 @@ def fonts_for(*keys):
 
 
 # pdftotext restores logical order for these; it reverses a ligature or a mark cluster, so those are judged by glyph origins only.
-LOGICAL_BY_POPPLER = {"ar-word", "ar-two-words", "ar-forms", "ar-isolated", "he-word", "deva-plain", "thai-plain", "serif-av", "serif-fi"}
+LOGICAL_BY_POPPLER = {"bn-word", "ta-word", "ar-word", "ar-two-words", "ar-forms", "ar-isolated", "he-word", "deva-plain", "thai-plain", "serif-av", "serif-fi"}
 
 
 def shaped(path, row, sample, refs, **kw):
@@ -70,6 +70,10 @@ def shaping():
     for k, why in (("deva-conjunct", "a conjunct and a vowel sign"), ("deva-hindi", "a pre-base matra and a half form"), ("deva-ksha", "the ksha conjunct is one glyph"),
                    ("deva-matra", "the short i matra is drawn before its consonant"), ("deva-reph", "reph moves above the following consonant"), ("deva-plain", "plain consonants")):
         out.append(shaped(f"shaping/devanagari/{k[5:]}", "layouttext.shaping", k, dev + [why]))
+    ind = [f"{DR}, Pipeline: Indic shaping covers the Indic scripts (reordering, conjuncts, split vowels)", hbref]
+    for k, why in (("bn-word", "Bengali: vowel signs and anusvara"), ("bn-conjunct", "Bengali: the ksha conjunct"), ("bn-matra", "Bengali: the pre-base i matra"),
+                   ("ta-word", "Tamil: a vowel sign and a virama (pulli)"), ("ta-split-vowel", "Tamil: a two-part vowel sign surrounds its consonant")):
+        out.append(shaped(f"shaping/indic/{k}", "layouttext.shaping", k, ind + [why]))
     th = [f"{DR}, Pipeline: Thai is shaped with its mark positioning and breaks only at spaces and punctuation", hbref]
     out.append(shaped("shaping/thai/consonants", "layouttext.shaping", "thai-plain", th))
     out.append(shaped("shaping/thai/word-with-marks", "layouttext.shaping", "thai-word", th))
@@ -133,7 +137,7 @@ def bidi():
                   TX(f"{he[:2]} 12", FAM, decorate=[W]), [{"visual": {"baseline": 8, "chars": f"12 {he[:2][::-1]}", "x": [74, 80, 86, 92, 96]}}], fonts=fs, docprops=RTL))
     out.append(tc("bidi/rtl-document-with-latin-text", "layouttext.bidi", br, TX("ab cd", FAM, ["align_start"], decorate=[W]),
                   [{"visual": {"baseline": 8, "chars": "ab cd", "x": [70, 76, 82, 88, 94]}}], fonts=fs, docprops=RTL))
-    out.append(tc("bidi/element-direction-rtl-in-an-ltr-document", "layouttext.bidi", br, N(decorate=[W, ("direction", "rtl")], **TX(he, FAM, ["align_start"])),
+    out.append(tc("bidi/element-direction-rtl-in-an-ltr-document", "layouttext.bidi", br, N(decorate=[W, ("right_to_left",)], **TX(he, FAM, ["align_start"])),
                   [{"visual": {"baseline": 8, "chars": he[::-1], "x": [88, 92, 96]}}], fonts=fs))
     out.append(tc("bidi/each-line-is-its-own-paragraph", "layouttext.bidi", br + [f"{DR}, Pipeline: each \\n-separated line is its own bidi paragraph"],
                   TX(f"ab {he}\n{he} ab", FAM, ["align_left"], decorate=[W]),

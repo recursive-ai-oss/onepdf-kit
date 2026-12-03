@@ -1,9 +1,11 @@
-# Suite `layout` (boxes and flow; text and tables are in progress)
+# Suite `layout` (boxes, flow, text and tables)
 
 A document is described as data and laid out by the library under test; the kit reads the PDF back with its own
 reader (`tools/onepdf_kit/ops/layout_pdf.py`) and judges it. Expectations come from construction: the test fonts' metrics
 (`tools/record/layout_fonts.py`: 1000 units per em, ascent 800, descent 200, no line gap, one advance per face) and the
-box arithmetic the library's public documentation states. Always set `line_height` on text (the helpers do): the layout
+box arithmetic the library's public documentation states; glyph advances and offsets of the Noto subsets come from HarfBuzz
+(`tools/record/layout_shape.py`, pinned in `tools/fetch-tools.sh`), and Knuth-Plass breaks from a small reference implementation of the algorithm
+(`tools/gen/layout_kp.py`). Always set `line_height` on text (the helpers do): the layout
 `Text` element's default line height is not documented.
 
 ## Operations
@@ -11,8 +13,10 @@ box arithmetic the library's public documentation states. Always set `line_heigh
 - `layout`: `operation.inputs` names fonts and images (file references; sent as `inputs`), `args.document` is the document.
   Answer: `pdf` and `pdf_again` (two separate layouts of the same description, base64; the adapter fixes the document ID),
   `diagnostics` (messages). A refusal is `status: error`, category `other`.
-- `layout_paragraph`: the paragraph engine alone (`args.fonts`, `spans`, `paragraph`, `width`, optional `split`); answers
-  `text`, `warnings`, `min_content`, `max_content`, `height`, `width`, `lines[]`. Defined and implemented; its cases are not written yet.
+- `layout_paragraph`: the paragraph engine alone (`args.fonts`, `spans` (each `text`, optional `style` and `repeat`), `paragraph`, `width`, optional `split`);
+  answers `text`, `warnings`, `min_content`, `max_content`, `height`, `width`, `lines[]` (text range, top, height, baseline, width, x, hyphen, paragraph
+  end and overflow flags). Expectations: `lines` (text, top, height, baseline, width, x, flags), `line_count`, `split_first`, `split_rest`, the scalars
+  and `warnings`. A span with no `style` takes the paragraph's default style.
 
 ## Element-tree schema (the contract every adapter follows)
 
@@ -27,7 +31,8 @@ box arithmetic the library's public documentation states. Always set `line_heigh
   `row` {`spacing`, `align`, `items` with `width_item` {constant|relative} or none}, `layers` {`items`, one with `primary`},
   `list` {`bulleted`|`numbered`, ..., `items` with optional `marker`}, `multi_column` {..., `items`, `{"column_break": true}`},
   `table` {`columns`, `header`, `rows`, `footer`, settings}, `spacer`, `page_break`, `canvas` {`height`, `width`, `ops` [[builder call...]]}.
-  Text spans may also be `inline`, `inline_canvas`, `inline_image`. Colours: "#rrggbb", a name, {"gray": g}. Gradients:
+  Text spans may also be `inline`, `inline_canvas`, `inline_image`. A node may be `row_object` (a lower-layer `Row` with `compact`, `spacing` and text items,
+  placed with `Slot.Element`). Document `fonts` may also carry `use_system_fonts` ({family: input}: a provider answering those families). Colours: "#rrggbb", a name, {"gray": g}. Gradients:
   {"gradient": linear|horizontal|vertical|circle, "angle", "stops": [[pos, colour]], "center_x", "center_y", "extent"}.
 - k11b adds element kinds in new files: append a `KindFill` to `LayoutBuild.Kinds` (adapter) and a generator module registered in
   `tools/gen/layout_all.py`; no shared file changes shape.
@@ -37,19 +42,21 @@ box arithmetic the library's public documentation states. Always set `line_heigh
 `fill`, `stroke`, `paint`, `image`, `shading` (geometry and stops), `ink` (the region painted in a colour equals a union of rectangles),
 `area`, `covers`, `line_style`, `text` (run or line: text, x0, x1, baseline, size, colour, alpha, font), `lines`, `once`, `order`, `absent`,
 `page_of`, `link`, `links`, `diagnostic`, `glyph_x`, `glyph_gaps`, `glyph_codes`, `run_angle`, `visual`, `lang`, `struct`, `sequence`,
-`unembedded_fonts`, `subset_fonts`, `count`. Standing invariants (unless `invariants: false`): output byte-identical across two layouts;
+`unembedded_fonts`, `subset_fonts`, `count`, `glyph_origins` (every glyph of a font as x and offset from the baseline), `pdftotext` (poppler's text of a page contains the tokens, so right-to-left text comes back in logical order), `th_scope`. Standing invariants (unless `invariants: false`): output byte-identical across two layouts;
 text inside the page; no two glyph boxes overlap (`overlap_ok` to allow). Tolerance: `docs/tolerance.md`.
 
-## Cases (239, all pass on the C# adapter)
+## Cases (630: 629 pass on the C# adapter, 1 recorded deviation)
 
-`box/` 128 (padding, margin, borders, background, 21 gradient cases, rounded, opacity, sizes, aspect, expand, alignment, direction, rotate,
-scale, translate, scale-to-fit, shrink, unconstrained, name, show-if/once), `flow/` 111 (column, row, layers, spacer, page break, keep rules,
-ensure space, lists, multi-column, canvas, aside/footnote, pagination with seeded random trees).
+`box/` and `flow/` as before (239) plus the compact-row and structure cases. `text/` (basic, alignment, indent, decoration, script, spans, span and block style,
+features, links, palette), `fonts/` (registry, width, weight, collections, aliases, fallback, default faces, system provider, shared registry),
+`shaping/` (Arabic, Devanagari, Bengali, Tamil, Thai, Hebrew, Latin: glyph origins against HarfBuzz), `fallback/`, `bidi/`, `break/` (greedy, hyphenation,
+justification, Knuth-Plass), `engine/` (normalisation, content widths, line boxes, split, limits, alignment, default style), `inline/`, `table/`.
+Test fonts: `tools/record/layout_fonts.py` (Kit Locl adds a `locl` substitution under the German language system); Noto Bengali and Tamil subsets join the others.
 
-## Not covered yet
+## Not covered
 
-- `layouttext.*` (30 rows) and `layouttable.*` (11 rows): `tools/gen/layout_text.py` is written but not registered (about 40 of its 97 cases
-  fail on expectation mistakes still being fixed); no table cases yet.
-- `layoutflow.row`: `Row.Compact` has no fluent path and no documented behaviour. `layoutbox.showif`: "writes no structure" is not read back.
-  `layoutbox.showonce`: table header/footer rows wait for the table cases.
-- The default marker gap of lists, the default line height of `Text`, `TextFontRegistry.Shared`, `UseSystemFonts(provider)`.
+- Knuth-Plass: `PreTolerance` alone, `ExplicitHyphenPenalty` 0 and `EmergencyStretch` 0 found no paragraph that the reference solves in its first three passes and
+  whose breaks they change, so they are judged together with the options beside them. The reference's last pass (a paragraph no earlier pass can set) is not
+  specified closely enough to judge; the cases keep to paragraphs the first three passes solve.
+- `KnuthPlassOptions.MaxItems` is a constant: the limit is judged at its default (500000 clusters), above and below.
+- The default marker gap of lists, the default line height of `Text`, the default table cell padding (cases state their own).

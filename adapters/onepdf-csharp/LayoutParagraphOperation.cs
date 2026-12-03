@@ -79,7 +79,7 @@ internal sealed class LayoutParagraphOperation : IOperation
                 spanText = string.Concat(Enumerable.Repeat(spanText, rep.GetInt32()));
             }
 
-            spans.Add(new TextSpan(spanText, s.TryGetProperty("style", out JsonElement st) ? Style(st) : new TextStyle()));
+            spans.Add(new TextSpan(spanText, s.TryGetProperty("style", out JsonElement st) ? Style(st) : null));
         }
 
         TextParagraph para;

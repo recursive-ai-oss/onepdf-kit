@@ -294,6 +294,100 @@
    "text": "مرحبا",
    "upem": 1000
   },
+  "bn-conjunct": {
+   "direction": "ltr",
+   "font": "bengali",
+   "glyphs": [
+    [
+     "gid70",
+     0,
+     859,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "bn",
+   "script": "Beng",
+   "text": "ক্ষ",
+   "upem": 1000
+  },
+  "bn-matra": {
+   "direction": "ltr",
+   "font": "bengali",
+   "glyphs": [
+    [
+     "gid44",
+     0,
+     266,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid9",
+     0,
+     807,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "bn",
+   "script": "Beng",
+   "text": "কি",
+   "upem": 1000
+  },
+  "bn-word": {
+   "direction": "ltr",
+   "font": "bengali",
+   "glyphs": [
+    [
+     "gid31",
+     0,
+     596,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid43",
+     0,
+     266,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid7",
+     0,
+     438,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid36",
+     3,
+     731,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid43",
+     3,
+     266,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "bn",
+   "script": "Beng",
+   "text": "বাংলা",
+   "upem": 1000
+  },
   "deva-conjunct": {
    "direction": "ltr",
    "font": "deva",
@@ -624,6 +718,82 @@
    "language": "en",
    "script": "Latn",
    "text": "fi",
+   "upem": 1000
+  },
+  "ta-split-vowel": {
+   "direction": "ltr",
+   "font": "tamil",
+   "glyphs": [
+    [
+     "gid31",
+     0,
+     901,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid3",
+     0,
+     825,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid26",
+     0,
+     640,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ta",
+   "script": "Taml",
+   "text": "கொ",
+   "upem": 1000
+  },
+  "ta-word": {
+   "direction": "ltr",
+   "font": "tamil",
+   "glyphs": [
+    [
+     "gid10",
+     0,
+     825,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid14",
+     1,
+     858,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid27",
+     1,
+     262,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid66",
+     3,
+     858,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ta",
+   "script": "Taml",
+   "text": "தமிழ்",
    "upem": 1000
   },
   "thai-plain": {
