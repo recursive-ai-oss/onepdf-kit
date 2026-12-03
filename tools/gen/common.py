@@ -11,7 +11,8 @@ from .pdfb import Doc, N, S, Ref, D, base_doc  # noqa: F401
 PROV = {"generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
         "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"}
 
-WITNESS: dict[str, dict] = {}      # case id -> what the witness run compares
+WITNESS: dict[str, dict] = {}      # case id -> what the qpdf witness run compares
+PDFIUM: dict[str, dict] = {}       # case id -> bytes and page count pdfium must read (the standing second witness)
 
 
 def tags(*rows: str) -> list[str]:
@@ -33,7 +34,7 @@ def objs(entries: list[dict], positions: bool) -> list[dict]:
 
 
 def from_doc(cid: str, doc: Doc, refs: list[str], rows: list[str], *, revisions: bool = False, positions: bool = False,
-             witness: bool = True, version: str | None = None, extra_expect: dict | None = None,
+             witness: bool | str = True, version: str | None = None, extra_expect: dict | None = None,
              args: dict | None = None, suite: str = "syntax", provenance: dict | None = None,
              input_name: str = "input.pdf", pdf: bytes | None = None, trailer: bool = True,
              only: int | None = None) -> Spec:
@@ -55,7 +56,8 @@ def from_doc(cid: str, doc: Doc, refs: list[str], rows: list[str], *, revisions:
             for r in doc.revisions]
     if extra_expect:
         expect.update(extra_expect)
-    if witness:
+    PDFIUM[cid] = {"pdf": data, "pages": last["page_count"]}
+    if witness is True:
         WITNESS[cid] = {"pdf": data, "objects": [e for e in last["objects"] if only is None or e["number"] == only], "probe": (a["probe"][0], a["probe"][1])}
     return Spec(id=cid, suite=suite, refs=refs, expect=expect, args=a, files={input_name: data},
                 tags=tags(*rows), requires=["dump"] + (["dump:revisions"] if revisions else []),

@@ -1,0 +1,513 @@
+{
+ "id": "seed:syntax/generated/raw-annotations-objstm",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.objstm",
+  "feature:xref.stream"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-annotations-objstm.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "d577cf61c7f8405a4cec7d3b299d4094cda040bda33007dbada20aa1f2160c0a",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    15
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "First": 66,
+       "N": 11,
+       "Type": {
+        "name": "ObjStm"
+       }
+      },
+      "raw": {
+       "length": 615,
+       "sha256": "84fbf17f6ac169ce57fe99d4828ab9ea0c24ad70551e1b8ac533d9a8819f5bb4"
+      },
+      "decoded": {
+       "length": 1279,
+       "sha256": "c77ca3b1bd58c8cfad87b991d94cb10b920767777c788f65cc55c28fd3db7db3"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "OnePdf"
+      },
+      "CreationDate": {
+       "string_text": "D:20260101000000Z"
+      },
+      "Producer": {
+       "string_text": "hand-assembled"
+      },
+      "Title": {
+       "string_text": "OnePdf test document"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         7,
+         0
+        ]
+       },
+       {
+        "ref": [
+         8,
+         0
+        ]
+       },
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       {
+        "ref": [
+         11,
+         0
+        ]
+       },
+       {
+        "ref": [
+         12,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "dict": {
+        "S": {
+         "name": "URI"
+        },
+        "URI": {
+         "string_text": "https://example.com/ref"
+        }
+       }
+      },
+      "Border": [
+       0,
+       0,
+       0
+      ],
+      "Rect": [
+       72,
+       700,
+       200,
+       715
+      ],
+      "Subtype": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Border": [
+       0,
+       0,
+       0
+      ],
+      "Dest": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       0,
+       792,
+       null
+      ],
+      "Rect": [
+       72,
+       680,
+       200,
+       695
+      ],
+      "Subtype": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       1,
+       1,
+       0
+      ],
+      "Contents": {
+       "string_text": "Check this reference"
+      },
+      "F": 28,
+      "Name": {
+       "name": "Comment"
+      },
+      "Rect": [
+       400,
+       740,
+       420,
+       760
+      ],
+      "Subtype": {
+       "name": "Text"
+      },
+      "T": {
+       "string_text": "Reviewer"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       1,
+       1,
+       0
+      ],
+      "Contents": {
+       "string_text": "Highlighted sentence"
+      },
+      "F": 4,
+      "QuadPoints": [
+       72,
+       752,
+       300,
+       752,
+       72,
+       735,
+       300,
+       735
+      ],
+      "Rect": [
+       72,
+       735,
+       300,
+       752
+      ],
+      "Subtype": {
+       "name": "Highlight"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "string_text": "Draft stamp text"
+      },
+      "DA": {
+       "string_text": "/Helv 12 Tf 0 g"
+      },
+      "F": 4,
+      "Rect": [
+       320,
+       600,
+       540,
+       640
+      ],
+      "Subtype": {
+       "name": "FreeText"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       1,
+       0,
+       0
+      ],
+      "Contents": {
+       "string_text": "A square"
+      },
+      "F": 4,
+      "IC": [
+       {
+        "real": 0.9
+       },
+       {
+        "real": 0.9
+       },
+       1
+      ],
+      "Rect": [
+       72,
+       500,
+       200,
+       560
+      ],
+      "Subtype": {
+       "name": "Square"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 105,
+       "sha256": "f69f7d0c913ba021341b4bf4e8fc75e96f36a1837e7dfa1dc11736d4ea85fc9f"
+      },
+      "decoded": {
+       "length": 112,
+       "sha256": "0dba41455cb586b51686412e1e60c111d033825f6f2158b6d07436b39f1f81c4"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 4,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string_text": "OnePdfTestOnePdf "
+        },
+        {
+         "string": "480b6fd533158ab0361c4322b49b6501"
+        }
+       ],
+       "Info": {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       "Root": {
+        "ref": [
+         2,
+         0
+        ]
+       },
+       "Size": 15,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        1
+       ]
+      },
+      "raw": {
+       "length": 34,
+       "sha256": "deb2206c5b8ca04c798ba7810a09fa2ad18d8873815750654eb5e38bc2325b5a"
+      },
+      "decoded": {
+       "length": 60,
+       "sha256": "09f99a2dec98fd3f2abc145bad6a9c0d7d22dca3bbc2e86023672c3aef291c0a"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

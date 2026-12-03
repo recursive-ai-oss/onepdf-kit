@@ -1,0 +1,81 @@
+{
+ "id": "own:filters/ccitt-g3-1d/damaged-row-keeps-earlier-rows",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.6 (CCITTFaxDecode filter); ITU-T T.4 (Group 3) and T.6 (Group 4): /DamagedRowsBeforeError tolerates damaged rows; rows before the damage decode exactly, what follows is not judged"
+ ],
+ "tags": [
+  "feature:filters.ccitt.group3",
+  "feature:filters.ccitt.options"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ],
+   "data_for": [
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "CCITTFaxDecode"
+       },
+       "DecodeParms": {
+        "dict": {
+         "Columns": 64,
+         "EndOfLine": true,
+         "DamagedRowsBeforeError": 10
+        }
+       },
+       "Length": 92
+      },
+      "raw": {
+       "length": 92,
+       "sha256": "b2daf128b4a96cd50ebd41508462b065c6d9e75df16c64d80bd647229c3c5497"
+      },
+      "filters": [
+       "CCITTFaxDecode"
+      ],
+      "decoded_prefix": {
+       "length": 16,
+       "sha256": "6a35bf700f3ce9cf768d80fb2f7b09cd7979c54ec7102646c41bed29e5f3ee55"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,836 @@
+{
+ "id": "seed:syntax/generated/lo-report",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/lo-report.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "680e665b1b383e46f25f89ff88e1643784beef9919e3aeca05b57f8319473de1",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    31
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         7,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       {
+        "real": 595.303937007874
+       },
+       {
+        "real": 841.889763779528
+       }
+      ],
+      "Parent": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Resources": {
+       "ref": [
+        25,
+        0
+       ]
+      },
+      "Tabs": {
+       "name": "S"
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 785,
+       "sha256": "a8014549401fd64f9ee853a9091782e298ad20a0c9d9ed57cf293a642cf0d87c"
+      },
+      "decoded": {
+       "length": 2968,
+       "sha256": "2ca09335f4f63e2da69fe437fb1e460881c2d3d7faf67c2075ce926de11fb131"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": 785
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       {
+        "real": 595.303937007874
+       },
+       {
+        "real": 841.889763779528
+       }
+      ],
+      "Parent": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Resources": {
+       "ref": [
+        25,
+        0
+       ]
+      },
+      "Tabs": {
+       "name": "S"
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 528,
+       "sha256": "654ef954d2fc13008b2b2282344e5251574ab26baf8b0ee5a71ae459507f4bae"
+      },
+      "decoded": {
+       "length": 1534,
+       "sha256": "0f63b0c0faad0979960e7ca519cbe53ed49c9a6176baa6a29d6ed3de4db9954f"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": 528
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "dict": {
+        "S": {
+         "name": "URI"
+        },
+        "Type": {
+         "name": "Action"
+        },
+        "URI": {
+         "string_text": "https://example.org/report"
+        }
+       }
+      },
+      "Border": [
+       0,
+       0,
+       0
+      ],
+      "Rect": [
+       {
+        "real": 101.993
+       },
+       {
+        "real": 711.189
+       },
+       {
+        "real": 183.357
+       },
+       {
+        "real": 724.989
+       }
+      ],
+      "Subtype": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Kids": [
+       {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       {
+        "ref": [
+         4,
+         0
+        ]
+       }
+      ],
+      "Resources": {
+       "ref": [
+        25,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 9036
+      },
+      "raw": {
+       "length": 5419,
+       "sha256": "e4808e213de4068fc79e64474a2adee0a909d662c2371e6ccb34f53bb014252e"
+      },
+      "decoded": {
+       "length": 9036,
+       "sha256": "d0ee95dd91d87c93a264d89a4645769d2d3b390906c578c674c2d6e7b8fc2030"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": 5419
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 905,
+      "CapHeight": 1033,
+      "Descent": -211,
+      "Flags": 4,
+      "FontBBox": [
+       -481,
+       -376,
+       1304,
+       1034
+      ],
+      "FontFile2": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "CAAAAA+LiberationSans-Bold"
+      },
+      "ItalicAngle": 0,
+      "StemV": 80,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 251,
+       "sha256": "0400355753a2e0b7aadb8a8e0ef9ebb317b1286df27657703d238ab1a9f1f8a2"
+      },
+      "decoded": {
+       "length": 389,
+       "sha256": "26a755abff20a76a461b9dbb8913a02c3e51c8b059fae10dfbf34d10f73ba3ae"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "CAAAAA+LiberationSans-Bold"
+      },
+      "FirstChar": 0,
+      "FontDescriptor": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "LastChar": 6,
+      "Subtype": {
+       "name": "TrueType"
+      },
+      "ToUnicode": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       0,
+       666,
+       610,
+       889,
+       556,
+       389,
+       556
+      ]
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 20296
+      },
+      "raw": {
+       "length": 12133,
+       "sha256": "2884204b1638caadc69318109130e653a659f42aeaf3d942832daf3ac987c035"
+      },
+      "decoded": {
+       "length": 20296,
+       "sha256": "8f44c607d338f3ba93f20f8e323ef969985f58f7204e5e2f8b6af3a1c47b5c28"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": 12133
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 891,
+      "CapHeight": 981,
+      "Descent": -216,
+      "Flags": 4,
+      "FontBBox": [
+       -543,
+       -303,
+       1278,
+       982
+      ],
+      "FontFile2": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "BAAAAA+LiberationSerif"
+      },
+      "ItalicAngle": 0,
+      "StemV": 80,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 441,
+       "sha256": "e6bfb8c0634bfd4e130ab9722bf94ee4a104acff380fe3ca6fa5e59e1a173f54"
+      },
+      "decoded": {
+       "length": 906,
+       "sha256": "f0e412a18a35349644d746b4f19c97c4f7171a3a61b2b5f2f3d751beae7805ac"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "BAAAAA+LiberationSerif"
+      },
+      "FirstChar": 0,
+      "FontDescriptor": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "LastChar": 49,
+      "Subtype": {
+       "name": "TrueType"
+      },
+      "ToUnicode": {
+       "ref": [
+        17,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       0,
+       722,
+       500,
+       443,
+       333,
+       277,
+       443,
+       277,
+       500,
+       250,
+       722,
+       500,
+       500,
+       666,
+       500,
+       610,
+       500,
+       722,
+       500,
+       500,
+       389,
+       250,
+       556,
+       277,
+       500,
+       443,
+       500,
+       777,
+       500,
+       333,
+       666,
+       666,
+       610,
+       889,
+       722,
+       500,
+       500,
+       500,
+       500,
+       500,
+       500,
+       500,
+       389,
+       556,
+       556,
+       333,
+       500,
+       443,
+       250,
+       277
+      ]
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 3340
+      },
+      "raw": {
+       "length": 1867,
+       "sha256": "a29fc18fc30934b2210fdb01dde043b787490b851af869763b9fbf5d32f88140"
+      },
+      "decoded": {
+       "length": 3340,
+       "sha256": "4e3a4774baa10bedbef1130190f56a5ca29f0e1168fb3b7d13ce36b53ea1b9dd"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": 1867
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 926,
+      "CapHeight": 926,
+      "Descent": -312,
+      "Flags": 4,
+      "FontBBox": [
+       -179,
+       -312,
+       1083,
+       927
+      ],
+      "FontFile2": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "DAAAAA+OpenSymbol"
+      },
+      "ItalicAngle": 0,
+      "StemV": 80,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 223,
+       "sha256": "d4971611fd00b5f2c00b0945d5cb875cf905cd50eb221c17adaed38f2934d258"
+      },
+      "decoded": {
+       "length": 329,
+       "sha256": "42171fdf78a4084f8cb7abb56dac2ceb9af41b1edd0915182b6f3646a16cdecc"
+      }
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "DAAAAA+OpenSymbol"
+      },
+      "FirstChar": 0,
+      "FontDescriptor": {
+       "ref": [
+        21,
+        0
+       ]
+      },
+      "LastChar": 1,
+      "Subtype": {
+       "name": "TrueType"
+      },
+      "ToUnicode": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       0,
+       355
+      ]
+     }
+    }
+   },
+   {
+    "number": 24,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "F1": {
+       "ref": [
+        18,
+        0
+       ]
+      },
+      "F2": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "F3": {
+       "ref": [
+        23,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 25,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Font": {
+       "ref": [
+        24,
+        0
+       ]
+      },
+      "ProcSet": [
+       {
+        "name": "PDF"
+       },
+       {
+        "name": "Text"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 26,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "First": {
+       "ref": [
+        27,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        27,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 27,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 0,
+      "Dest": [
+       {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       {
+        "real": 56.7
+       },
+       {
+        "real": 771.039
+       },
+       0
+      ],
+      "Parent": {
+       "ref": [
+        26,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Summary"
+      }
+     }
+    }
+   },
+   {
+    "number": 28,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 4951,
+       "sha256": "6cc26046eb91d99b95608cd2bc4a7fcd02dd4f6004f83a43e332804545c94c96"
+      },
+      "decoded": {
+       "length": 4951,
+       "sha256": "6cc26046eb91d99b95608cd2bc4a7fcd02dd4f6004f83a43e332804545c94c96"
+      }
+     }
+    }
+   },
+   {
+    "number": 29,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Lang": {
+       "string_text": "en-US"
+      },
+      "Metadata": {
+       "ref": [
+        28,
+        0
+       ]
+      },
+      "Outlines": {
+       "ref": [
+        26,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "CreationDate": {
+       "string_text": "D:20261022135313-05'00'"
+      },
+      "Creator": {
+       "string_text": "Writer"
+      },
+      "Producer": {
+       "string_text": "LibreOffice 26.2.6.3 (X86_64)"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

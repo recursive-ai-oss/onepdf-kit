@@ -1,0 +1,1346 @@
+{
+ "id": "seed:syntax/verapdf/verapdf-test-suite-6-5-1-t01-fail-g",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_A-2b/6.5 Action/6.5.1 General/veraPDF test suite 6-5-1-t01-fail-g.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "00c0af36ce967cf07eda385d7b9a221fb11e407b5e5921375115f446df180ca8",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    29
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AcroForm": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Metadata": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "OCProperties": {
+       "dict": {
+        "D": {
+         "dict": {
+          "Name": {
+           "string_text": "Layer 1"
+          },
+          "ON": [
+           {
+            "ref": [
+             3,
+             0
+            ]
+           }
+          ],
+          "Order": [
+           {
+            "ref": [
+             3,
+             0
+            ]
+           }
+          ],
+          "RBGroups": []
+         }
+        },
+        "OCGs": [
+         {
+          "ref": [
+           3,
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "Outlines": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "OutputIntents": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       }
+      ],
+      "PageMode": {
+       "name": "UseOutlines"
+      },
+      "Pages": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DA": {
+       "string_text": "/Helv 0 Tf 0 g "
+      },
+      "DR": {
+       "dict": {
+        "Encoding": {
+         "dict": {
+          "PDFDocEncoding": {
+           "ref": [
+            8,
+            0
+           ]
+          }
+         }
+        },
+        "Font": {
+         "dict": {
+          "Helv": {
+           "ref": [
+            9,
+            0
+           ]
+          },
+          "ZaDb": {
+           "ref": [
+            10,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Fields": [
+       {
+        "ref": [
+         11,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Name": {
+       "string_text": "Layer 1"
+      },
+      "Type": {
+       "name": "OCG"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 6,
+      "First": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DestOutputProfile": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Info": {
+       "string_text": "RGB"
+      },
+      "OutputConditionIdentifier": {
+       "string_text": "Apple RGB"
+      },
+      "S": {
+       "name": "GTS_PDFA1"
+      },
+      "Type": {
+       "name": "OutputIntent"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         14,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 867,
+       "sha256": "ecb5ee4bbc624e9fbd76403653ae0fff1c2acb5b7d97426eba53681d774dd709"
+      },
+      "decoded": {
+       "length": 867,
+       "sha256": "ecb5ee4bbc624e9fbd76403653ae0fff1c2acb5b7d97426eba53681d774dd709"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Differences": [
+       24,
+       {
+        "name": "breve"
+       },
+       {
+        "name": "caron"
+       },
+       {
+        "name": "circumflex"
+       },
+       {
+        "name": "dotaccent"
+       },
+       {
+        "name": "hungarumlaut"
+       },
+       {
+        "name": "ogonek"
+       },
+       {
+        "name": "ring"
+       },
+       {
+        "name": "tilde"
+       },
+       39,
+       {
+        "name": "quotesingle"
+       },
+       96,
+       {
+        "name": "grave"
+       },
+       128,
+       {
+        "name": "bullet"
+       },
+       {
+        "name": "dagger"
+       },
+       {
+        "name": "daggerdbl"
+       },
+       {
+        "name": "ellipsis"
+       },
+       {
+        "name": "emdash"
+       },
+       {
+        "name": "endash"
+       },
+       {
+        "name": "florin"
+       },
+       {
+        "name": "fraction"
+       },
+       {
+        "name": "guilsinglleft"
+       },
+       {
+        "name": "guilsinglright"
+       },
+       {
+        "name": "minus"
+       },
+       {
+        "name": "perthousand"
+       },
+       {
+        "name": "quotedblbase"
+       },
+       {
+        "name": "quotedblleft"
+       },
+       {
+        "name": "quotedblright"
+       },
+       {
+        "name": "quoteleft"
+       },
+       {
+        "name": "quoteright"
+       },
+       {
+        "name": "quotesinglbase"
+       },
+       {
+        "name": "trademark"
+       },
+       {
+        "name": "fi"
+       },
+       {
+        "name": "fl"
+       },
+       {
+        "name": "Lslash"
+       },
+       {
+        "name": "OE"
+       },
+       {
+        "name": "Scaron"
+       },
+       {
+        "name": "Ydieresis"
+       },
+       {
+        "name": "Zcaron"
+       },
+       {
+        "name": "dotlessi"
+       },
+       {
+        "name": "lslash"
+       },
+       {
+        "name": "oe"
+       },
+       {
+        "name": "scaron"
+       },
+       {
+        "name": "zcaron"
+       },
+       160,
+       {
+        "name": "Euro"
+       },
+       164,
+       {
+        "name": "currency"
+       },
+       166,
+       {
+        "name": "brokenbar"
+       },
+       168,
+       {
+        "name": "dieresis"
+       },
+       {
+        "name": "copyright"
+       },
+       {
+        "name": "ordfeminine"
+       },
+       172,
+       {
+        "name": "logicalnot"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "registered"
+       },
+       {
+        "name": "macron"
+       },
+       {
+        "name": "degree"
+       },
+       {
+        "name": "plusminus"
+       },
+       {
+        "name": "twosuperior"
+       },
+       {
+        "name": "threesuperior"
+       },
+       {
+        "name": "acute"
+       },
+       {
+        "name": "mu"
+       },
+       183,
+       {
+        "name": "periodcentered"
+       },
+       {
+        "name": "cedilla"
+       },
+       {
+        "name": "onesuperior"
+       },
+       {
+        "name": "ordmasculine"
+       },
+       188,
+       {
+        "name": "onequarter"
+       },
+       {
+        "name": "onehalf"
+       },
+       {
+        "name": "threequarters"
+       },
+       192,
+       {
+        "name": "Agrave"
+       },
+       {
+        "name": "Aacute"
+       },
+       {
+        "name": "Acircumflex"
+       },
+       {
+        "name": "Atilde"
+       },
+       {
+        "name": "Adieresis"
+       },
+       {
+        "name": "Aring"
+       },
+       {
+        "name": "AE"
+       },
+       {
+        "name": "Ccedilla"
+       },
+       {
+        "name": "Egrave"
+       },
+       {
+        "name": "Eacute"
+       },
+       {
+        "name": "Ecircumflex"
+       },
+       {
+        "name": "Edieresis"
+       },
+       {
+        "name": "Igrave"
+       },
+       {
+        "name": "Iacute"
+       },
+       {
+        "name": "Icircumflex"
+       },
+       {
+        "name": "Idieresis"
+       },
+       {
+        "name": "Eth"
+       },
+       {
+        "name": "Ntilde"
+       },
+       {
+        "name": "Ograve"
+       },
+       {
+        "name": "Oacute"
+       },
+       {
+        "name": "Ocircumflex"
+       },
+       {
+        "name": "Otilde"
+       },
+       {
+        "name": "Odieresis"
+       },
+       {
+        "name": "multiply"
+       },
+       {
+        "name": "Oslash"
+       },
+       {
+        "name": "Ugrave"
+       },
+       {
+        "name": "Uacute"
+       },
+       {
+        "name": "Ucircumflex"
+       },
+       {
+        "name": "Udieresis"
+       },
+       {
+        "name": "Yacute"
+       },
+       {
+        "name": "Thorn"
+       },
+       {
+        "name": "germandbls"
+       },
+       {
+        "name": "agrave"
+       },
+       {
+        "name": "aacute"
+       },
+       {
+        "name": "acircumflex"
+       },
+       {
+        "name": "atilde"
+       },
+       {
+        "name": "adieresis"
+       },
+       {
+        "name": "aring"
+       },
+       {
+        "name": "ae"
+       },
+       {
+        "name": "ccedilla"
+       },
+       {
+        "name": "egrave"
+       },
+       {
+        "name": "eacute"
+       },
+       {
+        "name": "ecircumflex"
+       },
+       {
+        "name": "edieresis"
+       },
+       {
+        "name": "igrave"
+       },
+       {
+        "name": "iacute"
+       },
+       {
+        "name": "icircumflex"
+       },
+       {
+        "name": "idieresis"
+       },
+       {
+        "name": "eth"
+       },
+       {
+        "name": "ntilde"
+       },
+       {
+        "name": "ograve"
+       },
+       {
+        "name": "oacute"
+       },
+       {
+        "name": "ocircumflex"
+       },
+       {
+        "name": "otilde"
+       },
+       {
+        "name": "odieresis"
+       },
+       {
+        "name": "divide"
+       },
+       {
+        "name": "oslash"
+       },
+       {
+        "name": "ugrave"
+       },
+       {
+        "name": "uacute"
+       },
+       {
+        "name": "ucircumflex"
+       },
+       {
+        "name": "udieresis"
+       },
+       {
+        "name": "yacute"
+       },
+       {
+        "name": "thorn"
+       },
+       {
+        "name": "ydieresis"
+       }
+      ],
+      "Type": {
+       "name": "Encoding"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Name": {
+       "name": "Helv"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "ZapfDingbats"
+      },
+      "Name": {
+       "name": "ZaDb"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "AP": {
+       "dict": {
+        "N": {
+         "ref": [
+          16,
+          0
+         ]
+        }
+       }
+      },
+      "DA": {
+       "string_text": "/Helv 12 Tf 0 g"
+      },
+      "DV": {
+       "string_text": ""
+      },
+      "F": 4,
+      "FT": {
+       "name": "Tx"
+      },
+      "MK": {
+       "dict": {
+        "BC": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      "P": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Rect": [
+       {
+        "real": 35.1033
+       },
+       {
+        "real": 733.973
+       },
+       {
+        "real": 185.103
+       },
+       {
+        "real": 755.973
+       }
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "T": {
+       "string_text": "Text Form Field"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 5,
+      "First": {
+       "ref": [
+        17,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        18,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "veraPDF test suite: 6-5-1-t01-fail-g"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "N": 3
+      },
+      "raw": {
+       "length": 282,
+       "sha256": "a9155fec7ddccf0422530f943ad728d37c3cfcd13bed3251f471fc53cea06793"
+      },
+      "decoded": {
+       "length": 552,
+       "sha256": "94559b531a2481650e1bcfb8fbf4295e6d315f6ebf3660b9ad6ea96d3c8f8b82"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         11,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "CropBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "ExtGState": {
+         "dict": {
+          "GS0": {
+           "ref": [
+            20,
+            0
+           ]
+          }
+         }
+        },
+        "XObject": {
+         "dict": {
+          "Fm0": {
+           "ref": [
+            21,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Rotate": 0,
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "PreserveRB": false,
+      "S": {
+       "name": "SetOCGState"
+      },
+      "State": [
+       {
+        "name": "OFF"
+       },
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "ON"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        150,
+        22
+       ],
+       "FormType": 1,
+       "Matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "Resources": {
+        "dict": {
+         "ProcSet": [
+          {
+           "name": "PDF"
+          }
+         ]
+        }
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 28,
+       "sha256": "4e9493ae4778b59d5bb37bcaa4d9ec18b004198b6f4c91ecef51ebb0a10ae6a3"
+      },
+      "decoded": {
+       "length": 28,
+       "sha256": "4e9493ae4778b59d5bb37bcaa4d9ec18b004198b6f4c91ecef51ebb0a10ae6a3"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "clause 6-5-1"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Parent": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        23,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected message: A SetOCGState action is used in the document"
+      }
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 70,
+       "sha256": "b0aa72376a8088e15eac9c25a1b929c0e6b4446706378172a79af2929f3d0a1b"
+      },
+      "decoded": {
+       "length": 70,
+       "sha256": "b0aa72376a8088e15eac9c25a1b929c0e6b4446706378172a79af2929f3d0a1b"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "CA": 1,
+      "Type": {
+       "name": "ExtGState"
+      },
+      "ca": 1
+     }
+    }
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        {
+         "real": 225.03
+        },
+        {
+         "real": 174.02
+        }
+       ],
+       "Group": {
+        "ref": [
+         24,
+         0
+        ]
+       },
+       "Matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "OC": {
+        "ref": [
+         25,
+         0
+        ]
+       },
+       "Resources": {
+        "dict": {
+         "ProcSet": [
+          {
+           "name": "PDF"
+          },
+          {
+           "name": "ImageC"
+          }
+         ],
+         "XObject": {
+          "dict": {
+           "Im0": {
+            "ref": [
+             26,
+             0
+            ]
+           }
+          }
+         }
+        }
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 46,
+       "sha256": "18305a0ce6ec653aec0eb03333eff3c126d7824e63d20c6c703cc0e08474c2b3"
+      },
+      "decoded": {
+       "length": 46,
+       "sha256": "18305a0ce6ec653aec0eb03333eff3c126d7824e63d20c6c703cc0e08474c2b3"
+      }
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        27,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        17,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "topic 01"
+      }
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        18,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        27,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected result: fail"
+      }
+     }
+    }
+   },
+   {
+    "number": 24,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": true,
+      "S": {
+       "name": "Transparency"
+      },
+      "Type": {
+       "name": "Group"
+      }
+     }
+    }
+   },
+   {
+    "number": 25,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Name": {
+       "name": "X"
+      },
+      "OCGs": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Type": {
+       "name": "OCMD"
+      }
+     }
+    }
+   },
+   {
+    "number": 26,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Filter": {
+        "name": "DCTDecode"
+       },
+       "Height": 232,
+       "Name": {
+        "name": "X"
+       },
+       "SMask": {
+        "ref": [
+         28,
+         0
+        ]
+       },
+       "Subtype": {
+        "name": "Image"
+       },
+       "Type": {
+        "name": "XObject"
+       },
+       "Width": 300
+      },
+      "raw": {
+       "length": 4272,
+       "sha256": "be146eab8b8409f73e6ab59483bc17bfb3042ff0ae2fa79b1d8066428444ddfe"
+      }
+     }
+    }
+   },
+   {
+    "number": 27,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        23,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "instance g"
+      }
+     }
+    }
+   },
+   {
+    "number": 28,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "ColorSpace": {
+        "name": "DeviceGray"
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Height": 232,
+       "Name": {
+        "name": "X"
+       },
+       "Subtype": {
+        "name": "Image"
+       },
+       "Type": {
+        "name": "XObject"
+       },
+       "Width": 300
+      },
+      "raw": {
+       "length": 94,
+       "sha256": "0ad7071cf0678188af8d9785db565b2eea39c29452ff76dbda5bc6c6ab2246db"
+      },
+      "decoded": {
+       "length": 69600,
+       "sha256": "2f44de8cc21843671c379caa00bdb7fd948de31f7191a5b2d918452a536eca2e"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

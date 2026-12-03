@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -10,6 +11,12 @@ namespace OnePdfKit.Adapter;
 internal static class Canonical
 {
     private const int InlineDataLimit = 4096;
+    private const int InlineDataForLimit = 1 << 20;
+
+    /// <summary>Object numbers whose decoded bytes are sent whole (the request's <c>data_for</c>), up to 1 MiB.</summary>
+    public static HashSet<int> DataFor { get; } = new();
+
+
 
     public static string Hex(ReadOnlySpan<byte> b) => Convert.ToHexStringLower(b);
 
@@ -116,12 +123,12 @@ internal static class Canonical
         w.WriteEndObject();
     }
 
-    private static void Digest(Utf8JsonWriter w, string name, ReadOnlySpan<byte> data, bool inline)
+    private static void Digest(Utf8JsonWriter w, string name, ReadOnlySpan<byte> data, bool inline, bool whole = false)
     {
         w.WriteStartObject(name);
         w.WriteNumber("length", data.Length);
         w.WriteString("sha256", Hex(SHA256.HashData(data)));
-        if (inline && data.Length <= InlineDataLimit)
+        if (inline && data.Length <= (whole ? InlineDataForLimit : InlineDataLimit))
         {
             w.WriteString("data", Convert.ToBase64String(data));
         }
@@ -134,7 +141,7 @@ internal static class Canonical
         Digest(w, "raw", st.GetRawBytes().Span, false);
         try
         {
-            Digest(w, "decoded", st.GetDecodedBytes(default).Span, true);
+            Digest(w, "decoded", st.GetDecodedBytes(default).Span, true, st.Reference is { } r && DataFor.Contains(r.Number));
         }
         catch (PdfLimitException)
         {

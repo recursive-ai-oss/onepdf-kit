@@ -1,0 +1,28 @@
+{
+ "id": "own:syntax/text-string/decode-ascii",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.2.2 (text string type) and Annex D.2 (PDFDocEncoding)"
+ ],
+ "tags": [
+  "feature:cos.string.text"
+ ],
+ "requires": [
+  "text_string"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "text_string",
+  "args": {
+   "decode_hex": "48656c6c6f2c20776f726c64"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "text": "Hello, world"
+ }
+}

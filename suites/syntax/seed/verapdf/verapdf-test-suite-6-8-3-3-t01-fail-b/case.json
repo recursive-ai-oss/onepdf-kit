@@ -1,0 +1,812 @@
+{
+ "id": "seed:syntax/verapdf/verapdf-test-suite-6-8-3-3-t01-fail-b",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/ISO 32000-1/veraPDF test suite 6-8-3-3-t01-fail-b.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "77c9327439148014f731ec349090c421c465f275c8d5925cc9812a7e4fa530be",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    24
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "MarkInfo": {
+       "dict": {
+        "Marked": true
+       }
+      },
+      "Metadata": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Outlines": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "OutputIntents": [
+       {
+        "ref": [
+         4,
+         0
+        ]
+       }
+      ],
+      "Pages": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "StructTreeRoot": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 871,
+       "sha256": "19aeb260e19d4d98a6d84f1898afb5d5f06fa5a17c715201b18b46673f8f2d96"
+      },
+      "decoded": {
+       "length": 871,
+       "sha256": "19aeb260e19d4d98a6d84f1898afb5d5f06fa5a17c715201b18b46673f8f2d96"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": -1,
+      "First": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DestOutputProfile": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Info": {
+       "string_text": "sRGB IEC61966-2.1"
+      },
+      "OutputCondition": {
+       "string_text": ""
+      },
+      "OutputConditionIdentifier": {
+       "string_text": "Custom"
+      },
+      "RegistryName": {
+       "string_text": "http://www.color.org"
+      },
+      "S": {
+       "name": "GTS_PDFA1"
+      },
+      "Type": {
+       "name": "OutputIntent"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Kids": [
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "ref": [
+         10,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       }
+      ],
+      "ParentTree": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Type": {
+       "name": "StructTreeRoot"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": -5,
+      "First": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "veraPDF test suite: 6-8-3-3-t01-fail-b"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "N": 3,
+       "Range": [
+        {
+         "real": 0.0
+        },
+        {
+         "real": 1.0
+        },
+        {
+         "real": 0.0
+        },
+        {
+         "real": 1.0
+        },
+        {
+         "real": 0.0
+        },
+        {
+         "real": 1.0
+        }
+       ]
+      },
+      "raw": {
+       "length": 2574,
+       "sha256": "097b26e61847be2d53d76df3205d1133dd4178ff25ff887fa45ed039931bbc03"
+      },
+      "decoded": {
+       "length": 3144,
+       "sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "CropBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "MediaBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "ProcSet": [
+       {
+        "name": "PDF"
+       },
+       {
+        "name": "Text"
+       }
+      ],
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            16,
+            0
+           ]
+          }
+         }
+        },
+        "XObject": {
+         "dict": {}
+        }
+       }
+      },
+      "StructParents": 0,
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        17,
+        0
+       ]
+      },
+      "CropBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "MediaBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "ProcSet": [
+       {
+        "name": "PDF"
+       },
+       {
+        "name": "Text"
+       }
+      ],
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            16,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "StructParents": 1,
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Nums": [
+       0,
+       {
+        "ref": [
+         12,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       0,
+       {
+        "ref": [
+         18,
+         0
+        ]
+       }
+      ],
+      "P": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "S": {
+       "name": "Span"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "clause 6-8-3-3"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Parent": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        20,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected message: The conforming file has invalid logical structure. First page has Span structure element, but second page not contain any structure elements. The value of /StructParents element for second page isn't present in the /ParentTree."
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 72,
+       "sha256": "8d250749b261fbee314a4c436d6644fafcedd210b91cb4e888920db82352962c"
+      },
+      "decoded": {
+       "length": 72,
+       "sha256": "8d250749b261fbee314a4c436d6644fafcedd210b91cb4e888920db82352962c"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "TMJTIB+FreeMonoBold"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "FirstChar": 32,
+      "FontDescriptor": {
+       "ref": [
+        21,
+        0
+       ]
+      },
+      "LastChar": 114,
+      "Subtype": {
+       "name": "TrueType"
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       600,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       600,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       600,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       600,
+       600,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       600,
+       0,
+       0,
+       600,
+       0,
+       0,
+       600
+      ]
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 46,
+       "sha256": "5bcc25b576366de3820d8f24ec58838079f2f9e985e1813d1deea4b6571f7dc5"
+      },
+      "decoded": {
+       "length": 46,
+       "sha256": "5bcc25b576366de3820d8f24ec58838079f2f9e985e1813d1deea4b6571f7dc5"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "MCID": 0,
+      "Pg": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Type": {
+       "name": "MCR"
+      }
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "topic 01"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected result: fail"
+      }
+     }
+    }
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 800,
+      "CapHeight": 700,
+      "Descent": -200,
+      "Flags": 262177,
+      "FontBBox": [
+       -547,
+       -366,
+       754,
+       1155
+      ],
+      "FontFile2": {
+       "ref": [
+        23,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "TMJTIB+FreeMonoBold"
+      },
+      "ItalicAngle": 0,
+      "StemV": 80,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        20,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "instance b"
+      }
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 8640
+      },
+      "raw": {
+       "length": 3260,
+       "sha256": "d1c232251c8605bddb4d45badf9f1e94d02abfd63700224336b99d9ec89e3d07"
+      },
+      "decoded": {
+       "length": 8640,
+       "sha256": "9d2d64ed578d75bf34d1cacc9fc4ff1f6a78b2a5a6031e6cc754296d0a1111f2"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

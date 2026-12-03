@@ -1,0 +1,1244 @@
+{
+ "id": "seed:syntax/verapdf/7.18.1-t01-pass-a",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.revisions",
+  "feature:xref.stream"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_UA-1/7.18 Annotations/7.18.1 General/7.18.1-t01-pass-a.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "b48f1f6eff429bf13d314ff4f3b066edb5094550a4545ffdc45d51b1f8b1fbe9",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    36
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Lang": {
+       "string_text": "en-US"
+      },
+      "MarkInfo": {
+       "dict": {
+        "Marked": true
+       }
+      },
+      "Metadata": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "OpenAction": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       null,
+       null,
+       0
+      ],
+      "Outlines": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "StructTreeRoot": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      },
+      "ViewerPreferences": {
+       "ref": [
+        7,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 4829,
+       "sha256": "0b6f8f6b952d9b5f3811bbdb81c293bfc93f239f96a8b62d2d094f27d382ac8f"
+      },
+      "decoded": {
+       "length": 4829,
+       "sha256": "0b6f8f6b952d9b5f3811bbdb81c293bfc93f239f96a8b62d2d094f27d382ac8f"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         9,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "CropBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Group": {
+       "dict": {
+        "CS": {
+         "name": "DeviceRGB"
+        },
+        "I": true,
+        "S": {
+         "name": "Transparency"
+        }
+       }
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "TT0": {
+           "ref": [
+            11,
+            0
+           ]
+          }
+         }
+        },
+        "ProcSet": [
+         {
+          "name": "PDF"
+         },
+         {
+          "name": "Text"
+         }
+        ]
+       }
+      },
+      "Rotate": 0,
+      "StructParents": 2,
+      "Tabs": {
+       "name": "S"
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 3,
+      "First": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         14,
+         0
+        ]
+       }
+      ],
+      "ParentTree": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "ParentTreeNextKey": 4,
+      "Type": {
+       "name": "StructTreeRoot"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DisplayDocTitle": true
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "veraPDF Consortium"
+      },
+      "CreationDate": {
+       "string_text": "D:20200410101739+03'00'"
+      },
+      "Creator": {
+       "string_text": "veraPDF Test Builder"
+      },
+      "Keywords": {
+       "string_text": ""
+      },
+      "ModDate": {
+       "string_text": "D:20200410103013+03'00'"
+      },
+      "Producer": {
+       "string_text": "veraPDF Test Builder 1.0"
+      },
+      "Title": {
+       "string_text": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "dict": {
+        "S": {
+         "name": "URI"
+        },
+        "Type": {
+         "name": "Action"
+        },
+        "URI": {
+         "string_text": "https://github.com/veraPDF"
+        }
+       }
+      },
+      "Border": [
+       0,
+       0,
+       0
+      ],
+      "Contents": {
+       "string_text": "Link to verapdf projects"
+      },
+      "Rect": [
+       {
+        "real": 56.693
+       },
+       {
+        "real": 721.5
+       },
+       {
+        "real": 79.407
+       },
+       {
+        "real": 735.3
+       }
+      ],
+      "StructParent": 3,
+      "Subtype": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 129,
+       "sha256": "edb9ba42cd2cd33e13523f7ca99d151c25023ffc5d2013657c4bf361f0113457"
+      },
+      "decoded": {
+       "length": 139,
+       "sha256": "15c9b4c2eb1f97673c038596106fcf21f411d12e88fe93696eb43a821f019cfd"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "BAAAAA+LiberationSerif"
+      },
+      "FirstChar": 0,
+      "FontDescriptor": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "LastChar": 4,
+      "Subtype": {
+       "name": "TrueType"
+      },
+      "ToUnicode": {
+       "ref": [
+        17,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       777,
+       610,
+       277,
+       500,
+       500
+      ]
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        18,
+        0
+       ]
+      },
+      "Next": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "7.18 Annotations"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        20,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        21,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Expected result: pass"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "P": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "Document"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Nums": [
+       2,
+       [
+        {
+         "ref": [
+          23,
+          0
+         ]
+        }
+       ],
+       3,
+       {
+        "ref": [
+         22,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 891,
+      "CapHeight": 981,
+      "Descent": -216,
+      "Flags": 6,
+      "FontBBox": [
+       -543,
+       -303,
+       1278,
+       982
+      ],
+      "FontFile2": {
+       "ref": [
+        24,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "BAAAAA+LiberationSerif"
+      },
+      "ItalicAngle": 0,
+      "StemV": 80,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 240,
+       "sha256": "50c64e32c14fcd7f151cbdf2b7dcbbc94d0254e7f42bf0ee00f32e8bdd2e1095"
+      },
+      "decoded": {
+       "length": 365,
+       "sha256": "093f1ee26b82b90719085942f9b329afa62cbe73c9a84b19ca9a1c146cb458d7"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "FitH"
+       },
+       792
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        25,
+        0
+       ]
+      },
+      "Next": {
+       "ref": [
+        21,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "7.18.1-2 General"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "FitH"
+       },
+       792
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        26,
+        0
+       ]
+      },
+      "Next": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Link annotation is present in Link structure element instead Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        27,
+        0
+       ]
+      },
+      "K": [
+       {
+        "ref": [
+         28,
+         0
+        ]
+       },
+       {
+        "ref": [
+         23,
+         0
+        ]
+       }
+      ],
+      "P": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "S": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        29,
+        0
+       ]
+      },
+      "K": 0,
+      "P": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "S": {
+       "name": "Span"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 24,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 8396
+      },
+      "raw": {
+       "length": 4723,
+       "sha256": "8c04f672ea4c0a2076268e0552c6f64e142c764bb7fc65ebe3eb1f877e790ad1"
+      },
+      "decoded": {
+       "length": 8396,
+       "sha256": "fc715f2d11fa6998a08f5e211950e0cb5bc33b7341a22dcfa1cea8b7d4a0aa37"
+      }
+     }
+    }
+   },
+   {
+    "number": 25,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "FitH"
+       },
+       792
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 26,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "name": "FitH"
+       },
+       792
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 27,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "O": {
+       "name": "Layout"
+      },
+      "Placement": {
+       "name": "Block"
+      }
+     }
+    }
+   },
+   {
+    "number": 28,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Obj": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Type": {
+       "name": "OBJR"
+      }
+     }
+    }
+   },
+   {
+    "number": 29,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "O": {
+       "name": "Layout"
+      },
+      "Placement": {
+       "name": "Inline"
+      }
+     }
+    }
+   },
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "074245120ca9723528daa343d54c04c5"
+        },
+        {
+         "string": "d1986943cef8054d983f1921be8c53c3"
+        }
+       ],
+       "Index": [
+        0,
+        30
+       ],
+       "Info": {
+        "ref": [
+         8,
+         0
+        ]
+       },
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 31,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 95,
+       "sha256": "cd37d2043f41ed16daff067c2e94cfd9495d53ae5bee3367f06b54e068cf16b9"
+      },
+      "decoded": {
+       "length": 90,
+       "sha256": "2a506c7e4d78b36ffda694e7487e8b5147de707cf1a04ac6439fe68b8c31fe46"
+      }
+     }
+    }
+   },
+   {
+    "number": 31,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "veraPDF Consortium"
+      },
+      "CreationDate": {
+       "string_text": "D:20200410101739+03'00'"
+      },
+      "Creator": {
+       "string_text": "veraPDF Test Builder"
+      },
+      "Keywords": {
+       "string_text": ""
+      },
+      "ModDate": {
+       "string_text": "D:20200421134951+03'00'"
+      },
+      "Producer": {
+       "string_text": "veraPDF Test Builder 1.0"
+      },
+      "Title": {
+       "string_text": "Link-pass"
+      }
+     }
+    }
+   },
+   {
+    "number": 32,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 3,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "074245120ca9723528daa343d54c04c5"
+        },
+        {
+         "string": "8d8e65faed31b246a0dafd8e214505a9"
+        }
+       ],
+       "Index": [
+        2,
+        1,
+        31,
+        2
+       ],
+       "Info": {
+        "ref": [
+         31,
+         0
+        ]
+       },
+       "Prev": 12947,
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 33,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 22,
+       "sha256": "8c90f03e1045f75593b57a92aced95a5f945663f36ab9db2d4e73aa87ef00e36"
+      },
+      "decoded": {
+       "length": 9,
+       "sha256": "70463077b676b735bd6c6e067020c73facef4a5da0019bb53767d82f73a0f23c"
+      }
+     }
+    }
+   },
+   {
+    "number": 33,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 3,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "074245120ca9723528daa343d54c04c5"
+        },
+        {
+         "string": "3873262fbdffff40b90123dbee31dafd"
+        }
+       ],
+       "Index": [
+        2,
+        1,
+        4,
+        1,
+        19,
+        1,
+        31,
+        1,
+        33,
+        1
+       ],
+       "Info": {
+        "ref": [
+         31,
+         0
+        ]
+       },
+       "Prev": 18402,
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 34,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 29,
+       "sha256": "76c948d1476fd1c16697a40d912a03b27d8bbdf7119270e8772f335460ead6fa"
+      },
+      "decoded": {
+       "length": 15,
+       "sha256": "3990a908ca83b86b7ce75a124b666910bac7d5fcbf8a8102252e3827fa9f9049"
+      }
+     }
+    }
+   },
+   {
+    "number": 34,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 3,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "074245120ca9723528daa343d54c04c5"
+        },
+        {
+         "string": "eb3d66975b93aa468c99ffc3b951f9d0"
+        }
+       ],
+       "Index": [
+        2,
+        1,
+        21,
+        1,
+        31,
+        1,
+        34,
+        1
+       ],
+       "Info": {
+        "ref": [
+         31,
+         0
+        ]
+       },
+       "Prev": 23971,
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 35,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 27,
+       "sha256": "875a32e1940fe28563fa7eee47341c2f81d5f4095b0164c1e206277cebf5e983"
+      },
+      "decoded": {
+       "length": 12,
+       "sha256": "5c8a24b21d2486ecf3cf2cb2ede2c713ccc7ef2c7b853717fcc8bd6c4318ac32"
+      }
+     }
+    }
+   },
+   {
+    "number": 35,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 3,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "074245120ca9723528daa343d54c04c5"
+        },
+        {
+         "string": "475d65348fe69a469b0a4fe4bce939cd"
+        }
+       ],
+       "Index": [
+        2,
+        1,
+        21,
+        1,
+        31,
+        1,
+        35,
+        1
+       ],
+       "Info": {
+        "ref": [
+         31,
+         0
+        ]
+       },
+       "Prev": 29560,
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 36,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 25,
+       "sha256": "b5bfa7db48cb5af3351ffd474bdce244c1d8f05f27d3ed1825f6b13397508208"
+      },
+      "decoded": {
+       "length": 12,
+       "sha256": "53ad9eda8276d70f535b62cc87709708ce15fe70319fa53bf2090f99a99d490c"
+      }
+     }
+    }
+   }
+  ]
+ }
+}
