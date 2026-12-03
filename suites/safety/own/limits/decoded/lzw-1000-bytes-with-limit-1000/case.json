@@ -1,0 +1,69 @@
+{
+ "id": "own:safety/limits/decoded/lzw-1000-bytes-with-limit-1000",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "onepdf-csharp PdfStream.GetDecodedBytes: PdfLimitException when the decoded size or the expansion ratio exceeds the limits"
+ ],
+ "tags": [
+  "feature:limits.decoded",
+  "feature:filters.bomb"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    30,
+    30
+   ],
+   "open": {
+    "limits": {
+     "max_decoded_stream_bytes": 1000
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "LZWDecode"
+       },
+       "Length": 53
+      },
+      "raw": {
+       "length": 53,
+       "sha256": "ff683f3538c3ec8e2991c09f4de776846796e8f441c4cc6f86bac9906e43f4a6"
+      },
+      "decoded": {
+       "length": 1000,
+       "sha256": "541b3e9daa09b20bf85fa273e5cbd3e80185aa4ec298e765db87742b70138a53"
+      },
+      "filters": [
+       "LZWDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

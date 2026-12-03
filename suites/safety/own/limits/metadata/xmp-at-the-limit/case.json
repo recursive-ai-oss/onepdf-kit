@@ -1,0 +1,44 @@
+{
+ "id": "own:safety/limits/metadata/xmp-at-the-limit",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "onepdf-csharp PdfLimits.MaxMetadataBytes: most bytes of metadata read"
+ ],
+ "tags": [
+  "feature:limits.metadata",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits",
+  "inspect:metadata"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "metadata": true,
+   "open": {
+    "limits": {
+     "max_metadata_bytes": 1000
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "metadata": {
+   "present": true,
+   "bytes": 1000
+  }
+ }
+}

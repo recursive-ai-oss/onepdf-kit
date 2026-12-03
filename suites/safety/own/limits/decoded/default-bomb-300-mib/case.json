@@ -1,0 +1,56 @@
+{
+ "id": "own:safety/limits/decoded/default-bomb-300-mib",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "csharp/DESIGN.md Security: decoded stream at most 256 MiB"
+ ],
+ "tags": [
+  "feature:limits.decoded",
+  "feature:limits.defaults",
+  "feature:filters.bomb"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    30,
+    30
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 305767
+      },
+      "decoded": {
+       "error": "limit"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

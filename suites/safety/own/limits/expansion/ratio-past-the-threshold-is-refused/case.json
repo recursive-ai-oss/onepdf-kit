@@ -1,0 +1,67 @@
+{
+ "id": "own:safety/limits/expansion/ratio-past-the-threshold-is-refused",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "onepdf-csharp PdfStream.GetDecodedBytes: PdfLimitException when the decoded size or the expansion ratio exceeds the limits"
+ ],
+ "tags": [
+  "feature:limits.expansion",
+  "feature:filters.bomb",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    30,
+    30
+   ],
+   "open": {
+    "limits": {
+     "max_expansion_ratio": 50,
+     "expansion_check_threshold": 1000
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 120
+      },
+      "raw": {
+       "length": 120,
+       "sha256": "345c550fa604b6698d68d993f41e09b0c1f0cc9f9c5ae6e77b599f82236d0ad1"
+      },
+      "decoded": {
+       "error": "limit"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

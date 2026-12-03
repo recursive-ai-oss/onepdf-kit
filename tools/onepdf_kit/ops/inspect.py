@@ -130,10 +130,13 @@ def _flat(exp: dict, act, path: str) -> str | None:
     if not isinstance(act, dict):
         return f"{path}: missing from the answer"
     for k, v in exp.items():
-        if isinstance(v, dict):
+        if isinstance(v, dict) and set(v) != {"min"}:
             d = _flat(v, act.get(k), f"{path}.{k}")
             if d:
                 return d
+        elif isinstance(v, dict) and set(v) == {"min"}:
+            if not isinstance(act.get(k), (int, float)) or act[k] < v["min"]:
+                return f"{path}.{k}: expected at least {v['min']}, got {act.get(k)!r}"
         elif act.get(k) != v or type(act.get(k)) is not type(v):
             return f"{path}.{k}: expected {v!r}, got {act.get(k)!r}"
     return None
@@ -142,9 +145,19 @@ def _flat(exp: dict, act, path: str) -> str | None:
 def _interpret(exp: dict, act) -> str | None:
     if not isinstance(act, dict):
         return "interpret: missing from the answer"
-    for k in ("status", "fills", "strokes", "glyphs"):
+    st = exp.get("status")
+    if st is not None and act.get("status") not in (st if isinstance(st, list) else [st]):
+        return f"interpret.status: expected {st!r}, got {act.get('status')!r}"
+    for k in ("fills", "strokes", "glyphs"):
         if k in exp and exp[k] != act.get(k):
             return f"interpret.{k}: expected {exp[k]!r}, got {act.get(k)!r}"
+    for k in ("fills", "strokes", "glyphs"):
+        if f"{k}_at_most" in exp and act.get(k, 0) > exp[f"{k}_at_most"]:
+            return f"interpret.{k}: expected at most {exp[k + '_at_most']}, got {act.get(k)}"
+    if exp.get("images_status_not") and any(i.get("status") == exp["images_status_not"] for i in act.get("images", [])):
+        return f"interpret.images: an image over the bound was decoded: {act.get('images')}"
+    if exp.get("images_status_not") and act.get("status") == "ok" and not act.get("images"):
+        return "interpret.images: no image was reported"
     if "fill_colors" in exp:
         got = act.get("fill_colors")
         if not isinstance(got, list) or len(got) != len(exp["fill_colors"]):
@@ -227,6 +240,9 @@ def judge(case, resp) -> str | None:
         d = _interpret(exp["interpret"], resp.get("interpret"))
         if d:
             return d
+    if exp.get("interpret", {}).get("diagnostic_if_ok") and resp.get("interpret", {}).get("status") == "ok":
+        if not any(x["severity"] in ("warning", "error") for x in resp.get("diagnostics", [])):
+            return "interpret: the page was cut short but no warning or error diagnostic says so"
     if "diagnostics" in exp:
         d = _diagnostics(exp["diagnostics"], resp.get("diagnostics"))
         if d:

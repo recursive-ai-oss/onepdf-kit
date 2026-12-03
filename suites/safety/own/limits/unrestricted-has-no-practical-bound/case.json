@@ -1,0 +1,77 @@
+{
+ "id": "own:safety/limits/unrestricted-has-no-practical-bound",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "onepdf-csharp PdfLimits.Unrestricted: no practical bounds (every bound at least 100,000)"
+ ],
+ "tags": [
+  "feature:limits.defaults",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "limits": true,
+   "open": {
+    "limits": {
+     "unrestricted": true
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "limits": {
+   "max_objects": {
+    "min": 100000
+   },
+   "max_nesting_depth": {
+    "min": 100000
+   },
+   "max_recursion_depth": {
+    "min": 100000
+   },
+   "max_decoded_stream_bytes": {
+    "min": 100000
+   },
+   "max_expansion_ratio": {
+    "min": 100000
+   },
+   "expansion_check_threshold": {
+    "min": 100000
+   },
+   "max_operators_per_page": {
+    "min": 100000
+   },
+   "max_type4_operations": {
+    "min": 100000
+   },
+   "max_image_pixels": {
+    "min": 100000
+   },
+   "max_metadata_bytes": {
+    "min": 100000
+   },
+   "max_appearance_items": {
+    "min": 100000
+   },
+   "max_appearance_text": {
+    "min": 100000
+   }
+  }
+ }
+}

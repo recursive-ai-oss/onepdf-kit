@@ -29,6 +29,9 @@ def all_specs(suites: list[str]) -> list:
     if "filters" in suites:
         from gen import filter_cases, filter_ccitt
         out += filter_cases.cases() + filter_ccitt.cases()
+    if "safety" in suites:
+        from gen import limits_cases
+        out += limits_cases.cases()
     if "decrypt" in suites:
         from gen import decrypt_cases
         out += decrypt_cases.cases()

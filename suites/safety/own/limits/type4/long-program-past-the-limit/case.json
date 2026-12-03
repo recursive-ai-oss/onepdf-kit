@@ -1,0 +1,50 @@
+{
+ "id": "own:safety/limits/type4/long-program-past-the-limit",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "ISO 32000-2 7.10.5",
+  "csharp/DESIGN.md Security: Type 4 functions at most 100k operations per evaluation"
+ ],
+ "tags": [
+  "feature:limits.type4",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:interpret",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "interpret": {
+    "page": 0
+   },
+   "open": {
+    "limits": {
+     "max_type4_operations": 20
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "interpret": {
+   "status": [
+    "limit",
+    "ok"
+   ],
+   "diagnostic_if_ok": true
+  }
+ }
+}

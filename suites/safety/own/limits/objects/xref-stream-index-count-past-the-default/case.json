@@ -1,0 +1,30 @@
+{
+ "id": "own:safety/limits/objects/xref-stream-index-count-past-the-default",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating)",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); csharp/DESIGN.md Security: Limits (starting values, caller-tunable, checked before allocating): /Index counts are checked before the entries are read"
+ ],
+ "tags": [
+  "feature:limits.objects",
+  "feature:open.error.limit"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "any"
+ }
+}
