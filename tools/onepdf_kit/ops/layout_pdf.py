@@ -542,14 +542,20 @@ class Recorder:
     def dev(self, x, y):
         return x - self.x0, self.y1 - y
 
-    def run(self, data: bytes, res: dict, gs: GS, depth: int = 0) -> None:
+    # A judge may ask for the marked content of a form's `Do` to apply to what the form draws (ISO 32000-2 14.6: a form
+    # painted inside an artifact is part of that artifact); the default leaves each form's content unmarked.
+    inherit_marked_content = False
+    # Paths with this many points or more keep no polygons (a judge that reads a barcode raises it).
+    max_poly_points = 4000
+
+    def run(self, data: bytes, res: dict, gs: GS, depth: int = 0, outer_mc=None) -> None:
         pdf = self.pdf
         stack: list[GS] = []
         path: list[list[tuple]] = []
         cur: list[tuple] = []
         pending_clip = False
         tm = tlm = IDENT
-        mc: list[tuple] = []  # (tag, props)
+        mc: list[tuple] = list(outer_mc or []) if self.inherit_marked_content else []  # (tag, props)
         operands: list = []
         pos = 0
         n = len(data)
@@ -587,7 +593,7 @@ class Recorder:
                     it["cap"] = gs.cap
                 if len(dpts) == 2 and kind == "stroke":
                     it["line"] = [dpts[0], dpts[1]]
-                it["polys"] = [[self.dev(*p) for p in sp] for sp in cur_path] if len(pts) < 4000 else []
+                it["polys"] = [[self.dev(*p) for p in sp] for sp in cur_path] if len(pts) < self.max_poly_points else []
                 self.items.append(it)
             if pending_clip:
                 if cur_path:
@@ -787,7 +793,7 @@ class Recorder:
                                 b = [float(pdf.get(x)) for x in bb]
                                 pts = [self.dev(*apply(g2.ctm, px, py)) for px, py in ((b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3]))]
                                 g2.clip = _isect(g2.clip, _box(pts))
-                            self.run(pdf.decode(xo), pdf.get(xo.dic.get("Resources")) or res, g2, depth + 1)
+                            self.run(pdf.decode(xo), pdf.get(xo.dic.get("Resources")) or res, g2, depth + 1, mc)
             except (IndexError, TypeError, ValueError, KeyError):
                 continue
 

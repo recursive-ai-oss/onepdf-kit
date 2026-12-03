@@ -1,0 +1,141 @@
+{
+ "id": "own:layout/media/ean/ean13-978020137962-check-verified",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Barcodes: EAN-13, EAN-8, UPC-A (ISO/IEC 15420); the check digit is added or verified; guard bars run lower",
+  "ISO/IEC 15420: parity of digits 2 to 7 from the first digit, L, G and R codes, 101 / 01010 / 101 guards"
+ ],
+ "tags": [
+  "feature:layoutmedia.ean"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       300,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "barcode": {
+           "symbology": "ean13",
+           "value": "9780201379624",
+           "calls": [
+            [
+             "module_size",
+             1.5
+            ],
+            [
+             "bar_height",
+             40
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "barcode": {
+     "sym": "ean13",
+     "value": "9780201379624",
+     "module": 1.5,
+     "modules": 95,
+     "pattern": "10101110110001001010011100100110100111001100101010100001010001001110100101000011011001011100101",
+     "quiet": [
+      11,
+      7
+     ],
+     "bar_height": 40.0,
+     "guards": "ean",
+     "decoded": "9780201379624",
+     "format": "EAN13",
+     "hr": {
+      "digits": "9780201379624",
+      "size": 9.0,
+      "groups": [
+       [
+        1,
+        7,
+        3,
+        45
+       ],
+       [
+        7,
+        13,
+        50,
+        92
+       ]
+      ]
+     }
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

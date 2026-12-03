@@ -1,0 +1,679 @@
+{
+ "id": "own:layout/dyn/accounts/accounts-are-independent-and-may-be-negative",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Values that depend on the page: Accumulate adds an amount on the page where the content starts",
+  "onepdf-csharp docs/layout.md, Values that depend on the page: Sum, Total and BroughtForward of PageValues"
+ ],
+ "tags": [
+  "feature:layoutdyn.accounts"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R1",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R2",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R3",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R4",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R5",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R6",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R7",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R8",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R9",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R10",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R11",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R12",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R13",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R14",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R15",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R16",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R17",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R18",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R19",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.0
+           ],
+           [
+            "accumulate",
+            "b",
+            -0.5
+           ]
+          ],
+          "text": {
+           "content": "R20",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "header": {
+       "decorate": [
+        [
+         "height",
+         20
+        ]
+       ],
+       "dynamic_text": {
+        "parts": [
+         "a=",
+         {
+          "value": "total",
+          "key": "a",
+          "format": "N2"
+         },
+         " b=",
+         {
+          "value": "total",
+          "key": "b",
+          "format": "N2"
+         }
+        ],
+        "calls": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "align_start"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "a=36.00 b=-9.00",
+     "x0": 0,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "a=40.00 b=-10.00",
+     "x0": 0,
+     "page": 1,
+     "run": true
+    }
+   }
+  ],
+  "pages": 2
+ }
+}
