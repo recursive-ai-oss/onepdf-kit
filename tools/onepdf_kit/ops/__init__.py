@@ -25,10 +25,13 @@ def handlers() -> dict:
     from . import open_read
     from . import open_summary
     from . import pages
+    from . import pdfua
     from . import resolve
     from . import sig_read
     from . import sig_write
     from . import source_changed
+    from . import structure
+    from . import tagging
     from . import text_string
     from . import try_open
     from . import write
@@ -54,6 +57,9 @@ def handlers() -> dict:
         "sig_read": sig_read,
         "sig_write": sig_write,
         "source_changed": source_changed,
+        "struct_work": structure,
+        "tag_work": tagging,
         "text_string": text_string,
         "try_open": try_open,
+        "ua_work": pdfua,
     }

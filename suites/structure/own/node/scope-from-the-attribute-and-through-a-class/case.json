@@ -1,0 +1,54 @@
+{
+ "id": "own:structure/node/scope-from-the-attribute-and-through-a-class",
+ "suite": "structure",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content), 14.7.5 (parent tree), 14.7.6 (attributes)"
+ ],
+ "tags": [
+  "feature:structure.node"
+ ],
+ "requires": [
+  "struct_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "struct_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "node",
+     "path": [
+      0,
+      3,
+      0,
+      0
+     ]
+    }
+   ],
+   "save": {
+    "mode": "none"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "node": [
+     {
+      "type": "TH",
+      "scope": "Column",
+      "id": "c1"
+     }
+    ]
+   }
+  ]
+ }
+}
