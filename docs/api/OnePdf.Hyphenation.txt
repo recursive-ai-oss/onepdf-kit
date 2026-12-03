@@ -1,0 +1,26 @@
+# OnePdf.Hyphenation 1.25.2.0
+T class OnePdf.Hyphenation.HyphenationOptions
+  C ()
+  M OnePdf.Hyphenation.HyphenationOptions <Clone>$()
+  M System.Boolean Equals(OnePdf.Hyphenation.HyphenationOptions other)
+  M System.Boolean Equals(System.Object obj)
+  M System.Int32 GetHashCode()
+  M System.String ToString()
+  P System.Int32 MinWordLength { get; init; }
+  P System.Nullable<System.Int32> LeftMin { get; init; }
+  P System.Nullable<System.Int32> RightMin { get; init; }
+T static class OnePdf.Hyphenation.Hyphenators
+  M static OnePdf.Hyphenation.PatternHyphenator For(System.String language, OnePdf.Hyphenation.HyphenationOptions options)
+  M static OnePdf.Layout.IHyphenator Auto(OnePdf.Hyphenation.HyphenationOptions options, System.String defaultLanguage)
+  M static System.Boolean IsSupported(System.String language)
+  M static System.String Resolve(System.String language)
+  P static System.Collections.Generic.IReadOnlyList<System.String> Languages { get; }
+T class OnePdf.Hyphenation.PatternHyphenator
+  M System.Collections.Generic.IReadOnlyList<System.Int32> GetBreaks(System.String word, System.String language)
+  M System.Int32[] GetBreaks(System.ReadOnlySpan<System.Char> word)
+  M System.Int32[] GetBreaks(System.String word)
+  M static OnePdf.Hyphenation.PatternHyphenator FromPatterns(System.Collections.Generic.IEnumerable<System.String> patterns, System.Collections.Generic.IEnumerable<System.String> exceptions, OnePdf.Hyphenation.HyphenationOptions options)
+  P System.Int32 LeftMin { get; }
+  P System.Int32 MinWordLength { get; }
+  P System.Int32 RightMin { get; }
+  P System.String Language { get; }

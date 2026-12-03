@@ -1,0 +1,19 @@
+# OnePdf.Fonts 1.25.2.0
+T static class OnePdf.Fonts.FontsPackage
+  M static System.Void Register()
+  P static OnePdf.IPdfFontProvider Provider { get; }
+  P static System.String Name { get; }
+T class OnePdf.Fonts.SubstituteFace
+  M System.IO.Stream OpenRead()
+  M System.ReadOnlyMemory<System.Byte> GetData()
+  M System.String ToString()
+  P System.Boolean IsBold { get; }
+  P System.Boolean IsItalic { get; }
+  P System.String Family { get; }
+  P System.String Name { get; }
+T static class OnePdf.Fonts.SubstituteFonts
+  M static System.Boolean TryFind(System.String baseFont, OnePdf.Fonts.SubstituteFace& face)
+  M static System.Collections.Generic.IReadOnlyList<OnePdf.Fonts.SubstituteFace> GetChain(System.String baseFont)
+  M static System.Int32 RemapSymbolCodePoint(System.Int32 codePoint)
+  P static System.Collections.Generic.IReadOnlyList<OnePdf.Fonts.SubstituteFace> AllFaces { get; }
+  P static System.Collections.Generic.IReadOnlyList<System.String> StandardNames { get; }
