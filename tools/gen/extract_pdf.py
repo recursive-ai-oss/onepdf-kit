@@ -113,7 +113,7 @@ def cmap_to_unicode(entries: dict[int, str], width: int = 1, ranges: list | None
         return f"{code:0{2 * width}X}"
 
     def dst(s: str) -> str:
-        return s.encode("utf-16-be").hex().upper()
+        return s.encode("utf-16-be", "surrogatepass").hex().upper()
 
     lines = ["/CIDInit /ProcSet findresource begin", "12 dict begin", "begincmap", "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def",
              "/CMapName /Adobe-Identity-UCS def", "/CMapType 2 def", "1 begincodespacerange", f"<{'00' * width}> <{'FF' * width}>", "endcodespacerange"]

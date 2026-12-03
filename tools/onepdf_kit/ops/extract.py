@@ -108,6 +108,8 @@ def _words(exp, act, where):
             return f"{w} ({e.get('text')!r}): expected bounds {e['bounds']}, got {a.get('bounds')}"
         if "visible" in e and a.get("visible") != e["visible"]:
             return f"{w} ({e.get('text')!r}): expected visible {e['visible']}, got {a.get('visible')}"
+        if "glyph_set" in e and sorted(a.get("glyphs", [])) != e["glyph_set"]:
+            return f"{w} ({e.get('text')!r}): expected glyph indices {e['glyph_set']} in any order, got {a.get('glyphs')}"
         if "glyphs" in e and a.get("glyphs") != e["glyphs"]:
             return f"{w} ({e.get('text')!r}): expected glyph indices {e['glyphs']}, got {a.get('glyphs')}"
     return None
@@ -238,6 +240,12 @@ def _page(i, e, resp, groups):
     for sub in e.get("contains", []):
         if sub not in text:
             return f"{where}: the text lacks {sub!r}: {text!r}"
+    at = 0
+    for sub in e.get("in_order", []):
+        k = text.find(sub, at)
+        if k < 0:
+            return f"{where}: expected {sub!r} in the text after position {at}; text is {text[:300]!r}"
+        at = k + len(sub)
     for sub in e.get("absent", []):
         if sub in text:
             return f"{where}: the text holds {sub!r}: {text!r}"

@@ -262,7 +262,8 @@ class Content:
         self.th = 1.0
         self.tl = 0.0
         self.mode = 0
-        self.alpha = 1.0
+        self.alpha = 1.0        # fill opacity (ca)
+        self.alpha_s = 1.0      # stroke opacity (CA)
         self.tm = [1, 0, 0, 1, 0, 0]
         self.tlm = [1, 0, 0, 1, 0, 0]
         self.clip = None        # (x0, y0, x1, y1) in upright space, axis-aligned
@@ -290,11 +291,11 @@ class Content:
 
     # -- graphics state
     def q(self):
-        self.stack.append((list(self.ctm), self.fill, self.clip, self.alpha))
+        self.stack.append((list(self.ctm), self.fill, self.clip, self.alpha, self.alpha_s))
         self.raw("q")
 
     def Q(self):
-        self.ctm, self.fill, self.clip, self.alpha = self.stack.pop()
+        self.ctm, self.fill, self.clip, self.alpha, self.alpha_s = self.stack.pop()
         self.raw("Q")
 
     def cm(self, *m):
@@ -330,17 +331,20 @@ class Content:
             c = (max(c[0], self.clip[0]), max(c[1], self.clip[1]), min(c[2], self.clip[2]), min(c[3], self.clip[3]))
         self.clip = c
 
-    def gs(self, name, ca):
+    def gs(self, name, ca=None, CA=None):
         """Select an ExtGState by name; the caller adds it to the page's resources (see Doc.page)."""
         self.raw(f"/{name} gs")
-        self.alpha = ca
+        if ca is not None:
+            self.alpha = ca
+        if CA is not None:
+            self.alpha_s = CA
 
     # -- marked content
-    def bmc(self, tag, props: dict | None = None, actual: str | None = None):
+    def bmc(self, tag, props: dict | None = None, actual: str | None = None, actual_raw: bytes | None = None):
         d = dict(props or {})
         entry = {"mcid": d.get("MCID"), "actual": actual, "span": 0}
         if actual is not None:
-            d["ActualText"] = utf16(actual)
+            d["ActualText"] = utf16(actual) if actual_raw is None else actual_raw
             if not any(m["span"] for m in self.mc):
                 entry["span"] = self.next_span
                 self.next_span += 1
@@ -396,6 +400,19 @@ class Content:
         self.tlm = mul([1, 0, 0, 1, 0, -self.tl], self.tlm)
         self.tm = list(self.tlm)
 
+    def _paints(self) -> bool:
+        """Render modes 3 and 7 paint nothing; the others paint with the fill, the stroke or both, and an opacity of 0
+        for everything painted makes the glyph invisible."""
+        m = self.mode
+        if m in (3, 7):
+            return False
+        fill, stroke = self.alpha > 0, self.alpha_s > 0
+        if m in (0, 4):
+            return fill
+        if m in (1, 5):
+            return stroke
+        return fill or stroke
+
     def _shown(self, data: bytes):
         f = self.font
         for code, text, w in f.decode(data):
@@ -404,7 +421,7 @@ class Content:
             m = mul(trm, self.P)
             adv = 1.0 if vertical else w / 1000.0
             g = G(text=text, font=f, matrix=m, advance=adv, color=self.fill, mode=self.mode,
-                  visible=self.mode not in (3, 7) and self.alpha > 0, vertical=vertical, code=code)
+                  visible=self._paints(), vertical=vertical, code=code)
             for e in reversed(self.mc):
                 if e["mcid"] is not None:
                     g.mcid = e["mcid"]

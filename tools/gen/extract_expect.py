@@ -41,6 +41,7 @@ def processed(glyphs: list[G], opts: dict, size: tuple[float, float]):
         text = g.text
         if g.span:
             text = g.actual if g.actual is not None else ""
+        text = "".join("\ufffd" if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in text)      # unpaired surrogates (pairs are one code point in a Python string)
         if o["decomposeLigatures"]:
             text = "".join(LIGATURES.get(ch, ch) for ch in text)
         if o["foldCompatibilityForms"]:
