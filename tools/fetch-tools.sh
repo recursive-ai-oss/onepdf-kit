@@ -3,11 +3,15 @@
 #   KIT_CACHE   where tools and the Python venv go (default: <kit>/out/cache)
 # qpdf is the structure witness (--json, --show-object, --raw-stream-data, --check);
 # veraPDF (needs a Java runtime) judges the clauses of the PDF/A and PDF/UA profiles the font cases name;
-# pypdfium2 is the second witness where qpdf and a generator disagree.
+# pypdfium2 is the second witness where qpdf and a generator disagree;
+# ZXing-C++ (Apache-2.0, through its Python wheel) reads the barcodes the layout cases draw, from a pdfium render.
 set -eu
 QPDF_VERSION=12.4.2
 PYPDFIUM2_VERSION=5.9.0
 PILLOW_VERSION=11.3.0
+ZXING_CPP_VERSION=3.2.1
+# the linux x86-64 wheel; other platforms install the same version without the hash check
+ZXING_CPP_WHEEL_SHA256=5ce08166ac0ef921e2815ebe0b72bb6ecfb29c7ee1d8f8d31add9e05ec347027
 VERAPDF_VERSION=1.28.2
 VERAPDF_SHA256=d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89
 QPDF_SHA256=db367d897829f22c4198ce1094143c9d467bd6ee7dfabc44ba6f02056b24f8b1
@@ -61,7 +65,16 @@ fi
 "$cache/tools/qpdf/qpdf" --version | head -1
 "$cache/venv/bin/python" -c "import PIL" 2>/dev/null || \
   uv pip install --python "$cache/venv/bin/python" "pillow==$PILLOW_VERSION"
+"$cache/venv/bin/python" -c "import zxingcpp" 2>/dev/null || {
+  if [ "$(uname -s)-$(uname -m)" = "Linux-x86_64" ]; then
+    echo "zxing-cpp==$ZXING_CPP_VERSION --hash=sha256:$ZXING_CPP_WHEEL_SHA256" > "$cache/downloads/zxing-requirements.txt"
+    uv pip install --python "$cache/venv/bin/python" --require-hashes --only-binary :all: -r "$cache/downloads/zxing-requirements.txt"
+  else
+    uv pip install --python "$cache/venv/bin/python" "zxing-cpp==$ZXING_CPP_VERSION"
+  fi
+}
 "$cache/venv/bin/python" -c "import fontTools" 2>/dev/null || \
   uv pip install --python "$cache/venv/bin/python" "fonttools==4.55.3"
 "$cache/venv/bin/python" -c "import pypdfium2; print('pypdfium2', pypdfium2.version.PYPDFIUM_INFO)"
 "$cache/tools/verapdf/verapdf" --version | head -1
+"$cache/venv/bin/python" -c "import importlib.metadata as m; print('zxing-cpp', m.version('zxing-cpp'))"

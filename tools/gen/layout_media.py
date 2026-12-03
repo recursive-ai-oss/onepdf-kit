@@ -10,6 +10,7 @@ arithmetic of the SVG specification (CSS pixel = 0.75 pt).
 from __future__ import annotations
 
 import base64
+import hashlib
 import struct
 import zlib
 from pathlib import Path
@@ -197,6 +198,28 @@ def image_cases():
     rgb, _ = expected(16, 8, 2)
     out.append(one("media/image/from-a-path", rows, R_IMG + ["Slot.Image(string): a JPEG or PNG read from a file"], IMG("img", path="onepdf-kit-picture.png", decorate=[("width", 64)]),
                    [{"images": {"images": [{"width": 16, "height": 8, "rgb_b64": rgb}]}}, {"image": {"bbox": [0, 0, 64, 32]}}], files={"img": ("rgb.png", data)}))
+    # A picture made through the document-creation API first, then placed: Slot.Image(PdfCreatedImage).
+    R_CR = R_IMG + ["Slot.Image(PdfCreatedImage): a picture created by a document writer is placed like bytes; its size and samples are those it was created with"]
+
+    def created(kind, **c):
+        return N(image={"created": dict(kind=kind, **c), "calls": []}, decorate=[("width", 64)])
+
+    rgb, _ = expected(16, 8, 2)
+    out.append(one("media/image/created-raw-rgb", rows, R_CR, created("raw", width=16, height=8, color="rgb", samples_b64=rgb),
+                   [{"images": {"images": [{"width": 16, "height": 8, "rgb_b64": rgb}]}}, {"image": {"bbox": [0, 0, 64, 32]}}]))
+    gray = base64.b64encode(bytes(px_rgb(x, y)[0] for y in range(8) for x in range(16))).decode()
+    grgb, _ = expected(16, 8, 0)
+    out.append(one("media/image/created-raw-gray", rows, R_CR, created("raw", width=16, height=8, color="gray", samples_b64=gray),
+                   [{"images": {"images": [{"width": 16, "height": 8, "rgb_b64": grgb}]}}, {"image": {"bbox": [0, 0, 64, 32]}}]))
+    rgb6, al6 = expected(16, 8, 6)
+    out.append(one("media/image/created-raw-rgb-with-alpha", rows, R_CR + ["ISO 32000-2 11.6.5.3: alpha is a soft mask"], created("raw", width=16, height=8, color="rgb", samples_b64=rgb6, alpha_b64=al6),
+                   [{"images": {"images": [{"width": 16, "height": 8, "rgb_b64": rgb6, "smask": {"alpha_b64": al6}}]}}, {"image": {"bbox": [0, 0, 64, 32]}}]))
+    out.append(one("media/image/created-from-png", rows, R_CR, created("png", input="img"),
+                   [{"images": {"images": [{"width": 16, "height": 8, "rgb_b64": rgb}]}}, {"image": {"bbox": [0, 0, 64, 32]}}], files={"img": ("rgb.png", png(16, 8, 2))}))
+    jdata = jpg("photo-rgb-16x8.jpg")
+    out.append(one("media/image/created-from-jpeg", rows, R_CR + ["ISO 32000-2 7.4.8 DCTDecode: a JPEG is stored as it is"], created("jpeg", input="img"),
+                   [{"images": {"images": [{"width": 16, "height": 8, "filter": "DCTDecode", "colorspace": "DeviceRGB", "raw_sha256": hashlib.sha256(jdata).hexdigest()}], "distinct": 1}},
+                    {"image": {"bbox": [0, 0, 64, 32]}}], files={"img": ("photo.jpg", jdata)}))
     out.append(one("media/image/not-a-picture-is-refused", rows, R_IMG + ["Slot.Image: the bytes are neither JPEG nor PNG"], IMG("img"), [], files={"img": ("junk.bin", b"not a picture at all")},
                    status="error"))
     # Natural size at a resolution: pixels per inch give the natural size, one pixel one point at 72.

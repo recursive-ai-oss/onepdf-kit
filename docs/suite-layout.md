@@ -1,4 +1,4 @@
-# Suite `layout` (boxes and flow; text and tables are in progress)
+# Suite `layout` (boxes, flow, dynamic content, images, SVG and barcodes; text and tables are in progress)
 
 A document is described as data and laid out by the library under test; the kit reads the PDF back with its own
 reader (`tools/onepdf_kit/ops/layout_pdf.py`) and judges it. Expectations come from construction: the test fonts' metrics
@@ -40,13 +40,31 @@ box arithmetic the library's public documentation states. Always set `line_heigh
 `unembedded_fonts`, `subset_fonts`, `count`. Standing invariants (unless `invariants: false`): output byte-identical across two layouts;
 text inside the page; no two glyph boxes overlap (`overlap_ok` to allow). Tolerance: `docs/tolerance.md`.
 
-## Cases (239, all pass on the C# adapter)
+## Cases (673: `box/` 128, `flow/` 111, `dyn/` 143, `media/` 291)
 
 `box/` 128 (padding, margin, borders, background, 21 gradient cases, rounded, opacity, sizes, aspect, expand, alignment, direction, rotate,
 scale, translate, scale-to-fit, shrink, unconstrained, name, show-if/once), `flow/` 111 (column, row, layers, spacer, page break, keep rules,
-ensure space, lists, multi-column, canvas, aside/footnote, pagination with seeded random trees).
+ensure space, lists, multi-column, canvas, aside/footnote, pagination with seeded random trees), `dyn/` (page numbers and totals, page-number and
+dynamic text, page values, accounts, markers, contents with levels and leaders, bookmarks, links and anchors) and `media/` (images by bytes,
+path and created image, fit, shared objects, SVG and every `SvgLimits` bound, QR Code, Code 128, GS1-128, EAN, UPC-A, Code 39, barcode size
+and style, errors, alternate text and artifacts).
+
+The `layout_media` operation takes the `layout` operation's request and answer. It adds the element kinds `rich_text`, `page_number_text`,
+`dynamic_text`, `toc`, `image` (`input` bytes, `path`, or `created`: a picture made by the document writer, kind `png`, `jpeg` or `raw`),
+`svg` (`text` or `input`, optional `limits` parsed first), `qr` and `barcode` (`symbology`, `value`, `calls`); a created picture is
+placed by rendering the document into the same writer.
+
+Checks added for these rows (`tools/onepdf_kit/ops/layout_media.py`): `outline` (the outline read back: title, level, page), `link_to` (links by
+rectangle, URI or destination page, and where a destination points), `images` (image objects in order of first use: size, filter, colour space,
+decoded RGB samples, soft-mask samples, the stored bytes' SHA-256, the distinct count), `figures` (`/Alt` strings of `Figure` elements and images
+painted as artifacts), `barcode` (a symbol read back from the page: the modules the standard dictates, and the text ZXing-C++ decodes from a
+pdfium render), `toc` (each entry's title, leader and page label read from the page text), `struct_count` (structure elements by type) and
+`dest_names` (named destinations), plus `error_category` with `status: error`.
 
 ## Not covered yet
+
+- Rows `layoutdyn.*` (10) and `layoutmedia.*` (16): none. `layoutmedia.svg.limits.scan` (`SvgLimits.MaxRootTagScanBytes`) is api-shape-only:
+  the window applies to a size-only read that `SvgImage.Parse` and `Slot.Svg` never make, so no public call observes it.
 
 - `layouttext.*` (30 rows) and `layouttable.*` (11 rows): `tools/gen/layout_text.py` is written but not registered (about 40 of its 97 cases
   fail on expectation mistakes still being fixed); no table cases yet.

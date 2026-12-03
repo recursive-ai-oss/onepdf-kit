@@ -19,7 +19,68 @@ internal sealed class LayoutMediaOperation : IOperation
     public void Run(Request req, Utf8JsonWriter w)
     {
         LayoutMediaKinds.Register();
-        new LayoutOperation().Run(req, w);
+        if (!req.Args.GetRawText().Contains("\"created\"", StringComparison.Ordinal))
+        {
+            new LayoutOperation().Run(req, w);
+            return;
+        }
+
+        // A created image belongs to the writer that made it, so the document is rendered into that writer.
+        JsonElement doc = req.Args.GetProperty("document");
+        var inputs = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        if (req.Root.TryGetProperty("inputs", out JsonElement ins))
+        {
+            foreach (JsonProperty p in ins.EnumerateObject())
+            {
+                inputs[p.Name] = Convert.FromBase64String(p.Value.GetString() ?? "");
+            }
+        }
+
+        byte[][] outputs = new byte[2][];
+        List<string> diagnostics = new();
+        try
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                using var ms = new MemoryStream();
+                var writer = new OnePdf.PdfDocumentWriter(ms, new OnePdf.PdfDocumentWriterOptions { DocumentId = LayoutOperation.Options.DocumentId, LeaveOpen = true });
+                LayoutMediaKinds.Writer = writer;
+                LayoutDocument ld = LayoutOperation.Compose(doc, inputs);
+                ld.Render(writer);
+                writer.Finish();
+                outputs[i] = ms.ToArray();
+                if (i == 0)
+                {
+                    diagnostics = ld.Diagnostics.Select(d => d.Message).ToList();
+                }
+            }
+        }
+        catch (PdfLayoutException e)
+        {
+            throw new OperationError("other", "PdfLayoutException: " + e.Message);
+        }
+        catch (ArgumentException e)
+        {
+            throw new OperationError("other", "ArgumentException: " + e.Message);
+        }
+        catch (InvalidOperationException e)
+        {
+            throw new OperationError("other", "InvalidOperationException: " + e.Message);
+        }
+        finally
+        {
+            LayoutMediaKinds.Writer = null;
+        }
+
+        w.WriteString("pdf", Convert.ToBase64String(outputs[0]));
+        w.WriteString("pdf_again", Convert.ToBase64String(outputs[1]));
+        w.WriteStartArray("diagnostics");
+        foreach (string d in diagnostics)
+        {
+            w.WriteStringValue(d);
+        }
+
+        w.WriteEndArray();
     }
 }
 
@@ -29,6 +90,9 @@ internal sealed class LayoutMediaOperation : IOperation
 internal static class LayoutMediaKinds
 {
     private static bool _registered;
+
+    /// <summary>The writer the document is rendered into when it places created pictures.</summary>
+    public static OnePdf.PdfDocumentWriter? Writer;
 
     public static void Register()
     {
@@ -87,7 +151,8 @@ internal static class LayoutMediaKinds
                     }
                 case "image":
                     {
-                        ImageDescriptor d = p.Value.TryGetProperty("path", out JsonElement path)
+                        ImageDescriptor d = p.Value.TryGetProperty("created", out JsonElement created) ? slot.Image(Created(created, inputs))
+                            : p.Value.TryGetProperty("path", out JsonElement path)
                             ? slot.Image(TempFile(inputs[p.Value.GetProperty("input").GetString()!], path.GetString()!))
                             : slot.Image(inputs[p.Value.GetProperty("input").GetString()!]);
                         Calls(d, p.Value);
@@ -126,6 +191,30 @@ internal static class LayoutMediaKinds
         if (spec.TryGetProperty("calls", out JsonElement calls))
         {
             LayoutCall.Apply(target, calls);
+        }
+    }
+
+    /// <summary>A picture made through the public creation API of a document writer, then placed by <c>Slot.Image(PdfCreatedImage)</c>:
+    /// <c>{"kind": "png" | "jpeg", "input": name}</c> or <c>{"kind": "raw", "width", "height", "color", "samples_b64", "alpha_b64"}</c>.</summary>
+    private static OnePdf.PdfCreatedImage Created(JsonElement spec, Dictionary<string, byte[]> inputs)
+    {
+        OnePdf.PdfDocumentWriter writer = Writer ?? throw new UnsupportedCase("no writer for a created image");
+        switch (spec.GetProperty("kind").GetString())
+        {
+            case "png":
+                return writer.AddPngImage(inputs[spec.GetProperty("input").GetString()!]);
+            case "jpeg":
+                return writer.AddJpegImage(inputs[spec.GetProperty("input").GetString()!]);
+            case "raw":
+                {
+                    var color = (OnePdf.PdfImageColor)LayoutConvert.To(spec.GetProperty("color"), typeof(OnePdf.PdfImageColor))!;
+                    byte[] samples = Convert.FromBase64String(spec.GetProperty("samples_b64").GetString()!);
+                    byte[] alpha = spec.TryGetProperty("alpha_b64", out JsonElement a) ? Convert.FromBase64String(a.GetString()!) : Array.Empty<byte>();
+                    return writer.AddRawImage(spec.GetProperty("width").GetInt32(), spec.GetProperty("height").GetInt32(), color, samples, alpha);
+                }
+
+            default:
+                throw new UnsupportedCase("created image kind " + spec.GetProperty("kind"));
         }
     }
 
