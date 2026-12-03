@@ -121,8 +121,8 @@ def all_specs(suites: list[str]) -> list:
         from gen import pdfua_cases
         out += pdfua_cases.cases()
     if "tagging" in suites:
-        from gen import tagging_cases, tagging_cases2, tagging_cases3, tagging_cases4, tagging_cases5
-        out += (tagging_cases.cases() + tagging_cases2.cases() + tagging_cases3.cases() + tagging_cases4.cases() + tagging_cases5.cases())
+        from gen import tagging_all
+        out += tagging_all.cases()
     if "structure" in suites:
         from gen import structure_cases
         out += structure_cases.cases()
