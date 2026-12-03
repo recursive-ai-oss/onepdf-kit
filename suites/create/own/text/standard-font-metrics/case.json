@@ -1,0 +1,119 @@
+{
+ "id": "own:create/text/standard-font-metrics",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9 (text)",
+  "Adobe Core 14 AFM: ascender and descender"
+ ],
+ "tags": [
+  "feature:create.font.standard"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "Courier",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Times-Roman",
+     "as": "Times-Roman",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Helvetica",
+     "as": "Helvetica",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Courier-Bold",
+     "as": "Courier-Bold",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "base_font": "Courier",
+    "ascent": 0.629,
+    "descent": -0.157,
+    "measured": [
+     600
+    ]
+   },
+   "2": {
+    "base_font": "Times-Roman",
+    "ascent": 0.683,
+    "descent": -0.217,
+    "measured": [
+     722
+    ]
+   },
+   "3": {
+    "base_font": "Helvetica",
+    "ascent": 0.718,
+    "descent": -0.207,
+    "measured": [
+     667
+    ]
+   },
+   "4": {
+    "base_font": "Courier-Bold",
+    "measured": [
+     600
+    ]
+   }
+  }
+ }
+}

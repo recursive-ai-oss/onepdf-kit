@@ -73,3 +73,13 @@ Every input is written by `tools/gen/forms_*.py` and `tools/gen/annotate_*.py` (
 `tools/gen/data/signed-base.pdf`, was made by `tools/record/annotate_signed.py` with `openssl cms -sign` and a throwaway key
 that was not kept. Expectations come from the clauses named in each case's `refs`; witnesses: qpdf (`--check`, `--json`),
 pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
+
+- `suites/create/own/` and `suites/fonts/own/`: written by `tools/gen/create_cases*.py` and `tools/gen/fonts_cases.py` (CC0). Each drawing case
+  carries a reference document's display list (`expected.txt`) recorded by the recorder of `tools/record` from the operators the script
+  asks for; text expectations come from the Adobe Core 14 AFMs' published advances (Courier 600; Helvetica H 722, e 556, l 222, o 556,
+  A 667; Times-Roman A 722) and the Core 14 ascender/descender figures; image samples from the pixel functions of `tools/gen/images_make.py`,
+  which Pillow 11.3.0 decodes to the same pixels (the check done when the PNGs were written).
+- `tools/gen/data/fonts/`: fonts built by `tools/gen/fonts_make.py` (fontTools 4.55.3, build tool and inspector, not a library under test);
+  every glyph is a rectangle, so ids, advances and names are known by construction. CC0.
+- `tools/gen/data/images/`: PNGs written by the encoder in `tools/gen/images_make.py` and JPEGs written by Pillow 11.3.0 from pixel arrays
+  defined there. CC0.

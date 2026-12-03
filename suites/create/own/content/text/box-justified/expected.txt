@@ -1,0 +1,6 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F1 size=10 mode=0 tc=0 tw=3 th=1 rise=0 tm=[1 0 0 1 10 143.71] vert=0 adv=60 0 codes=616120626262206363 glyphs=[97@0,0,0.6:u61 97@6,0,0.6:u61 32@12,0,0.6:u20 98@21,0,0.6:u62 98@27,0,0.6:u62 98@33,0,0.6:u62 32@39,0,0.6:u20 99@48,0,0.6:u63 99@54,0,0.6:u63]
+  text font=/F1 size=10 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 131.71] vert=0 adv=18 0 codes=646464 glyphs=[100@0,0,0.6:u64 100@6,0,0.6:u64 100@12,0,0.6:u64]
+end-page

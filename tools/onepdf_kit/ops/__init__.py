@@ -12,8 +12,10 @@ def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
     from . import access
     from . import annot_edit
+    from . import create
     from . import dump
     from . import extract
+    from . import fonts
     from . import form_edit
     from . import inspect
     from . import interpret
@@ -32,8 +34,10 @@ def handlers() -> dict:
     return {
         "access": access,
         "annot_edit": annot_edit,
+        "compose": create,
         "dump": dump,
         "extract": extract,
+        "fontwork": fonts,
         "form_edit": form_edit,
         "inspect": inspect,
         "interpret": interpret,
