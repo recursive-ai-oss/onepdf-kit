@@ -13,24 +13,38 @@ def handlers() -> dict:
     from . import access
     from . import annot_edit
     from . import dump
+    from . import extract
     from . import form_edit
+    from . import inspect
+    from . import interpret
+    from . import layout
+    from . import layout_paragraph
     from . import model
     from . import open_read
     from . import open_summary
+    from . import pages
     from . import resolve
     from . import source_changed
     from . import text_string
     from . import try_open
+    from . import write
 
     return {
         "access": access,
         "annot_edit": annot_edit,
         "dump": dump,
+        "extract": extract,
         "form_edit": form_edit,
+        "inspect": inspect,
+        "interpret": interpret,
+        "layout": layout,
+        "layout_paragraph": layout_paragraph,
         "model": model,
         "open_read": open_read,
         "open_summary": open_summary,
+        "pageops": pages,
         "resolve": resolve,
+        "save": write,
         "source_changed": source_changed,
         "text_string": text_string,
         "try_open": try_open,

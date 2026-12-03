@@ -1,0 +1,33 @@
+{
+ "id": "own:interpret/option/dpi-144",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "Dpi/72 is the scale from points to pixels"
+ ],
+ "tags": [
+  "feature:interpret.option.dpi"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "dpi": 144
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

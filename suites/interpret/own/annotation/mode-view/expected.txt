@@ -1,0 +1,43 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0.9) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 0 0 L 200 0 L 200 200 L 0 200 Z
+  begin-annot /Stamp rect=10 10 110 60 flags=4
+    gs ctm=[1 0 0 -1 10 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 50 L 0 50 Z
+      gs ctm=[1 0 0 -1 10 190] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 100 0 L 100 50 L 0 50 Z
+      gs ctm=[1 0 0 -1 10 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      stroke M 10 10 L 90 10 L 90 40 L 10 40 Z
+    pop-clip
+  end-annot
+  begin-annot /Stamp rect=120 10 160 50 flags=0
+    gs ctm=[0 -4 -4 0 160 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 10 0 L 10 10 L 0 10 Z
+      gs ctm=[0 -4 -4 0 160 190] fill=rgb(0 0 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 10 0 L 10 5 L 0 5 Z
+    pop-clip
+  end-annot
+  begin-annot /Widget rect=100 70 120 90 flags=4
+    gs ctm=[2 0 0 -2 100 130] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 10 0 L 10 10 L 0 10 Z
+      gs ctm=[2 0 0 -2 100 130] fill=rgb(0 1 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 10 0 L 10 10 L 0 10 Z
+    pop-clip
+  end-annot
+  begin-annot /Widget rect=130 70 150 90 flags=4
+    gs ctm=[2 0 0 -2 130 130] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 10 0 L 10 10 L 0 10 Z
+      fill nonzero M 0 0 L 10 0 L 10 10 L 0 10 Z
+    pop-clip
+  end-annot
+  begin-annot /Stamp rect=10 100 60 150 flags=4
+    gs ctm=[0.5 0 0 -1 10 100] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 50 L 0 50 Z
+      gs ctm=[0.5 0 0 -1 10 100] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 100 0 L 100 50 L 0 50 Z
+      gs ctm=[0.5 0 0 -1 10 100] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      stroke M 10 10 L 90 10 L 90 40 L 10 40 Z
+    pop-clip
+  end-annot
+end-page

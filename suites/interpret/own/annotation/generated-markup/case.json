@@ -1,0 +1,33 @@
+{
+ "id": "own:interpret/annotation/generated-markup",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "docs/appearance-generation.md (Markup): missing normal appearances are generated for the listed subtypes; others draw nothing"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated",
+  "feature:interpret.option.appearances"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "diagnostics_min": 1
+ }
+}

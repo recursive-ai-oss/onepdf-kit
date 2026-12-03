@@ -1,0 +1,165 @@
+{
+ "id": "own:layout/flow/column/paragraph-splits-with-widows-and-orphans",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Rows, columns, layers, lists, images: Column with Spacing, ItemAlignment and Item",
+  "onepdf-csharp docs/layout.md, Pagination core: items go in order; spacing is never added at a page top; a break ends the page"
+ ],
+ "tags": [
+  "feature:layoutflow.column"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       50
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "width",
+            12
+           ]
+          ],
+          "text": {
+           "content": "aa bb cc dd ee ff",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "aa",
+     "x0": 0,
+     "baseline": 8,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "bb",
+     "x0": 0,
+     "baseline": 18,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "cc",
+     "x0": 0,
+     "baseline": 28,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "dd",
+     "x0": 0,
+     "baseline": 38,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "ee",
+     "x0": 0,
+     "baseline": 8,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "ff",
+     "x0": 0,
+     "baseline": 18,
+     "page": 1,
+     "run": true
+    }
+   }
+  ],
+  "pages": 2
+ }
+}

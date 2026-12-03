@@ -1,0 +1,48 @@
+{
+ "id": "own:write/incremental/refuses-new-encryption",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.6 (incremental updates)",
+  "ISO 32000-2 7.6 (encryption)"
+ ],
+ "tags": [
+  "feature:write.incremental"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "incremental",
+    "options": {
+     "encryption": "set",
+     "new_encryption": {
+      "cipher": "aes256",
+      "user": "u"
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "failures": [
+   {
+    "step": 0,
+    "kind": "argument"
+   }
+  ],
+  "outputs": []
+ }
+}

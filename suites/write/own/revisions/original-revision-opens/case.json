@@ -1,0 +1,62 @@
+{
+ "id": "own:write/revisions/original-revision-opens",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.6 (incremental updates)",
+  "ISO 32000-2 7.7.3 (page tree)"
+ ],
+ "tags": [
+  "feature:write.incremental.revisions"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_info",
+     "key": "Title",
+     "value": "R1"
+    }
+   ],
+   "save": {
+    "mode": "incremental",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "prefix_of_input": true,
+    "revisions": 2,
+    "revision_page_counts": [
+     3,
+     3
+    ],
+    "pages": [
+     {
+      "text": "Page 1"
+     },
+     {
+      "text": "Page 2"
+     },
+     {
+      "text": "Page 3"
+     }
+    ]
+   }
+  ]
+ }
+}

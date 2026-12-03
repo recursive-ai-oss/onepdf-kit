@@ -1,0 +1,47 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /ExtGState << /B0 << /BM /Normal /ca 0.8 >> /B1 << /BM /Multiply /ca 0.8 >> /B2 << /BM /Screen /ca 0.8 >> /B3 << /BM /Overlay /ca 0.8 >> /B4 << /BM /Darken /ca 0.8 >> /B5 << /BM /Lighten /ca 0.8 >> /B6 << /BM /ColorDodge /ca 0.8 >> /B7 << /BM /ColorBurn /ca 0.8 >> /B8 << /BM /HardLight /ca 0.8 >> /B9 << /BM /SoftLight /ca 0.8 >> /B10 << /BM /Difference /ca 0.8 >> /B11 << /BM /Exclusion /ca 0.8 >> /B12 << /BM /Hue /ca 0.8 >> /B13 << /BM /Saturation /ca 0.8 >> /B14 << /BM /Color /ca 0.8 >> /B15 << /BM /Luminosity /ca 0.8 >> /K0 << /TK false >> /K1 << /TK true /AIS true >> >> >>  >>
+endobj
+4 0 obj
+<< /Length 727 >>
+stream
+0.9 0.5 0.1 rg 0 0 200 40 re f
+/B0 gs 0.2 0.5 0.8 rg 10 10 30 30 re f
+/B1 gs 0.2 0.5 0.8 rg 50 10 30 30 re f
+/B2 gs 0.2 0.5 0.8 rg 90 10 30 30 re f
+/B3 gs 0.2 0.5 0.8 rg 130 10 30 30 re f
+/B4 gs 0.2 0.5 0.8 rg 10 50 30 30 re f
+/B5 gs 0.2 0.5 0.8 rg 50 50 30 30 re f
+/B6 gs 0.2 0.5 0.8 rg 90 50 30 30 re f
+/B7 gs 0.2 0.5 0.8 rg 130 50 30 30 re f
+/B8 gs 0.2 0.5 0.8 rg 10 90 30 30 re f
+/B9 gs 0.2 0.5 0.8 rg 50 90 30 30 re f
+/B10 gs 0.2 0.5 0.8 rg 90 90 30 30 re f
+/B11 gs 0.2 0.5 0.8 rg 130 90 30 30 re f
+/B12 gs 0.2 0.5 0.8 rg 10 130 30 30 re f
+/B13 gs 0.2 0.5 0.8 rg 50 130 30 30 re f
+/B14 gs 0.2 0.5 0.8 rg 90 130 30 30 re f
+/B15 gs 0.2 0.5 0.8 rg 130 130 30 30 re f
+/K0 gs 0 0 1 RG 3 w 5 5 20 20 re B /K1 gs 40 5 20 20 re B
+
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000807 00000 n 
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+1585
+%%EOF

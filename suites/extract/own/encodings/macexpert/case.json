@@ -1,0 +1,88 @@
+{
+ "id": "own:extract/encodings/macexpert",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-1 Annex D (Table D.2 Latin character set and encodings, D.4, D.5, D.6); Adobe Glyph List: MacExpertEncoding (D.4), names whose Adobe Glyph List value is not in the private use area"
+ ],
+ "tags": [
+  "feature:extract.unicode.encodings",
+  "feature:extract.glyph"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 400,
+    "height": 400,
+    "used_structure_tree": false,
+    "text": "⁽⁾‥․,-.⁄:;¼½¾⅛⅜⅝\n\n⅞⅓⅔fffiflffiffl₍₎₡⁸₄₃₆₈\n\n₇₂₅₉₀₁‒¹²³⁴⁵⁶⁷⁹⁰\n\nⁿ",
+    "glyph_texts": [
+     "⁽",
+     "⁾",
+     "‥",
+     "․",
+     ",",
+     "-",
+     ".",
+     "⁄",
+     ":",
+     ";",
+     "¼",
+     "½",
+     "¾",
+     "⅛",
+     "⅜",
+     "⅝",
+     "⅞",
+     "⅓",
+     "⅔",
+     "ff",
+     "fi",
+     "fl",
+     "ffi",
+     "ffl",
+     "₍",
+     "₎",
+     "₡",
+     "⁸",
+     "₄",
+     "₃",
+     "₆",
+     "₈",
+     "₇",
+     "₂",
+     "₅",
+     "₉",
+     "₀",
+     "₁",
+     "‒",
+     "¹",
+     "²",
+     "³",
+     "⁴",
+     "⁵",
+     "⁶",
+     "⁷",
+     "⁹",
+     "⁰",
+     "ⁿ"
+    ]
+   }
+  ]
+ }
+}

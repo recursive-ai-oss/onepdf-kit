@@ -1,0 +1,240 @@
+{
+ "id": "own:pages/delete/repairs-outline-links-names-labels-fields",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree)",
+  "ISO 32000-2 12.3.3 (document outline)",
+  "ISO 32000-2 12.3.2 (destinations)",
+  "ISO 32000-2 12.5.6.5 (link annotations)",
+  "ISO 32000-2 14.7 (logical structure: dropped with the pages it names)"
+ ],
+ "tags": [
+  "feature:pages.delete"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "remove_page",
+     "index": 2
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 1",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 2,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 2",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": null,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 4",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 4,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 5",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 1,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     }
+    ],
+    "outlines": [
+     {
+      "title": "Chapter 1",
+      "page": 1,
+      "kids": []
+     },
+     {
+      "title": "Chapter 2",
+      "page": 2,
+      "kids": [
+       {
+        "title": "Section",
+        "page": 4,
+        "kids": []
+       }
+      ]
+     },
+     {
+      "title": "Chapter 4",
+      "page": 3,
+      "kids": []
+     },
+     {
+      "title": "Chapter 5",
+      "page": 4,
+      "kids": []
+     }
+    ],
+    "named_dests": {
+     "dest1": 1,
+     "dest2": 2,
+     "dest4": 3,
+     "dest5": 4
+    },
+    "fields": [
+     {
+      "name": "f1",
+      "page": 1
+     },
+     {
+      "name": "f2",
+      "page": 2
+     },
+     {
+      "name": "f4",
+      "page": 3
+     },
+     {
+      "name": "f5",
+      "page": 4
+     }
+    ],
+    "labels": [
+     "i",
+     "ii",
+     "2",
+     "3"
+    ],
+    "struct": {
+     "types": [],
+     "pages": []
+    },
+    "at": [
+     {
+      "path": "Root/StructTreeRoot",
+      "absent": true
+     },
+     {
+      "path": "Root/Outlines/Count",
+      "is": 5
+     },
+     {
+      "path": "Root/Outlines/First/Title",
+      "is": {
+       "text": "Chapter 1"
+      }
+     },
+     {
+      "path": "Root/Outlines/Last/Title",
+      "is": {
+       "text": "Chapter 5"
+      }
+     },
+     {
+      "path": "Root/Outlines/First/Next/Next/Title",
+      "is": {
+       "text": "Chapter 4"
+      }
+     }
+    ],
+    "all_refs_resolve": true
+   }
+  ]
+ }
+}

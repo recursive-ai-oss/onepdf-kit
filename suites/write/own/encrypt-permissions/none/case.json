@@ -1,0 +1,59 @@
+{
+ "id": "own:write/encrypt-permissions/none",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.6.1 (encryption)",
+  "ISO 32000-2 7.6.3 (general encryption algorithm)",
+  "ISO 32000-2 7.6.4.2 (Table 22: permission bits of /P)"
+ ],
+ "tags": [
+  "feature:write.encrypt.set.permissions"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "encryption": "set",
+     "new_encryption": {
+      "cipher": "aes256",
+      "user": "u",
+      "permissions": []
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "password": "u",
+    "encrypt": {
+     "R": 6,
+     "P": -3904,
+     "capabilities": {
+      "printlow": false,
+      "extract": false,
+      "modifyother": false,
+      "modifyannotations": false,
+      "modifyforms": false
+     }
+    }
+   }
+  ]
+ }
+}

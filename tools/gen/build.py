@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the kit's own cases.
 
-    python3 tools/gen/build.py [--suite syntax|filters ...] [--write] [--check] [--witness]
+    python3 tools/gen/build.py [--suite syntax|filters|interpret ...] [--write] [--check] [--witness]
 
   --write    rewrite suites/<suite>/own from the generator
   --check    regenerate in memory and report files that differ from the committed ones (0 differ expected)
@@ -26,6 +26,14 @@ SUITES = [
     "syntax",
     "filters",
     "model",
+    "interpret",
+    "write",
+    "pages",
+    "extract",
+    "repair",
+    "decrypt",
+    "safety",
+    "layout",
     "forms",
     "annotate",
 ]
@@ -38,12 +46,36 @@ def all_specs(suites: list[str]) -> list:
         out += syntax_structure.cases() + syntax_lexical.cases() + syntax_streams.cases() + open_cases.cases()
         from gen import syntax_gaps
         out += access_cases.cases() + syntax_gaps.cases()
+    if "safety" in suites:
+        from gen import limits_cases
+        out += limits_cases.cases()
+    if "decrypt" in suites:
+        from gen import decrypt_cases
+        out += decrypt_cases.cases()
+    if "repair" in suites:
+        from gen import repair_cases, repair_filters, repair_pages_cases, repair_syntax_cases
+        out += repair_cases.cases() + repair_syntax_cases.cases() + repair_pages_cases.cases() + repair_filters.cases()
     if "model" in suites:
         from gen import model_pages, model_meta, model_nav, model_data
         out += model_pages.cases() + model_meta.cases() + model_nav.cases() + model_data.cases()
     if "filters" in suites:
         from gen import filter_cases, filter_ccitt, filter_gaps
         out += filter_cases.cases() + filter_ccitt.cases() + filter_gaps.cases()
+    if "interpret" in suites:
+        from gen import interpret_cases
+        out += interpret_cases.cases()
+    if "write" in suites:
+        from gen import write_cases
+        out += write_cases.cases()
+    if "pages" in suites:
+        from gen import pages_cases3
+        out += pages_cases3.cases()
+    if "extract" in suites:
+        from gen import extract_cases
+        out += extract_cases.cases()
+    if "layout" in suites:
+        from gen import layout_all
+        out += layout_all.cases()
     if "forms" in suites:
         from gen import forms_cases, forms_cases2
         out += forms_cases.cases() + forms_cases2.cases()
@@ -143,6 +175,9 @@ def main() -> int:
                             print("   ", p)
                 print(f"ccitt witness: {n} pictures decoded by pdfium (and libtiff where it has the mode), {bad2} disagree")
                 bad += bad2
+        if "extract" in suites:
+            from gen import extract_witness
+            bad += extract_witness.run()
         rc |= 1 if bad else 0
     if a.write:
         for suite in suites:

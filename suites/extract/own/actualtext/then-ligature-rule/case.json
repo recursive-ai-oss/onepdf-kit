@@ -1,0 +1,124 @@
+{
+ "id": "own:extract/actualtext/then-ligature-rule",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (clean-up: ActualText replacement first, then ligatures are decomposed in the replacement text)"
+ ],
+ "tags": [
+  "feature:extract.actualtext",
+  "feature:extract.glyph",
+  "feature:extract.option.ligatures"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 400,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "ffi fi",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       167.6,
+       38.0,
+       180.8
+      ],
+      "lines": [
+       {
+        "text": "ffi fi",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         167.6,
+         38.0,
+         180.8
+        ],
+        "words": [
+         {
+          "text": "ffi fi",
+          "bounds": [
+           20.0,
+           167.6,
+           38.0,
+           180.8
+          ],
+          "visible": true,
+          "glyph_set": [
+           0,
+           1,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "glyphs": [
+     {
+      "text": "ffi fi",
+      "font": "Helvetica",
+      "size": 12.0,
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0,
+      "span": 1,
+      "actualText": "fﬁ fi"
+     },
+     {
+      "text": "",
+      "font": "Helvetica",
+      "size": 12.0,
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0,
+      "span": 1,
+      "actualText": null
+     },
+     {
+      "text": "",
+      "font": "Helvetica",
+      "size": 12.0,
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0,
+      "span": 1,
+      "actualText": null
+     }
+    ]
+   }
+  ]
+ }
+}
