@@ -1,0 +1,150 @@
+{
+ "id": "own:layout/doc/save/encryption-aes128",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: Save(stream, PdfSaveOptions) lays the document out and saves it through the core library, for encryption, PDF/A and object streams, which the streaming writer does not offer; PdfDocumentWriterOptions set compression, the document id, the cross-reference format and the version"
+ ],
+ "tags": [
+  "feature:layoutdoc.output.save"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "title": "Archive copy",
+    "language": "en",
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "Hello",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "world",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "save": {
+    "encryption": "set",
+    "new_encryption": {
+     "user_password": "open",
+     "owner_password": "owner",
+     "cipher": "aes128"
+    }
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "text": {
+     "text": "Hello",
+     "x0": 10,
+     "baseline": 18,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "world",
+     "x0": 10,
+     "baseline": 28,
+     "run": true
+    }
+   }
+  ],
+  "password": "open",
+  "encryption": {
+   "R": 4,
+   "stream": "AESv2"
+  },
+  "invariants": true
+ }
+}

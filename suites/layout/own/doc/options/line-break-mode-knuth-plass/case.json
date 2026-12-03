@@ -1,0 +1,132 @@
+{
+ "id": "own:layout/doc/options/line-break-mode-knuth-plass",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: LayoutOptions are the layout switches that apply to a whole document: Tagged (default true), MaxPages (default 100000), Widows and Orphans (default 2), LineBreakMode (default Greedy), KnuthPlass, Fonts, ColorPalette, TableOfContents (null looks for a table)"
+ ],
+ "tags": [
+  "feature:layoutdoc.options"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "options": {
+     "line_break_mode": "knuth_plass"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "width",
+         84
+        ]
+       ],
+       "text": {
+        "content": "a aa aa aa a a aaaaaa aa a aaaa",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "justify"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "text": {
+     "text": "a aa aa aa a",
+     "x0": 0,
+     "baseline": 8,
+     "x1": 84
+    }
+   },
+   {
+    "text": {
+     "text": "a aaaaaa aa a",
+     "x0": 0,
+     "baseline": 18,
+     "x1": 84
+    }
+   },
+   {
+    "text": {
+     "text": "aaaa",
+     "x0": 0,
+     "baseline": 28
+    }
+   }
+  ]
+ }
+}

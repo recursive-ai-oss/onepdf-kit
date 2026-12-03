@@ -17,9 +17,11 @@ def handlers() -> dict:
     from . import extract
     from . import fonts
     from . import form_edit
+    from . import hyphenate
     from . import inspect
     from . import interpret
     from . import layout
+    from . import layout_doc
     from . import layout_paragraph
     from . import model
     from . import open_read
@@ -41,9 +43,11 @@ def handlers() -> dict:
         "extract": extract,
         "fontwork": fonts,
         "form_edit": form_edit,
+        "hyphenate": hyphenate,
         "inspect": inspect,
         "interpret": interpret,
         "layout": layout,
+        "layout_doc": layout_doc,
         "layout_paragraph": layout_paragraph,
         "model": model,
         "open_read": open_read,

@@ -1,0 +1,2493 @@
+{
+ "id": "own:layout/doc/streaming/pages-are-written-as-they-are-laid-out",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: Render(PdfDocumentWriter) lays the document out and writes each page to the writer as soon as it is laid out, so memory does not grow with the page count beyond the writer's own bookkeeping; onepdf-csharp docs/layout.md, Output: each page is committed when laid out"
+ ],
+ "tags": [
+  "feature:layoutdoc.output.streaming"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "options": {
+     "tagged": false
+    },
+    "pages": [
+     {
+      "size": [
+       100,
+       40
+      ],
+      "margin": 5,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "probe": {
+           "height": 10
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "output": "stream"
+  }
+ },
+ "expect": {
+  "pages": 300,
+  "probe": {
+   "from_page": 5,
+   "min_ratio": 0.5,
+   "min_count": 300
+  },
+  "invariants": false
+ }
+}

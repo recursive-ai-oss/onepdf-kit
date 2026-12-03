@@ -1,0 +1,66 @@
+{
+ "id": "own:layout/doc/errors/font-not-registered-same-name",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Which package: text that resolves to no registered font, with the registry's default family missing too, throws PdfFontNotRegisteredException naming the requested family and the default; in the full package a missing default family throws InvalidOperationException as before"
+ ],
+ "tags": [
+  "feature:layoutdoc.error.fontnotregistered"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {},
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [],
+     "default_family": "Nope"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 10,
+      "content": {
+       "text": {
+        "content": "ab",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "font_family",
+          "Nope"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "refused": {
+   "kind": "font_not_registered",
+   "message_contains": [
+    "Nope"
+   ]
+  }
+ }
+}

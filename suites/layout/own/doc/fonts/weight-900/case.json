@@ -1,0 +1,121 @@
+{
+ "id": "own:layout/doc/fonts/weight-900",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Right to left and fonts: fonts are registered on doc.Fonts (grouped by family, weight and style); package XML documentation of OnePdf.Layout: DefaultFamily applies only when a style names no family or one that is not registered; FallbackFamilies are tried for glyphs the font lacks"
+ ],
+ "tags": [
+  "feature:layoutdoc.fonts"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "w300": {
+    "path": "suites/layout/fonts/kit-weights-300.ttf"
+   },
+   "w500": {
+    "path": "suites/layout/fonts/kit-weights-500.ttf"
+   },
+   "w900": {
+    "path": "suites/layout/fonts/kit-weights-900.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "w300",
+       "family": "Kit Weights",
+       "weight": 300
+      },
+      {
+       "input": "w500",
+       "family": "Kit Weights",
+       "weight": 500
+      },
+      {
+       "input": "w900",
+       "family": "Kit Weights",
+       "weight": 900
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "ab",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "font_family",
+          "Kit Weights"
+         ],
+         [
+          "weight",
+          900
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "text": {
+     "text": "ab",
+     "x0": 0,
+     "baseline": 8,
+     "x1": 18,
+     "run": true
+    }
+   }
+  ],
+  "overlap_ok": true
+ }
+}
