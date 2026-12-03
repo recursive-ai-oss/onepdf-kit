@@ -36,6 +36,11 @@
   Independent witnesses for 37 cases: pdftotext 26.01.0 (poppler) and pdfium via pypdfium2 5.9.0, run as black boxes by
   `python3 tools/gen/build.py --suite extract --witness` with `$KIT_CACHE/venv/bin/python`.
 
+- `suites/layout/own/`: written by `tools/gen/layout_*.py`; expectations by construction from the test fonts' metrics and the documented box
+  arithmetic. `suites/layout/fonts/kit-*.ttf|ttc|png`: written by `tools/record/layout_fonts.py` (fontTools 4.55.3 writes the tables; `--check`
+  reports 0 differ), CC0. `suites/layout/fonts/noto/`: Noto Sans Arabic, Devanagari, Hebrew, Thai and CJK subsets copied byte for byte from the source
+  project's `testdata/fonts` (upstream https://github.com/notofonts, SIL OFL 1.1, `OFL.txt` beside them; SHA-256 in that project's `fonts/README.md`).
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |
@@ -61,6 +66,13 @@ unwitnessed in the generator and named in its suite page.
   used only to sign the test input of `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing.
 - Witnesses at run time: qpdf (`--check`, `--json=2`, `--show-xref`; pin above), `openssl cms -verify` for signatures, `pdftotext`
   (poppler) where installed.
+
+## forms and annotate suites
+
+Every input is written by `tools/gen/forms_*.py` and `tools/gen/annotate_*.py` (CC0). The one signed input,
+`tools/gen/data/signed-base.pdf`, was made by `tools/record/annotate_signed.py` with `openssl cms -sign` and a throwaway key
+that was not kept. Expectations come from the clauses named in each case's `refs`; witnesses: qpdf (`--check`, `--json`),
+pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
 
 - `suites/create/own/` and `suites/fonts/own/`: written by `tools/gen/create_cases*.py` and `tools/gen/fonts_cases.py` (CC0). Each drawing case
   carries a reference document's display list (`expected.txt`) recorded by the recorder of `tools/record` from the operators the script

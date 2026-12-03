@@ -1,0 +1,87 @@
+{
+ "id": "own:annotate/contained/default-removes-any-overlap",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (a glyph is removed when its box meets an area; the box runs 0.2 em below the baseline to 0.9 em above)"
+ ],
+ "tags": [
+  "feature:annotate.redact.contained",
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        69.0,
+        327,
+        107.0,
+        340
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 7
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "absent": [
+     [
+      0,
+      "HASEC"
+     ],
+     [
+      0,
+      "ALP"
+     ]
+    ],
+    "contains": [
+     [
+      0,
+      "AL"
+     ],
+     [
+      0,
+      "zeta1"
+     ]
+    ]
+   },
+   "positions": [
+    {
+     "page": 0,
+     "text": "zeta1",
+     "same_as_original": true
+    }
+   ]
+  }
+ }
+}

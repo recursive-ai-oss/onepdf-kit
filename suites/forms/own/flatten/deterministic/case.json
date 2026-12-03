@@ -1,0 +1,44 @@
+{
+ "id": "own:forms/flatten/deterministic",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (the same input and calls give the same bytes)"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "document_id": "00112233445566778899aabbccddeeff"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "deterministic": true
+  }
+ }
+}

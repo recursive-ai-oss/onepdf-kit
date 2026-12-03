@@ -1,0 +1,175 @@
+{
+ "id": "own:layout/box/rounded/radius-6",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Decorators: the order margin, border and background, size, padding, alignment"
+ ],
+ "tags": [
+  "feature:layoutbox.rounded"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "width",
+         100
+        ],
+        [
+         "height",
+         40
+        ],
+        [
+         "rounded",
+         6
+        ],
+        [
+         "background",
+         "#cccccc"
+        ]
+       ],
+       "text": {
+        "content": "AB",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "area": {
+     "color": "#cccccc",
+     "value": 3969.0973355292326,
+     "rel": 0.01
+    }
+   },
+   {
+    "covers": {
+     "color": "#cccccc",
+     "point": [
+      0.3,
+      0.3
+     ],
+     "inside": false
+    }
+   },
+   {
+    "covers": {
+     "color": "#cccccc",
+     "point": [
+      50,
+      20
+     ],
+     "inside": true
+    }
+   },
+   {
+    "covers": {
+     "color": "#cccccc",
+     "point": [
+      1.2000000000000002,
+      1.2000000000000002
+     ],
+     "inside": false
+    }
+   },
+   {
+    "covers": {
+     "color": "#cccccc",
+     "point": [
+      6,
+      6
+     ],
+     "inside": true
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      100,
+      40
+     ],
+     "color": "#cccccc",
+     "rect": false
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "own:annotate/contained/touching-by-less-than-a-hundredth-does-not-count",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (a glyph that overlaps by no more than 0.01 pt does not count)"
+ ],
+ "tags": [
+  "feature:annotate.redact.contained",
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs",
+  "note": "the region reaches 0.005 pt into the last glyph of ALPHASECRET and covers the space that follows it: only the space is removed"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        121.995,
+        327,
+        127.9,
+        340
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 1
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "contains": [
+     [
+      0,
+      "ALPHASECRET"
+     ]
+    ]
+   }
+  }
+ }
+}

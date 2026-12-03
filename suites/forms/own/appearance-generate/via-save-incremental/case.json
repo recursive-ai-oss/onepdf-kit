@@ -1,0 +1,95 @@
+{
+ "id": "own:forms/appearance-generate/via-save-incremental",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4 (field appearances) and 12.5.5 (appearance streams)"
+ ],
+ "tags": [
+  "feature:forms.appearance.generate"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "generate_missing"
+    }
+   ],
+   "save": {
+    "mode": "incremental"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "count": 6
+   }
+  ],
+  "output": {
+   "widgets": {
+    "name": [
+     {
+      "ap": "stream",
+      "text": "Generated",
+      "bbox_fits": true
+     }
+    ],
+    "notes": [
+     {
+      "ap": "stream",
+      "text_contains": [
+       "onetwothree"
+      ],
+      "bbox_fits": true
+     }
+    ],
+    "country": [
+     {
+      "ap": "stream",
+      "text": "Denmark",
+      "bbox_fits": true
+     }
+    ],
+    "lang": [
+     {
+      "ap": "stream",
+      "text_contains": [
+       "fr"
+      ],
+      "bbox_fits": true
+     }
+    ],
+    "agree": [
+     {
+      "state_streams": [
+       "Yes"
+      ]
+     }
+    ],
+    "go": [
+     {
+      "ap": "stream",
+      "text_contains": [
+       "Go"
+      ],
+      "bbox_fits": true
+     }
+    ]
+   },
+   "prefix": true
+  }
+ }
+}

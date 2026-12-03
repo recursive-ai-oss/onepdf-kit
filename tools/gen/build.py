@@ -35,6 +35,9 @@ SUITES = [
     "repair",
     "decrypt",
     "safety",
+    "layout",
+    "forms",
+    "annotate",
 ]
 
 
@@ -78,6 +81,15 @@ def all_specs(suites: list[str]) -> list:
     if "extract" in suites:
         from gen import extract_cases
         out += extract_cases.cases()
+    if "layout" in suites:
+        from gen import layout_all
+        out += layout_all.cases()
+    if "forms" in suites:
+        from gen import forms_cases, forms_cases2
+        out += forms_cases.cases() + forms_cases2.cases()
+    if "annotate" in suites:
+        from gen import annotate_cases, annotate_red
+        out += annotate_cases.cases() + annotate_red.cases()
     return out
 
 

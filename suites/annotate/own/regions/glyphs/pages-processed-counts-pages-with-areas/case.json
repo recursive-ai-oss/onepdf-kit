@@ -1,0 +1,97 @@
+{
+ "id": "own:annotate/regions/glyphs/pages-processed-counts-pages-with-areas",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (PagesProcessed: pages whose content was examined)"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.5,
+        329.0,
+        121.5,
+        338.0
+       ]
+      },
+      {
+       "page": 2,
+       "rect": [
+        20.5,
+        269.0,
+        85.5,
+        278.0
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 22,
+     "pages_processed": 2
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "absent": [
+     [
+      0,
+      "ALPHASECRET"
+     ],
+     [
+      2,
+      "GAMMASECRET"
+     ]
+    ],
+    "contains": [
+     [
+      1,
+      "ALPHASECRET"
+     ],
+     [
+      1,
+      "GAMMASECRET"
+     ],
+     [
+      0,
+      "GAMMASECRET"
+     ],
+     [
+      2,
+      "ALPHASECRET"
+     ]
+    ]
+   }
+  }
+ }
+}

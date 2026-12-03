@@ -1,0 +1,217 @@
+{
+ "id": "own:layout/flow/paginate/background-and-foreground-use-the-whole-page",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Pagination core: rule precedence, KeepTogether against keep-with-next and widows and orphans"
+ ],
+ "tags": [
+  "feature:layoutflow.paginate"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 5,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "A1",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "text": {
+           "content": "B2",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "background": {
+       "decorate": [
+        [
+         "width",
+         200
+        ],
+        [
+         "height",
+         100
+        ],
+        [
+         "background",
+         "#eeeeee"
+        ]
+       ],
+       "text": {
+        "content": "",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      },
+      "foreground": {
+       "decorate": [
+        [
+         "align_right"
+        ],
+        [
+         "align_bottom"
+        ]
+       ],
+       "text": {
+        "content": "FG",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      200,
+      100
+     ],
+     "color": "#eeeeee",
+     "page": 0
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      200,
+      100
+     ],
+     "color": "#eeeeee",
+     "page": 1
+    }
+   },
+   {
+    "text": {
+     "text": "A1",
+     "x0": 5,
+     "baseline": 13,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "FG",
+     "x0": 188,
+     "baseline": 98,
+     "page": 1,
+     "run": true
+    }
+   }
+  ],
+  "pages": 2,
+  "overlap_ok": true
+ }
+}

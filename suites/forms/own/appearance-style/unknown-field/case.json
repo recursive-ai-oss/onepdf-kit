@@ -1,0 +1,49 @@
+{
+ "id": "own:forms/appearance-style/unknown-field",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md"
+ ],
+ "tags": [
+  "feature:forms.appearance.style",
+  "feature:forms.fill.errors"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "appearance",
+     "field": "nobody",
+     "font_size": 20
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "PdfFormValueException",
+     "reason": "UnknownField",
+     "field": "nobody"
+    }
+   }
+  ]
+ }
+}

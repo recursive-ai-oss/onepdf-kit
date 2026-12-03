@@ -1,0 +1,105 @@
+{
+ "id": "own:annotate/images/stencil-mask-bits-become-unpainted",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (the unpainted value for a mask)",
+  "ISO 32000-2 8.9.6.2 (stencil masking: a sample of 1 with the default /Decode leaves the page unchanged)"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        20,
+        250,
+        50,
+        280
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "images": [
+    {
+     "page": 0,
+     "of": [
+      8,
+      8,
+      1
+     ],
+     "bpc": 1,
+     "blank_cells": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "blank": 1,
+     "filter": "FlateDecode"
+    }
+   ]
+  }
+ }
+}

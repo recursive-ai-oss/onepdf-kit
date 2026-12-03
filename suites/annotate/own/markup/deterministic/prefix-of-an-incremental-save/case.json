@@ -1,0 +1,67 @@
+{
+ "id": "own:annotate/markup/deterministic/prefix-of-an-incremental-save",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.6 (an incremental update never changes the earlier bytes)",
+  "docs/markup-annotations.md"
+ ],
+ "tags": [
+  "feature:annotate.markup.deterministic"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "name": "a",
+     "popup": {
+      "rect": [
+       150,
+       250,
+       290,
+       350
+      ],
+      "open": false
+     }
+    }
+   ],
+   "save": {
+    "mode": "incremental"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "prefix": true,
+   "check": true
+  }
+ }
+}

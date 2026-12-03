@@ -1,0 +1,74 @@
+{
+ "id": "own:forms/flatten/signed-signature-kept",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.8 (a signed field's value is the signature, flattening it would delete the signature)",
+  "docs/forms.md (flattening) (signed signature fields stay)"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "signed_kept": 1,
+     "form_removed": false
+    }
+   }
+  ],
+  "output": {
+   "field_names": [
+    "signed"
+   ],
+   "pages": [
+    {
+     "annot_count": 1,
+     "annot_subtypes": [
+      "Widget"
+     ]
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "TextValue"
+     ]
+    ]
+   },
+   "fields": {
+    "signed": {
+     "has_key": {
+      "V": true
+     }
+    }
+   }
+  }
+ }
+}

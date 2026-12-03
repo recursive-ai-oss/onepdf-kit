@@ -1,0 +1,85 @@
+{
+ "id": "own:forms/flatten/basic",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (algorithm for appearance streams: the transformed /BBox is fitted onto /Rect)",
+  "docs/forms.md (flattening)"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 4,
+     "removed": 4,
+     "fields_removed": 4,
+     "signed_kept": 0,
+     "form_removed": true
+    }
+   }
+  ],
+  "output": {
+   "acroform": "absent",
+   "pages": [
+    {
+     "annot_count": 0,
+     "xobjects": 4,
+     "content": {
+      "starts_with": "q",
+      "contains": [
+       "Do"
+      ],
+      "q_balanced": true
+     }
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "ValueOne"
+     ],
+     [
+      0,
+      "ValueTwo"
+     ],
+     [
+      0,
+      "ValueThree"
+     ],
+     [
+      0,
+      "Static page text 1"
+     ]
+    ]
+   }
+  }
+ }
+}

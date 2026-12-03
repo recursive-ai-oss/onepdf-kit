@@ -1,0 +1,57 @@
+{
+ "id": "own:forms/reset/text-to-default",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.1 Table 226 (/DV is the default value a reset restores)",
+  "docs/forms.md (filling) (reset)"
+ ],
+ "tags": [
+  "feature:forms.reset"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "reset",
+     "field": "a"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "fields": {
+    "a": {
+     "value": "Default"
+    }
+   },
+   "widgets": {
+    "a": [
+     {
+      "text": "Default",
+      "bbox_fits": true
+     }
+    ]
+   }
+  }
+ }
+}

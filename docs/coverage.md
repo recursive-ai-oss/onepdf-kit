@@ -49,15 +49,15 @@ matching cases and a row marked `unmapped` has none.
 | repair | 18 | 17 | 1 | 0 | 0 |
 | decrypt | 15 | 15 | 0 | 0 | 0 |
 | limits | 11 | 11 | 0 | 0 | 0 |
-| model | 35 | 33 | 1 | 0 | 1 |
+| model | 35 | 34 | 0 | 0 | 1 |
 | extract | 36 | 35 | 0 | 0 | 1 |
 | interpret | 70 | 61 | 8 | 1 | 0 |
 | write | 33 | 32 | 0 | 0 | 1 |
 | pages | 23 | 23 | 0 | 0 | 0 |
-| forms | 20 | 0 | 0 | 20 | 0 |
+| forms | 20 | 20 | 0 | 0 | 0 |
 | create | 55 | 40 | 9 | 5 | 1 |
 | fonts | 34 | 6 | 5 | 23 | 0 |
-| annotate | 29 | 0 | 0 | 29 | 0 |
+| annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 50 | 0 | 0 | 48 | 2 |
 | pdfa | 12 | 0 | 0 | 12 | 0 |
 | convert | 12 | 0 | 0 | 11 | 1 |
@@ -65,15 +65,15 @@ matching cases and a row marked `unmapped` has none.
 | tagging | 24 | 0 | 0 | 24 | 0 |
 | structure | 13 | 0 | 0 | 13 | 0 |
 | layoutdoc | 30 | 0 | 0 | 27 | 3 |
-| layoutbox | 32 | 0 | 0 | 32 | 0 |
-| layoutflow | 13 | 0 | 0 | 13 | 0 |
+| layoutbox | 32 | 30 | 2 | 0 | 0 |
+| layoutflow | 13 | 12 | 1 | 0 | 0 |
 | layouttext | 30 | 0 | 0 | 30 | 0 |
 | layouttable | 11 | 0 | 0 | 11 | 0 |
 | layoutdyn | 10 | 0 | 0 | 10 | 0 |
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 332 | 25 | 346 | 13 |
+| **total** | 716 | 424 | 27 | 252 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -82,26 +82,26 @@ matching cases and a row marked `unmapped` has none.
 | repair | 21 | 20 | 1 | 0 | 0 |
 | safety | 21 | 14 | 0 | 7 | 0 |
 | write | 33 | 33 | 0 | 0 | 0 |
-| model | 36 | 35 | 1 | 0 | 0 |
+| model | 36 | 36 | 0 | 0 | 0 |
 | - | 13 | 0 | 0 | 0 | 13 |
 | filters | 15 | 15 | 0 | 0 | 0 |
 | extract | 35 | 35 | 0 | 0 | 0 |
 | interpret | 70 | 61 | 8 | 1 | 0 |
 | pages | 23 | 23 | 0 | 0 | 0 |
-| forms | 20 | 0 | 0 | 20 | 0 |
+| forms | 20 | 20 | 0 | 0 | 0 |
 | create | 53 | 40 | 9 | 4 | 0 |
 | fonts | 34 | 6 | 5 | 23 | 0 |
-| annotate | 29 | 0 | 0 | 29 | 0 |
+| annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 48 | 0 | 0 | 48 | 0 |
 | pdfa | 12 | 0 | 0 | 12 | 0 |
 | convert | 11 | 0 | 0 | 11 | 0 |
 | pdfua | 9 | 0 | 0 | 9 | 0 |
 | tagging | 24 | 0 | 0 | 24 | 0 |
 | structure | 13 | 0 | 0 | 13 | 0 |
-| layout | 132 | 0 | 0 | 132 | 0 |
+| layout | 132 | 42 | 3 | 87 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 332 | 25 | 346 | 13 |
+| **total** | 716 | 424 | 27 | 252 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -261,7 +261,7 @@ matching cases and a row marked `unmapped` has none.
 | model.geometry.boxcolor | Box colour information: colour, line width and dash style per box | `PdfPage.GetBoxColorInfo`, `PdfBoxColorInfo.*`, `PdfBoxLineStyle.*` | model | spec | covered | own:model/geometry/boxcolor/* |
 | model.info | The Info dictionary: title, author, subject, keywords, creator, producer, trapped, dates, the entry map, text decoding | `PdfDocument.Info`, `DocumentInfo.*` | model | qpdf+construction | covered | own:model/info/*, seed:model/generated/lo-report/info, seed:model/generated/raw-metadata/info, seed:model/pdf20examples/pdf-2.0-utf-8-string-and-annotation/info, seed:model/pdf20examples/pdf20-utf8-test/info, seed:model/pdf20examples/simple-pdf-2.0-file/info |
 | model.xmp | XMP: well-formedness, title, creators, subjects, description, keywords, producer, creator tool, dates, PDF/A and PDF/UA identification, raw bytes | `PdfDocument.Xmp`, `XmpMetadata.*` | model | construction | covered | own:model/xmp/* |
-| model.language | The catalog `/Lang`, `IsTagged` from `/MarkInfo`, `IsRedacted`, `StructureTreeRoot`, `Catalog` | `PdfDocument.Language`, `PdfDocument.IsTagged`, `PdfDocument.IsRedacted`, `PdfDocument.StructureTreeRoot` | model | qpdf | partial | own:model/catalog/* |
+| model.language | The catalog `/Lang`, `IsTagged` from `/MarkInfo`, `IsRedacted`, `StructureTreeRoot`, `Catalog` | `PdfDocument.Language`, `PdfDocument.IsTagged`, `PdfDocument.IsRedacted`, `PdfDocument.StructureTreeRoot` | model | qpdf | covered | own:model/catalog/*, own:annotate/state/is-not-redacted-before-or-without-redaction, own:annotate/state/is-redacted-after-redaction |
 | model.labels | Page labels: every style, prefix, start, ranges, a document with none | `PdfDocument.PageLabels`, `PdfPageLabels.*`, `PdfPageLabelRange.*`, `PdfPageLabelStyle.*`, `PdfPage.Label` | model | pdfium+spec | covered | own:model/labels/*, seed:model/generated/raw-outlines-labels/labels |
 | model.outline | Outlines: nesting, titles, open state, bold and italic, colour, actions, destinations, loops and shared items | `PdfDocument.Outline`, `PdfOutlineItem.*` | model | qpdf+pdfium | covered | own:model/actions/*, own:model/destinations/dictionary-with-d-entry, own:model/destinations/fit, own:model/destinations/fit-b, own:model/destinations/fit-bh, own:model/destinations/fit-bv, own:model/destinations/fit-h, own:model/destinations/fit-h-null-top, own:model/destinations/fit-r, own:model/destinations/fit-v, own:model/destinations/indirect-array, own:model/destinations/named/outline-items-resolve-names, own:model/destinations/page-index-follows-tree-order, own:model/destinations/page-reference-to-nothing, own:model/destinations/remote-named, own:model/destinations/remote-page-index, own:model/destinations/structure-destination, own:model/destinations/xyz-all-null, own:model/destinations/xyz-all-parameters, own:model/destinations/xyz-negative-and-real, own:model/destinations/xyz-null-left-top, own:model/destinations/xyz-null-zoom, own:model/outline/*, seed:model/generated/chrome-links-outline-objstm/outline, seed:model/generated/lo-report/outline, seed:model/generated/raw-outlines-labels/outline |
 | model.destinations | Destinations of every fit type (`XYZ`, `Fit`, `FitH`, `FitV`, `FitR`, `FitB`, `FitBH`, `FitBV`), remote and structure destinations, page index resolution | `PdfDestination.*` | model | spec | covered | own:model/destinations/dictionary-with-d-entry, own:model/destinations/fit, own:model/destinations/fit-b, own:model/destinations/fit-bh, own:model/destinations/fit-bv, own:model/destinations/fit-h, own:model/destinations/fit-h-null-top, own:model/destinations/fit-r, own:model/destinations/fit-v, own:model/destinations/indirect-array, own:model/destinations/page-index-follows-tree-order, own:model/destinations/page-reference-to-nothing, own:model/destinations/remote-named, own:model/destinations/remote-page-index, own:model/destinations/structure-destination, own:model/destinations/xyz-all-null, own:model/destinations/xyz-all-parameters, own:model/destinations/xyz-negative-and-real, own:model/destinations/xyz-null-left-top, own:model/destinations/xyz-null-zoom, own:model/outline/destination-per-page |
@@ -472,26 +472,26 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| forms.fill.text | Set a text field's value, with the stored `/AP` rebuilt; multiline, password, comb, rich, max length | `PdfAcroForm.SetValue`, `PdfFormField.SetValue` | forms | readback+mutool+pdfium | unmapped | |
-| forms.fill.checkbox | Check and uncheck a check box using its on-state name | `PdfAcroForm.SetChecked`, `PdfFormField.SetChecked` | forms | readback+mutool | unmapped | |
-| forms.fill.radio | Select a radio button by export value in a group; `/Opt` and `NoToggleToOff` | `PdfAcroForm.SetValue`, `PdfFormField.SetValue` | forms | readback+mutool | unmapped | |
-| forms.fill.choice | Combo and list boxes: value in the options, editable combos, export versus display | `PdfAcroForm.SetValue`, `PdfFormField.SetValue` | forms | readback+mutool | unmapped | |
-| forms.fill.multi | Multi-select list boxes take several values | `PdfAcroForm.SetValues`, `PdfFormField.SetValues` | forms | readback | unmapped | |
-| forms.fill.maxlength | `/MaxLen` counts code points; `TruncateToMaxLength` truncates instead of refusing | `PdfFillOptions.TruncateToMaxLength`, `PdfFormField.MaxLength` | forms | readback | unmapped | |
-| forms.fill.readonly | A read-only field is refused unless `OverrideReadOnly` | `PdfFillOptions.OverrideReadOnly` | forms | readback | unmapped | |
-| forms.fill.appearances | `GenerateAppearances` on and off; `/NeedAppearances` cleared only once every widget has an appearance | `PdfFillOptions.GenerateAppearances`, `PdfAcroForm.NeedAppearances` | forms | readback+mutool | unmapped | |
-| forms.fill.errors | A refused value raises one exception with its reason and the field name | `PdfFormValueException.*`, `PdfFormValueError.*` | forms | construction | unmapped | |
-| forms.reset | Reset one field, or all, to its default value | `PdfAcroForm.ResetAll`, `PdfFormField.Reset` | forms | readback | unmapped | |
-| forms.rename | Rename a field or a subtree; a clash and a name with a period are refused | `PdfAcroForm.RenameField`, `PdfFormField.Rename` | forms | readback+qpdf | unmapped | |
-| forms.appearance.generate | Generate every missing widget appearance | `PdfAcroForm.GenerateMissingAppearances` | forms | readback+mutool+pdfium | unmapped | |
-| forms.appearance.style | Style a field's appearance: background, border colour, text colour, font size; RGB, gray, CMYK and transparent colours | `PdfAcroForm.SetFieldAppearance`, `PdfFormField.SetAppearance`, `PdfFieldAppearance.*`, `PdfFieldColor.*` | forms | readback+invariant | unmapped | |
-| forms.flatten | Flatten widgets into page content, signed signature fields kept, hidden annotations dropped; the original content wrapped in `q` and `Q` | `PdfDocument.Flatten`, `PdfFlattenResult.*` | forms | readback+mutool+pdfium | unmapped | |
-| forms.flatten.fields | `Fields` decides whether form fields are flattened | `PdfFlattenOptions.Fields` | forms | readback+mutool | unmapped |  |
-| forms.flatten.names | `FieldNames` flattens only the named fields | `PdfFlattenOptions.FieldNames` | forms | readback+mutool | unmapped |  |
-| forms.flatten.markup | `IncludeMarkup` flattens markup annotations too | `PdfFlattenOptions.IncludeMarkup` | forms | readback+mutool | unmapped |  |
-| forms.flatten.visibility | `Visibility` view, print or none chooses which annotations are drawn | `PdfFlattenOptions.Visibility`, `PdfAnnotationMode.*` | forms | readback+mutool | unmapped |  |
-| forms.flatten.appearances | `GenerateAppearances` builds missing appearances before flattening | `PdfFlattenOptions.GenerateAppearances` | forms | readback+mutool | unmapped |  |
-| forms.scripts | Field scripts and actions are never run | `PdfAcroForm.SetValue` | forms | invariant | unmapped | |
+| forms.fill.text | Set a text field's value, with the stored `/AP` rebuilt; multiline, password, comb, rich, max length | `PdfAcroForm.SetValue`, `PdfFormField.SetValue` | forms | readback+mutool+pdfium | covered | own:forms/fill/text/* |
+| forms.fill.checkbox | Check and uncheck a check box using its on-state name | `PdfAcroForm.SetChecked`, `PdfFormField.SetChecked` | forms | readback+mutool | covered | own:forms/fill/checkbox/* |
+| forms.fill.radio | Select a radio button by export value in a group; `/Opt` and `NoToggleToOff` | `PdfAcroForm.SetValue`, `PdfFormField.SetValue` | forms | readback+mutool | covered | own:forms/fill/radio/* |
+| forms.fill.choice | Combo and list boxes: value in the options, editable combos, export versus display | `PdfAcroForm.SetValue`, `PdfFormField.SetValue` | forms | readback+mutool | covered | own:forms/fill/choice/* |
+| forms.fill.multi | Multi-select list boxes take several values | `PdfAcroForm.SetValues`, `PdfFormField.SetValues` | forms | readback | covered | own:forms/fill/multi/* |
+| forms.fill.maxlength | `/MaxLen` counts code points; `TruncateToMaxLength` truncates instead of refusing | `PdfFillOptions.TruncateToMaxLength`, `PdfFormField.MaxLength` | forms | readback | covered | own:forms/fill/maxlength/* |
+| forms.fill.readonly | A read-only field is refused unless `OverrideReadOnly` | `PdfFillOptions.OverrideReadOnly` | forms | readback | covered | own:forms/fill/readonly/* |
+| forms.fill.appearances | `GenerateAppearances` on and off; `/NeedAppearances` cleared only once every widget has an appearance | `PdfFillOptions.GenerateAppearances`, `PdfAcroForm.NeedAppearances` | forms | readback+mutool | covered | own:forms/fill/appearances/*, own:forms/appearance-generate/clears-need-appearances, own:forms/fill/checkbox/stored-art-is-kept, own:forms/fill/checkbox/without-appearance-uses-yes |
+| forms.fill.errors | A refused value raises one exception with its reason and the field name | `PdfFormValueException.*`, `PdfFormValueError.*` | forms | construction | covered | own:forms/fill/errors/*, own:forms/appearance-style/signature-field-refused, own:forms/appearance-style/unknown-field, own:forms/fill/checkbox/not-in-options, own:forms/fill/choice/combo-not-in-options, own:forms/fill/choice/list-box-not-in-options, own:forms/fill/maxlength/one-over-is-refused, own:forms/fill/multi/combo-refuses-several, own:forms/fill/multi/not-in-options, own:forms/fill/multi/single-select-list-refuses-several, own:forms/fill/radio/not-in-options, own:forms/fill/readonly/refused-then-overridden, own:forms/flatten/field-names-unknown-is-refused, own:forms/rename/clash-is-refused, own:forms/rename/descendant-clash-is-refused, own:forms/rename/empty-name-is-refused, own:forms/rename/name-with-a-period-is-refused, own:forms/rename/parent-onto-a-field-name-is-refused, own:forms/rename/unknown-field, own:forms/reset/parent-refused, own:forms/reset/push-button-refused, own:forms/reset/read-only-field-refused, own:forms/reset/signature-refused |
+| forms.reset | Reset one field, or all, to its default value | `PdfAcroForm.ResetAll`, `PdfFormField.Reset` | forms | readback | covered | own:forms/reset/* |
+| forms.rename | Rename a field or a subtree; a clash and a name with a period are refused | `PdfAcroForm.RenameField`, `PdfFormField.Rename` | forms | readback+qpdf | covered | own:forms/rename/* |
+| forms.appearance.generate | Generate every missing widget appearance | `PdfAcroForm.GenerateMissingAppearances` | forms | readback+mutool+pdfium | covered | own:forms/appearance-generate/* |
+| forms.appearance.style | Style a field's appearance: background, border colour, text colour, font size; RGB, gray, CMYK and transparent colours | `PdfAcroForm.SetFieldAppearance`, `PdfFormField.SetAppearance`, `PdfFieldAppearance.*`, `PdfFieldColor.*` | forms | readback+invariant | covered | own:forms/appearance-style/* |
+| forms.flatten | Flatten widgets into page content, signed signature fields kept, hidden annotations dropped; the original content wrapped in `q` and `Q` | `PdfDocument.Flatten`, `PdfFlattenResult.*` | forms | readback+mutool+pdfium | covered | own:forms/flatten/basic, own:forms/flatten/deterministic, own:forms/flatten/hidden-annotations-are-dropped, own:forms/flatten/incremental-save, own:forms/flatten/nothing-to-flatten, own:forms/flatten/optional-content-off-is-not-drawn, own:forms/flatten/placement-matrix, own:forms/flatten/placement-scale, own:forms/flatten/placement-translate, own:forms/flatten/signed-signature-kept, own:forms/flatten/wraps-original-content-in-q |
+| forms.flatten.fields | `Fields` decides whether form fields are flattened | `PdfFlattenOptions.Fields` | forms | readback+mutool | covered | own:forms/flatten/fields-false-keeps-widgets, own:forms/flatten/fields-true-by-default, own:forms/flatten/markup-only |
+| forms.flatten.names | `FieldNames` flattens only the named fields | `PdfFlattenOptions.FieldNames` | forms | readback+mutool | covered | own:forms/flatten/field-names-a-parent-takes-its-children, own:forms/flatten/field-names-one-leaf, own:forms/flatten/field-names-unknown-is-refused |
+| forms.flatten.markup | `IncludeMarkup` flattens markup annotations too | `PdfFlattenOptions.IncludeMarkup` | forms | readback+mutool | covered | own:forms/flatten/include-markup, own:forms/flatten/markup-only, own:forms/flatten/popups-go-with-their-parent |
+| forms.flatten.visibility | `Visibility` view, print or none chooses which annotations are drawn | `PdfFlattenOptions.Visibility`, `PdfAnnotationMode.*` | forms | readback+mutool | covered | own:forms/flatten/visibility-default-is-view, own:forms/flatten/visibility-none-is-refused, own:forms/flatten/visibility-print, own:forms/flatten/visibility-view |
+| forms.flatten.appearances | `GenerateAppearances` builds missing appearances before flattening | `PdfFlattenOptions.GenerateAppearances` | forms | readback+mutool | covered | own:forms/flatten/generate-appearances-draws-missing-ones, own:forms/flatten/generate-appearances-off-draws-nothing |
+| forms.scripts | Field scripts and actions are never run | `PdfAcroForm.SetValue` | forms | invariant | covered | own:forms/scripts/* |
 
 ## create: content, fonts, images, gradients, stamps and the streaming writer
 
@@ -596,35 +596,35 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| annotate.markup.kinds | Write highlight, strike-out, underline, squiggly and caret annotations with a generated normal appearance | `PdfPage.AddMarkupAnnotation`, `PdfMarkupAnnotationOptions.Kind`, `PdfMarkupKind.*` | annotate | readback+mutool+pdfium | unmapped | |
-| annotate.markup.quads | Quad points from rectangles or explicit corners | `PdfMarkupAnnotationOptions.Quads`, `PdfMarkupQuad.*` | annotate | readback | unmapped | |
-| annotate.markup.color | `Color` of the annotation | `PdfMarkupAnnotationOptions.Color` | annotate | readback | unmapped |  |
-| annotate.markup.opacity | `Opacity` written as `/CA` | `PdfMarkupAnnotationOptions.Opacity` | annotate | readback+pdfium | unmapped |  |
-| annotate.markup.contents | `Contents` text | `PdfMarkupAnnotationOptions.Contents` | annotate | readback | unmapped |  |
-| annotate.markup.title | `Title` (the author) | `PdfMarkupAnnotationOptions.Title` | annotate | readback | unmapped |  |
-| annotate.markup.name | `Name`, the annotation's unique name | `PdfMarkupAnnotationOptions.Name` | annotate | readback | unmapped |  |
-| annotate.markup.modified | `ModifiedDate` from the caller, never the clock | `PdfMarkupAnnotationOptions.ModifiedDate` | annotate | readback | unmapped |  |
-| annotate.markup.flags | `Flags` annotation flag bits | `PdfMarkupAnnotationOptions.Flags` | annotate | readback | unmapped |  |
-| annotate.markup.rectangle | `Rectangle` explicit, else derived from the quads | `PdfMarkupAnnotationOptions.Rectangle` | annotate | readback | unmapped |  |
-| annotate.markup.rectdiff | `RectangleDifferences` for carets | `PdfMarkupAnnotationOptions.RectangleDifferences` | annotate | readback | unmapped |  |
-| annotate.markup.popup | An optional Popup with rectangle and open state, parented to the markup | `PdfMarkupAnnotationOptions.Popup`, `PdfMarkupPopup.*` | annotate | readback+qpdf | unmapped | |
-| annotate.markup.caret | Caret symbol: none or paragraph | `PdfMarkupAnnotationOptions.CaretSymbol`, `PdfCaretSymbol.*` | annotate | readback | unmapped | |
-| annotate.markup.deterministic | Object numbers follow call order; identical input gives identical bytes; incremental save keeps earlier signatures valid | `PdfPage.AddMarkupAnnotation`, `PdfDocument.SaveIncremental` | annotate | invariant+openssl | unmapped | |
-| annotate.redact.regions | Redact regions: glyphs, vector paths, images blanked or removed under the rectangles; extraction afterwards finds nothing | `PdfDocument.Redact`, `PdfRedactionRegion.*`, `PdfRedactionResult.GlyphsRemoved`, `PdfRedactionResult.PathsRemoved`, `PdfRedactionResult.ImagesBlanked`, `PdfRedactionResult.ImagesRemoved`, `PdfRedactionResult.PagesProcessed` | annotate | readback+pdftotext+mutool | unmapped | |
-| annotate.redact.annotations | Apply `/Redact` annotations: the regions come from their quads; the annotations are removed or kept | `PdfDocument.ApplyRedactAnnotations`, `PdfRedactionOptions.Annotations`, `PdfRedactionAnnotationMode.*`, `PdfRedactionResult.RedactAnnotationsApplied`, `PdfRedactionResult.AnnotationsRemoved` | annotate | readback+pdftotext | unmapped | |
-| annotate.redact.overlay.color | Overlay fill colour, per region and as the default | `PdfRedactionOptions.Overlay`, `PdfRedactionOverlay.Color`, `PdfRedactionRegion.*` | annotate | readback+pdfium | unmapped |  |
-| annotate.redact.overlay.text | Overlay text per region | `PdfRedactionOverlay.TextColor` | annotate | readback+pdfium | unmapped |  |
-| annotate.redact.overlay.size | Overlay text size | `PdfRedactionOverlay.TextSize` | annotate | readback+pdfium | unmapped |  |
-| annotate.redact.vectors | Vector handling: remove whole paths or clip them out | `PdfRedactionOptions.VectorMode`, `PdfRedactionVectorMode.*` | annotate | readback+pdfium | unmapped | |
-| annotate.redact.contained | `FullyContainedOnly` redacts only objects wholly inside a region | `PdfRedactionOptions.FullyContainedOnly` | annotate | readback | unmapped | |
-| annotate.redact.decoders | Image blanking through the decoder registry and re-encoding as Flate | `PdfRedactionOptions.Decoders` | annotate | readback+pdfium | unmapped | |
-| annotate.redact.annots | Annotations, form fields and alternate texts under a region removed or cleared | `PdfRedactionResult.FieldsCleared`, `PdfRedactionResult.AlternateTextsRemoved` | annotate | readback+pdftotext | unmapped |  |
-| annotate.redact.metadata | `MetadataTerms` cleared from Info and XMP | `PdfRedactionOptions.MetadataTerms`, `PdfRedactionResult.MetadataCleared` | annotate | readback+pdftotext+qpdf | unmapped |  |
-| annotate.redact.embedded | `RemoveEmbeddedFiles` | `PdfRedactionOptions.RemoveEmbeddedFiles` | annotate | readback+qpdf | unmapped |  |
-| annotate.redact.javascript | `RemoveJavaScript` | `PdfRedactionOptions.RemoveJavaScript` | annotate | readback+qpdf | unmapped |  |
-| annotate.redact.thumbnails | `RemoveThumbnails` | `PdfRedactionOptions.RemoveThumbnails` | annotate | readback+qpdf | unmapped |  |
-| annotate.redact.signatures | Redaction invalidates signatures and says so | `PdfRedactionResult.SignaturesInvalidated`, `PdfRedactionResult.Warnings`, `PdfDocument.IsRedacted` | annotate | readback | unmapped | |
-| annotate.redact.failclosed | A page that cannot be rewritten fails the whole redaction with the page index; nothing is half-redacted | `PdfRedactionException.*` | annotate | construction | unmapped | |
+| annotate.markup.kinds | Write highlight, strike-out, underline, squiggly and caret annotations with a generated normal appearance | `PdfPage.AddMarkupAnnotation`, `PdfMarkupAnnotationOptions.Kind`, `PdfMarkupKind.*` | annotate | readback+mutool+pdfium | covered | own:annotate/markup/kinds/*, own:annotate/markup/errors/caret-with-quads, own:annotate/markup/errors/not-editable |
+| annotate.markup.quads | Quad points from rectangles or explicit corners | `PdfMarkupAnnotationOptions.Quads`, `PdfMarkupQuad.*` | annotate | readback | covered | own:annotate/markup/quads/*, own:annotate/markup/errors/later-valid-call-still-works, own:annotate/markup/errors/no-quads |
+| annotate.markup.color | `Color` of the annotation | `PdfMarkupAnnotationOptions.Color` | annotate | readback | covered | own:annotate/markup/color/*, own:annotate/markup/errors/colour-out-of-range, own:annotate/markup/errors/colour-with-two-components |
+| annotate.markup.opacity | `Opacity` written as `/CA` | `PdfMarkupAnnotationOptions.Opacity` | annotate | readback+pdfium | covered | own:annotate/markup/opacity/*, own:annotate/markup/errors/opacity-above-one, own:annotate/markup/errors/opacity-zero |
+| annotate.markup.contents | `Contents` text | `PdfMarkupAnnotationOptions.Contents` | annotate | readback | covered | own:annotate/markup/contents/* |
+| annotate.markup.title | `Title` (the author) | `PdfMarkupAnnotationOptions.Title` | annotate | readback | covered | own:annotate/markup/contents/none-leaves-it-out, own:annotate/markup/title/author |
+| annotate.markup.name | `Name`, the annotation's unique name | `PdfMarkupAnnotationOptions.Name` | annotate | readback | covered | own:annotate/markup/contents/none-leaves-it-out, own:annotate/markup/name/unique-name |
+| annotate.markup.modified | `ModifiedDate` from the caller, never the clock | `PdfMarkupAnnotationOptions.ModifiedDate` | annotate | readback | covered | own:annotate/markup/modified/*, own:annotate/markup/contents/none-leaves-it-out |
+| annotate.markup.flags | `Flags` annotation flag bits | `PdfMarkupAnnotationOptions.Flags` | annotate | readback | covered | own:annotate/markup/flags/* |
+| annotate.markup.rectangle | `Rectangle` explicit, else derived from the quads | `PdfMarkupAnnotationOptions.Rectangle` | annotate | readback | covered | own:annotate/markup/rectangle/*, own:annotate/markup/errors/caret-without-rectangle |
+| annotate.markup.rectdiff | `RectangleDifferences` for carets | `PdfMarkupAnnotationOptions.RectangleDifferences` | annotate | readback | covered | own:annotate/markup/rectdiff/* |
+| annotate.markup.popup | An optional Popup with rectangle and open state, parented to the markup | `PdfMarkupAnnotationOptions.Popup`, `PdfMarkupPopup.*` | annotate | readback+qpdf | covered | own:annotate/markup/popup/*, own:annotate/markup/errors/empty-popup-rectangle |
+| annotate.markup.caret | Caret symbol: none or paragraph | `PdfMarkupAnnotationOptions.CaretSymbol`, `PdfCaretSymbol.*` | annotate | readback | covered | own:annotate/markup/caret/* |
+| annotate.markup.deterministic | Object numbers follow call order; identical input gives identical bytes; incremental save keeps earlier signatures valid | `PdfPage.AddMarkupAnnotation`, `PdfDocument.SaveIncremental` | annotate | invariant+openssl | covered | own:annotate/markup/deterministic/*, own:annotate/markup/kinds/several-annotations-keep-call-order |
+| annotate.redact.regions | Redact regions: glyphs, vector paths, images blanked or removed under the rectangles; extraction afterwards finds nothing | `PdfDocument.Redact`, `PdfRedactionRegion.*`, `PdfRedactionResult.GlyphsRemoved`, `PdfRedactionResult.PathsRemoved`, `PdfRedactionResult.ImagesBlanked`, `PdfRedactionResult.ImagesRemoved`, `PdfRedactionResult.PagesProcessed` | annotate | readback+pdftotext+mutool | covered | own:annotate/errors/*, own:annotate/regions/glyphs/*, own:annotate/contained/default-removes-any-overlap, own:annotate/contained/touching-by-less-than-a-hundredth-does-not-count, own:annotate/images/area-outside-the-image-changes-nothing, own:annotate/images/decoders/no-decoder-removes-the-image-whole, own:annotate/images/flate-samples-are-blanked, own:annotate/images/gray-samples-are-blanked, own:annotate/images/inline-image-is-removed-whole, own:annotate/images/shared-image-is-copied, own:annotate/images/soft-masked-image-keeps-no-colour-under-the-area, own:annotate/images/stencil-mask-bits-become-unpainted, own:annotate/state/full-save-is-byte-identical-for-identical-calls |
+| annotate.redact.annotations | Apply `/Redact` annotations: the regions come from their quads; the annotations are removed or kept | `PdfDocument.ApplyRedactAnnotations`, `PdfRedactionOptions.Annotations`, `PdfRedactionAnnotationMode.*`, `PdfRedactionResult.RedactAnnotationsApplied`, `PdfRedactionResult.AnnotationsRemoved` | annotate | readback+pdftotext | covered | own:annotate/apply/* |
+| annotate.redact.overlay.color | Overlay fill colour, per region and as the default | `PdfRedactionOptions.Overlay`, `PdfRedactionOverlay.Color`, `PdfRedactionRegion.*` | annotate | readback+pdfium | covered | own:annotate/apply/options-overlay-colours-annotations-without-ic, own:annotate/overlay/default-overlay-is-black, own:annotate/overlay/none-leaves-the-area-blank, own:annotate/overlay/option-colour-cmyk-black, own:annotate/overlay/option-colour-gray, own:annotate/overlay/option-colour-rgb, own:annotate/overlay/region-colour-wins-over-the-option, own:annotate/overlay/region-fill-colour |
+| annotate.redact.overlay.text | Overlay text per region | `PdfRedactionOverlay.TextColor` | annotate | readback+pdfium | covered | own:annotate/overlay/text-colour, own:annotate/overlay/text-colour-default-is-white, own:annotate/overlay/text-is-drawn-over-the-box |
+| annotate.redact.overlay.size | Overlay text size | `PdfRedactionOverlay.TextSize` | annotate | readback+pdfium | covered | own:annotate/overlay/text-size, own:annotate/overlay/text-size-automatic-fits-the-area |
+| annotate.redact.vectors | Vector handling: remove whole paths or clip them out | `PdfRedactionOptions.VectorMode`, `PdfRedactionVectorMode.*` | annotate | readback+pdfium | covered | own:annotate/vectors/* |
+| annotate.redact.contained | `FullyContainedOnly` redacts only objects wholly inside a region | `PdfRedactionOptions.FullyContainedOnly` | annotate | readback | covered | own:annotate/contained/* |
+| annotate.redact.decoders | Image blanking through the decoder registry and re-encoding as Flate | `PdfRedactionOptions.Decoders` | annotate | readback+pdfium | covered | own:annotate/images/decoders/* |
+| annotate.redact.annots | Annotations, form fields and alternate texts under a region removed or cleared | `PdfRedactionResult.FieldsCleared`, `PdfRedactionResult.AlternateTextsRemoved` | annotate | readback+pdftotext | covered | own:annotate/annots/* |
+| annotate.redact.metadata | `MetadataTerms` cleared from Info and XMP | `PdfRedactionOptions.MetadataTerms`, `PdfRedactionResult.MetadataCleared` | annotate | readback+pdftotext+qpdf | covered | own:annotate/metadata/* |
+| annotate.redact.embedded | `RemoveEmbeddedFiles` | `PdfRedactionOptions.RemoveEmbeddedFiles` | annotate | readback+qpdf | covered | own:annotate/embedded/* |
+| annotate.redact.javascript | `RemoveJavaScript` | `PdfRedactionOptions.RemoveJavaScript` | annotate | readback+qpdf | covered | own:annotate/javascript/* |
+| annotate.redact.thumbnails | `RemoveThumbnails` | `PdfRedactionOptions.RemoveThumbnails` | annotate | readback+qpdf | covered | own:annotate/thumbnails/* |
+| annotate.redact.signatures | Redaction invalidates signatures and says so | `PdfRedactionResult.SignaturesInvalidated`, `PdfRedactionResult.Warnings`, `PdfDocument.IsRedacted` | annotate | readback | covered | own:annotate/signatures/*, own:annotate/state/incremental-save-after-redaction-is-refused, own:annotate/state/is-not-redacted-before-or-without-redaction, own:annotate/state/is-redacted-after-redaction |
+| annotate.redact.failclosed | A page that cannot be rewritten fails the whole redaction with the page index; nothing is half-redacted | `PdfRedactionException.*` | annotate | construction | covered | own:annotate/failclosed/* |
 
 ## sign: verifying and creating signatures
 
@@ -815,56 +815,56 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| layoutbox.padding | Padding on all sides, and horizontal and vertical | `Slot.Padding`, `Box.Padding` | layout | recorder | unmapped |  |
-| layoutbox.padding.sides | Padding top, bottom, left and right | `Slot.PaddingTop`, `Slot.PaddingBottom`, `Slot.PaddingLeft`, `Slot.PaddingRight` | layout | recorder | unmapped |  |
-| layoutbox.padding.logical | Padding at the start and end, flipping with direction | `Slot.PaddingStart`, `Slot.PaddingEnd`, `Box.PaddingStart`, `Box.PaddingEnd` | layout | recorder | unmapped |  |
-| layoutbox.margin | Margin on all sides, and horizontal and vertical | `Slot.Margin`, `Box.Margin` | layout | recorder | unmapped |  |
-| layoutbox.margin.sides | Margin top, bottom, left and right | `Slot.MarginTop`, `Slot.MarginBottom`, `Slot.MarginLeft`, `Slot.MarginRight` | layout | recorder | unmapped |  |
-| layoutbox.margin.logical | Margin at the start and end, flipping with direction | `Slot.MarginStart`, `Slot.MarginEnd`, `Box.MarginStart`, `Box.MarginEnd` | layout | recorder | unmapped |  |
-| layoutbox.border | A border on all sides: width, colour | `Slot.Border`, `Border.*`, `Box.SetBorders` | layout | recorder+pdfium | unmapped |  |
-| layoutbox.border.sides | Borders top, bottom, left and right | `Slot.BorderTop`, `Slot.BorderBottom`, `Slot.BorderLeft`, `Slot.BorderRight`, `Box.BorderTop`, `Box.BorderBottom`, `Box.BorderLeft`, `Box.BorderRight` | layout | recorder+pdfium | unmapped |  |
-| layoutbox.border.logical | Borders at the start and end, flipping with direction | `Slot.BorderStart`, `Slot.BorderEnd`, `Box.BorderStart`, `Box.BorderEnd` | layout | recorder+pdfium | unmapped |  |
-| layoutbox.border.style | Solid, dashed and dotted | `BorderStyle.*` | layout | recorder+pdfium | unmapped |  |
-| layoutbox.background | Background colour and gradient; the gradient replaces the colour and is clipped to rounded corners | `Slot.Background`, `Box.Background`, `Box.BackgroundGradient` | layout | recorder+pdfium | unmapped | |
-| layoutbox.gradient | Linear, horizontal, vertical and circular gradients: angle, stops, centre, extent | `LayoutGradient.*`, `LayoutGradientStop.*`, `RadialExtent.*` | layout | recorder+pdfium | unmapped | |
-| layoutbox.rounded | Rounded corners | `Slot.Rounded`, `Box.CornerRadius` | layout | recorder+pdfium | unmapped | |
-| layoutbox.opacity | Opacity fades the box and its background, not the content | `Slot.Opacity`, `Box.Opacity` | layout | recorder+pdfium | unmapped | |
-| layoutbox.size.width | Fixed width | `Slot.Width`, `Box.Width` | layout | recorder | unmapped |  |
-| layoutbox.size.height | Fixed height | `Slot.Height`, `Box.Height` | layout | recorder | unmapped |  |
-| layoutbox.size.min | Minimum width and height | `Slot.MinWidth`, `Slot.MinHeight`, `Box.MinWidth`, `Box.MinHeight` | layout | recorder | unmapped |  |
-| layoutbox.size.max | Maximum width and height | `Slot.MaxWidth`, `Slot.MaxHeight`, `Box.MaxWidth`, `Box.MaxHeight` | layout | recorder | unmapped |  |
-| layoutbox.aspect | Aspect ratio | `Slot.AspectRatio`, `Box.AspectRatio` | layout | recorder | unmapped | |
-| layoutbox.expand | Expand to the height offered | `Slot.ExpandHeight`, `Box.ExpandHeight` | layout | recorder | unmapped | |
-| layoutbox.align.horizontal | Left, centre, right, start and end | `Slot.AlignLeft`, `Slot.AlignCenter`, `Slot.AlignRight`, `Slot.AlignStart`, `Slot.AlignEnd`, `Box.HorizontalAlignment`, `HorizontalAlignment.*` | layout | recorder | unmapped |  |
-| layoutbox.align.vertical | Top, middle and bottom | `Slot.AlignTop`, `Slot.AlignMiddle`, `Slot.AlignBottom`, `Box.VerticalAlignment`, `VerticalAlignment.*` | layout | recorder | unmapped |  |
-| layoutbox.direction | A slot's direction override: left to right and right to left | `Slot.Direction`, `Slot.LeftToRight`, `Slot.RightToLeft`, `Element.Direction` | layout | recorder+pdftotext | unmapped | |
-| layoutbox.rotate | Rotate by an angle about the box; the child is offered the page height as width at 90 degrees | `Slot.Rotate`, `Rotate.*` | layout | recorder | unmapped | |
-| layoutbox.scale | Scale by one factor or two; translate | `Slot.Scale`, `Slot.Translate`, `Scale.*`, `Translate.*` | layout | recorder | unmapped | |
-| layoutbox.scaletofit | Scale an element down to fit the space, with a minimum scale | `Slot.ScaleToFit`, `ScaleToFit.*` | layout | recorder | unmapped | |
-| layoutbox.shrink | A wrapper no larger than its content | `Slot.Shrink`, `Shrink.*` | layout | recorder | unmapped | |
-| layoutbox.unconstrained | Lay out as if space were unlimited, reserving nothing or the offered space | `Slot.Unconstrained`, `Unconstrained.*`, `UnconstrainedSpace.*` | layout | recorder | unmapped | |
-| layoutbox.single | Wrappers around one child share its measure and placement | `SingleChildElement.*`, `Element.Name`, `Slot.Name` | layout | recorder | unmapped | |
-| layoutbox.insets | Insets from one value, symmetric values and four sides | `Insets.*` | layout | spec | unmapped | |
-| layoutbox.showif | `ShowIf` with a value or a per-page predicate; omitted content takes no space and writes no structure | `Slot.ShowIf`, `ShowIf.*`, `PagePosition.*` | layout | recorder+readback | unmapped | |
-| layoutbox.showonce | `ShowOnce` and `SkipOnce` on repeated headers, footers and table rows | `Slot.ShowOnce`, `Slot.SkipOnce`, `ShowOnce.*`, `SkipOnce.*` | layout | recorder+readback | unmapped | |
+| layoutbox.padding | Padding on all sides, and horizontal and vertical | `Slot.Padding`, `Box.Padding` | layout | recorder | covered | own:layout/box/padding/all, own:layout/box/padding/four-values, own:layout/box/padding/horizontal-vertical |
+| layoutbox.padding.sides | Padding top, bottom, left and right | `Slot.PaddingTop`, `Slot.PaddingBottom`, `Slot.PaddingLeft`, `Slot.PaddingRight` | layout | recorder | covered | own:layout/box/padding/sides, own:layout/box/padding/sides-right-narrow |
+| layoutbox.padding.logical | Padding at the start and end, flipping with direction | `Slot.PaddingStart`, `Slot.PaddingEnd`, `Box.PaddingStart`, `Box.PaddingEnd` | layout | recorder | covered | own:layout/box/padding/logical-ltr, own:layout/box/padding/logical-rtl |
+| layoutbox.margin | Margin on all sides, and horizontal and vertical | `Slot.Margin`, `Box.Margin` | layout | recorder | covered | own:layout/box/margin/all, own:layout/box/margin/four-values, own:layout/box/margin/horizontal-vertical |
+| layoutbox.margin.sides | Margin top, bottom, left and right | `Slot.MarginTop`, `Slot.MarginBottom`, `Slot.MarginLeft`, `Slot.MarginRight` | layout | recorder | covered | own:layout/box/margin/sides, own:layout/box/margin/sides-wrap |
+| layoutbox.margin.logical | Margin at the start and end, flipping with direction | `Slot.MarginStart`, `Slot.MarginEnd`, `Box.MarginStart`, `Box.MarginEnd` | layout | recorder | covered | own:layout/box/margin/logical-ltr, own:layout/box/margin/logical-rtl |
+| layoutbox.border | A border on all sides: width, colour | `Slot.Border`, `Border.*`, `Box.SetBorders` | layout | recorder+pdfium | covered | own:layout/box/border/all, own:layout/box/border/all-wide, own:layout/box/border/inside-margin |
+| layoutbox.border.sides | Borders top, bottom, left and right | `Slot.BorderTop`, `Slot.BorderBottom`, `Slot.BorderLeft`, `Slot.BorderRight`, `Box.BorderTop`, `Box.BorderBottom`, `Box.BorderLeft`, `Box.BorderRight` | layout | recorder+pdfium | covered | own:layout/box/border/side-bottom, own:layout/box/border/side-left, own:layout/box/border/side-right, own:layout/box/border/side-top, own:layout/box/border/sides-same-colour-unequal |
+| layoutbox.border.logical | Borders at the start and end, flipping with direction | `Slot.BorderStart`, `Slot.BorderEnd`, `Box.BorderStart`, `Box.BorderEnd` | layout | recorder+pdfium | covered | own:layout/box/border/logical-ltr, own:layout/box/border/logical-rtl |
+| layoutbox.border.style | Solid, dashed and dotted | `BorderStyle.*` | layout | recorder+pdfium | covered | own:layout/box/border/style-dashed, own:layout/box/border/style-dotted, own:layout/box/border/style-solid |
+| layoutbox.background | Background colour and gradient; the gradient replaces the colour and is clipped to rounded corners | `Slot.Background`, `Box.Background`, `Box.BackgroundGradient` | layout | recorder+pdfium | covered | own:layout/box/background/colour, own:layout/box/background/gradient-replaces-colour, own:layout/box/background/gradient-rounded-clip, own:layout/box/background/in-margin-and-padding |
+| layoutbox.gradient | Linear, horizontal, vertical and circular gradients: angle, stops, centre, extent | `LayoutGradient.*`, `LayoutGradientStop.*`, `RadialExtent.*` | layout | recorder+pdfium | covered | own:layout/box/gradient/circle-closest-corner, own:layout/box/gradient/circle-closest-side, own:layout/box/gradient/circle-defaults, own:layout/box/gradient/circle-farthest-corner, own:layout/box/gradient/circle-farthest-side, own:layout/box/gradient/cmyk-stops, own:layout/box/gradient/gray-stops, own:layout/box/gradient/hard-edge, own:layout/box/gradient/inside-margin-under-border, own:layout/box/gradient/linear-angle-0, own:layout/box/gradient/linear-angle-200, own:layout/box/gradient/linear-angle-270, own:layout/box/gradient/linear-angle-45-three-stops, own:layout/box/gradient/linear-horizontal, own:layout/box/gradient/linear-vertical, own:layout/box/gradient/page-background, own:layout/box/gradient/refused-decreasing-positions, own:layout/box/gradient/refused-mixed-colour-spaces, own:layout/box/gradient/refused-one-stop, own:layout/box/gradient/refused-position-above-one, own:layout/box/gradient/replaces-colour-when-both-set |
+| layoutbox.rounded | Rounded corners | `Slot.Rounded`, `Box.CornerRadius` | layout | recorder+pdfium | covered | own:layout/box/rounded/radius-12, own:layout/box/rounded/radius-6, own:layout/box/rounded/with-border |
+| layoutbox.opacity | Opacity fades the box and its background, not the content | `Slot.Opacity`, `Box.Opacity` | layout | recorder+pdfium | covered | own:layout/box/opacity/0.25, own:layout/box/opacity/0.5, own:layout/box/opacity/default-is-opaque |
+| layoutbox.size.width | Fixed width | `Slot.Width`, `Box.Width` | layout | recorder | covered | own:layout/box/size/width, own:layout/box/size/width-and-height-in-padding |
+| layoutbox.size.height | Fixed height | `Slot.Height`, `Box.Height` | layout | recorder | covered | own:layout/box/size/height |
+| layoutbox.size.min | Minimum width and height | `Slot.MinWidth`, `Slot.MinHeight`, `Box.MinWidth`, `Box.MinHeight` | layout | recorder | covered | own:layout/box/size/min-below-content-changes-nothing, own:layout/box/size/min-height, own:layout/box/size/min-width-in-auto-row-item |
+| layoutbox.size.max | Maximum width and height | `Slot.MaxWidth`, `Slot.MaxHeight`, `Box.MaxWidth`, `Box.MaxHeight` | layout | recorder | covered | own:layout/box/size/max-height-cuts-taller-content, own:layout/box/size/max-width, own:layout/box/size/max-width-in-auto-row-item |
+| layoutbox.aspect | Aspect ratio | `Slot.AspectRatio`, `Box.AspectRatio` | layout | recorder | covered | own:layout/box/aspect/ratio-1, own:layout/box/aspect/ratio-2, own:layout/box/aspect/ratio-4 |
+| layoutbox.expand | Expand to the height offered | `Slot.ExpandHeight`, `Box.ExpandHeight` | layout | recorder | covered | own:layout/box/expand/in-column-after-sibling, own:layout/box/expand/page-height |
+| layoutbox.align.horizontal | Left, centre, right, start and end | `Slot.AlignLeft`, `Slot.AlignCenter`, `Slot.AlignRight`, `Slot.AlignStart`, `Slot.AlignEnd`, `Box.HorizontalAlignment`, `HorizontalAlignment.*` | layout | recorder | covered | own:layout/box/align/horizontal-center, own:layout/box/align/horizontal-end, own:layout/box/align/horizontal-end-rtl, own:layout/box/align/horizontal-left, own:layout/box/align/horizontal-left-rtl, own:layout/box/align/horizontal-right, own:layout/box/align/horizontal-right-rtl, own:layout/box/align/horizontal-start, own:layout/box/align/horizontal-start-rtl, own:layout/box/align/text-aligns-not-box |
+| layoutbox.align.vertical | Top, middle and bottom | `Slot.AlignTop`, `Slot.AlignMiddle`, `Slot.AlignBottom`, `Box.VerticalAlignment`, `VerticalAlignment.*` | layout | recorder | covered | own:layout/box/align/nine-point, own:layout/box/align/vertical-bottom, own:layout/box/align/vertical-middle, own:layout/box/align/vertical-top |
+| layoutbox.direction | A slot's direction override: left to right and right to left | `Slot.Direction`, `Slot.LeftToRight`, `Slot.RightToLeft`, `Element.Direction` | layout | recorder+pdftotext | covered | own:layout/box/direction/enum-form, own:layout/box/direction/left-to-right-inside-rtl-document, own:layout/box/direction/row-ltr-default, own:layout/box/direction/row-right-to-left-slot, own:layout/box/direction/rtl-document-mirrors-rows |
+| layoutbox.rotate | Rotate by an angle about the box; the child is offered the page height as width at 90 degrees | `Slot.Rotate`, `Rotate.*` | layout | recorder | covered | own:layout/box/rotate/180, own:layout/box/rotate/270, own:layout/box/rotate/30, own:layout/box/rotate/90, own:layout/box/rotate/reserves-the-turned-box, own:layout/box/rotate/splitting-content-is-refused |
+| layoutbox.scale | Scale by one factor or two; translate | `Slot.Scale`, `Slot.Translate`, `Scale.*`, `Translate.*` | layout | recorder | covered | own:layout/box/scale/does-not-split, own:layout/box/scale/two-factors, own:layout/box/scale/uniform, own:layout/box/translate/moves-drawing-not-layout, own:layout/box/translate/negative, own:layout/box/translate/rtl-mirrors-x |
+| layoutbox.scaletofit | Scale an element down to fit the space, with a minimum scale | `Slot.ScaleToFit`, `ScaleToFit.*` | layout | recorder | covered | own:layout/box/scaletofit/fits-is-unchanged, own:layout/box/scaletofit/minimum-scale-allows, own:layout/box/scaletofit/minimum-scale-refuses, own:layout/box/scaletofit/never-scales-up, own:layout/box/scaletofit/too-tall-scales-down, own:layout/box/scaletofit/too-wide-table-scales-down |
+| layoutbox.shrink | A wrapper no larger than its content | `Slot.Shrink`, `Shrink.*` | layout | recorder | covered | own:layout/box/shrink/hugs-the-text, own:layout/box/shrink/wraps-long-text-at-the-offered-width |
+| layoutbox.unconstrained | Lay out as if space were unlimited, reserving nothing or the offered space | `Slot.Unconstrained`, `Unconstrained.*`, `UnconstrainedSpace.*` | layout | recorder | covered | own:layout/box/unconstrained/none-reserves-nothing, own:layout/box/unconstrained/offered-reserves-its-height |
+| layoutbox.single | Wrappers around one child share its measure and placement | `SingleChildElement.*`, `Element.Name`, `Slot.Name` | layout | recorder | covered | own:layout/box/single/debug-overlay-draws-the-name, own:layout/box/single/name-changes-no-geometry, own:layout/box/single/wrappers-share-their-childs-measure |
+| layoutbox.insets | Insets from one value, symmetric values and four sides | `Insets.*` | layout | spec | covered | own:layout/box/margin/all, own:layout/box/margin/four-values, own:layout/box/margin/horizontal-vertical, own:layout/box/padding/all, own:layout/box/padding/four-values, own:layout/box/padding/horizontal-vertical |
+| layoutbox.showif | `ShowIf` with a value or a per-page predicate; omitted content takes no space and writes no structure | `Slot.ShowIf`, `ShowIf.*`, `PagePosition.*` | layout | recorder+readback | partial | own:layout/box/showif/even-pages-footer, own:layout/box/showif/false-takes-no-space, own:layout/box/showif/first-page-header-only, own:layout/box/showif/hidden-border-and-padding-vanish, own:layout/box/showif/odd-pages-header, own:layout/box/showif/page-index-predicate, own:layout/box/showif/true-shows |
+| layoutbox.showonce | `ShowOnce` and `SkipOnce` on repeated headers, footers and table rows | `Slot.ShowOnce`, `Slot.SkipOnce`, `ShowOnce.*`, `SkipOnce.*` | layout | recorder+readback | partial | own:layout/box/showonce/flowing-content-shows-once, own:layout/box/showonce/header-first-page-only, own:layout/box/showonce/new-section-is-a-first-time-again, own:layout/box/showonce/skip-once-footer-repeats-only, own:layout/box/showonce/skip-once-inside-a-header-column |
 
 ## layoutflow: columns, rows, layers, lists and page breaks
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| layoutflow.column | Vertical stacks with spacing and item alignment; items split across pages | `Slot.Column`, `ColumnDescriptor.*`, `Column.*` | layout | recorder+pdftotext | unmapped | |
-| layoutflow.row | Horizontal rows of constant, relative and automatic items with spacing and vertical alignment; compact rows | `Slot.Row`, `RowDescriptor.*`, `Row.*`, `RowItem.*`, `RowItemWidth.*` | layout | recorder | unmapped | |
-| layoutflow.layers | Layers on top of each other, one primary that sizes the group; overflow of the others is cut with a note | `Slot.Layers`, `LayersDescriptor.*`, `Layers.*` | layout | recorder | unmapped | |
-| layoutflow.spacer | Empty space with a height and an optional width | `Slot.Spacer`, `Spacer.*` | layout | recorder | unmapped | |
-| layoutflow.pagebreak | An explicit page break; inside header rows it is dropped | `Slot.PageBreak`, `PageBreak.*` | layout | recorder+mutool | unmapped | |
-| layoutflow.keeptogether | Keep an element on one page; an element taller than a page splits with a note | `Slot.KeepTogether`, `KeepTogether.*` | layout | recorder+mutool | unmapped | |
-| layoutflow.keepwithnext | Keep an element with the next; headings never end a page | `Slot.KeepWithNext`, `Element.KeepWithNext` | layout | recorder+mutool | unmapped | |
-| layoutflow.ensurespace | Ensure a minimum height remains or start a new page | `Slot.EnsureSpace`, `EnsureSpace.*` | layout | recorder | unmapped | |
-| layoutflow.list | Bulleted and numbered lists: bullet text, number style, start, suffix, marker format, font, size, colour, width and gap, spacing, nesting, custom markers | `Slot.List`, `ListDescriptor.*`, `ItemList.*`, `ListItem.*`, `ListKind.*` | layout | recorder+pdftotext | unmapped | |
-| layoutflow.multicolumn | Multi-column flow: count, gap, rules, spacing, balanced or sequential fill, column breaks, the column limit | `Slot.MultiColumn`, `MultiColumnDescriptor.*`, `MultiColumn.*`, `ColumnFill.*`, `ColumnBreak.*` | layout | recorder+pdftotext | unmapped | |
-| layoutflow.canvas | A canvas element drawn with the content builder in a box of a given height and width | `Slot.Canvas`, `Canvas.*`, `CanvasSurface.Builder`, `CanvasSurface.Width`, `CanvasSurface.Height` | layout | recorder+pdfium | unmapped | |
-| layoutflow.aside | Aside and footnote wrappers | `Slot.Aside`, `Slot.Footnote` | layout | readback | unmapped | |
-| layoutflow.paginate | Pagination core: break opportunities, rule precedence, repeated content; every element placed exactly once, nothing outside its box | `Element.Name` | layout | invariant+recorder | unmapped | |
+| layoutflow.column | Vertical stacks with spacing and item alignment; items split across pages | `Slot.Column`, `ColumnDescriptor.*`, `Column.*` | layout | recorder+pdftotext | covered | own:layout/flow/column/item-alignment-center, own:layout/flow/column/item-alignment-end, own:layout/flow/column/item-alignment-end-rtl, own:layout/flow/column/item-alignment-left, own:layout/flow/column/item-alignment-left-rtl, own:layout/flow/column/item-alignment-right, own:layout/flow/column/item-alignment-right-rtl, own:layout/flow/column/item-alignment-start, own:layout/flow/column/item-alignment-start-rtl, own:layout/flow/column/nested-columns, own:layout/flow/column/no-spacing, own:layout/flow/column/paragraph-splits-with-widows-and-orphans, own:layout/flow/column/spacing, own:layout/flow/column/splits-across-pages |
+| layoutflow.row | Horizontal rows of constant, relative and automatic items with spacing and vertical alignment; compact rows | `Slot.Row`, `RowDescriptor.*`, `Row.*`, `RowItem.*`, `RowItemWidth.*` | layout | recorder | partial | own:layout/flow/row/auto-items-take-their-content, own:layout/flow/row/constant-relative-auto-and-spacing, own:layout/flow/row/height-is-the-tallest-item, own:layout/flow/row/item-text-wraps-in-its-width, own:layout/flow/row/relative-weights-share-the-rest, own:layout/flow/row/rtl-mirrors, own:layout/flow/row/vertical-alignment-bottom, own:layout/flow/row/vertical-alignment-middle, own:layout/flow/row/vertical-alignment-top |
+| layoutflow.layers | Layers on top of each other, one primary that sizes the group; overflow of the others is cut with a note | `Slot.Layers`, `LayersDescriptor.*`, `Layers.*` | layout | recorder | covered | own:layout/flow/layers/back-to-front, own:layout/flow/layers/overflow-of-other-layers-is-cut-with-a-note, own:layout/flow/layers/primary-not-first, own:layout/flow/layers/primary-sets-the-size, own:layout/flow/layers/primary-splits-and-layers-repeat, own:layout/flow/layers/watermark-style-layer-above |
+| layoutflow.spacer | Empty space with a height and an optional width | `Slot.Spacer`, `Spacer.*` | layout | recorder | covered | own:layout/flow/spacer/at-a-page-top-takes-space, own:layout/flow/spacer/height, own:layout/flow/spacer/width-in-a-row, own:layout/flow/spacer/with-spacing |
+| layoutflow.pagebreak | An explicit page break; inside header rows it is dropped | `Slot.PageBreak`, `PageBreak.*` | layout | recorder+mutool | covered | own:layout/flow/pagebreak/at-a-page-top-is-ignored, own:layout/flow/pagebreak/ends-the-page, own:layout/flow/pagebreak/in-a-row-item-column, own:layout/flow/pagebreak/two-in-a-row-count-once, own:layout/flow/pagebreak/with-nothing-after-starts-a-blank-page |
+| layoutflow.keeptogether | Keep an element on one page; an element taller than a page splits with a note | `Slot.KeepTogether`, `KeepTogether.*` | layout | recorder+mutool | covered | own:layout/flow/keeptogether/fits-stays-in-place, own:layout/flow/keeptogether/moves-the-block-whole, own:layout/flow/keeptogether/paragraph, own:layout/flow/keeptogether/taller-than-a-page-splits-with-a-note, own:layout/flow/keeptogether/without-it-the-block-splits |
+| layoutflow.keepwithnext | Keep an element with the next; headings never end a page | `Slot.KeepWithNext`, `Element.KeepWithNext` | layout | recorder+mutool | covered | own:layout/flow/keepwithnext/at-a-page-top-the-chain-is-placed-as-it-comes, own:layout/flow/keepwithnext/chain-of-two, own:layout/flow/keepwithnext/heading-moves-with-its-paragraph, own:layout/flow/keepwithnext/passes-through-wrappers, own:layout/flow/keepwithnext/without-it-the-heading-is-stranded |
+| layoutflow.ensurespace | Ensure a minimum height remains or start a new page | `Slot.EnsureSpace`, `EnsureSpace.*` | layout | recorder | covered | own:layout/flow/ensurespace/at-a-page-top-is-satisfied-by-an-empty-page, own:layout/flow/ensurespace/enough-room-stays, own:layout/flow/ensurespace/too-little-room-moves-on |
+| layoutflow.list | Bulleted and numbered lists: bullet text, number style, start, suffix, marker format, font, size, colour, width and gap, spacing, nesting, custom markers | `Slot.List`, `ListDescriptor.*`, `ItemList.*`, `ListItem.*`, `ListKind.*` | layout | recorder+pdftotext | covered | own:layout/flow/list/bullet-text, own:layout/flow/list/bulleted-default-bullet, own:layout/flow/list/continues-across-pages, own:layout/flow/list/custom-marker-per-item, own:layout/flow/list/empty-suffix, own:layout/flow/list/marker-font, own:layout/flow/list/marker-format, own:layout/flow/list/marker-size-and-colour, own:layout/flow/list/marker-width-and-gap, own:layout/flow/list/nesting-alternates-bullet-and-dash, own:layout/flow/list/numbered-arabic, own:layout/flow/list/numbered-lower-letters, own:layout/flow/list/numbered-lower-roman, own:layout/flow/list/numbered-upper-letters, own:layout/flow/list/numbered-upper-roman, own:layout/flow/list/roman-numerals-of-4-9-14, own:layout/flow/list/rtl-markers-hang-on-the-right, own:layout/flow/list/spacing, own:layout/flow/list/start-and-widest-marker-column, own:layout/flow/list/suffix, own:layout/flow/list/wrapped-item-hangs-and-repeats-no-marker |
+| layoutflow.multicolumn | Multi-column flow: count, gap, rules, spacing, balanced or sequential fill, column breaks, the column limit | `Slot.MultiColumn`, `MultiColumnDescriptor.*`, `MultiColumn.*`, `ColumnFill.*`, `ColumnBreak.*` | layout | recorder+pdftotext | covered | own:layout/flow/multicolumn/balanced-is-the-default, own:layout/flow/multicolumn/balanced-last-region, own:layout/flow/multicolumn/between-full-width-items, own:layout/flow/multicolumn/break-after-the-last-column-moves-on, own:layout/flow/multicolumn/break-at-the-top-of-a-column-is-ignored, own:layout/flow/multicolumn/column-break, own:layout/flow/multicolumn/count-0-is-refused, own:layout/flow/multicolumn/count-33-is-refused, own:layout/flow/multicolumn/gap-default-is-12, own:layout/flow/multicolumn/no-rule-without-content-in-the-next-column, own:layout/flow/multicolumn/one-column, own:layout/flow/multicolumn/onto-the-next-page, own:layout/flow/multicolumn/paragraph-wraps-in-the-column-width, own:layout/flow/multicolumn/rule-between-columns, own:layout/flow/multicolumn/sequential-fills-down-then-across, own:layout/flow/multicolumn/spacing-between-items, own:layout/flow/multicolumn/thirty-two-columns, own:layout/flow/multicolumn/three-columns-and-gap |
+| layoutflow.canvas | A canvas element drawn with the content builder in a box of a given height and width | `Slot.Canvas`, `Canvas.*`, `CanvasSurface.Builder`, `CanvasSurface.Width`, `CanvasSurface.Height` | layout | recorder+pdfium | covered | own:layout/flow/canvas/default-width-is-the-offered-width, own:layout/flow/canvas/does-not-split, own:layout/flow/canvas/graphics-state-does-not-leak, own:layout/flow/canvas/height-takes-space, own:layout/flow/canvas/is-clipped-to-its-box, own:layout/flow/canvas/rectangle-in-the-box, own:layout/flow/canvas/stroked-line |
+| layoutflow.aside | Aside and footnote wrappers | `Slot.Aside`, `Slot.Footnote` | layout | readback | covered | own:layout/flow/aside/footnote-writes-a-note-element, own:layout/flow/aside/writes-an-aside-element |
+| layoutflow.paginate | Pagination core: break opportunities, rule precedence, repeated content; every element placed exactly once, nothing outside its box | `Element.Name` | layout | invariant+recorder | covered | own:layout/flow/paginate/background-and-foreground-use-the-whole-page, own:layout/flow/paginate/keep-with-next-before-widows, own:layout/flow/paginate/orphans-keep-two-lines-at-the-page-bottom, own:layout/flow/paginate/random-tree-1, own:layout/flow/paginate/random-tree-2, own:layout/flow/paginate/random-tree-3, own:layout/flow/paginate/random-tree-4, own:layout/flow/paginate/random-tree-5, own:layout/flow/paginate/random-tree-6, own:layout/flow/paginate/random-tree-7, own:layout/flow/paginate/random-tree-8, own:layout/flow/paginate/repeated-header-and-footer-on-every-page |
 
 ## layouttext: paragraphs, spans, fonts, shaping and line breaking
 

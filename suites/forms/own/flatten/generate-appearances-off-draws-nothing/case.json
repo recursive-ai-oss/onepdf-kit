@@ -1,0 +1,62 @@
+{
+ "id": "own:forms/flatten/generate-appearances-off-draws-nothing",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (flattening) (GenerateAppearances = false: the widget without an appearance is removed and nothing is drawn)"
+ ],
+ "tags": [
+  "feature:forms.flatten.appearances"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten",
+     "options": {
+      "generate_appearances": false
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 0
+    }
+   }
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 0
+    }
+   ],
+   "text": {
+    "absent": [
+     [
+      0,
+      "GeneratedValue"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "own:forms/reset/all-skips-read-only-buttons-and-signatures",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (filling) (ResetAll skips read-only fields, push buttons and signatures; it returns the number of fields reset)"
+ ],
+ "tags": [
+  "feature:forms.reset"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "reset"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "count": 4
+   }
+  ],
+  "output": {
+   "fields": {
+    "a": {
+     "value": "D1"
+    },
+    "ro": {
+     "value": "kept"
+    },
+    "agree": {
+     "as": [
+      "Off"
+     ]
+    },
+    "size": {
+     "as": [
+      "Off",
+      "Off"
+     ]
+    },
+    "country": {
+     "value": null
+    }
+   },
+   "field_names": [
+    "a",
+    "ro",
+    "agree",
+    "size",
+    "country",
+    "go",
+    "sg"
+   ]
+  }
+ }
+}
