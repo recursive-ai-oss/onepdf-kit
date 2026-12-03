@@ -1,3 +1,6 @@
 {"format": "onepdf-kit-deviations/1", "entries": [
  {"case": "own:fonts/provider/registry-system-fonts-switch", "suite": "fonts", "category": "intended", "reason": "onepdf-go keeps installed fonts off by default so that output does not depend on the host; its UseSystemFonts doc comment says: \"It is off by default.\" The case expects on, the default of the C# library; the library reports its real state, false"}
+,{"case": "own:pdfua/save/pdf-a-2-cannot-go-with-pdf-ua-2", "suite": "pdfua", "category": "library-bug", "reason": "PDF/A conformance save not built yet; the combined PDF/A and PDF/UA save waits on it"}
+,{"case": "own:pdfua/save/pdf-a-2a-and-pdf-ua-1-in-one-file", "suite": "pdfua", "category": "library-bug", "reason": "PDF/A conformance save not built yet; the combined PDF/A and PDF/UA save waits on it"}
+,{"case": "own:pdfua/save/pdf-a-3a-and-pdf-ua-1-in-one-file", "suite": "pdfua", "category": "library-bug", "reason": "PDF/A conformance save not built yet; the combined PDF/A and PDF/UA save waits on it"}
 ]}
