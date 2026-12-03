@@ -134,6 +134,8 @@ class Skel:
             doc.put(2, 0, Dm(node))
             for i, p in enumerate(self.pages):
                 d = {"Type": N("Page"), "Parent": Ref(2)}
+                if "Resources" not in p and "Resources" not in self.root_pages:
+                    d["Resources"] = D()   # required on every page, inheritable (7.7.3.3)
                 d.update(p)
                 doc.put(3 + i, 0, Dm({k: v for k, v in d.items() if v is not None}))
         else:

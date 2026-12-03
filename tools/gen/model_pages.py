@@ -49,7 +49,7 @@ def cases_collection(add):
     # A nested tree: root(2) -> [A(3) -> [p4, p5], p6, B(7) -> [C(8) -> [p9], p10]]
     nodes = {
         1: Dm({"Type": N("Catalog"), "Pages": Ref(2)}),
-        2: Dm({"Type": N("Pages"), "Kids": [Ref(3), Ref(6), Ref(7)], "Count": 5, "MediaBox": MEDIA}),
+        2: Dm({"Type": N("Pages"), "Kids": [Ref(3), Ref(6), Ref(7)], "Count": 5, "MediaBox": MEDIA, "Resources": D()}),
         3: Dm({"Type": N("Pages"), "Parent": Ref(2), "Kids": [Ref(4), Ref(5)], "Count": 2}),
         4: Dm({"Type": N("Page"), "Parent": Ref(3)}), 5: Dm({"Type": N("Page"), "Parent": Ref(3)}),
         6: Dm({"Type": N("Page"), "Parent": Ref(2)}),
@@ -81,7 +81,7 @@ def cases_collection(add):
 
     # Page dictionaries reached through indirect /Kids entries written in reverse object order
     nodes3 = {1: Dm({"Type": N("Catalog"), "Pages": Ref(2)}),
-              2: Dm({"Type": N("Pages"), "Kids": [Ref(9), Ref(8), Ref(7)], "Count": 3, "MediaBox": MEDIA}),
+              2: Dm({"Type": N("Pages"), "Kids": [Ref(9), Ref(8), Ref(7)], "Count": 3, "MediaBox": MEDIA, "Resources": D()}),
               7: Dm({"Type": N("Page"), "Parent": Ref(2)}), 8: Dm({"Type": N("Page"), "Parent": Ref(2)}),
               9: Dm({"Type": N("Page"), "Parent": Ref(2)})}
     s = Skel(); s.page_node_objs = nodes3
@@ -98,6 +98,8 @@ def cases_inherit(add):
     R2 = Dm({"ProcSet": [N("PDF")]})
 
     def tree(root_extra, mid_extra, page_extra):
+        if not any("Resources" in x for x in (root_extra, mid_extra, page_extra)):
+            root_extra = {**root_extra, "Resources": D()}
         nodes = {1: Dm({"Type": N("Catalog"), "Pages": Ref(2)}),
                  2: Dm({"Type": N("Pages"), "Kids": [Ref(3)], "Count": 1, **root_extra}),
                  3: Dm({"Type": N("Pages"), "Parent": Ref(2), "Kids": [Ref(4)], "Count": 1, **mid_extra}),

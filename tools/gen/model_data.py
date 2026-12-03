@@ -295,8 +295,6 @@ def cases_ocg(add):
     oc("on-list-with-base-state-on-is-redundant", {"BaseState": N("ON"), "ON": [Ref(10)]}, [True, True, True])
     oc("group-names-utf16", {}, [True, True], groups=2, names=["\u56fe\u5c42 \u4e00", "Caf\u00e9"])
     oc("order-and-radio-groups-do-not-matter", {"Order": [Ref(10), [Ref(11), Ref(12)]], "RBGroups": [[Ref(10), Ref(11)]]}, [True, True, True])
-    oc("group-listed-in-both-lists-is-off", {"BaseState": N("ON"), "ON": [Ref(10)], "OFF": [Ref(10)]}, [False, True, True],
-       extra=["Table 98: when a group is in both lists the later (/OFF) entry wins is not stated; the kit does not judge this case's winner"]) if False else None
 
 
 # -- AcroForm ---------------------------------------------------------------------------------------------
@@ -310,7 +308,7 @@ def widget(extra=None, **kw):
     d = {"Type": N("Annot"), "Subtype": N("Widget"), "Rect": [10, 10, 100, 30]}
     d.update(kw)
     d.update(extra or {})
-    return d
+    return Dm(d)
 
 
 def form_case(add, name, fields: list[int], objs: dict, want: dict, rows, extra=None, acro=None, args=None, widgets=None, streams=None, pages_n=1):
@@ -388,27 +386,7 @@ def cases_form(add):
               {"fields": [{"kind": k, "partial_name": kinds[10 + i]["dict"]["T"]["string"] and ["t", "cb", "rb", "pb", "co", "lb", "sg", "un", "fo"][i]} for i, k in enumerate(expect)]},
               [ROW["fkinds"]], ["ISO 32000-2 12.7.4: /FT is Btn, Tx, Ch or Sig; 12.7.5.2.1 (Table 228): Ff bit 16 makes a radio button, bit 17 a push button; 12.7.5.4 (Table 232): bit 18 makes a combo box"],
               widgets=[])
-    # flags and kinds with flag combinations
-    kinds = {
-        10: fld(T=Tp("rb_and_push"), FT=N("Btn"), Ff=FF_RADIO | FF_PUSH),   # push button flag wins (pushbutton is a distinct bit)
-    }
     # --- values
-    objs = {
-        10: fld(T=Tp("t1"), FT=N("Tx"), V=Tp("hello"), DV=Tp("default"), MaxLen=12),
-        11: fld(T=Tp("t2"), FT=N("Tx"), V=Tu("\u65e5\u672c \u00e9")),
-        12: fld(T=Tp("t3"), FT=N("Tx")),
-        13: fld(T=Tp("t4"), FT=N("Tx"), V=Ref(30)),
-        14: fld(T=Tp("t5"), FT=N("Tx"), V=Tp("")),
-    }
-    form_case(add, "text-values", [10, 11, 12, 13, 14], objs,
-              {"fields": [
-                  {"kind": "text", "value": "hello", "values": ["hello"], "raw_value": {"string": b"hello".hex()}, "default_value": "default", "max_length": 12},
-                  {"value": "\u65e5\u672c \u00e9", "values": ["\u65e5\u672c \u00e9"]},
-                  {"value": None, "values": [], "default_value": None, "max_length": None, "raw_value": None},
-                  {"value": "indirect", "values": ["indirect"]},
-                  {"value": "", "values": [""]}]},
-              [ROW["fvalues"]], ["ISO 32000-2 12.7.5.3 (Table 229): the value of a text field is a text string (/V), /DV its default, /MaxLen the longest value"],
-              streams=None, widgets=[]) if False else None
     objs = {
         10: fld(T=Tp("t1"), FT=N("Tx"), V=Tp("hello"), DV=Tp("default"), MaxLen=12),
         11: fld(T=Tp("t2"), FT=N("Tx"), V=Tu("\u65e5\u672c \u00e9")),
@@ -417,7 +395,7 @@ def cases_form(add):
         14: fld(T=Tp("t5"), FT=N("Tx"), V=Tp("")),
         30: Tp("indirect"),
     }
-    form_case(add, "text-values", [10, 11, 12, 13, 14], {k: v for k, v in objs.items() if k != 30} | {30: objs[30]},
+    form_case(add, "text-values", [10, 11, 12, 13, 14], objs,
               {"fields": [
                   {"kind": "text", "value": "hello", "values": ["hello"], "raw_value": {"string": b"hello".hex()}, "default_value": "default", "max_length": 12},
                   {"value": "\u65e5\u672c \u00e9", "values": ["\u65e5\u672c \u00e9"]},

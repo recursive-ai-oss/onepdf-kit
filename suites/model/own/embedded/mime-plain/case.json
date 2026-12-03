@@ -1,0 +1,46 @@
+{
+ "id": "own:model/embedded/mime-plain",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11.4: /Subtype is the MIME media type as a name, with / written #2F"
+ ],
+ "tags": [
+  "feature:model.embedded"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "embedded"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "files": [
+    {
+     "name": "m.bin",
+     "has_content": true,
+     "content": {
+      "length": 3,
+      "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+     },
+     "page": -1,
+     "mime_type": "text/plain",
+     "size": 3,
+     "checksum": "900150983cd24fb0d6963f7d28e17f72"
+    }
+   ]
+  }
+ }
+}

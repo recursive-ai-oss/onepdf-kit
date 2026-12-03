@@ -86,6 +86,24 @@ def main() -> int:
                     print(f"PDFIUM DISAGREES {s.id}: pages {pages}, truth {w['pages']}")
             print(f"pdfium witness: {n} files opened, page counts compared, {bad3} disagree")
             bad += bad3
+        if "model" in suites:
+            from gen import model_witness
+            n = bad4 = 0
+            for s in specs:
+                if s.suite != "model" or "input.pdf" not in s.files:
+                    continue
+                n += 1
+                try:
+                    probs = model_witness.check(s.files["input.pdf"], s.args["view"], s.expect["model"], s.id)
+                except Exception as e:  # noqa: BLE001
+                    probs = [f"witness failed: {e}"]
+                if probs:
+                    bad4 += 1
+                    print(f"MODEL WITNESS DISAGREES {s.id}")
+                    for p in probs[:4]:
+                        print("   ", p)
+            print(f"model witness: {n} files read by qpdf and pdfium, {bad4} disagree")
+            bad += bad4
         if "filters" in suites:
             try:
                 from gen import ccitt_witness, filter_ccitt
