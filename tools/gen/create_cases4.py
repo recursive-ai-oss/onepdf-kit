@@ -16,7 +16,6 @@ def embedded():
     TAG = "re:^[A-Z]{6}\\+KitText(-Identity-H)?$"
     txt = "Hello Kit 42"
     base = [F(), draw([USE, c("draw_text", 20, 100, text=txt)])]
-    case(SPECS, "font/embed-subset-type0", "create", ["create.font.embed", "create.font.embed.subset"], [EMB, "ISO 32000-2 9.6.4 (font subsets), 9.7.4 (CIDFontType2)"], base, op=OP, inputs={"f": TT}, compress=None) if False else None
     outs = [{"ptext": [{"page": 0, "equals": txt}],
              "fonts": {"count": 1, "items": [{"expect": {"subtype": "Type0", "encoding": "Identity-H", "descendant_subtype": "CIDFontType2", "has_tag": True,
                                                        "base_font": TAG, "descriptor": {"file_key": "FontFile2"},
@@ -95,30 +94,33 @@ def writer():
     wcase("xref-stream", "create.writer.xref", {"xref": "stream"}, outputs=[{"xref": "stream"}])
     wcase("version", "create.writer.version", {"version": "1.4", "xref": "table"}, outputs=[{"header_version": "1.4"}])
     wcase("compress-off", "create.writer.compress", {"compress": False}, outputs=[{"pages": [{"content_has": ["re"]}]}])
-    wcase("document-id", "create.writer.id", {"document_id": ID}, outputs=[{"id": [ID, ID]}], repeat_check=None) if False else None
     case(SPECS, "writer/document-id-fixes-bytes", "create", ["create.writer.id", "create.output.deterministic"], [W, f"{ISO} 14.4 (file identifiers)"], list(page), op=OP, create=False,
          writer={"document_id": ID}, outputs=[{"id": [ID, ID]}], expect={"repeat": "fresh"})
-    wcase("language", "create.writer.language", {"language": "de-DE"}, outputs=[{"catalog": {"Lang": "de-DE"}}] if False else [{"at": [{"path": "Root/Lang", "text": "de-DE"}]}])
+    wcase("language", "create.writer.language", {"language": "de-DE"}, outputs=[{"at": [{"path": "Root/Lang", "text": "de-DE"}]}])
     wcase("display-title", "create.writer.title", {"display_document_title": True}, outputs=[{"at": [{"path": "Root/ViewerPreferences/DisplayDocTitle", "value": True}]}])
     wcase("viewer-preferences", "create.writer.viewerprefs", {"viewer_preferences": {"hide_toolbar": True, "fit_window": True, "num_copies": 3}},
           outputs=[{"at": [{"path": "Root/ViewerPreferences/HideToolbar", "value": True}, {"path": "Root/ViewerPreferences/FitWindow", "value": True}, {"path": "Root/ViewerPreferences/NumCopies", "value": 3}]}])
     wcase("info", "create.writer.info", {}, steps=[{"do": "set_info", "key": "Title", "value": "Report"}, {"do": "set_info", "key": "Author", "value": "Kit"}] + page,
-          outputs=[{"at": [{"path": "Trailer/Info/Title", "text": "Report"}, {"path": "Trailer/Info/Author", "text": "Kit"}]}] if False else [{}])
+          outputs=[{}])
     wcase("finish-once", "create.writer.stream", {}, steps=page + [{"do": "finish"}, {"do": "finish"}], failures=[{"step": 3, "kind": "state"}], outputs=[{}])
-    wcase("leave-open-false-closes-stream", "create.writer.leaveopen", {"leave_open": False}, steps=page + [{"do": "left_open"}], report={2: {"stream_open": False}}, outputs=[{}])
-    wcase("leave-open-true-keeps-stream", "create.writer.leaveopen", {"leave_open": True}, steps=page + [{"do": "left_open"}], report={2: {"stream_open": True}}, outputs=[{}])
+    wcase("leave-open-false-closes-stream", "create.writer.stream", {"leave_open": False}, steps=page + [{"do": "left_open"}], report={2: {"stream_open": False}}, outputs=[{}])
+    wcase("leave-open-true-keeps-stream", "create.writer.stream", {"leave_open": True}, steps=page + [{"do": "left_open"}], report={2: {"stream_open": True}}, outputs=[{}])
     wcase("bookmarks-and-destinations", "create.writer.outline", {},
           steps=page + [{"do": "begin_page", "width": 200, "height": 100}] + [{"do": "draw", "target": {"writer_page": True}, "calls": []}] +
                 [{"do": "bookmark", "title": "One", "level": 0, "page": 0, "top": 90}, {"do": "bookmark", "title": "Two", "level": 1, "page": 1, "top": 50},
                  {"do": "named_dest", "name": "d1", "page": 1, "top": 40}, {"do": "label_range", "page": 0, "style": "lower_roman"}],
-          outputs=[{"outlines": [{"title": "One", "children": [{"title": "Two"}]}]}] if False else [{"page_count": 2}])
+          outputs=[{"page_count": 2}])
     wcase("page-boxes", "create.writer.boxes", {}, steps=[{"do": "begin_page", "width": 200, "height": 100}, {"do": "page_box", "crop": [10, 10, 190, 90], "trim": [20, 20, 180, 80], "user_unit": 2},
                                                           {"do": "draw", "target": {"writer_page": True}, "calls": []}],
           outputs=[{"pages": [{"crop": [10, 10, 190, 90], "trim": [20, 20, 180, 80], "user_unit": 2}]}])
     wcase("print-page-bleed", "create.writer.print", {}, steps=[{"do": "begin_print_page", "trim_width": 100, "trim_height": 60, "bleed": 5},
                                                                 {"do": "draw", "target": {"writer_page": True}, "calls": []}],
           outputs=[{"pages": [{"media": [0, 0, 110, 70], "trim": [5, 5, 105, 65], "bleed": [0, 0, 110, 70]}]}])
-    wcase("link-uri", "create.writer.links", {}, steps=page + [{"do": "page_link", "area": [10, 10, 60, 40], "uri": "https://example.org/", "description": "Example"}][:0] , outputs=[{}])
+    wcase("link-uri", "create.writer.links", {}, steps=[{"do": "begin_page", "width": 200, "height": 100},
+                                                        {"do": "draw", "target": {"writer_page": True}, "calls": [c("rect", 10, 10, 50, 30), c("fill")], "commit": False},
+                                                        {"do": "page_link", "area": [10, 10, 60, 40], "uri": "https://example.org/", "description": "Example"},
+                                                        {"do": "draw", "target": {"writer_page": True}, "calls": []}],
+          outputs=[{"pages": [{"annots": [{"subtype": "Link", "uri": "https://example.org/", "rect": [10, 10, 60, 40]}]}]}])
 
 
 def build():

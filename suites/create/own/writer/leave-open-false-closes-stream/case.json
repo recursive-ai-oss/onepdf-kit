@@ -7,7 +7,7 @@
   "ISO 32000-2 7.5 (file structure)"
  ],
  "tags": [
-  "feature:create.writer.leaveopen"
+  "feature:create.writer.stream"
  ],
  "requires": [
   "compose"

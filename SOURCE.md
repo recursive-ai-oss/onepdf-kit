@@ -61,3 +61,13 @@ unwitnessed in the generator and named in its suite page.
   used only to sign the test input of `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing.
 - Witnesses at run time: qpdf (`--check`, `--json=2`, `--show-xref`; pin above), `openssl cms -verify` for signatures, `pdftotext`
   (poppler) where installed.
+
+- `suites/create/own/` and `suites/fonts/own/`: written by `tools/gen/create_cases*.py` and `tools/gen/fonts_cases.py` (CC0). Each drawing case
+  carries a reference document's display list (`expected.txt`) recorded by the recorder of `tools/record` from the operators the script
+  asks for; text expectations come from the Adobe Core 14 AFMs' published advances (Courier 600; Helvetica H 722, e 556, l 222, o 556,
+  A 667; Times-Roman A 722) and the Core 14 ascender/descender figures; image samples from the pixel functions of `tools/gen/images_make.py`,
+  which Pillow 11.3.0 decodes to the same pixels (the check done when the PNGs were written).
+- `tools/gen/data/fonts/`: fonts built by `tools/gen/fonts_make.py` (fontTools 4.55.3, build tool and inspector, not a library under test);
+  every glyph is a rectangle, so ids, advances and names are known by construction. CC0.
+- `tools/gen/data/images/`: PNGs written by the encoder in `tools/gen/images_make.py` and JPEGs written by Pillow 11.3.0 from pixel arrays
+  defined there. CC0.

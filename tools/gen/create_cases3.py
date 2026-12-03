@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from gen import create_common as cc
-from gen.create_cases import OP, SPECS, G, c, draw, CRES, R83, R9
+from gen.create_cases import OP, SPECS, G, c, draw, CRES, REF_GS, REF_TEXT
 from gen.create_common import ISO, case, drawn_ref
 from gen.interpret_pdf import Pdf
 
@@ -44,7 +44,7 @@ def forms():
         return b
     form = {"do": "draw", "target": {"form": [0, 0, 50, 50]}, "as": "f", "calls": [c("fill_rgb", 0, 1, 0), c("rect", 0, 0, 25, 25), c("fill")]}
     G("form/draw-twice", "create.content.forms", [FM + " 8.10.1", "docs/content-creation.md: a form is drawn any number of times, positioned by the transform stack"],
-      [c("draw_form", var="f"), c("translate", 100, 100), c("draw_form", var="f")], "q /Fm0 Do Q q 1 0 0 1 100 100 cm /Fm0 Do Q" if False else "/Fm0 Do 1 0 0 1 100 100 cm /Fm0 Do",
+      [c("draw_form", var="f"), c("translate", 100, 100), c("draw_form", var="f")], "/Fm0 Do 1 0 0 1 100 100 cm /Fm0 Do",
       build=build(), steps_before=[form])
     form_g = dict(form, target={"form": [0, 0, 50, 50], "group": {"isolated": True, "knockout": False}})
     G("form/transparency-group", "create.content.forms", [FM, f"{ISO} 11.6.6 (transparency group XObjects)"],
@@ -101,7 +101,7 @@ def stamps():
              [{"do": "draw", "target": {"page": 0}, "calls": [c("fill_rgb", 1, 0, 0), c("rect", 0, 0, 200, 200), c("fill")]}, img,
               {"do": "image_stamp", "image": "i", "width": 40, "height": 20, "options": {"placement": v}}], op=OP,
              outputs=[{"drawn": [{"page": 0, "file": "expected.txt", "mask": ["image_encoding"]}]}],
-             files={"expected.txt": cc.ref_text(("0 0 0 rg" if False else "") + ("q 1 0 0 rg 0 0 200 200 re f Q q 1 0 0 1 80 90 cm /Fm0 Do Q" if k == "over" else "q 1 0 0 1 80 90 cm /Fm0 Do Q q 1 0 0 rg 0 0 200 200 re f Q"), build=build).encode()})
+             files={"expected.txt": cc.ref_text(("q 1 0 0 rg 0 0 200 200 re f Q q 1 0 0 1 80 90 cm /Fm0 Do Q" if k == "over" else "q 1 0 0 1 80 90 cm /Fm0 Do Q q 1 0 0 rg 0 0 200 200 re f Q"), build=build).encode()})
     # a text stamp (and an image stamp) share one form: one Form XObject drawn on each page
     case(SPECS, "stamp/shared-form", "create", "create.stamp.text", [ST, "docs/content-creation.md: stamps draw into one shared form and place it on each chosen page"],
          [{"do": "blank_page", "width": 200, "height": 100}, {"do": "blank_page", "width": 200, "height": 100}, {"do": "blank_page", "width": 200, "height": 100}] + base +

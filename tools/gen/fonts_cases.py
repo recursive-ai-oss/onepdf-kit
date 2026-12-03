@@ -56,12 +56,10 @@ def build():
           report={0: {"width_changes": [{"code": 65, "pdf_width": fd.adv("A") + 50, "program_width": fd.adv("A")}]}})
     embed("embed/widths-refuse", "fonts.embed.widths", [R, "docs/fonts.md: Refuse throws WidthMismatch beyond MaxWidthDifference"], {"widths": "refuse", "max_width_difference": 1}, pdf=wide,
           failures=[{"step": 0, "kind": "embed:WidthMismatch"}], outputs=[{}])
-    nog = doc(text="AÿC", first=65, widths=[fd.adv("A"), 500, fd.adv("C")]) if False else None
     embed("embed/missing-glyph-uses-notdef", "fonts.embed.missing", [R, "docs/fonts.md: UseNotdef draws .notdef and lists the codes"], {"missing": "use_notdef", "codes": [65, 255]},
           pdf=doc(first=65, text="A\xffC", widths=[fd.adv("A"), 500, fd.adv("C")]), report={0: {"missing_codes": [255]}})
     embed("embed/missing-glyph-refused", "fonts.embed.missing", [R], {"missing": "refuse", "codes": [65, 255]}, pdf=doc(first=65, text="A\xffC", widths=[fd.adv("A"), 500, fd.adv("C")]),
           failures=[{"step": 0, "kind": "embed:NoGlyphForCode"}], failure_codes={0: "255"}, outputs=[])
-    embed("embed/rights-restricted-refused", ["fonts.embed.rights", "fonts.embed.errors"], [R, "OpenType OS/2 fsType"], pdf=doc(), failures=[{"step": 0, "kind": "embed:ProgramForbidsEmbedding"}], outputs=[]) if False else None
     case(SPECS, "embed/rights-restricted-refused", "fonts", ["fonts.embed.rights", "fonts.embed.errors"], [R, "OpenType OS/2 fsType: restricted-license programs are refused"],
          [{"do": "embed_program", "font": F1(), "file": "f"}], op=OP, create=False, input_pdf=doc(), inputs={"f": "kit-text-restricted.ttf"},
          failures=[{"step": 0, "kind": "embed:ProgramForbidsEmbedding"}], outputs=[{}])

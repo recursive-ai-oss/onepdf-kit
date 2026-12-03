@@ -6,7 +6,7 @@ import struct
 
 from gen import create_common as cc
 from gen import images_make as im
-from gen.create_cases import OP, SPECS, G, c, draw, CRES, R83, R9
+from gen.create_cases import OP, SPECS, G, c, draw, CRES, REF_GS, REF_TEXT
 from gen.create_common import ISO, case, drawn_ref
 from gen.interpret_pdf import Pdf
 
@@ -117,7 +117,7 @@ def images():
     G("image/draw-in-rectangle", "create.content.images", [IMG + " 8.9.5 (a unit square in user space)", "docs/content-creation.md: DrawImage(img, x, y, w, h) places the image in the box"],
       [c("draw_image", 20, 30, 90, 60, var="i")], "q 90 0 0 60 20 30 cm /Im0 Do Q", build=build, mask=["image_encoding"],
       steps_before=[{"do": "raw_image", "width": 3, "height": 2, "color": "rgb", "samples": sm.hex(), "as": "i"}])
-    G("image/draw-under-transform", "create.content.images", [IMG, R83],
+    G("image/draw-under-transform", "create.content.images", [IMG, REF_GS],
       [c("translate", 100, 0), c("rotate", 90), c("draw_image", 10, 10, 40, 20, var="i")], "q 1 0 0 1 100 0 cm 0 1 -1 0 0 0 cm 40 0 0 20 10 10 cm /Im0 Do Q",
       build=build, mask=["image_encoding"], steps_before=[{"do": "raw_image", "width": 3, "height": 2, "color": "rgb", "samples": sm.hex(), "as": "i"}])
 

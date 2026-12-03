@@ -43,7 +43,26 @@
       {
        "op": "fill"
       }
-     ]
+     ],
+     "commit": false
+    },
+    {
+     "do": "page_link",
+     "area": [
+      10,
+      10,
+      60,
+      40
+     ],
+     "uri": "https://example.org/",
+     "description": "Example"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": []
     }
    ],
    "writer": {},
@@ -56,7 +75,24 @@
  "expect": {
   "status": "ok",
   "outputs": [
-   {}
+   {
+    "pages": [
+     {
+      "annots": [
+       {
+        "subtype": "Link",
+        "uri": "https://example.org/",
+        "rect": [
+         10,
+         10,
+         60,
+         40
+        ]
+       }
+      ]
+     }
+    ]
+   }
   ]
  }
 }
