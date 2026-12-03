@@ -24,14 +24,14 @@ KIT = casegen.KIT
 def all_specs(suites: list[str]) -> list:
     out = []
     if "syntax" in suites:
-        from gen import syntax_structure, syntax_lexical, syntax_streams
-        out += syntax_structure.cases() + syntax_lexical.cases() + syntax_streams.cases()
+        from gen import open_cases, syntax_structure, syntax_lexical, syntax_streams
+        out += syntax_structure.cases() + syntax_lexical.cases() + syntax_streams.cases() + open_cases.cases()
     if "model" in suites:
         from gen import model_pages, model_meta, model_nav, model_data
         out += model_pages.cases() + model_meta.cases() + model_nav.cases() + model_data.cases()
     if "filters" in suites:
-        from gen import filter_cases
-        out += filter_cases.cases()
+        from gen import filter_cases, filter_ccitt
+        out += filter_cases.cases() + filter_ccitt.cases()
     return out
 
 
@@ -62,7 +62,51 @@ def main() -> int:
                 print(f"WITNESS DISAGREES {s.id}")
                 for p in probs[:5]:
                     print("   ", p)
-        print(f"witness: {len([s for s in specs if s.id in common.WITNESS])} files read, {bad} disagree")
+        print(f"witness: {len([s for s in specs if s.id in common.WITNESS])} files read by qpdf, {bad} disagree")
+        try:
+            import pypdfium2
+        except ImportError:
+            print("pdfium witness: NOT RUN (needs pypdfium2: run with $KIT_CACHE/venv/bin/python)")
+            bad += 1
+        else:
+            n = bad3 = 0
+            for s in specs:
+                w = common.PDFIUM.get(s.id)
+                if not w:
+                    continue
+                n += 1
+                try:
+                    doc = pypdfium2.PdfDocument(w["pdf"])
+                    pages = len(doc)
+                    doc.close()
+                except Exception as e:  # noqa: BLE001
+                    pages = f"failed: {e}"
+                if pages != w["pages"]:
+                    bad3 += 1
+                    print(f"PDFIUM DISAGREES {s.id}: pages {pages}, truth {w['pages']}")
+            print(f"pdfium witness: {n} files opened, page counts compared, {bad3} disagree")
+            bad += bad3
+        if "filters" in suites:
+            try:
+                from gen import ccitt_witness, filter_ccitt
+                import pypdfium2, PIL  # noqa: F401
+            except ImportError:
+                print("ccitt witness: NOT RUN (needs pypdfium2 and Pillow: run with $KIT_CACHE/venv/bin/python)")
+                bad += 1
+            else:
+                n = bad2 = 0
+                for cid, entry in filter_ccitt.CCITT_WITNESS.items():
+                    if entry["unwitnessed"] or entry["prefix"] is not None:
+                        continue
+                    n += 1
+                    probs = ccitt_witness.check(entry)
+                    if probs:
+                        bad2 += 1
+                        print(f"CCITT WITNESS DISAGREES {cid}")
+                        for p in probs[:3]:
+                            print("   ", p)
+                print(f"ccitt witness: {n} pictures decoded by pdfium (and libtiff where it has the mode), {bad2} disagree")
+                bad += bad2
         rc |= 1 if bad else 0
     if a.write:
         for suite in suites:

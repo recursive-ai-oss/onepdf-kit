@@ -1,0 +1,307 @@
+{
+ "id": "seed:syntax/generated/raw-base",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-base.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "b01586ef29314535791480c38541fa9bede609705615891e9f7c9dafbfc77918",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    11
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 3,
+      "Kids": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       },
+       {
+        "ref": [
+         8,
+         0
+        ]
+       },
+       {
+        "ref": [
+         10,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "OnePdf"
+      },
+      "CreationDate": {
+       "string_text": "D:20260101000000Z"
+      },
+      "Producer": {
+       "string_text": "hand-assembled"
+      },
+      "Title": {
+       "string_text": "OnePdf test document"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 126,
+       "sha256": "3d02e35cc2efa3af411079c017be2534bfa66157a18bd5f07cdfc1c5a50c8197"
+      },
+      "decoded": {
+       "length": 126,
+       "sha256": "3d02e35cc2efa3af411079c017be2534bfa66157a18bd5f07cdfc1c5a50c8197"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 126,
+       "sha256": "b3978cc709783f2f72c59172a51ea819eb98ddcebad40a9f5b5beb935de53c2b"
+      },
+      "decoded": {
+       "length": 126,
+       "sha256": "b3978cc709783f2f72c59172a51ea819eb98ddcebad40a9f5b5beb935de53c2b"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 82,
+       "sha256": "371deadcce335896462722c262e550dc5f5e9889878aa00af34e4d8c3f23ba13"
+      },
+      "decoded": {
+       "length": 82,
+       "sha256": "371deadcce335896462722c262e550dc5f5e9889878aa00af34e4d8c3f23ba13"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

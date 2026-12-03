@@ -1,0 +1,306 @@
+{
+ "id": "seed:syntax/generated/raw-type3",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-type3.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "2037e04409c688928560b88a825c06c2bbb5c62f849fe565a136954b8a1c0ae1",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    11
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         10,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 38,
+       "sha256": "9493c4f42fab76540b390c1c2a3fcbd38771bd891ea753846d2fd376daeaec25"
+      },
+      "decoded": {
+       "length": 38,
+       "sha256": "9493c4f42fab76540b390c1c2a3fcbd38771bd891ea753846d2fd376daeaec25"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 47,
+       "sha256": "2e3517d0278207f5e22aac7c78cecb5134abace496b209e67a57775ca7a8d9d8"
+      },
+      "decoded": {
+       "length": 47,
+       "sha256": "2e3517d0278207f5e22aac7c78cecb5134abace496b209e67a57775ca7a8d9d8"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 77,
+       "sha256": "d1496be809de879058407e7bcebfb0902cc6830de2eeb8c146c083409320e2e4"
+      },
+      "decoded": {
+       "length": 77,
+       "sha256": "d1496be809de879058407e7bcebfb0902cc6830de2eeb8c146c083409320e2e4"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 100,
+       "sha256": "23b7fe63dd258023c2f5b3d7a7509bafb8a3b22e7f69dce817b76b94f4cb5547"
+      },
+      "decoded": {
+       "length": 100,
+       "sha256": "23b7fe63dd258023c2f5b3d7a7509bafb8a3b22e7f69dce817b76b94f4cb5547"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 236,
+       "sha256": "0916b9241a1f558d4712c7bd4e90481403486acdb3a814d4ab93b4f8da1f88f9"
+      },
+      "decoded": {
+       "length": 236,
+       "sha256": "0916b9241a1f558d4712c7bd4e90481403486acdb3a814d4ab93b4f8da1f88f9"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "CharProcs": {
+       "dict": {
+        "frame": {
+         "ref": [
+          6,
+          0
+         ]
+        },
+        "sq": {
+         "ref": [
+          3,
+          0
+         ]
+        },
+        "tri": {
+         "ref": [
+          4,
+          0
+         ]
+        }
+       }
+      },
+      "Encoding": {
+       "dict": {
+        "Differences": [
+         65,
+         {
+          "name": "sq"
+         },
+         {
+          "name": "tri"
+         },
+         {
+          "name": "frame"
+         }
+        ],
+        "Type": {
+         "name": "Encoding"
+        }
+       }
+      },
+      "FirstChar": 65,
+      "FontBBox": [
+       0,
+       0,
+       750,
+       750
+      ],
+      "FontMatrix": [
+       {
+        "real": 0.001
+       },
+       0,
+       0,
+       {
+        "real": 0.001
+       },
+       0,
+       0
+      ],
+      "LastChar": 67,
+      "Subtype": {
+       "name": "Type3"
+      },
+      "ToUnicode": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       1000,
+       1000,
+       1000
+      ]
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 58,
+       "sha256": "2dadabb0ee66546a50185239031c5bc46e3de5a3850463965d77e6e25bb9065f"
+      },
+      "decoded": {
+       "length": 58,
+       "sha256": "2dadabb0ee66546a50185239031c5bc46e3de5a3850463965d77e6e25bb9065f"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "T3": {
+           "ref": [
+            8,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

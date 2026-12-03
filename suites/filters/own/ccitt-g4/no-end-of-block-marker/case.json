@@ -1,0 +1,77 @@
+{
+ "id": "own:filters/ccitt-g4/no-end-of-block-marker",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.6 (CCITTFaxDecode filter); ITU-T T.4 (Group 3) and T.6 (Group 4): EndOfBlock true: the data may end without the EOFB marker, the decoder stops at the end of the data"
+ ],
+ "tags": [
+  "feature:filters.ccitt.group4",
+  "feature:filters.ccitt.options"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "CCITTFaxDecode"
+       },
+       "DecodeParms": {
+        "dict": {
+         "K": -1,
+         "Columns": 64
+        }
+       },
+       "Length": 76
+      },
+      "raw": {
+       "length": 76,
+       "sha256": "6fbb417a8ead7f3c59194c62dce24139e557ca26ddc35be7ba614e6c5d7fbeaa"
+      },
+      "decoded": {
+       "length": 136,
+       "sha256": "f470ef23a5ff97ba25f9f267b8b9db79da4be2793f078e638fa8082a07109cec"
+      },
+      "filters": [
+       "CCITTFaxDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

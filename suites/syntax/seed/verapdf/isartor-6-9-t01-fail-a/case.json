@@ -1,0 +1,1852 @@
+{
+ "id": "seed:syntax/verapdf/isartor-6-9-t01-fail-a",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/Isartor test files/PDFA-1b/6.9 Interactive Forms/isartor-6-9-t01-fail-a.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "a762cfbef95692c8a67d2d40877d3a603d334be62d04827405fd5e23447fde0f",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    33
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": [
+     {
+      "name": "PDF"
+     },
+     {
+      "name": "ImageB"
+     },
+     {
+      "name": "ImageC"
+     },
+     {
+      "name": "ImageI"
+     },
+     {
+      "name": "Text"
+     }
+    ]
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "First": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        4,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 5,
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "First": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "PDF/A test suite: isartor-6-9-t01-fail-a"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "Next": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "clause 6-9 Interactive Forms"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "Next": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "topic 01 "
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "Next": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "instance a "
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "Next": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected result: fail"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected message: NeedAppearances entry for form fields must be false"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "N": 3,
+       "Range": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ]
+      },
+      "raw": {
+       "length": 2596,
+       "sha256": "2655b360c4e631ce3a60695533e7fc02e690b53b625da38f5e74eda3635ca943"
+      },
+      "decoded": {
+       "length": 3144,
+       "sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": 2596
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": {
+       "ref": [
+        18,
+        0
+       ]
+      },
+      "Contents": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       595,
+       842
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 8,
+       "sha256": "aca503def43dc086a5aaa5c3d6f86bcbbc2aa6a80007ddea4a81bce2b376fceb"
+      },
+      "decoded": {
+       "length": 0,
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": 8
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "LuciduxSans-Oblique"
+      },
+      "Encoding": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "FirstChar": 34,
+      "FontDescriptor": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "LastChar": 255,
+      "Name": {
+       "name": "LuciduxSans-Oblique"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       355,
+       556,
+       556,
+       889,
+       667,
+       191,
+       333,
+       333,
+       389,
+       584,
+       278,
+       333,
+       278,
+       278,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       278,
+       278,
+       584,
+       584,
+       584,
+       556,
+       1015,
+       667,
+       667,
+       722,
+       722,
+       667,
+       611,
+       778,
+       722,
+       278,
+       500,
+       667,
+       556,
+       833,
+       722,
+       778,
+       667,
+       778,
+       722,
+       667,
+       611,
+       722,
+       667,
+       944,
+       667,
+       667,
+       611,
+       278,
+       278,
+       278,
+       469,
+       556,
+       333,
+       556,
+       556,
+       500,
+       556,
+       556,
+       278,
+       556,
+       556,
+       222,
+       222,
+       500,
+       222,
+       833,
+       556,
+       556,
+       556,
+       556,
+       333,
+       500,
+       278,
+       556,
+       500,
+       722,
+       500,
+       500,
+       500,
+       334,
+       260,
+       334,
+       584,
+       278,
+       556,
+       278,
+       278,
+       278,
+       278,
+       278,
+       278,
+       278,
+       333,
+       278,
+       667,
+       278,
+       1000,
+       278,
+       611,
+       278,
+       278,
+       278,
+       278,
+       278,
+       278,
+       278,
+       278,
+       278,
+       333,
+       278,
+       500,
+       278,
+       944,
+       278,
+       500,
+       667,
+       278,
+       333,
+       556,
+       556,
+       556,
+       556,
+       260,
+       556,
+       333,
+       737,
+       370,
+       556,
+       584,
+       333,
+       737,
+       333,
+       400,
+       584,
+       333,
+       333,
+       333,
+       556,
+       537,
+       278,
+       333,
+       333,
+       365,
+       556,
+       834,
+       834,
+       834,
+       611,
+       667,
+       667,
+       667,
+       667,
+       667,
+       667,
+       1000,
+       722,
+       667,
+       667,
+       667,
+       667,
+       278,
+       278,
+       278,
+       278,
+       722,
+       722,
+       778,
+       778,
+       778,
+       778,
+       778,
+       584,
+       778,
+       722,
+       722,
+       722,
+       722,
+       667,
+       667,
+       611,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       889,
+       500,
+       556,
+       556,
+       556,
+       556,
+       222,
+       222,
+       222,
+       222,
+       602,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       584,
+       611,
+       556,
+       556,
+       556,
+       556,
+       500,
+       556,
+       500
+      ]
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Differences": [
+       0,
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "space"
+       },
+       {
+        "name": "exclam"
+       },
+       {
+        "name": "quotedbl"
+       },
+       {
+        "name": "numbersign"
+       },
+       {
+        "name": "dollar"
+       },
+       {
+        "name": "percent"
+       },
+       {
+        "name": "ampersand"
+       },
+       {
+        "name": "quotesingle"
+       },
+       {
+        "name": "parenleft"
+       },
+       {
+        "name": "parenright"
+       },
+       {
+        "name": "asterisk"
+       },
+       {
+        "name": "plus"
+       },
+       {
+        "name": "comma"
+       },
+       {
+        "name": "hyphen"
+       },
+       {
+        "name": "period"
+       },
+       {
+        "name": "slash"
+       },
+       {
+        "name": "zero"
+       },
+       {
+        "name": "one"
+       },
+       {
+        "name": "two"
+       },
+       {
+        "name": "three"
+       },
+       {
+        "name": "four"
+       },
+       {
+        "name": "five"
+       },
+       {
+        "name": "six"
+       },
+       {
+        "name": "seven"
+       },
+       {
+        "name": "eight"
+       },
+       {
+        "name": "nine"
+       },
+       {
+        "name": "colon"
+       },
+       {
+        "name": "semicolon"
+       },
+       {
+        "name": "less"
+       },
+       {
+        "name": "equal"
+       },
+       {
+        "name": "greater"
+       },
+       {
+        "name": "question"
+       },
+       {
+        "name": "at"
+       },
+       {
+        "name": "A"
+       },
+       {
+        "name": "B"
+       },
+       {
+        "name": "C"
+       },
+       {
+        "name": "D"
+       },
+       {
+        "name": "E"
+       },
+       {
+        "name": "F"
+       },
+       {
+        "name": "G"
+       },
+       {
+        "name": "H"
+       },
+       {
+        "name": "I"
+       },
+       {
+        "name": "J"
+       },
+       {
+        "name": "K"
+       },
+       {
+        "name": "L"
+       },
+       {
+        "name": "M"
+       },
+       {
+        "name": "N"
+       },
+       {
+        "name": "O"
+       },
+       {
+        "name": "P"
+       },
+       {
+        "name": "Q"
+       },
+       {
+        "name": "R"
+       },
+       {
+        "name": "S"
+       },
+       {
+        "name": "T"
+       },
+       {
+        "name": "U"
+       },
+       {
+        "name": "V"
+       },
+       {
+        "name": "W"
+       },
+       {
+        "name": "X"
+       },
+       {
+        "name": "Y"
+       },
+       {
+        "name": "Z"
+       },
+       {
+        "name": "bracketleft"
+       },
+       {
+        "name": "backslash"
+       },
+       {
+        "name": "bracketright"
+       },
+       {
+        "name": "asciicircum"
+       },
+       {
+        "name": "underscore"
+       },
+       {
+        "name": "grave"
+       },
+       {
+        "name": "a"
+       },
+       {
+        "name": "b"
+       },
+       {
+        "name": "c"
+       },
+       {
+        "name": "d"
+       },
+       {
+        "name": "e"
+       },
+       {
+        "name": "f"
+       },
+       {
+        "name": "g"
+       },
+       {
+        "name": "h"
+       },
+       {
+        "name": "i"
+       },
+       {
+        "name": "j"
+       },
+       {
+        "name": "k"
+       },
+       {
+        "name": "l"
+       },
+       {
+        "name": "m"
+       },
+       {
+        "name": "n"
+       },
+       {
+        "name": "o"
+       },
+       {
+        "name": "p"
+       },
+       {
+        "name": "q"
+       },
+       {
+        "name": "r"
+       },
+       {
+        "name": "s"
+       },
+       {
+        "name": "t"
+       },
+       {
+        "name": "u"
+       },
+       {
+        "name": "v"
+       },
+       {
+        "name": "w"
+       },
+       {
+        "name": "x"
+       },
+       {
+        "name": "y"
+       },
+       {
+        "name": "z"
+       },
+       {
+        "name": "braceleft"
+       },
+       {
+        "name": "bar"
+       },
+       {
+        "name": "braceright"
+       },
+       {
+        "name": "asciitilde"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "uni20AC"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "quotesinglbase"
+       },
+       {
+        "name": "florin"
+       },
+       {
+        "name": "quotedblbase"
+       },
+       {
+        "name": "ellipsis"
+       },
+       {
+        "name": "dagger"
+       },
+       {
+        "name": "daggerdbl"
+       },
+       {
+        "name": "circumflex"
+       },
+       {
+        "name": "perthousand"
+       },
+       {
+        "name": "Scaron"
+       },
+       {
+        "name": "guilsinglleft"
+       },
+       {
+        "name": "OE"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "Zcaron"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "quoteleft"
+       },
+       {
+        "name": "quoteright"
+       },
+       {
+        "name": "quotedblleft"
+       },
+       {
+        "name": "quotedblright"
+       },
+       {
+        "name": "bullet"
+       },
+       {
+        "name": "endash"
+       },
+       {
+        "name": "emdash"
+       },
+       {
+        "name": "tilde"
+       },
+       {
+        "name": "trademark"
+       },
+       {
+        "name": "scaron"
+       },
+       {
+        "name": "guilsinglright"
+       },
+       {
+        "name": "oe"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "zcaron"
+       },
+       {
+        "name": "Ydieresis"
+       },
+       {
+        "name": "nbspace"
+       },
+       {
+        "name": "exclamdown"
+       },
+       {
+        "name": "cent"
+       },
+       {
+        "name": "sterling"
+       },
+       {
+        "name": "currency"
+       },
+       {
+        "name": "yen"
+       },
+       {
+        "name": "brokenbar"
+       },
+       {
+        "name": "section"
+       },
+       {
+        "name": "dieresis"
+       },
+       {
+        "name": "copyright"
+       },
+       {
+        "name": "ordfeminine"
+       },
+       {
+        "name": "guillemotleft"
+       },
+       {
+        "name": "logicalnot"
+       },
+       {
+        "name": "sfthyphen"
+       },
+       {
+        "name": "registered"
+       },
+       {
+        "name": "macron"
+       },
+       {
+        "name": "degree"
+       },
+       {
+        "name": "plusminus"
+       },
+       {
+        "name": "twosuperior"
+       },
+       {
+        "name": "threesuperior"
+       },
+       {
+        "name": "acute"
+       },
+       {
+        "name": "mu"
+       },
+       {
+        "name": "paragraph"
+       },
+       {
+        "name": "periodcentered"
+       },
+       {
+        "name": "cedilla"
+       },
+       {
+        "name": "onesuperior"
+       },
+       {
+        "name": "ordmasculine"
+       },
+       {
+        "name": "guillemotright"
+       },
+       {
+        "name": "onequarter"
+       },
+       {
+        "name": "onehalf"
+       },
+       {
+        "name": "threequarters"
+       },
+       {
+        "name": "questiondown"
+       },
+       {
+        "name": "Agrave"
+       },
+       {
+        "name": "Aacute"
+       },
+       {
+        "name": "Acircumflex"
+       },
+       {
+        "name": "Atilde"
+       },
+       {
+        "name": "Adieresis"
+       },
+       {
+        "name": "Aring"
+       },
+       {
+        "name": "AE"
+       },
+       {
+        "name": "Ccedilla"
+       },
+       {
+        "name": "Egrave"
+       },
+       {
+        "name": "Eacute"
+       },
+       {
+        "name": "Ecircumflex"
+       },
+       {
+        "name": "Edieresis"
+       },
+       {
+        "name": "Igrave"
+       },
+       {
+        "name": "Iacute"
+       },
+       {
+        "name": "Icircumflex"
+       },
+       {
+        "name": "Idieresis"
+       },
+       {
+        "name": "Eth"
+       },
+       {
+        "name": "Ntilde"
+       },
+       {
+        "name": "Ograve"
+       },
+       {
+        "name": "Oacute"
+       },
+       {
+        "name": "Ocircumflex"
+       },
+       {
+        "name": "Otilde"
+       },
+       {
+        "name": "Odieresis"
+       },
+       {
+        "name": "multiply"
+       },
+       {
+        "name": "Oslash"
+       },
+       {
+        "name": "Ugrave"
+       },
+       {
+        "name": "Uacute"
+       },
+       {
+        "name": "Ucircumflex"
+       },
+       {
+        "name": "Udieresis"
+       },
+       {
+        "name": "Yacute"
+       },
+       {
+        "name": "Thorn"
+       },
+       {
+        "name": "germandbls"
+       },
+       {
+        "name": "agrave"
+       },
+       {
+        "name": "aacute"
+       },
+       {
+        "name": "acircumflex"
+       },
+       {
+        "name": "atilde"
+       },
+       {
+        "name": "adieresis"
+       },
+       {
+        "name": "aring"
+       },
+       {
+        "name": "ae"
+       },
+       {
+        "name": "ccedilla"
+       },
+       {
+        "name": "egrave"
+       },
+       {
+        "name": "eacute"
+       },
+       {
+        "name": "ecircumflex"
+       },
+       {
+        "name": "edieresis"
+       },
+       {
+        "name": "igrave"
+       },
+       {
+        "name": "iacute"
+       },
+       {
+        "name": "icircumflex"
+       },
+       {
+        "name": "idieresis"
+       },
+       {
+        "name": "eth"
+       },
+       {
+        "name": "ntilde"
+       },
+       {
+        "name": "ograve"
+       },
+       {
+        "name": "oacute"
+       },
+       {
+        "name": "ocircumflex"
+       },
+       {
+        "name": "otilde"
+       },
+       {
+        "name": "odieresis"
+       },
+       {
+        "name": "divide"
+       },
+       {
+        "name": "oslash"
+       },
+       {
+        "name": "ugrave"
+       },
+       {
+        "name": "uacute"
+       },
+       {
+        "name": "ucircumflex"
+       },
+       {
+        "name": "udieresis"
+       },
+       {
+        "name": "yacute"
+       },
+       {
+        "name": "thorn"
+       },
+       {
+        "name": "ydieresis"
+       }
+      ],
+      "Type": {
+       "name": "Encoding"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DA": {
+       "string_text": "/LuciduxSans-Oblique 0 Tf"
+      },
+      "DR": {
+       "dict": {
+        "Encoding": {
+         "dict": {
+          "WinAnsiEncoding": {
+           "ref": [
+            16,
+            0
+           ]
+          }
+         }
+        },
+        "Font": {
+         "dict": {
+          "LuciduxSans-Oblique": {
+           "ref": [
+            15,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "F": 4,
+      "FT": {
+       "name": "Tx"
+      },
+      "MK": {
+       "dict": {}
+      },
+      "P": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Rect": [
+       50,
+       600,
+       150,
+       650
+      ],
+      "Subtype": {
+       "name": "Widget"
+      },
+      "T": {
+       "string_text": "field1"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "V": {
+       "string_text": "field"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": [
+     {
+      "ref": [
+       17,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "ProcSet": {
+       "ref": [
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "CreationDate": {
+       "string_text": "D:20071102233039+01'00'"
+      },
+      "ModDate": {
+       "string_text": "D:20071102233039+01'00'"
+      },
+      "Producer": {
+       "string_text": "PDFlib Personalization Server 7.0.2 (Win32)"
+      }
+     }
+    }
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Length1": {
+        "ref": [
+         23,
+         0
+        ]
+       },
+       "Length2": {
+        "ref": [
+         24,
+         0
+        ]
+       },
+       "Length3": {
+        "ref": [
+         25,
+         0
+        ]
+       }
+      },
+      "raw": {
+       "length": 37458,
+       "sha256": "623ba5510cc16eb054ba461dd5b96a44045421e390827a0e46295346d2f4d01d"
+      },
+      "decoded": {
+       "length": 37458,
+       "sha256": "623ba5510cc16eb054ba461dd5b96a44045421e390827a0e46295346d2f4d01d"
+      }
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 771,
+      "CapHeight": 723,
+      "Descent": -193,
+      "Flags": 96,
+      "FontBBox": [
+       -114,
+       -211,
+       1095,
+       993
+      ],
+      "FontFile": {
+       "ref": [
+        21,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "LuciduxSans-Oblique"
+      },
+      "ItalicAngle": -11,
+      "MissingWidth": 278,
+      "StemV": 88,
+      "Type": {
+       "name": "FontDescriptor"
+      },
+      "XHeight": 530
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": 2955
+   },
+   {
+    "number": 24,
+    "generation": 0,
+    "value": 33970
+   },
+   {
+    "number": 25,
+    "generation": 0,
+    "value": 533
+   },
+   {
+    "number": 26,
+    "generation": 0,
+    "value": 37458
+   },
+   {
+    "number": 27,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DA": {
+       "string_text": "/LuciduxSans-Oblique 0 Tf"
+      },
+      "DR": {
+       "dict": {
+        "Encoding": {
+         "dict": {
+          "WinAnsiEncoding": {
+           "ref": [
+            16,
+            0
+           ]
+          }
+         }
+        },
+        "Font": {
+         "dict": {
+          "LuciduxSans-Oblique": {
+           "ref": [
+            15,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Fields": [
+       {
+        "ref": [
+         17,
+         0
+        ]
+       }
+      ],
+      "NeedAppearances": true
+     }
+    }
+   },
+   {
+    "number": 28,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 1167,
+       "sha256": "ae85c6a9e71153bf264926d2b07f52f21af91e673dc95a6f580d32e9ba04a9fb"
+      },
+      "decoded": {
+       "length": 1167,
+       "sha256": "ae85c6a9e71153bf264926d2b07f52f21af91e673dc95a6f580d32e9ba04a9fb"
+      }
+     }
+    }
+   },
+   {
+    "number": 29,
+    "generation": 0,
+    "value": 1167
+   },
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DestOutputProfile": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "Info": {
+       "string_text": "sRGB"
+      },
+      "OutputCondition": {
+       "string_text": "sRGB IEC61966-2.1"
+      },
+      "OutputConditionIdentifier": {
+       "string_text": "Custom"
+      },
+      "S": {
+       "name": "GTS_PDFA1"
+      },
+      "Type": {
+       "name": "OutputIntent"
+      }
+     }
+    }
+   },
+   {
+    "number": 31,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "S": {
+       "name": "GoTo"
+      },
+      "Type": {
+       "name": "Action"
+      }
+     }
+    }
+   },
+   {
+    "number": 32,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AcroForm": {
+       "ref": [
+        27,
+        0
+       ]
+      },
+      "Metadata": {
+       "ref": [
+        28,
+        0
+       ]
+      },
+      "OpenAction": {
+       "ref": [
+        31,
+        0
+       ]
+      },
+      "Outlines": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "OutputIntents": [
+       {
+        "ref": [
+         30,
+         0
+        ]
+       }
+      ],
+      "PageLayout": {
+       "name": "SinglePage"
+      },
+      "PageMode": {
+       "name": "UseOutlines"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

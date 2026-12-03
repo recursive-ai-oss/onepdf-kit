@@ -1,0 +1,1965 @@
+{
+ "id": "seed:syntax/verapdf/7.9-t01-pass-a",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.revisions",
+  "feature:xref.stream"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_UA-1/7.9 Notes and references/7.9-t01-pass-a.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "0dc997836f20ee7069f95002b1b38a186d88d7d86eb5c8e8512ecc8d90e98a65",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    47
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Lang": {
+       "string_text": "en-US"
+      },
+      "MarkInfo": {
+       "dict": {
+        "Marked": true
+       }
+      },
+      "Metadata": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Names": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "OpenAction": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       null,
+       null,
+       0
+      ],
+      "Outlines": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "StructTreeRoot": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      },
+      "ViewerPreferences": {
+       "ref": [
+        9,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DA": {
+       "string_text": "/Helv 0 Tf 0 g "
+      },
+      "DR": {
+       "dict": {
+        "Encoding": {
+         "dict": {
+          "PDFDocEncoding": {
+           "ref": [
+            11,
+            0
+           ]
+          }
+         }
+        },
+        "Font": {
+         "dict": {
+          "Helv": {
+           "ref": [
+            12,
+            0
+           ]
+          },
+          "ZaDb": {
+           "ref": [
+            13,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Fields": []
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 4829,
+       "sha256": "93c0fb8778cbb71736b7ecd19695988c303f641ebb436b983983f441bde49c01"
+      },
+      "decoded": {
+       "length": 4829,
+       "sha256": "93c0fb8778cbb71736b7ecd19695988c303f641ebb436b983983f441bde49c01"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dests": {
+       "ref": [
+        14,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         15,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        16,
+        0
+       ]
+      },
+      "CropBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Group": {
+       "dict": {
+        "CS": {
+         "name": "DeviceRGB"
+        },
+        "I": true,
+        "S": {
+         "name": "Transparency"
+        }
+       }
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "TT0": {
+           "ref": [
+            17,
+            0
+           ]
+          },
+          "TT1": {
+           "ref": [
+            18,
+            0
+           ]
+          }
+         }
+        },
+        "ProcSet": [
+         {
+          "name": "PDF"
+         },
+         {
+          "name": "Text"
+         }
+        ]
+       }
+      },
+      "Rotate": 0,
+      "StructParents": 0,
+      "Tabs": {
+       "name": "S"
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 3,
+      "First": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        20,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "IDTree": {
+       "ref": [
+        21,
+        0
+       ]
+      },
+      "K": [
+       {
+        "ref": [
+         22,
+         0
+        ]
+       }
+      ],
+      "ParentTree": {
+       "ref": [
+        23,
+        0
+       ]
+      },
+      "ParentTreeNextKey": 4,
+      "RoleMap": {
+       "dict": {}
+      },
+      "Type": {
+       "name": "StructTreeRoot"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DisplayDocTitle": true
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "veraPDF Consortium"
+      },
+      "CreationDate": {
+       "string_text": "D:20191230181035+03'00'"
+      },
+      "Creator": {
+       "string_text": "veraPDF Test Builder"
+      },
+      "ModDate": {
+       "string_text": "D:20200305100627+03'00'"
+      },
+      "Producer": {
+       "string_text": "veraPDF Test Builder 1.0"
+      },
+      "Title": {
+       "string_text": "Note"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Differences": [
+       24,
+       {
+        "name": "breve"
+       },
+       {
+        "name": "caron"
+       },
+       {
+        "name": "circumflex"
+       },
+       {
+        "name": "dotaccent"
+       },
+       {
+        "name": "hungarumlaut"
+       },
+       {
+        "name": "ogonek"
+       },
+       {
+        "name": "ring"
+       },
+       {
+        "name": "tilde"
+       },
+       39,
+       {
+        "name": "quotesingle"
+       },
+       96,
+       {
+        "name": "grave"
+       },
+       128,
+       {
+        "name": "bullet"
+       },
+       {
+        "name": "dagger"
+       },
+       {
+        "name": "daggerdbl"
+       },
+       {
+        "name": "ellipsis"
+       },
+       {
+        "name": "emdash"
+       },
+       {
+        "name": "endash"
+       },
+       {
+        "name": "florin"
+       },
+       {
+        "name": "fraction"
+       },
+       {
+        "name": "guilsinglleft"
+       },
+       {
+        "name": "guilsinglright"
+       },
+       {
+        "name": "minus"
+       },
+       {
+        "name": "perthousand"
+       },
+       {
+        "name": "quotedblbase"
+       },
+       {
+        "name": "quotedblleft"
+       },
+       {
+        "name": "quotedblright"
+       },
+       {
+        "name": "quoteleft"
+       },
+       {
+        "name": "quoteright"
+       },
+       {
+        "name": "quotesinglbase"
+       },
+       {
+        "name": "trademark"
+       },
+       {
+        "name": "fi"
+       },
+       {
+        "name": "fl"
+       },
+       {
+        "name": "Lslash"
+       },
+       {
+        "name": "OE"
+       },
+       {
+        "name": "Scaron"
+       },
+       {
+        "name": "Ydieresis"
+       },
+       {
+        "name": "Zcaron"
+       },
+       {
+        "name": "dotlessi"
+       },
+       {
+        "name": "lslash"
+       },
+       {
+        "name": "oe"
+       },
+       {
+        "name": "scaron"
+       },
+       {
+        "name": "zcaron"
+       },
+       160,
+       {
+        "name": "Euro"
+       },
+       164,
+       {
+        "name": "currency"
+       },
+       166,
+       {
+        "name": "brokenbar"
+       },
+       168,
+       {
+        "name": "dieresis"
+       },
+       {
+        "name": "copyright"
+       },
+       {
+        "name": "ordfeminine"
+       },
+       172,
+       {
+        "name": "logicalnot"
+       },
+       {
+        "name": ".notdef"
+       },
+       {
+        "name": "registered"
+       },
+       {
+        "name": "macron"
+       },
+       {
+        "name": "degree"
+       },
+       {
+        "name": "plusminus"
+       },
+       {
+        "name": "twosuperior"
+       },
+       {
+        "name": "threesuperior"
+       },
+       {
+        "name": "acute"
+       },
+       {
+        "name": "mu"
+       },
+       183,
+       {
+        "name": "periodcentered"
+       },
+       {
+        "name": "cedilla"
+       },
+       {
+        "name": "onesuperior"
+       },
+       {
+        "name": "ordmasculine"
+       },
+       188,
+       {
+        "name": "onequarter"
+       },
+       {
+        "name": "onehalf"
+       },
+       {
+        "name": "threequarters"
+       },
+       192,
+       {
+        "name": "Agrave"
+       },
+       {
+        "name": "Aacute"
+       },
+       {
+        "name": "Acircumflex"
+       },
+       {
+        "name": "Atilde"
+       },
+       {
+        "name": "Adieresis"
+       },
+       {
+        "name": "Aring"
+       },
+       {
+        "name": "AE"
+       },
+       {
+        "name": "Ccedilla"
+       },
+       {
+        "name": "Egrave"
+       },
+       {
+        "name": "Eacute"
+       },
+       {
+        "name": "Ecircumflex"
+       },
+       {
+        "name": "Edieresis"
+       },
+       {
+        "name": "Igrave"
+       },
+       {
+        "name": "Iacute"
+       },
+       {
+        "name": "Icircumflex"
+       },
+       {
+        "name": "Idieresis"
+       },
+       {
+        "name": "Eth"
+       },
+       {
+        "name": "Ntilde"
+       },
+       {
+        "name": "Ograve"
+       },
+       {
+        "name": "Oacute"
+       },
+       {
+        "name": "Ocircumflex"
+       },
+       {
+        "name": "Otilde"
+       },
+       {
+        "name": "Odieresis"
+       },
+       {
+        "name": "multiply"
+       },
+       {
+        "name": "Oslash"
+       },
+       {
+        "name": "Ugrave"
+       },
+       {
+        "name": "Uacute"
+       },
+       {
+        "name": "Ucircumflex"
+       },
+       {
+        "name": "Udieresis"
+       },
+       {
+        "name": "Yacute"
+       },
+       {
+        "name": "Thorn"
+       },
+       {
+        "name": "germandbls"
+       },
+       {
+        "name": "agrave"
+       },
+       {
+        "name": "aacute"
+       },
+       {
+        "name": "acircumflex"
+       },
+       {
+        "name": "atilde"
+       },
+       {
+        "name": "adieresis"
+       },
+       {
+        "name": "aring"
+       },
+       {
+        "name": "ae"
+       },
+       {
+        "name": "ccedilla"
+       },
+       {
+        "name": "egrave"
+       },
+       {
+        "name": "eacute"
+       },
+       {
+        "name": "ecircumflex"
+       },
+       {
+        "name": "edieresis"
+       },
+       {
+        "name": "igrave"
+       },
+       {
+        "name": "iacute"
+       },
+       {
+        "name": "icircumflex"
+       },
+       {
+        "name": "idieresis"
+       },
+       {
+        "name": "eth"
+       },
+       {
+        "name": "ntilde"
+       },
+       {
+        "name": "ograve"
+       },
+       {
+        "name": "oacute"
+       },
+       {
+        "name": "ocircumflex"
+       },
+       {
+        "name": "otilde"
+       },
+       {
+        "name": "odieresis"
+       },
+       {
+        "name": "divide"
+       },
+       {
+        "name": "oslash"
+       },
+       {
+        "name": "ugrave"
+       },
+       {
+        "name": "uacute"
+       },
+       {
+        "name": "ucircumflex"
+       },
+       {
+        "name": "udieresis"
+       },
+       {
+        "name": "yacute"
+       },
+       {
+        "name": "thorn"
+       },
+       {
+        "name": "ydieresis"
+       }
+      ],
+      "Type": {
+       "name": "Encoding"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Name": {
+       "name": "Helv"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "ZapfDingbats"
+      },
+      "Name": {
+       "name": "ZaDb"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Names": [
+       {
+        "string_text": "Note"
+       },
+       {
+        "ref": [
+         24,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        25,
+        0
+       ]
+      },
+      "BS": {
+       "dict": {
+        "S": {
+         "name": "S"
+        },
+        "Type": {
+         "name": "Border"
+        },
+        "W": 0
+       }
+      },
+      "Border": [
+       0,
+       0,
+       0
+      ],
+      "Contents": {
+       "string_text": "Redirect to footnote"
+      },
+      "H": {
+       "name": "I"
+      },
+      "Rect": [
+       {
+        "real": 73.0962
+       },
+       {
+        "real": 706.855
+       },
+       {
+        "real": 84.3418
+       },
+       {
+        "real": 727.74
+       }
+      ],
+      "StructParent": 3,
+      "Subtype": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 779,
+       "sha256": "662688a86087ca36e160077d616768ae139e05d82559bd073f4da632b4c99608"
+      },
+      "decoded": {
+       "length": 2590,
+       "sha256": "2fb6c2cfe90e92dea995b46d236978fc16444f0a0eda67c2eb20ddc2a61f47cf"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "BAAAAA+LiberationSans-Bold"
+      },
+      "FirstChar": 0,
+      "FontDescriptor": {
+       "ref": [
+        26,
+        0
+       ]
+      },
+      "LastChar": 18,
+      "Subtype": {
+       "name": "TrueType"
+      },
+      "ToUnicode": {
+       "ref": [
+        27,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       750,
+       277,
+       722,
+       556,
+       277,
+       556,
+       556,
+       556,
+       610,
+       333,
+       722,
+       333,
+       556,
+       389,
+       610,
+       556,
+       277,
+       889,
+       610
+      ]
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "CAAAAA+LiberationSerif"
+      },
+      "FirstChar": 0,
+      "FontDescriptor": {
+       "ref": [
+        28,
+        0
+       ]
+      },
+      "LastChar": 33,
+      "Subtype": {
+       "name": "TrueType"
+      },
+      "ToUnicode": {
+       "ref": [
+        29,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       777,
+       500,
+       610,
+       500,
+       443,
+       250,
+       277,
+       777,
+       500,
+       277,
+       277,
+       500,
+       333,
+       333,
+       250,
+       443,
+       500,
+       500,
+       389,
+       500,
+       500,
+       443,
+       250,
+       500,
+       500,
+       333,
+       333,
+       722,
+       333,
+       500,
+       500,
+       333,
+       500,
+       722
+      ]
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        30,
+        0
+       ]
+      },
+      "Next": {
+       "ref": [
+        31,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "7.9-2 Notes and references"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        32,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        31,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "Expected result: pass"
+      }
+     }
+    }
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Names": [
+       {
+        "string_text": "Note"
+       },
+       {
+        "ref": [
+         33,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         34,
+         0
+        ]
+       },
+       {
+        "ref": [
+         33,
+         0
+        ]
+       }
+      ],
+      "P": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "S": {
+       "name": "Document"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Nums": [
+       0,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+         "ref": [
+          34,
+          0
+         ]
+        },
+        {
+         "ref": [
+          35,
+          0
+         ]
+        },
+        null,
+        {
+         "ref": [
+          34,
+          0
+         ]
+        },
+        {
+         "ref": [
+          33,
+          0
+         ]
+        }
+       ],
+       3,
+       {
+        "ref": [
+         36,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 24,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       73,
+       120,
+       null
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 25,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": {
+       "string_text": "Note"
+      },
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 26,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 905,
+      "CapHeight": 1033,
+      "Descent": -211,
+      "Flags": 4,
+      "FontBBox": [
+       -481,
+       -376,
+       1304,
+       1034
+      ],
+      "FontFile2": {
+       "ref": [
+        37,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "BAAAAA+LiberationSans-Bold"
+      },
+      "ItalicAngle": 0,
+      "StemV": 80,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 27,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 305,
+       "sha256": "f90013f62b2a3edba5f613031a998b4561b43a70d62a460cff71908367e21b8b"
+      },
+      "decoded": {
+       "length": 534,
+       "sha256": "3f21fb67859c5d921b92ff983bceee06c4050d5fb8a34e36658858b09c1ed1b7"
+      }
+     }
+    }
+   },
+   {
+    "number": 28,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 891,
+      "CapHeight": 981,
+      "Descent": -216,
+      "Flags": 6,
+      "FontBBox": [
+       -543,
+       -303,
+       1278,
+       982
+      ],
+      "FontFile2": {
+       "ref": [
+        38,
+        0
+       ]
+      },
+      "FontName": {
+       "name": "CAAAAA+LiberationSerif"
+      },
+      "ItalicAngle": 0,
+      "StemV": 80,
+      "Type": {
+       "name": "FontDescriptor"
+      }
+     }
+    }
+   },
+   {
+    "number": 29,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 369,
+       "sha256": "8b8601fb82ac9abd9d218fd33e98e6d11774b13840504ca7078e36733d23143c"
+      },
+      "decoded": {
+       "length": 714,
+       "sha256": "a2b6d00dc6913cd1b06a7e9bec2e0784d749dfabfc3f1c312f7ba8eda81b1e89"
+      }
+     }
+    }
+   },
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 31,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        39,
+        0
+       ]
+      },
+      "Next": {
+       "ref": [
+        20,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        19,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "ID entry is present in Note structure element"
+      }
+     }
+    }
+   },
+   {
+    "number": 32,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 33,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "A": {
+       "ref": [
+        40,
+        0
+       ]
+      },
+      "ID": {
+       "string_text": "Note"
+      },
+      "K": 13,
+      "P": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "S": {
+       "name": "Note"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 34,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       9,
+       {
+        "ref": [
+         36,
+         0
+        ]
+       },
+       12
+      ],
+      "P": {
+       "ref": [
+        22,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "S": {
+       "name": "H1"
+      },
+      "T": {
+       "string_text": ""
+      }
+     }
+    }
+   },
+   {
+    "number": 35,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": 10,
+      "P": {
+       "ref": [
+        36,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "S": {
+       "name": "Span"
+      },
+      "T": {
+       "string_text": ""
+      }
+     }
+    }
+   },
+   {
+    "number": 36,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         41,
+         0
+        ]
+       },
+       {
+        "ref": [
+         35,
+         0
+        ]
+       }
+      ],
+      "P": {
+       "ref": [
+        34,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "S": {
+       "name": "Link"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 37,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 10488
+      },
+      "raw": {
+       "length": 6394,
+       "sha256": "ceb4fb393257831c041b535b8824dbb0c7e3120904340891964c2c7e936927f3"
+      },
+      "decoded": {
+       "length": 10488,
+       "sha256": "50894783085e55c91317330a0a6cf27d96bff81999110fbdecaaaad2b80ad62a"
+      }
+     }
+    }
+   },
+   {
+    "number": 38,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length1": 15496
+      },
+      "raw": {
+       "length": 9238,
+       "sha256": "ce2c46ec10674b4b58d0f676bc38e0caaee4f39846541df300e8c4d1bf31f0d9"
+      },
+      "decoded": {
+       "length": 15496,
+       "sha256": "b3f1db67c39082e8767f1c17d689307176d47ede0249c1e06967f75ddd3d4a62"
+      }
+     }
+    }
+   },
+   {
+    "number": 39,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "D": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "name": "Fit"
+       }
+      ],
+      "S": {
+       "name": "GoTo"
+      }
+     }
+    }
+   },
+   {
+    "number": 40,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "O": {
+       "name": "Layout"
+      },
+      "Placement": {
+       "name": "Block"
+      }
+     }
+    }
+   },
+   {
+    "number": 41,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Obj": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "Type": {
+       "name": "OBJR"
+      }
+     }
+    }
+   },
+   {
+    "number": 42,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "73778f2c27e2165453e8c2fd8d4ce3c2"
+        },
+        {
+         "string": "cbd47faffd724e4da338bcf86384319f"
+        }
+       ],
+       "Index": [
+        0,
+        42
+       ],
+       "Info": {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 43,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 131,
+       "sha256": "a20d7026f345ece5b63f95d2830528091dbfda9da07a2f301bd3a4f59019bc5d"
+      },
+      "decoded": {
+       "length": 126,
+       "sha256": "4cf90a4324c15831fc3da26e4054df7e3950c8cfa5cb9c10ef4d35fbb23c2ce9"
+      }
+     }
+    }
+   },
+   {
+    "number": 43,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 3,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "73778f2c27e2165453e8c2fd8d4ce3c2"
+        },
+        {
+         "string": "bd0dfb28d04e954789af0e0fdc6bfdef"
+        }
+       ],
+       "Index": [
+        3,
+        1,
+        10,
+        1,
+        19,
+        1,
+        43,
+        1
+       ],
+       "Info": {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       "Prev": 27559,
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 44,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 26,
+       "sha256": "943af8fadee7baa0e89955dcf3f3632ada25cb64b40fc3dc6bcacba13a66f9d7"
+      },
+      "decoded": {
+       "length": 12,
+       "sha256": "8ae1da891d226cc4d32591acaeea29e46b510d65a7638e493c2d1c99b74eaafd"
+      }
+     }
+    }
+   },
+   {
+    "number": 44,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "veraPDF Consortium"
+      },
+      "CreationDate": {
+       "string_text": "D:20191230181035+03'00'"
+      },
+      "Creator": {
+       "string_text": "veraPDF Test Builder"
+      },
+      "ModDate": {
+       "string_text": "D:20200615155720+03'00'"
+      },
+      "Producer": {
+       "string_text": "veraPDF Test Builder 1.0"
+      },
+      "Title": {
+       "string_text": "Note-pass"
+      }
+     }
+    }
+   },
+   {
+    "number": 45,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 3,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "73778f2c27e2165453e8c2fd8d4ce3c2"
+        },
+        {
+         "string": "8ffcbf2e0fc6d14c8c2c451e67384d90"
+        }
+       ],
+       "Index": [
+        3,
+        1,
+        44,
+        2
+       ],
+       "Info": {
+        "ref": [
+         44,
+         0
+        ]
+       },
+       "Prev": 33120,
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 46,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 22,
+       "sha256": "3622504c9c6a1dd79be51e8f56a6ec255b31685322f7e2a3c1fae14a384b304b"
+      },
+      "decoded": {
+       "length": 9,
+       "sha256": "8bf01c9a74c69179f32f9982bf4f6a14477560eca3992125e97d8f8cd709c25b"
+      }
+     }
+    }
+   },
+   {
+    "number": 46,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 3,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string": "73778f2c27e2165453e8c2fd8d4ce3c2"
+        },
+        {
+         "string": "e79f4a8eb56fd743a198aa1265815654"
+        }
+       ],
+       "Index": [
+        1,
+        1,
+        3,
+        1,
+        44,
+        1,
+        46,
+        1
+       ],
+       "Info": {
+        "ref": [
+         44,
+         0
+        ]
+       },
+       "Prev": 38546,
+       "Root": {
+        "ref": [
+         1,
+         0
+        ]
+       },
+       "Size": 47,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        0
+       ]
+      },
+      "raw": {
+       "length": 25,
+       "sha256": "13a5c71b00655b87f0012cadb7dc1b2c13a145cdcacaaa38dac9e7c6445cfe0d"
+      },
+      "decoded": {
+       "length": 12,
+       "sha256": "e413f8506e183036af039f3423106c40ff438a523fbc260452af073924471376"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

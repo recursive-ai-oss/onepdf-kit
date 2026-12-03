@@ -14,23 +14,26 @@ dictionary, stored digest, decoded digest, filter names and undecoded filter (do
 | `predictor-png/` | predictors 10 to 15; every row filter type (the `15` cases cycle None, Sub, Up, Average, Paeth per row); 1 to 4 colours at 1, 2, 4, 8, 16 bits; widths 1, 2, 7, 16, 100; Flate and LZW carriers |
 | `predictor-tiff/` | predictor 2 at 1 to 4 colours and 1, 2, 4, 8, 16 bits |
 | `parms/`, `chain/` | `/DecodeParms` as dictionary, array aligned with the filters, null entries, indirect; filter arrays of one to three filters; no filter; empty array |
+| `ccitt-g4/`, `ccitt-g3-1d/`, `ccitt-g3-mixed/`, `ccitt-options/` | CCITTFax: every 2-D mode (pass, horizontal, V0, VR1-3, VL1-3), every white and black terminating, make-up and extended make-up code, `/K` below, at and above 0, `/Columns` 8 to 2624 and the default 1728, `/Rows`, `/BlackIs1`, `/EncodedByteAlign`, `/EndOfLine`, `/EndOfBlock`, `/DamagedRowsBeforeError`, data without EOFB or RTC, the uncompressed-mode extension |
 | `crypt/` | the `Identity` Crypt filter alone and in a chain on an unencrypted file |
 | `image/` | DCT, JPX and JBIG2 data is left undecoded and named by `undecoded_filter`, alone and after Flate, LZW, ASCIIHex |
 
 Feature rows: `filters.flate`, `filters.lzw`, `filters.asciihex`, `filters.ascii85`, `filters.runlength`,
 `filters.predictor.png`, `filters.predictor.tiff`, `filters.parms`, `filters.chain`, `filters.image`, `cos.stream.read`.
 
-Where the witness disagrees: qpdf does not skip NUL and form feed between ASCIIHex digits, keeps decoding RunLength after
-the 128 end marker, and applies only the first `/DecodeParms` entry of an array whose first entry is an empty
-dictionary. ISO 32000-2 7.2.3 and 7.4.5 decide those three cases; they are marked as unwitnessed in the generator.
+CCITT pictures are decoded by pdfium (a page showing the image at one pixel per sample) and by libtiff (Pillow 11.3.0's
+copy, in a TIFF wrapper, where libtiff has the mode) and must equal the generator's picture exactly; `build.py --witness`
+reports 0 differ. Damaged and extension cases judge only the rows before the damage (`decoded_prefix`).
+
+Where qpdf disagrees: it does not skip NUL and form feed between ASCIIHex digits, keeps decoding RunLength after the 128
+end marker, and applies only the first `/DecodeParms` entry of an array whose first entry is an empty dictionary.
+ISO 32000-2 7.2.3 and 7.4.5 decide those cases; they are marked unwitnessed in the generator.
 
 ## Not covered
 
-- CCITTFax (`/K`, `/Columns`, `/Rows`, `/BlackIs1`, `/EncodedByteAlign`, `/EndOfLine`, `/EndOfBlock`,
-  `/DamagedRowsBeforeError`): the encoder is in `tools/gen/ccitt.py` and the cases are not written yet, so
-  `filters.ccitt.*` stay unmapped. A pdfium render is the planned second witness.
+- Pictures whose width is not a multiple of 8 (the value of the padding bits is not specified).
+- What a decoder returns after damage beyond the rows before it, and `/DamagedRowsBeforeError` with damaged data beyond that prefix.
 - Damaged filter data (a missing or wrong Adler-32, truncation keeping what decoded, bad ASCII85 characters): `repair`.
-- Decompression limits (`MaxDecodedStreamBytes`, expansion ratio): `safety`.
-- Filters with encrypted data and the named-handler Crypt filter, metadata streams left clear: `decrypt`.
-- The abbreviated filter names and `/DP` of inline images, `/F` external-file filters, `IsExternal` (`cos.stream.external`).
-- Real image data in DCT, JPX, JBIG2 (the cases use placeholder bytes; `interpret` decodes images).
+- Decompression limits: `safety`. Encrypted data and the named-handler Crypt filter: `decrypt`.
+- Abbreviated filter names and `/DP` (inline images), `/F` external-file filters.
+- Real image data in DCT, JPX, JBIG2 (placeholder bytes only).

@@ -1,0 +1,327 @@
+{
+ "id": "seed:syntax/generated/raw-embedded-files",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-embedded-files.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "d757dcb64455c518b391a2710fc574411301b7444e5839d7333fdcab215d3370",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    11
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Names": {
+       "dict": {
+        "EmbeddedFiles": {
+         "dict": {
+          "Names": [
+           {
+            "string_text": "data.csv"
+           },
+           {
+            "ref": [
+             10,
+             0
+            ]
+           },
+           {
+            "string_text": "notes.txt"
+           },
+           {
+            "ref": [
+             9,
+             0
+            ]
+           }
+          ]
+         }
+        }
+       }
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "OnePdf"
+      },
+      "CreationDate": {
+       "string_text": "D:20260101000000Z"
+      },
+      "Producer": {
+       "string_text": "hand-assembled"
+      },
+      "Title": {
+       "string_text": "OnePdf test document"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 74,
+       "sha256": "d39f12bb72dcbaa3b3a7b72d23e56b3a0d00b68f9d588b1a9a536f4cc603102f"
+      },
+      "decoded": {
+       "length": 74,
+       "sha256": "d39f12bb72dcbaa3b3a7b72d23e56b3a0d00b68f9d588b1a9a536f4cc603102f"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Params": {
+        "dict": {
+         "Size": 29
+        }
+       },
+       "Subtype": {
+        "name": "text#2Fplain"
+       },
+       "Type": {
+        "name": "EmbeddedFile"
+       }
+      },
+      "raw": {
+       "length": 29,
+       "sha256": "085d6c2fd5674234c03c69e9634163b4ca758abad194a5a55b9c72ebf0f9aa4b"
+      },
+      "decoded": {
+       "length": 29,
+       "sha256": "085d6c2fd5674234c03c69e9634163b4ca758abad194a5a55b9c72ebf0f9aa4b"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Params": {
+        "dict": {
+         "Size": 23
+        }
+       },
+       "Subtype": {
+        "name": "text#2Fcsv"
+       },
+       "Type": {
+        "name": "EmbeddedFile"
+       }
+      },
+      "raw": {
+       "length": 31,
+       "sha256": "a42e5b58c443a9af4f294a61c5c532d26b89d8f03821086a6b28552863d8498f"
+      },
+      "decoded": {
+       "length": 23,
+       "sha256": "2ede6e2d8f9358b0519ca943518e3c48025d787b9c65a98cfb22283cfdf01223"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Desc": {
+       "string_text": "Plain notes"
+      },
+      "EF": {
+       "dict": {
+        "F": {
+         "ref": [
+          7,
+          0
+         ]
+        },
+        "UF": {
+         "ref": [
+          7,
+          0
+         ]
+        }
+       }
+      },
+      "F": {
+       "string_text": "notes.txt"
+      },
+      "Type": {
+       "name": "Filespec"
+      },
+      "UF": {
+       "string_text": "notes.txt"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "EF": {
+       "dict": {
+        "F": {
+         "ref": [
+          8,
+          0
+         ]
+        }
+       }
+      },
+      "F": {
+       "string_text": "data.csv"
+      },
+      "Type": {
+       "name": "Filespec"
+      },
+      "UF": {
+       "string_text": "data.csv"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -32,6 +32,15 @@ internal sealed class DumpOperation : IOperation
 
         var options = new PdfOpenOptions { Strict = strict, Password = password };
 
+        Canonical.DataFor.Clear();
+        if (args.TryGetProperty("data_for", out JsonElement dataFor))
+        {
+            foreach (JsonElement n in dataFor.EnumerateArray())
+            {
+                Canonical.DataFor.Add(n.GetInt32());
+            }
+        }
+
         JsonElement probe = args.GetProperty("probe");
         int first = probe[0].GetInt32(), last = probe[1].GetInt32();
         bool revisions = args.TryGetProperty("revisions", out JsonElement rv) && rv.GetBoolean();
