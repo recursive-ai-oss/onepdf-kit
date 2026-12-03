@@ -162,8 +162,8 @@ def case(cid: str, pdf: bytes, view: str, model: dict, rows: list[str], refs: li
                 files={"input.pdf": pdf}, tags=tags(*rows), requires=["model"], provenance=provenance or dict(PROV))
 
 
-def rect_case(cid: str, model: dict, rows: list[str], refs: list[str], args: dict) -> Spec:
-    return Spec(id=cid, suite="model", refs=refs, expect={"status": "ok", "model": model}, args={"view": "rect", **args},
+def rect_case(cid: str, model: dict, rows: list[str], refs: list[str], args: dict, view: str = "rect") -> Spec:
+    return Spec(id=cid, suite="model", refs=refs, expect={"status": "ok", "model": model}, args={"view": view, **args},
                 op="model", files={}, tags=tags(*rows), requires=["model"],
                 provenance={"generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
                             "witness": "none (arithmetic on the values given)"})

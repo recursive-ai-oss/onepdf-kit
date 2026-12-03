@@ -94,8 +94,8 @@ def cases_collection(add):
 
 def cases_inherit(add):
     ref = [PAGE + ".4 (inheritance of page attributes): Resources, MediaBox, CropBox and Rotate come from the nearest ancestor"]
-    R1 = Dm({"Font": D(F1=Ref(20))})
-    R2 = Dm({"ProcSet": [N("PDF")]})
+    RES1 = Dm({"Font": D(F1=Ref(20))})
+    RES2 = Dm({"ProcSet": [N("PDF")]})
 
     def tree(root_extra, mid_extra, page_extra):
         if not any("Resources" in x for x in (root_extra, mid_extra, page_extra)):
@@ -130,17 +130,17 @@ def cases_inherit(add):
     one("rotate-on-page-wins", {"MediaBox": MEDIA, "Rotate": 90}, {"Rotate": 270}, {"Rotate": 180}, rotate=180)
     one("rotate-zero-on-page-overrides-parent", {"MediaBox": MEDIA, "Rotate": 90}, {}, {"Rotate": 0}, rotate=0)
     one("rotate-absent", {"MediaBox": MEDIA}, {}, {}, rotate=0)
-    one("resources-from-root", {"MediaBox": MEDIA, "Resources": R1}, {}, {}, resources={"Font": {"dict": {"F1": {"ref": [20, 0]}}}})
-    one("resources-from-intermediate", {"MediaBox": MEDIA, "Resources": R1}, {"Resources": R2}, {},
+    one("resources-from-root", {"MediaBox": MEDIA, "Resources": RES1}, {}, {}, resources={"Font": {"dict": {"F1": {"ref": [20, 0]}}}})
+    one("resources-from-intermediate", {"MediaBox": MEDIA, "Resources": RES1}, {"Resources": RES2}, {},
         resources={"ProcSet": [{"name": "PDF"}]})
-    one("resources-on-page-wins", {"MediaBox": MEDIA, "Resources": R1}, {"Resources": R2},
+    one("resources-on-page-wins", {"MediaBox": MEDIA, "Resources": RES1}, {"Resources": RES2},
         {"Resources": Dm({"ExtGState": D()})}, resources={"ExtGState": {"dict": {}}})
     # Resources are replaced, not merged, by a nearer ancestor
-    one("resources-not-merged", {"MediaBox": MEDIA, "Resources": R1}, {}, {"Resources": R2},
+    one("resources-not-merged", {"MediaBox": MEDIA, "Resources": RES1}, {}, {"Resources": RES2},
         resources={"ProcSet": [{"name": "PDF"}]})
     # all four from different levels at once
     one("all-four-from-different-levels", {"MediaBox": [0, 0, 300, 400], "Rotate": 90},
-        {"CropBox": [10, 10, 200, 200], "Resources": R1}, {},
+        {"CropBox": [10, 10, 200, 200], "Resources": RES1}, {},
         media=[0, 0, 300, 400], crop=[10, 10, 200, 200], rotate=90, explicit={"crop": True},
         resources={"Font": {"dict": {"F1": {"ref": [20, 0]}}}})
 
@@ -357,9 +357,10 @@ def cases_rect(add):
     exp = []
     for r in rects:
         l, b, rr, t = min(r[0], r[2]), min(r[1], r[3]), max(r[0], r[2]), max(r[1], r[3])
-        exp.append({"rect": [l, b, rr, t], "width": rr - l, "height": t - b, "empty": rr == l or t == b, "bounds": [l, b, rr, t]})
-    add(rect_case("own:model/geometry/rectangle/normalise-and-measure", {"rects": exp}, [ROW["rect"]],
-                  ref + ["a rectangle with zero width or height is empty"], {"rects": rects, "pairs": []}))
+        exp.append({"rect": [l, b, rr, t], "width": rr - l, "height": t - b, "empty": rr == l or t == b, "bounds": [l, b, rr, t], "finite": True,
+                    "inflated": [l - 2.5, b - 2.5, rr + 2.5, t + 2.5]})
+    add(rect_case("own:model/geometry/rectangle/normalise-and-measure", {"rects": exp, "unbounded_is_finite": False}, [ROW["rect"]],
+                  ref + ["a rectangle with zero width or height is empty"], {"rects": rects, "pairs": [], "inflate": 2.5}))
     rs = [[0, 0, 10, 10], [5, 5, 15, 15], [20, 20, 30, 30], [2, 2, 4, 4], [10, 0, 0, 10], [-5, 8, 12, 30]]
     pairs = [[0, 1], [0, 2], [0, 3], [1, 0], [3, 0], [4, 1], [0, 5], [2, 5]]
     res = []

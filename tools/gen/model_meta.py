@@ -17,6 +17,8 @@ def cases() -> list:
     cases_info(add)
     cases_xmp(add)
     cases_labels(add)
+    cases_dates(add)
+    cases_library(add)
     return out
 
 
@@ -331,3 +333,48 @@ def cases_labels(add):
     add(case("own:model/labels/pages-before-first-range", pdf, "labels",
              {"ranges": er, "labels": ["1", "2", "I", "II"], "page_labels": ["1", "2", "I", "II"]}, [ROW["labels"]],
              ["ISO 32000-2 12.4.2: the first range shall start at page index 0", "onepdf-csharp XML docs, PdfPageLabels.GetLabel: pages before the first range get their one-based decimal number"]))
+
+
+# -- PDF dates and the library name -------------------------------------------------------------------------
+
+DATE_ROW = "cos.date"
+
+
+def date_case(add, name, pairs, extra=None):
+    """pairs: (text, expected UTC instant or None)."""
+    from .model_common import rect_case
+    add(rect_case(f"own:model/date/{name}", {"results": [e for _, e in pairs]}, [DATE_ROW],
+                  ["ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional"] + (extra or []),
+                  {"values": [t for t, _ in pairs]}, view="date"))
+
+
+def cases_dates(add):
+    date_case(add, "truncations", [("D:2020Z", "2020-01-01T00:00:00Z"), ("D:202003Z", "2020-03-01T00:00:00Z"), ("D:20200317Z", "2020-03-17T00:00:00Z"),
+                                   ("D:2020031709Z", "2020-03-17T09:00:00Z"), ("D:202003170930Z", "2020-03-17T09:30:00Z"), ("D:20200317093045Z", "2020-03-17T09:30:45Z")],
+              ["ISO 32000-2 7.9.4: an omitted month or day is 01, an omitted time part is 00"])
+    date_case(add, "zone-forms", [("D:20200317093045Z", "2020-03-17T09:30:45Z"), ("D:20200317093045+05'30'", "2020-03-17T04:00:45Z"), ("D:20200317093045+05'30", "2020-03-17T04:00:45Z"),
+                                  ("D:20200317093045-08'00'", "2020-03-17T17:30:45Z"), ("D:20200317093045+0530", "2020-03-17T04:00:45Z"), ("D:20200317093045+05", "2020-03-17T04:30:45Z"),
+                                  ("D:20200317093045+00'00'", "2020-03-17T09:30:45Z"), ("D:20200317093045-00'00'", "2020-03-17T09:30:45Z"), ("D:20200317093045+05'", "2020-03-17T04:30:45Z")],
+              ["onepdf-csharp XML docs, PdfDate.TryParse: the zone may be Z, +HH'mm', +HHmm or +HH"])
+    date_case(add, "zone-with-truncated-date", [("D:2020+02'00'", "2019-12-31T22:00:00Z"), ("D:20200317+02'00'", "2020-03-16T22:00:00Z"), ("D:202003170930-05'00'", "2020-03-17T14:30:00Z")])
+    date_case(add, "offset-moves-the-day", [("D:20200101003000+02'00'", "2019-12-31T22:30:00Z"), ("D:20201231233000-02'00'", "2021-01-01T01:30:00Z"), ("D:20200301000000+01'00'", "2020-02-29T23:00:00Z")])
+    date_case(add, "missing-zone-is-utc", [("D:20200317093045", "2020-03-17T09:30:45Z"), ("D:2020", "2020-01-01T00:00:00Z")],
+              ["ISO 32000-2 7.9.4: a missing zone leaves the offset to UT unknown; onepdf-csharp XML docs, PdfDate.TryParse: a missing zone means UTC"])
+    date_case(add, "prefix-optional", [("20200317093045Z", "2020-03-17T09:30:45Z"), ("2020", "2020-01-01T00:00:00Z")],
+              ["onepdf-csharp XML docs, PdfDate.TryParse: the D: prefix may be missing"])
+    date_case(add, "leading-space-and-trailing-text", [("  D:20200317093045Z", "2020-03-17T09:30:45Z"), ("D:20200317093045Z trailing words", "2020-03-17T09:30:45Z"), ("\tD:2020", "2020-01-01T00:00:00Z")],
+              ["onepdf-csharp XML docs, PdfDate.TryParse: leading white space and trailing text are ignored"])
+    date_case(add, "calendar", [("D:20200229235959Z", "2020-02-29T23:59:59Z"), ("D:20000229000000Z", "2000-02-29T00:00:00Z"), ("D:19991231235959Z", "1999-12-31T23:59:59Z"),
+                                ("D:19700101000000Z", "1970-01-01T00:00:00Z"), ("D:20380119031408Z", "2038-01-19T03:14:08Z"), ("D:99991231235959Z", "9999-12-31T23:59:59Z"), ("D:00010101000000Z", "0001-01-01T00:00:00Z")])
+    date_case(add, "second-sixty-is-fifty-nine", [("D:20161231235960Z", "2016-12-31T23:59:59Z")], ["onepdf-csharp XML docs, PdfDate.TryParse: a second of 60 becomes 59"])
+    date_case(add, "out-of-range-fields-fail", [("D:20201301000000Z", None), ("D:20200001000000Z", None), ("D:20200230000000Z", None), ("D:20210229000000Z", None),
+                                                ("D:20200431000000Z", None), ("D:20200100000000Z", None), ("D:20200101240000Z", None), ("D:20200101006000Z", None),
+                                                ("D:20200101000061Z", None), ("D:20200101000000+25'00'", None)],
+              ["onepdf-csharp XML docs, PdfDate.TryParse: false when the year or any given field is out of range"])
+    date_case(add, "not-dates", [("", None), ("D:", None), ("yesterday", None), ("D:abcd", None), ("D:20", None), ("D:202", None), ("D:-020", None), ("Z", None)])
+
+
+def cases_library(add):
+    from .model_common import rect_case
+    add(rect_case("own:model/library/name", {"name": "OnePDF"}, ["open.library"],
+                  ["onepdf-csharp XML docs, Library.Name: the library's name is OnePDF"], {}, view="library"))

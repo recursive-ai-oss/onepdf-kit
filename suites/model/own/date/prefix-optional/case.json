@@ -1,0 +1,38 @@
+{
+ "id": "own:model/date/prefix-optional",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional",
+  "onepdf-csharp XML docs, PdfDate.TryParse: the D: prefix may be missing"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "20200317093045Z",
+    "2020"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    "2020-03-17T09:30:45Z",
+    "2020-01-01T00:00:00Z"
+   ]
+  }
+ }
+}

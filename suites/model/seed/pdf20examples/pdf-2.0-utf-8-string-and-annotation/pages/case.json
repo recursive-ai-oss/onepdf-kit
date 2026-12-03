@@ -1,0 +1,58 @@
+{
+ "id": "seed:model/pdf20examples/pdf-2.0-utf-8-string-and-annotation/pages",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree, inherited attributes) and 14.11.2 (page boundaries), read from the raw objects",
+  "suites/syntax/seed/pdf20examples/pdf-2.0-utf-8-string-and-annotation"
+ ],
+ "tags": [
+  "feature:model.pages.collection",
+  "feature:model.pages.inherit",
+  "feature:model.geometry.boxes",
+  "feature:model.geometry.rotate"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/pdf20examples/pdf-2.0-utf-8-string-and-annotation/input.pdf (SOURCE.md)",
+  "sha256": "f3a018213564a420db81062a0e584fbcc5f705e353ed477da43bab6222f137b6",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/pdf20examples/pdf-2.0-utf-8-string-and-annotation/input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "object": 5,
+     "index_of": 0,
+     "media": [
+      0,
+      0,
+      612,
+      396
+     ],
+     "crop": [
+      0,
+      0,
+      612,
+      396
+     ],
+     "rotate": 0
+    }
+   ]
+  }
+ }
+}

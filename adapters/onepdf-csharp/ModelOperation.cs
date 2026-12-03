@@ -29,6 +29,32 @@ internal sealed class ModelOperation : IOperation
             return;
         }
 
+        if (view == "library")
+        {
+            w.WriteString("name", Library.Name);
+            return;
+        }
+
+        if (view == "date")
+        {
+            // PdfDate.TryParse needs no document: the request lists the strings to parse.
+            w.WriteStartArray("results");
+            foreach (JsonElement v in args.GetProperty("values").EnumerateArray())
+            {
+                if (PdfDate.TryParse(v.GetString() ?? "", out DateTimeOffset d))
+                {
+                    w.WriteStringValue(d.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture));
+                }
+                else
+                {
+                    w.WriteNullValue();
+                }
+            }
+
+            w.WriteEndArray();
+            return;
+        }
+
         var options = new PdfOpenOptions();
         if (args.TryGetProperty("open", out JsonElement open))
         {
@@ -152,10 +178,18 @@ internal sealed class ModelOperation : IOperation
             w.WriteBoolean("empty", r.IsEmpty);
             var b = PdfBounds.FromCorners(r.Left, r.Bottom, r.Right, r.Top);
             Nums(w, "bounds", new[] { b.Left, b.Bottom, b.Right, b.Top });
+            w.WriteBoolean("finite", b.IsFinite);
+            if (args.TryGetProperty("inflate", out JsonElement inf))
+            {
+                PdfBounds g = b.Inflate(inf.GetDouble());
+                Nums(w, "inflated", new[] { g.Left, g.Bottom, g.Right, g.Top });
+            }
+
             w.WriteEndObject();
         }
 
         w.WriteEndArray();
+        w.WriteBoolean("unbounded_is_finite", PdfBounds.Unbounded.IsFinite);
         w.WriteStartArray("pairs");
         foreach (JsonElement p in args.GetProperty("pairs").EnumerateArray())
         {

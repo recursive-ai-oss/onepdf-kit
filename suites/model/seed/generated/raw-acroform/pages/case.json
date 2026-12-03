@@ -1,0 +1,58 @@
+{
+ "id": "seed:model/generated/raw-acroform/pages",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree, inherited attributes) and 14.11.2 (page boundaries), read from the raw objects",
+  "suites/syntax/seed/generated/raw-acroform"
+ ],
+ "tags": [
+  "feature:model.pages.collection",
+  "feature:model.pages.inherit",
+  "feature:model.geometry.boxes",
+  "feature:model.geometry.rotate"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-acroform/input.pdf (SOURCE.md)",
+  "sha256": "abd4380a5eefb7a9f4bda5cadedfb0d07c50e1d84ce0ee270db8f695d45c799e",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-acroform/input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "object": 6,
+     "index_of": 0,
+     "media": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "crop": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "rotate": 0
+    }
+   ]
+  }
+ }
+}

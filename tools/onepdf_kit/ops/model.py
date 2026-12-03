@@ -13,9 +13,10 @@ import math
 from ..cases import read_ref, CaseError, b64
 
 VIEWS = {"pages", "catalog", "info", "xmp", "labels", "outline", "named", "annotations", "embedded",
-         "javascript", "ocg", "viewerprefs", "form", "rect"}
+         "javascript", "ocg", "viewerprefs", "form", "rect", "date", "library"}
 ERROR_CATEGORIES = {"format", "limit", "password", "encryption", "other"}
 ABS_TOL = 1e-6
+NO_INPUT = {"rect", "date", "library"}   # views that take no file
 
 
 def request(case):
@@ -24,7 +25,7 @@ def request(case):
     if args.get("view") not in VIEWS:
         raise CaseError(f"{case.where}: args.view must be one of {sorted(VIEWS)}")
     payload = {}
-    if args["view"] != "rect":
+    if args["view"] not in NO_INPUT:
         if "input" not in op:
             raise CaseError(f"{case.where}: a model case needs an input")
         payload["input"] = b64(read_ref(case.base, op["input"]))

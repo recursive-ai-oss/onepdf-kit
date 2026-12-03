@@ -1,0 +1,30 @@
+{
+ "id": "own:model/library/name",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp XML docs, Library.Name: the library's name is OnePDF"
+ ],
+ "tags": [
+  "feature:open.library"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "library"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "name": "OnePDF"
+  }
+ }
+}

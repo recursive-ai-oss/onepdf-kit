@@ -7,7 +7,7 @@ endobj
 <</Type /Catalog/Pages 2 0 R>>
 endobj
 2 0 obj
-<</Type /Pages/Kids [3 0 R]/Count 1/MediaBox [0 0 300 400]/CropBox [10 20 290 380]>>
+<</Type /Pages/Kids [3 0 R]/Count 1/MediaBox [0 0 300 400]/CropBox [10 20 290 380]/Resources <<>>>>
 endobj
 3 0 obj
 <</Type /Pages/Parent 2 0 R/Kids [4 0 R]/Count 1>>
@@ -23,12 +23,12 @@ xref
 0000000000 65535 f 
 0000000061 00000 n 
 0000000107 00000 n 
-0000000207 00000 n 
-0000000273 00000 n 
+0000000222 00000 n 
+0000000288 00000 n 
 20 1
-0000000337 00000 n 
+0000000352 00000 n 
 trailer
 <</Size 21/Root 1 0 R>>
 startxref
-404
+419
 %%EOF

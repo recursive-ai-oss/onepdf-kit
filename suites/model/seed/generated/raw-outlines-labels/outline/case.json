@@ -1,0 +1,66 @@
+{
+ "id": "seed:model/generated/raw-outlines-labels/outline",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 12.3.3 (document outline), read by qpdf --json",
+  "suites/syntax/seed/generated/raw-outlines-labels"
+ ],
+ "tags": [
+  "feature:model.outline"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-outlines-labels/input.pdf (SOURCE.md)",
+  "sha256": "e39dd977c2eb826e6e673a73716584a0eb044c7a689bd6d4654525fbd74f596d",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-outlines-labels/input.pdf"
+  },
+  "args": {
+   "view": "outline"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "items": [
+    {
+     "title": "Chapter 1",
+     "children": [
+      {
+       "title": "Section 1.1",
+       "children": [],
+       "destination": {
+        "page": 2
+       }
+      },
+      {
+       "title": "Section 1.2",
+       "children": [],
+       "destination": {
+        "page": 2
+       }
+      }
+     ],
+     "open": true,
+     "destination": {
+      "page": 2
+     }
+    },
+    {
+     "title": "Chapter 2",
+     "children": [],
+     "destination": {
+      "page": 3
+     }
+    }
+   ]
+  }
+ }
+}
