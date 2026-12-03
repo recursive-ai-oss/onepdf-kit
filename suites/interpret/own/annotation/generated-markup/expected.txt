@@ -1,0 +1,15 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0.9) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 0 0 L 200 0 L 200 200 L 0 200 Z
+  begin-annot /Square rect=10 10 80 60 flags=4 generated=1
+  end-annot
+  begin-annot /Circle rect=100 10 190 60 flags=4 generated=1
+  end-annot
+  begin-annot /Highlight rect=10 80 100 100 flags=4 generated=1
+  end-annot
+  begin-annot /Line rect=110 80 190 120 flags=4 generated=1
+  end-annot
+  begin-annot /Ink rect=10 110 80 150 flags=4 generated=1
+  end-annot
+end-page

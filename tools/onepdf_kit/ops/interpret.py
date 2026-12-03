@@ -50,6 +50,9 @@ def judge(case, resp) -> str | None:
     why = dl.compare(expected, text, set(ex.get("mask", [])))
     if why:
         return why
+    dmin = ex.get("diagnostics_min")
+    if dmin is not None and len(resp.get("diagnostics", [])) < dmin:
+        return f"diagnostics: {len(resp.get('diagnostics', []))}, expected at least {dmin}"
     w = ex.get("warnings")
     if w:
         n = sum(1 for d in resp.get("diagnostics", []) if d.get("severity") in ("warning", "error"))

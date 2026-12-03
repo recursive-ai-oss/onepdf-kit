@@ -338,6 +338,13 @@ def content_tokens(data: bytes):
                     d[str(k)] = lx.value()
                 # One white-space byte follows ID; the data runs to the EI that stands between white space.
                 i = lx.i + 1
+                known = _inline_length(d)
+                if known is not None and re.match(rb"[\x00\t\n\x0c\r ]*EI(?=[\x00\t\n\x0c\r ]|$)", data[i + known:]):
+                    m = re.compile(rb"[\x00\t\n\x0c\r ]*EI").match(data, i + known)
+                    yield "BI", [d, data[i:i + known]]
+                    lx.i = m.end()
+                    ops = []
+                    continue
                 m = re.compile(rb"[\x00\t\n\x0c\r ]EI(?=[\x00\t\n\x0c\r ]|$)").search(data, i)
                 end = m.start() if m else len(data)
                 yield "BI", [d, data[i:end]]
@@ -348,3 +355,22 @@ def content_tokens(data: bytes):
             ops = []
         else:
             ops.append(t)
+
+
+def _inline_length(d: dict):
+    """The data length of an unfiltered inline image whose layout is known (8.9.7: a reader may rely on it)."""
+    if "F" in d or "Filter" in d:
+        return None
+    try:
+        w, h = int(d.get("W", d.get("Width"))), int(d.get("H", d.get("Height")))
+        if d.get("IM", d.get("ImageMask")) is True:
+            n, bpc = 1, 1
+        else:
+            bpc = int(d.get("BPC", d.get("BitsPerComponent")))
+            cs = d.get("CS", d.get("ColorSpace"))
+            if isinstance(cs, list):
+                cs = cs[0]
+            n = {"G": 1, "DeviceGray": 1, "RGB": 3, "DeviceRGB": 3, "CMYK": 4, "DeviceCMYK": 4, "I": 1, "Indexed": 1}[str(cs)]
+        return h * ((w * n * bpc + 7) // 8)
+    except (TypeError, KeyError, ValueError):
+        return None

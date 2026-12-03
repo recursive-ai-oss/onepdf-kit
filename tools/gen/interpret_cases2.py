@@ -15,6 +15,8 @@ def build(m) -> None:
     text(m)
     transparency(m)
     marked(m)
+    from gen import interpret_cases3
+    interpret_cases3.build(m)
 
 
 def geometry(m) -> None:

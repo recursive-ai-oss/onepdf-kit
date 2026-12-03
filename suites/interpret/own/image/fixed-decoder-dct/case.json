@@ -1,0 +1,43 @@
+{
+ "id": "own:interpret/image/fixed-decoder-dct",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.8 (DCTDecode), 8.9.5.2 (/Decode applies to decoded samples)"
+ ],
+ "tags": [
+  "feature:interpret.image.decoders",
+  "feature:interpret.image.decode"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:decoders"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "decoders": [
+    {
+     "filter": "DCTDecode",
+     "width": 2,
+     "height": 2,
+     "components": 3,
+     "bits": 8,
+     "samples": "ff000000ff000000ff112233"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ },
+ "isolate": true
+}

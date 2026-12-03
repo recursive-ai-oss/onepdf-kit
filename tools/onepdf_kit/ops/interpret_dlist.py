@@ -89,9 +89,36 @@ def same(a: str, b: str) -> str | None:
     return None
 
 
+def drop_generated(exp, act):
+    """An expected bracket marked `generated=1` stands for art the library builds itself: the bracket's subtype and flags
+    are compared, its rectangle and its content are not."""
+    flags = [x[1].endswith(" generated=1") for x in exp if x[0] == "begin-annot"]
+
+    def collapse(items, marks):
+        out, k, skip = [], 0, False
+        for it in items:
+            if skip:
+                if it[0] == "end-annot":
+                    skip = False
+                continue
+            if it[0] == "begin-annot":
+                gen = k < len(marks) and marks[k]
+                k += 1
+                if gen:
+                    p = it[1].split(" ")
+                    out.append(("annot-generated", f"annot {p[1]} {[x for x in p if x.startswith('flags=')][0]}", ""))
+                    skip = True
+                    continue
+            out.append(it)
+        return out
+    return collapse(exp, flags), collapse(act, flags)
+
+
 def compare(expected: str, actual: str, mask: set) -> str | None:
     he, ie = parse(expected)
     ha, ia = parse(actual)
+    if any(x[0] == "begin-annot" and x[1].endswith(" generated=1") for x in ie):
+        ie, ia = drop_generated(ie, ia)
     if ha != he:
         return f"header: expected {he!r}, got {ha[:60]!r}"
     n = 0

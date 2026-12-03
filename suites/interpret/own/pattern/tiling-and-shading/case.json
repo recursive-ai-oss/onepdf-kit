@@ -1,0 +1,33 @@
+{
+ "id": "own:interpret/pattern/tiling-and-shading",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.7.3 (tiling patterns), 8.7.4.2 (shading patterns), 8.7.3.3 (uncoloured patterns)"
+ ],
+ "tags": [
+  "feature:interpret.pattern.tiling",
+  "feature:interpret.color.pattern",
+  "feature:interpret.shading.paint"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ]
+ }
+}

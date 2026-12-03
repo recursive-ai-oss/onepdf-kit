@@ -1,0 +1,57 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Pattern << /P1 5 0 R /P2 6 0 R /P3 7 0 R /SP 8 0 R >> /ColorSpace << /Cs [/Pattern /DeviceRGB] >> /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >>  >>
+endobj
+4 0 obj
+<< /Length 318 >>
+stream
+/Pattern cs /P1 scn 10 10 80 40 re f /Cs cs 0 0.5 0 /P2 scn 100 10 80 40 re f 0.5 0 0 /P2 scn 100 60 80 40 re f
+/Pattern cs /P3 scn 10 60 80 40 re f /Pattern CS /P1 SCN 6 w 10 110 80 40 re S /Pattern cs /SP scn 100 110 80 40 re f
+/Pattern cs /P1 scn BT /F1 40 Tf 10 160 Td (AB) Tj ET /Cs cs 1 0 0 /P2 scn 0 0 5 5 re f
+
+endstream
+endobj
+5 0 obj
+<< /Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 /BBox [0 0 10 10] /XStep 10 /YStep 10 /Resources << >> /Length 49 >>
+stream
+1 0 0 rg 0 0 5 5 re f 0 0 1 RG 0.5 w 5 5 5 5 re S
+endstream
+endobj
+6 0 obj
+<< /Type /Pattern /PatternType 1 /PaintType 2 /TilingType 2 /BBox [-2 -2 8 8] /XStep 12 /YStep 14 /Matrix [1 0 0 1 3 4] /Resources << >> /Length 44 >>
+stream
+1 0 0 rg 0 0 5 5 re f 0 1 0 RG 2 2 m 6 6 l S
+endstream
+endobj
+7 0 obj
+<< /Type /Pattern /PatternType 1 /PaintType 1 /TilingType 3 /BBox [0 0 20 20] /XStep 25 /YStep -25 /Matrix [0.5 0 0 0.5 0 0] /Resources << /Pattern << /Q 6 0 R >> /Font << /F << /Type /Font /Subtype /Type1 /BaseFont /Courier >> >> >> /Length 52 >>
+stream
+0 g BT /F 8 Tf 2 2 Td (x) Tj ET 0.5 g 10 10 8 8 re f
+endstream
+endobj
+8 0 obj
+<< /PatternType 2 /Shading << /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 0 100 0] /Function << /FunctionType 2 /Domain [0 1] /C0 [1 1 0] /C1 [0 1 1] /N 1 >> /Extend [true true] >> /Matrix [1 0 0 1 20 0] >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000395 00000 n 
+0000000764 00000 n 
+0000000975 00000 n 
+0000001203 00000 n 
+0000001536 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+1763
+%%EOF
