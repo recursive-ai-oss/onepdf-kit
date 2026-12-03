@@ -398,7 +398,7 @@ matching cases and a row marked `unmapped` has none.
 | interpret.displaylist.text | The versioned text form of a display list at its fixed precision | `PdfDisplayList.ToText` | interpret | recorder | unmapped | |
 | interpret.displaylist.replay | Replay into any device, with an optional clip rectangle that culls | `PdfDisplayList.Replay` | interpret | recorder | unmapped | |
 | interpret.geometry.bounds | Bounds and quads: union, intersection, inflate, finiteness, unbounded | `PdfBounds.*`, `PdfPath.*` | interpret | spec | unmapped | |
-| interpret.limits | Operator count, recursion depth of forms, patterns and Type 3 glyphs, with cycle detection; bad operators skipped with a diagnostic | `PdfLimits.MaxOperatorsPerPage`, `PdfLimits.MaxRecursionDepth` | safety | construction | unmapped | |
+| interpret.limits | Operator count, recursion depth of forms, patterns and Type 3 glyphs, with cycle detection; bad operators skipped with a diagnostic | `PdfLimits.MaxOperatorsPerPage`, `PdfLimits.MaxRecursionDepth` | interpret | construction | unmapped | |
 | interpret.device.base | The no-op device base for devices that override only some calls | `PdfDevice.*`, `IPdfDevice.*` | interpret | invariant | unmapped | |
 
 ## write: saving, incremental updates, encryption on write and the mutable view

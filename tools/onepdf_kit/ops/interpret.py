@@ -162,6 +162,16 @@ def judge_extras(case, resp, expected_text: str):
             for k in r.get("culled", []):
                 if fl[k] in rl:
                     return f"replay kept a record far outside the clip rectangle: {fl[k][:80]}"
+    if "outlines" in ex:
+        got = resp.get("glyphs")
+        if not isinstance(got, list) or len(got) != len(ex["outlines"]):
+            return f"glyph outlines: {len(got) if isinstance(got, list) else got!r} glyphs, expected {len(ex['outlines'])}"
+        for k, (e, g) in enumerate(zip(ex["outlines"], got)):
+            if e["code"] != g.get("code") or ("gid" in e and e["gid"] != g.get("gid")):
+                return f"glyph {k}: expected code {e['code']} gid {e.get('gid')}, got code {g.get('code')} gid {g.get('gid')}"
+            why = None if e["contours"] is None else _same_outline(e["contours"], g.get("path", []))
+            if why:
+                return f"glyph {k} (code {e['code']}): {why}"
     if "base_device" in ex:
         got = resp.get("base_device") or {}
         if got != ex["base_device"]:
@@ -184,4 +194,35 @@ def _bounds_expected(op):
         return all(not (isinstance(x, str)) for x in op["a"])
     if op["op"] == "size":
         return [a[2] - a[0], a[3] - a[1]]
+    return None
+
+
+def _contours(path):
+    """A path (verbs M, L, Z, with curves flattened to their end points) as closed point lists."""
+    out, cur = [], None
+    for seg in path:
+        v = seg[0]
+        if v == "M":
+            cur = [[seg[1], seg[2]]]
+            out.append(cur)
+        elif v == "L" and cur is not None:
+            cur.append([seg[1], seg[2]])
+        elif v == "C" and cur is not None:
+            cur.append([seg[5], seg[6]]) if len(seg) > 6 else None
+    return out
+
+
+def _same_outline(expected, path):
+    got = _contours(path)
+    if len(got) != len(expected):
+        return f"{len(got)} contours, expected {len(expected)}"
+    for e, g in zip(expected, got):
+        if g and len(g) == len(e) + 1 and g[-1] == g[0]:
+            g = g[:-1]
+        if len(g) != len(e):
+            return f"a contour of {len(g)} points, expected {len(e)}"
+        # the same cycle of points, from any starting point, within 1e-4 em
+        ok = any(all(abs(g[(i + s) % len(g)][0] - e[i][0]) < 1e-4 and abs(g[(i + s) % len(g)][1] - e[i][1]) < 1e-4 for i in range(len(e))) for s in range(len(g)))
+        if not ok:
+            return f"contour {g} differs from {e}"
     return None

@@ -10,6 +10,28 @@ from gen.casegen import Spec
 S32 = "ISO 32000-2"
 
 
+def outlines_expect(text: str, code_names: dict | None = None, check_gid: bool = True) -> list:
+    """The outline of every glyph the recorded text shows, from the glyph table the fonts were made from."""
+    import re
+    from gen.interpret_font_data import GLYPHS, ORDER
+    out = []
+    for line in text.split("\n"):
+        if not line.strip().startswith("text "):
+            continue
+        for g in re.findall(r"(\d+)@[-\d.]+,[-\d.]+,[-\d.]+((?::[gu][0-9a-f]+)*)", line):
+            code = int(g[0])
+            gm = re.search(r":g(\d+)", g[1])
+            name = ORDER[int(gm.group(1))] if gm and int(gm.group(1)) < len(ORDER) else (code_names or {}).get(code, ".notdef")
+            pts = GLYPHS[name][1]
+            e = {"code": code, "contours": [[[x / 1000.0, y / 1000.0] for x, y in pts]] if pts else []}
+            if name == ".notdef":
+                e["contours"] = None      # whether a missing glyph draws the font's .notdef is not judged
+            if gm and check_gid:
+                e["gid"] = int(gm.group(1))
+            out.append(e)
+    return out
+
+
 def build(m) -> None:
     Pdf, add, S = m.Pdf, m.add, m.S
     body = ("1 0 0 rg 0 0 1 RG 4 w 10 10 60 60 re B 10 80 m 70 80 l 40 130 l b* 0.5 g 160 10 30 30 re f 3 w [4 2] 0 d 100 150 m 190 190 l S\n"
@@ -82,7 +104,8 @@ def build(m) -> None:
     f1 = pdf.add(f"<< /Type /Font /Subtype /Type1 /BaseFont /KitSansCFF /FirstChar 32 /LastChar 67 /Widths [300 {' '.join(['0'] * 32)} 600 700 800] /FontDescriptor {fd} 0 R /Encoding << /Type /Encoding /Differences [65 /A /B /C] >> >>")
     pdf.content = b"BT /F1 20 Tf 10 150 Td (ABC A) Tj ET\n"
     pdf.resources = f"/Font << /F1 {f1} 0 R >>"
-    add("font/cff-simple", "interpret.font.cff", ["Adobe Technical Note 5176 (CFF), ISO 32000-2 9.6.2 (Type1C programs in simple fonts)"], pdf, mask=["glyph_ids"])
+    add("font/cff-simple", "interpret.font.cff", ["Adobe Technical Note 5176 (CFF), ISO 32000-2 9.6.2 (Type1C programs in simple fonts)"], pdf, mask=["glyph_ids"],
+        outlines={"code_names": {65: "A", 66: "B", 67: "C", 32: "space"}, "check_gid": False})
     # SMaskInData
     pdf = Pdf()
     j1 = pdf.stream("Type /XObject /Subtype /Image /Width 2 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /JPXDecode /SMaskInData 1", b"jpx")

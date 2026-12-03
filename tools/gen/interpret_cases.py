@@ -26,16 +26,21 @@ def tags(*rows):
 
 
 def add(cid: str, rows, refs, pdf: Pdf, args: dict | None = None, mask=None, warnings=None, isolate=False,
-        requires=None, extra_files=None, expect_extra=None):
+        requires=None, extra_files=None, expect_extra=None, outlines=None):
     """One case: `cid` is `path/under/interpret/own`, `rows` the feature rows it judges."""
     data = pdf.finish()
     a = dict(args or {})
+    if outlines is not None:
+        a["outlines"] = True
     text = recorder.record(data, a)
     expect = {"status": "ok", "file": "expected.txt"}
     if mask:
         expect["mask"] = mask
     if warnings:
         expect["warnings"] = warnings
+    if outlines is not None:
+        from gen import interpret_cases4
+        expect["outlines"] = interpret_cases4.outlines_expect(text, **outlines)
     if expect_extra:
         expect.update(expect_extra)
     files = {"input.pdf": data, "expected.txt": text.encode("utf-8")}

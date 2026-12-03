@@ -92,6 +92,42 @@ internal sealed class InterpretOperation : IOperation
             w.WriteString("replay_text", second.ToText());
         }
 
+        if (args.TryGetProperty("outlines", out JsonElement wo) && wo.GetBoolean())
+        {
+            // Every glyph the page shows, with its outline in em space (PdfGlyph.Outline), through a device on the base class.
+            var cap = new OutlineDevice();
+            using PdfDocument doc3 = PdfDocument.Open(req.Input, new PdfOpenOptions());
+            doc3.Pages[pageIndex].Interpret(cap, o, CancellationToken.None);
+            w.WriteStartArray("glyphs");
+            foreach ((int code, int gid, PdfPath path) in cap.Glyphs)
+            {
+                w.WriteStartObject();
+                w.WriteNumber("code", code);
+                w.WriteNumber("gid", gid);
+                w.WriteStartArray("path");
+                ReadOnlySpan<byte> verbs = path.VerbBytes.Span;
+                ReadOnlySpan<double> pts = path.Points.Span;
+                int pi = 0;
+                foreach (byte v in verbs)
+                {
+                    w.WriteStartArray();
+                    w.WriteStringValue(v switch { 0 => "M", 1 => "L", 2 => "C", _ => "Z" });
+                    int n = v switch { 0 => 1, 1 => 1, 2 => 3, _ => 0 };
+                    for (int k = 0; k < n * 2; k++)
+                    {
+                        Num(w, pts[pi++]);
+                    }
+
+                    w.WriteEndArray();
+                }
+
+                w.WriteEndArray();
+                w.WriteEndObject();
+            }
+
+            w.WriteEndArray();
+        }
+
         if (args.TryGetProperty("base_device", out JsonElement bd) && bd.GetBoolean())
         {
             // A device that overrides only some calls, on the no-op base class (PdfDevice).
@@ -237,6 +273,19 @@ internal sealed class InterpretOperation : IOperation
 
     private static HashSet<string> Names(JsonElement e, string key) =>
         e.TryGetProperty(key, out JsonElement a) ? a.EnumerateArray().Select(x => x.GetString()!).ToHashSet(StringComparer.Ordinal) : new HashSet<string>();
+
+    private sealed class OutlineDevice : PdfDevice
+    {
+        public readonly List<(int, int, PdfPath)> Glyphs = new();
+
+        public override void ShowGlyphRun(in PdfGlyphRun run, in PdfGraphicsState state)
+        {
+            foreach (PdfGlyph g in run.Glyphs.Span)
+            {
+                Glyphs.Add((g.Code, g.GlyphId, g.Outline));
+            }
+        }
+    }
 
     private sealed class CountingDevice : PdfDevice
     {

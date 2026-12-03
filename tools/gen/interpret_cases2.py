@@ -85,7 +85,8 @@ def text(m) -> None:
         codes = "a5" if label == "symbolic-mac" else ("8ea5" if "mac" in label else "e9")
         pdf = Pdf(f"BT /F1 20 Tf 10 150 Td (ABC A) Tj <{codes}> Tj 0 -30 Td (A) Tj (B) Tj ET\n")
         pdf.resources = f"/Font << /F1 {tt_font(pdf, name, symbolic, enc)} 0 R >>"
-        add(f"font/truetype-{label}", "interpret.font.truetype", [f"{S32} 9.6.5 (TrueType fonts), 9.6.5.4 (encodings of TrueType fonts)"], pdf)
+        add(f"font/truetype-{label}", "interpret.font.truetype", [f"{S32} 9.6.5 (TrueType fonts), 9.6.5.4 (encodings of TrueType fonts)"], pdf,
+            outlines={} if label != "symbolic-mac" else None)
     # CID fonts
     for label, name, sub in (("truetype", "kit-tt.ttf", "CIDFontType2"),):
         pdf = Pdf()
@@ -101,7 +102,7 @@ def text(m) -> None:
         f2 = cid("Identity-H", extra=f"/CIDToGIDMap {c2g} 0 R", cmap=f"/ToUnicode {tu} 0 R")
         pdf.content = ("BT /F1 20 Tf 10 150 Td <00010002000300040005> Tj 0 -30 Td /F2 20 Tf <0001000200030004> Tj 0 -30 Td [<0001> -300 <0002>] TJ ET\n").encode()
         pdf.resources = f"/Font << /F1 {f1} 0 R /F2 {f2} 0 R >>"
-        add(f"font/cid-{label}", ["interpret.font.cid", "interpret.font.truetype"], [f"{S32} 9.7 (composite fonts), 9.7.4.3 (glyph metrics in CIDFonts), 9.7.4.2 (CIDToGIDMap)"], pdf)
+        add(f"font/cid-{label}", ["interpret.font.cid", "interpret.font.truetype"], [f"{S32} 9.7 (composite fonts), 9.7.4.3 (glyph metrics in CIDFonts), 9.7.4.2 (CIDToGIDMap)"], pdf, outlines={})
         # vertical
         w2 = "/DW2 [800 -900] /W2 [2 [-700 300 750] 3 3 -600 400 780]"
         f3 = cid("Identity-V", cmap=f"/ToUnicode {tu} 0 R", extra=w2)
@@ -117,7 +118,7 @@ def text(m) -> None:
     f1 = pdf.add(f"<< /Type /Font /Subtype /Type0 /BaseFont /KitSansCFF /Encoding /Identity-H /DescendantFonts [<< /Type /Font /Subtype /CIDFontType0 /BaseFont /KitSansCFF /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {fd} 0 R /DW 600 /W [2 4 700] >>] >>")
     pdf.content = b"BT /F1 20 Tf 10 150 Td <0002000300040005> Tj ET\n"
     pdf.resources = f"/Font << /F1 {f1} 0 R >>"
-    add("font/opentype-cid", "interpret.font.opentype", [f"{S32} 9.7.4.2 (CIDFontType0 with an OpenType CFF program: the CID is the glyph index), 9.9 (embedded fonts)"], pdf, mask=["glyph_ids"])
+    add("font/opentype-cid", "interpret.font.opentype", [f"{S32} 9.7.4.2 (CIDFontType0 with an OpenType CFF program: the CID is the glyph index), 9.9 (embedded fonts)"], pdf, mask=["glyph_ids"], outlines={})
     pdf = Pdf()
     data = (FONTS / "kit-type1.pfa").read_bytes()
     l1, l2, l3 = (int(x) for x in (FONTS / "kit-type1.lengths").read_text().split())
@@ -126,7 +127,8 @@ def text(m) -> None:
     f1 = pdf.add(f"<< /Type /Font /Subtype /Type1 /BaseFont /KitType1 /FirstChar 32 /LastChar 67 /Widths [300 {' '.join(['0'] * 32)} 600 700 800] /FontDescriptor {fd} 0 R /Encoding << /Type /Encoding /Differences [65 /A /B /C] >> >>")
     pdf.content = b"BT /F1 20 Tf 10 150 Td (ABC A) Tj ET\n"
     pdf.resources = f"/Font << /F1 {f1} 0 R >>"
-    add("font/type1-embedded", "interpret.font.type1", [f"{S32} 9.6.2 (Type 1 fonts), Adobe Type 1 Font Format"], pdf, mask=["glyph_ids"])
+    add("font/type1-embedded", "interpret.font.type1", [f"{S32} 9.6.2 (Type 1 fonts), Adobe Type 1 Font Format"], pdf, mask=["glyph_ids"],
+        outlines={"code_names": {65: "A", 66: "B", 67: "C", 32: "space"}, "check_gid": False})
     # Type 3
     pdf = Pdf()
     a = pdf.stream("", "600 0 0 0 500 700 d1 0 0 500 700 re f")
