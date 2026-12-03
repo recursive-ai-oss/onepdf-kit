@@ -70,7 +70,7 @@ def case(specs: list, cid: str, suite: str, rows, refs, steps, *, op: str, creat
     if inputs:
         extra["inputs"] = {}
         for name, fname in inputs.items():
-            fl[fname] = font(fname) if (FONTS / fname).exists() else fl[fname]
+            fl[fname] = font(fname) if (FONTS / fname).exists() else (IMAGES_DIR_READ(fname) if (IMAGES / fname).exists() else fl[fname])
             extra["inputs"][name] = {"file": fname}
     if input_pdf is not None:
         fl["input.pdf"] = input_pdf
@@ -87,3 +87,10 @@ def drawn_ref(content: str, res: str = "", media: str = "0 0 200 200", build=Non
     if options:
         item["options"] = options
     return {"expected.txt": text.encode("utf-8")}, [item]
+
+
+IMAGES = Path(__file__).resolve().parent / "data" / "images"
+
+
+def IMAGES_DIR_READ(name: str) -> bytes:
+    return (IMAGES / name).read_bytes()

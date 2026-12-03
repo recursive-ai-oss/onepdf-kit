@@ -265,6 +265,74 @@ def judge_fonts(e: dict, pdf: bytes, r: readback.Reading) -> str | None:
     return None
 
 
+# ---- images --------------------------------------------------------------------------------------------------
+
+def _png_idat(data: bytes) -> bytes:
+    out, i = b"", 8
+    while i + 8 <= len(data):
+        n = int.from_bytes(data[i:i + 4], "big")
+        if data[i + 4:i + 8] == b"IDAT":
+            out += data[i + 8:i + 8 + n]
+        i += 12 + n
+    return out
+
+
+def image_infos(r: readback.Reading) -> list[dict]:
+    smasks = set()
+    for ent in r.objs.values():
+        st = ent.get("stream")
+        if st and st["dict"].get("/Subtype") == "/Image" and isinstance(st["dict"].get("/SMask"), str):
+            smasks.add(st["dict"]["/SMask"])
+
+    def one(key, ent):
+        st = ent["stream"]
+        d = st["dict"]
+        raw = r.raw_objs.get(key, {}).get("stream", {})
+        info = {"object": key[0], "width": d.get("/Width"), "height": d.get("/Height"), "bpc": d.get("/BitsPerComponent"),
+                "cs": r.deref(d.get("/ColorSpace")) if not isinstance(d.get("/ColorSpace"), str) or not d["/ColorSpace"].endswith(" R") else r.deref(d["/ColorSpace"]),
+                "decode": d.get("/Decode"), "mask": d.get("/Mask"), "image_mask": d.get("/ImageMask"),
+                "filter": raw.get("dict", {}).get("/Filter", d.get("/Filter")), "samples": base64.b64decode(st["data"]).hex() if raw.get("dict", {}).get("/Filter") not in ("/DCTDecode", ["/DCTDecode"]) else None}
+        info["raw"] = base64.b64decode(raw["data"]) if raw.get("data") else b""
+        info["raw_length"] = len(info["raw"])
+        parms = r.deref(raw.get("dict", {}).get("/DecodeParms")) if raw else None
+        info["parms"] = r.deref(parms[0]) if isinstance(parms, list) and parms else parms
+        sm = d.get("/SMask")
+        if isinstance(sm, str):
+            k = tuple(int(x) for x in sm.split()[:2])
+            if k in r.objs and "stream" in r.objs[k]:
+                info["smask"] = one(k, r.objs[k])
+        return info
+    out = []
+    for key, ent in sorted(r.objs.items()):
+        st = ent.get("stream")
+        if st and st["dict"].get("/Subtype") == "/Image" and f"{key[0]} {key[1]} R" not in smasks:
+            out.append(one(key, ent))
+    return out
+
+
+def judge_images(case, e: dict, r: readback.Reading) -> str | None:
+    spec = e["images"]
+    infos = image_infos(r)
+    if "count" in spec and len(infos) != spec["count"]:
+        return f"images: expected {spec['count']} image XObjects, found {len(infos)}"
+    for k, item in enumerate(spec.get("items", [])):
+        if k >= len(infos):
+            return f"images item {k}: missing"
+        info = infos[k]
+        exp = dict(item)
+        rawcheck = exp.pop("raw_equals", None)
+        if rawcheck:
+            data = read_ref(case.base, {"file": rawcheck["file"]})
+            want = _png_idat(data) if rawcheck["kind"] == "png_idat" else data
+            if info["raw"] != want:
+                return f"image {k}: the stored stream ({info['raw_length']} bytes) is not the {rawcheck['kind']} of {rawcheck['file']} ({len(want)} bytes)"
+        info = {kk: vv for kk, vv in info.items() if kk != "raw"}
+        d = match(exp, info, f"image[{k}]")
+        if d:
+            return d
+    return None
+
+
 # ---- drawn content -------------------------------------------------------------------------------------------
 
 def judge_drawn(case, e: dict, pdf: bytes) -> str | None:
@@ -275,10 +343,51 @@ def judge_drawn(case, e: dict, pdf: bytes) -> str | None:
         expected = read_ref(case.base, {"file": item["file"]}).decode("utf-8")
         got = core.record(data, {"page": item.get("page", 0), **item.get("options", {})})
         # the name a builder gives a font in the page's resources is its own choice
-        norm = lambda t: re.sub(r"font=/\S+", "font=/_", t)  # noqa: E731
+        def norm(t, mask=set(item.get("mask", []))):
+            t = re.sub(r"font=/\S+", "font=/_", t)
+            t = re.sub(r"^(\s*image) /\S+", r"\1 /_", t, flags=re.M)
+            if "image_encoding" in mask:
+                # how an image is stored (filters, parameters, soft-mask entries) is judged by `images`; the samples and the placement here
+                t = re.sub(r" bytes=\d+ fnv=\w+", "", t)
+                t = re.sub(r" dict=<<.*>>$", "", t, flags=re.M)
+                t = re.sub(r" smask=\S+| mask=\S+", "", t)
+            return t
         why = dl.compare(norm(expected), norm(got), set(item.get("mask", [])))
         if why:
             return f"drawn page {item.get('page', 0)}: {why}"
+    return None
+
+
+def judge_records(e: dict, pdf: bytes) -> str | None:
+    """`records`: `{kind, gs_contains, angle}`: the first record of that kind in the page's display list carries these
+    graphics-state fragments, and (for text) its baseline runs at `angle` degrees in user space, within 0.01."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "record"))
+    import math
+    import record_interpret_core as core  # noqa: E402
+    for item in e["records"]:
+        text = core.record(qdf(pdf), {"page": item.get("page", 0)})
+        lines = [ln.strip() for ln in text.split("\n")]
+        gs, hit = "", None
+        for ln in lines:
+            if ln.startswith("gs "):
+                gs = ln
+            elif ln.startswith(item["kind"] + " "):
+                hit = (ln, gs)
+                break
+        if hit is None:
+            return f"records: no `{item['kind']}` record on page {item.get('page', 0)}"
+        for frag in item.get("gs_contains", []):
+            if frag not in hit[1]:
+                return f"records: the state of the first `{item['kind']}` record lacks `{frag}`: {hit[1][:240]}"
+        if "angle" in item:
+            tm = [float(x) for x in re.search(r"tm=\[([^\]]*)\]", hit[0]).group(1).split()]
+            ctm = [float(x) for x in re.search(r"ctm=\[([^\]]*)\]", hit[1]).group(1).split()]
+            a = tm[0] * ctm[0] + tm[1] * ctm[2]
+            b = tm[0] * ctm[1] + tm[1] * ctm[3]
+            ang = -math.degrees(math.atan2(b, a))      # the device space is flipped (y down)
+            diff = (ang - item["angle"] + 180) % 360 - 180
+            if abs(diff) > 0.01:
+                return f"records: the text runs at {ang:.3f} degrees, expected {item['angle']}"
     return None
 
 
@@ -350,6 +459,14 @@ def judge(case, resp, input_pdf=None) -> str | None:
                     return pre + d
             if "fonts" in eo:
                 d = judge_fonts(eo, pdf, readback.Reading(pdf, eo.get("password")))
+                if d:
+                    return pre + d
+            if "images" in eo:
+                d = judge_images(case, eo, readback.Reading(pdf, eo.get("password")))
+                if d:
+                    return pre + d
+            if "records" in eo:
+                d = judge_records(eo, pdf)
                 if d:
                     return pre + d
             if "words" in eo:

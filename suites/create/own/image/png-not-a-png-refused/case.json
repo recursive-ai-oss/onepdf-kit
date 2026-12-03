@@ -1,0 +1,58 @@
+{
+ "id": "own:create/image/png-not-a-png-refused",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "W3C PNG specification (ISO 15948) 7.2, 11.2 5.2 (signature)"
+ ],
+ "tags": [
+  "feature:create.image.png"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "img": {
+    "file": "rgb.jpg"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "png",
+     "file": "img",
+     "as": "i"
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "failures": [
+   {
+    "step": 1,
+    "kind": "format"
+   }
+  ]
+ }
+}

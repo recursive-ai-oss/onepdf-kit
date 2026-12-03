@@ -287,3 +287,6 @@ _build1 = build
 def build():  # noqa: F811
     _build1()
     build2()
+    from gen import create_cases2
+    create_cases2.images()
+    create_cases2.gradients()
