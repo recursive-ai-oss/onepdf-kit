@@ -17,10 +17,14 @@ As docs/suite-create.md: the saved file is read with qpdf and the embedded progr
 `/Widths` unchanged, the program's advances equal `/Widths` (ISO 14289-1 7.21.5), no `name` table in a subset, only the asked codes'
 glyphs (`nonempty_count`), refusals by `embed:<Reason>` kind with the refused codes in `failure_codes`.
 
+## More judging keys
+
+`boxes` (per font item: the outline box of the glyph each code draws, in em units, one of the allowed candidates), `verapdf`
+(`{flavour, absent, present}`: clauses of ISO 14289-1 the output must pass or fail, by veraPDF 1.28.2) and `input_verapdf` (the same for the
+case's input, so a case shows the defect it repairs), `shown` (the codes each text operator of the page, forms and annotation appearances shows).
+Substitute cases take their expectations from the upstream font releases (tools/gen/substitute_data.py, pinned archives listed in SOURCE.md).
+
 ## Not covered
 
-Rows `fonts.embed.replace`, `.glyphforcode`, `.cids`, `.writetounicode`, `.overridetounicode`, `.codetounicode`, `fonts.tounicode.fill`,
-`fonts.widths.match`, all `fonts.substitute.*`, `fonts.notdef.*`, `fonts.provider*` and `fonts.package.*` have adapter support and no
-cases yet (the work needs veraPDF-checked inputs for 7.21.4.1/7.21.5 and the Liberation substitutes' glyph coverage); `fonts.file.*` and
-`fonts.embed.program`/`errors` are partial: one case each, TrueType only (no bare CFF `Kind`, no symbolic cmap lookup, no `TooLarge`,
-`Type3Font` or `UnsupportedFont` refusals). `Type 0` targets of `EmbedFontProgram` are not exercised.
+- `PdfFontEmbedFailure.TooLarge` is api-shape-only (`fonts.embed.toolarge`): the bounds are the format's own maxima and no valid program reaches them.
+- Deviations on the C# adapter: the fsType mix 0x0006 and the Symbol substitute drawing Latin glyphs when Liberation Serif is chosen (3 cases).

@@ -84,6 +84,7 @@ def build():
 
 
 def cases():
+    from gen import fonts_cases2, fonts_cases3
     SPECS.clear()
     build()
-    return list(SPECS)
+    return list(SPECS) + fonts_cases2.cases() + fonts_cases3.cases()

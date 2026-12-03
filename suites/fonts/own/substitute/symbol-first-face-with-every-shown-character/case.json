@@ -1,0 +1,98 @@
+{
+ "id": "own:fonts/substitute/symbol-first-face-with-every-shown-character",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Which face each font gets) (for Symbol the first face that has every shown character is used)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.embed",
+  "feature:fonts.package.faces"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "package"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "match": "Symbol",
+       "expect": {
+        "has_tag": true,
+        "name_without_tag": "Symbol",
+        "program": {
+         "has_name": false,
+         "advances_match_widths": true
+        }
+       },
+       "boxes": {
+        "97": [
+         [
+          0.0381,
+          -0.0098,
+          0.5015,
+          0.4717
+         ],
+         [
+          0.055,
+          -0.01,
+          0.6,
+          0.546
+         ]
+        ],
+        "160": [
+         [
+          0.0151,
+          -0.0098,
+          0.4849,
+          0.6621
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "entries": [
+     {
+      "base_font": "Symbol",
+      "outcome": "Embedded",
+      "substitute": "LiberationSerif-Regular",
+      "missing_codes": []
+     }
+    ]
+   }
+  }
+ }
+}

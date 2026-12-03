@@ -1,0 +1,75 @@
+{
+ "id": "own:create/writer/form-built-before-use",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "ISO 32000-2 7.5 (file structure)"
+ ],
+ "tags": [
+  "feature:create.writer.forms"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "draw",
+     "target": {
+      "writer_form": [
+       0,
+       0,
+       20,
+       20
+      ]
+     },
+     "calls": [
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        20,
+        20
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": []
+    }
+   ],
+   "writer": {},
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "form_xobjects": 1
+ }
+}

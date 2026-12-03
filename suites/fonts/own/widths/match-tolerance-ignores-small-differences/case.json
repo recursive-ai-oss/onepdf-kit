@@ -1,0 +1,69 @@
+{
+ "id": "own:fonts/widths/match-tolerance-ignores-small-differences",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (Widths of fonts that are already embedded) (Tolerance, in 1/1000 em, is how small a difference is ignored)"
+ ],
+ "tags": [
+  "feature:fonts.widths.match"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "match_widths",
+     "tolerance": 60
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "program": {
+         "cff_widths": {
+          "A": 600,
+          "B": 650,
+          "C": 700
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "fonts_rewritten": 0,
+    "entries": [
+     {
+      "outcome": "AlreadyMatching"
+     }
+    ]
+   }
+  }
+ }
+}
