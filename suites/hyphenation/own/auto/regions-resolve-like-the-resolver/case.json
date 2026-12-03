@@ -1,0 +1,326 @@
+{
+ "id": "own:hyphenation/auto/regions-resolve-like-the-resolver",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Hyphenators.Auto(options, defaultLanguage) dispatches on the language of each word's style; no language, no hyphenation",
+  "package XML documentation of OnePdf.Hyphenation"
+ ],
+ "tags": [
+  "feature:hyphenation.auto"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "auto",
+   "calls": [
+    {
+     "word": "organisation",
+     "language": "en"
+    },
+    {
+     "word": "organisation",
+     "language": "en-US"
+    },
+    {
+     "word": "organisation",
+     "language": "en-GB"
+    },
+    {
+     "word": "organisation",
+     "language": "de"
+    },
+    {
+     "word": "organisation",
+     "language": "de-DE"
+    },
+    {
+     "word": "organisation",
+     "language": "de-1901"
+    },
+    {
+     "word": "organisation",
+     "language": "de-CH"
+    },
+    {
+     "word": "neighbourhood",
+     "language": "en"
+    },
+    {
+     "word": "neighbourhood",
+     "language": "en-US"
+    },
+    {
+     "word": "neighbourhood",
+     "language": "en-GB"
+    },
+    {
+     "word": "neighbourhood",
+     "language": "de"
+    },
+    {
+     "word": "neighbourhood",
+     "language": "de-DE"
+    },
+    {
+     "word": "neighbourhood",
+     "language": "de-1901"
+    },
+    {
+     "word": "neighbourhood",
+     "language": "de-CH"
+    },
+    {
+     "word": "Bundesregierung",
+     "language": "en"
+    },
+    {
+     "word": "Bundesregierung",
+     "language": "en-US"
+    },
+    {
+     "word": "Bundesregierung",
+     "language": "en-GB"
+    },
+    {
+     "word": "Bundesregierung",
+     "language": "de"
+    },
+    {
+     "word": "Bundesregierung",
+     "language": "de-DE"
+    },
+    {
+     "word": "Bundesregierung",
+     "language": "de-1901"
+    },
+    {
+     "word": "Bundesregierung",
+     "language": "de-CH"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "language": "en"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "language": "en-US"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "language": "en-GB"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "language": "de"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "language": "de-DE"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "language": "de-1901"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "language": "de-CH"
+    },
+    {
+     "word": "internacional",
+     "language": "pt-BR"
+    },
+    {
+     "word": "internasjonal",
+     "language": "nb"
+    },
+    {
+     "word": "internasjonal",
+     "language": "no"
+    },
+    {
+     "word": "διεθνής",
+     "language": "el"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "value": [
+   [
+    2,
+    5,
+    6,
+    8
+   ],
+   [
+    2,
+    5,
+    6,
+    8
+   ],
+   [
+    2,
+    5,
+    8
+   ],
+   [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    6,
+    9,
+    12
+   ],
+   [
+    3,
+    6,
+    8,
+    11
+   ],
+   [
+    3,
+    6,
+    8,
+    11
+   ],
+   [
+    3,
+    6,
+    8,
+    11
+   ],
+   [
+    3,
+    6,
+    8,
+    11
+   ],
+   [
+    5,
+    7,
+    10
+   ],
+   [
+    5,
+    7,
+    10
+   ],
+   [
+    8
+   ],
+   [
+    2,
+    5,
+    8,
+    10
+   ],
+   [
+    2,
+    5,
+    8,
+    10
+   ],
+   [
+    2,
+    5,
+    8,
+    10
+   ],
+   [
+    2,
+    5,
+    8,
+    10
+   ],
+   [
+    2,
+    5,
+    7,
+    9,
+    10
+   ],
+   [
+    2,
+    5,
+    7,
+    10
+   ],
+   [
+    2,
+    5,
+    7,
+    10
+   ],
+   [
+    3
+   ]
+  ]
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "id": "own:hyphenation/layout/hyphen-width-counts-one-short",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Pipeline: Break, Fill; Hyphenation patterns)"
+ ],
+ "tags": [
+  "feature:hyphenation.layout"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_layout.py: the document, the hyphenator's table and the expected lines are written by the generator",
+  "witness": "construction: the test font's fixed advance (tools/record/layout_fonts.py) and the documented line-filling rule; the points of ordinary words come from tools/gen/hyph_ref.py (Liang's algorithm); the output is read back with the kit's own reader"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "width",
+         41
+        ]
+       ],
+       "text": {
+        "content": "hyphenation",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "hyphenator",
+          {
+           "words": {
+            "hyphenation": [
+             2,
+             6
+            ]
+           }
+          }
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "pages": 1,
+  "checks": [
+   {
+    "lines": {
+     "texts": [
+      "hy­",
+      "phen­",
+      "ation"
+     ]
+    }
+   }
+  ]
+ }
+}

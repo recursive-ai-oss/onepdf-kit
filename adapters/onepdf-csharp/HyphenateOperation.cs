@@ -8,8 +8,9 @@ using OnePdf.Layout;
 namespace OnePdfKit.Adapter;
 
 /// <summary>`hyphenate`: the bundled and custom pattern hyphenators of the hyphenation package. <c>args.action</c> is one
-/// of <c>languages</c>, <c>supported</c> (tags), <c>resolve</c> (tags), <c>breaks</c> (a bundled language), <c>auto</c>
-/// (calls with a language each) or <c>custom</c> (caller patterns); the answer is <c>value</c>.</summary>
+/// of <c>languages</c>, <c>supported</c> and <c>resolve</c> (a list of tags), <c>breaks</c> (a bundled language),
+/// <c>custom</c> (caller patterns and exceptions) or <c>auto</c> (calls with a language each); the answer is <c>value</c>.
+/// Break points are offsets in UTF-16 code units from the start of the word.</summary>
 internal sealed class HyphenateOperation : IOperation
 {
     public string Name => "hyphenate";
@@ -18,7 +19,6 @@ internal sealed class HyphenateOperation : IOperation
 
     public void Run(Request req, Utf8JsonWriter w)
     {
-        LayoutDocConvert.Register();
         JsonElement a = req.Args;
         string action = a.GetProperty("action").GetString()!;
         w.WritePropertyName("value");
@@ -62,24 +62,31 @@ internal sealed class HyphenateOperation : IOperation
             case "breaks":
             case "custom":
             {
-                IHyphenator h = LayoutDocConvert.Hyphenator(a.GetProperty("hyphenator"));
-                var ph = (PatternHyphenator)h;
+                HyphenationOptions options = Options(a);
+                PatternHyphenator? ph = action == "breaks"
+                    ? Hyphenators.For(a.GetProperty("language").GetString()!, options)
+                    : PatternHyphenator.FromPatterns(Strings(a, "patterns"), Strings(a, "exceptions"), options);
+                if (ph is null)
+                {
+                    w.WriteNullValue();
+                    break;
+                }
+
                 w.WriteStartObject();
                 w.WriteString("language", ph.Language);
                 w.WriteNumber("left_min", ph.LeftMin);
                 w.WriteNumber("right_min", ph.RightMin);
                 w.WriteNumber("min_word_length", ph.MinWordLength);
                 w.WriteStartObject("breaks");
-                foreach (JsonElement word in a.GetProperty("words").EnumerateArray())
+                foreach (string word in Strings(a, "words"))
                 {
-                    Write(w, word.GetString()!, ph.GetBreaks(word.GetString()!));
-                }
+                    w.WriteStartArray(word);
+                    foreach (int b in ph.GetBreaks(word))
+                    {
+                        w.WriteNumberValue(b);
+                    }
 
-                w.WriteEndObject();
-                w.WriteStartObject("breaks_with_language");
-                foreach (JsonElement word in a.GetProperty("words").EnumerateArray())
-                {
-                    Write(w, word.GetString()!, h.GetBreaks(word.GetString()!, "xx"));
+                    w.WriteEndArray();
                 }
 
                 w.WriteEndObject();
@@ -89,14 +96,14 @@ internal sealed class HyphenateOperation : IOperation
 
             case "auto":
             {
-                IHyphenator h = LayoutDocConvert.Hyphenator(a.GetProperty("hyphenator"));
+                string? def = a.TryGetProperty("default_language", out JsonElement d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null;
+                IHyphenator h = Hyphenators.Auto(Options(a), def!);
                 w.WriteStartArray();
                 foreach (JsonElement c in a.GetProperty("calls").EnumerateArray())
                 {
                     string? lang = c.TryGetProperty("language", out JsonElement l) && l.ValueKind == JsonValueKind.String ? l.GetString() : null;
-                    IReadOnlyList<int> br = h.GetBreaks(c.GetProperty("word").GetString()!, lang!);
                     w.WriteStartArray();
-                    foreach (int b in br)
+                    foreach (int b in h.GetBreaks(c.GetProperty("word").GetString()!, lang!))
                     {
                         w.WriteNumberValue(b);
                     }
@@ -113,14 +120,24 @@ internal sealed class HyphenateOperation : IOperation
         }
     }
 
-    private static void Write(Utf8JsonWriter w, string word, IReadOnlyList<int> br)
+    private static List<string> Strings(JsonElement a, string name) =>
+        a.TryGetProperty(name, out JsonElement e) ? e.EnumerateArray().Select(x => x.GetString()!).ToList() : new List<string>();
+
+    /// <summary>Only the options the case names are set; the others keep the library's defaults.</summary>
+    private static HyphenationOptions Options(JsonElement a)
     {
-        w.WriteStartArray(word);
-        foreach (int b in br)
+        if (!a.TryGetProperty("options", out JsonElement o))
         {
-            w.WriteNumberValue(b);
+            return new HyphenationOptions();
         }
 
-        w.WriteEndArray();
+        int? Get(string n) => o.TryGetProperty(n, out JsonElement v) ? v.GetInt32() : null;
+        int? min = Get("min_word_length");
+        return new HyphenationOptions
+        {
+            MinWordLength = min ?? new HyphenationOptions().MinWordLength,
+            LeftMin = Get("left_min"),
+            RightMin = Get("right_min"),
+        };
     }
 }

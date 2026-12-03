@@ -72,8 +72,8 @@ matching cases and a row marked `unmapped` has none.
 | layoutdyn | 10 | 10 | 0 | 0 | 0 |
 | layoutmedia | 17 | 16 | 0 | 0 | 1 |
 | layoutaccess | 6 | 6 | 0 | 0 | 0 |
-| hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 718 | 688 | 8 | 7 | 15 |
+| hyphenation | 6 | 6 | 0 | 0 | 0 |
+| **total** | 718 | 694 | 8 | 1 | 15 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -99,8 +99,8 @@ matching cases and a row marked `unmapped` has none.
 | tagging | 24 | 24 | 0 | 0 | 0 |
 | structure | 13 | 13 | 0 | 0 | 0 |
 | layout | 143 | 143 | 0 | 0 | 0 |
-| hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 718 | 688 | 8 | 7 | 15 |
+| hyphenation | 6 | 6 | 0 | 0 | 0 |
+| **total** | 718 | 694 | 8 | 1 | 15 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -969,9 +969,9 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| hyphenation.languages | The supported languages, whether a tag is supported, resolving a tag to a language | `Hyphenators.Languages`, `Hyphenators.IsSupported`, `Hyphenators.Resolve` | hyphenation | spec | unmapped | |
-| hyphenation.pattern | Break positions of a word by Liang patterns for each supported language | `Hyphenators.For`, `PatternHyphenator.GetBreaks`, `PatternHyphenator.Language` | hyphenation | construction | unmapped | |
-| hyphenation.auto | An automatic hyphenator that picks the language per call, with a default | `Hyphenators.Auto` | hyphenation | construction | unmapped | |
-| hyphenation.options | Minimum word length, left minimum, right minimum | `HyphenationOptions.*`, `PatternHyphenator.LeftMin`, `PatternHyphenator.RightMin`, `PatternHyphenator.MinWordLength` | hyphenation | construction | unmapped | |
-| hyphenation.custom | A hyphenator built from caller patterns and exceptions | `PatternHyphenator.FromPatterns` | hyphenation | construction | unmapped | |
-| hyphenation.layout | A hyphenator used by a layout paragraph breaks words at the points it gives | `IHyphenator.GetBreaks` | hyphenation | recorder | unmapped | |
+| hyphenation.languages | The supported languages, whether a tag is supported, resolving a tag to a language | `Hyphenators.Languages`, `Hyphenators.IsSupported`, `Hyphenators.Resolve` | hyphenation | spec | covered | own:hyphenation/languages/* |
+| hyphenation.pattern | Break positions of a word by Liang patterns for each supported language | `Hyphenators.For`, `PatternHyphenator.GetBreaks`, `PatternHyphenator.Language` | hyphenation | construction | covered | own:hyphenation/pattern/* |
+| hyphenation.auto | An automatic hyphenator that picks the language per call, with a default | `Hyphenators.Auto` | hyphenation | construction | covered | own:hyphenation/auto/* |
+| hyphenation.options | Minimum word length, left minimum, right minimum | `HyphenationOptions.*`, `PatternHyphenator.LeftMin`, `PatternHyphenator.RightMin`, `PatternHyphenator.MinWordLength` | hyphenation | construction | covered | own:hyphenation/options/* |
+| hyphenation.custom | A hyphenator built from caller patterns and exceptions | `PatternHyphenator.FromPatterns` | hyphenation | construction | covered | own:hyphenation/custom/* |
+| hyphenation.layout | A hyphenator used by a layout paragraph breaks words at the points it gives | `IHyphenator.GetBreaks` | hyphenation | recorder | covered | own:hyphenation/layout/* |

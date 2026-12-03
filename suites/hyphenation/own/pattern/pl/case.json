@@ -1,0 +1,88 @@
+{
+ "id": "own:hyphenation/pattern/pl",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "pl",
+   "words": [
+    "międzynarodowy",
+    "programowanie",
+    "rozwiązanie",
+    "biblioteka",
+    "przedszkole",
+    "współpraca",
+    "wyjątkowy",
+    "uniwersytet"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "pl",
+   "left_min": 2,
+   "right_min": 2,
+   "breaks": {
+    "międzynarodowy": [
+     3,
+     6,
+     8,
+     10,
+     12
+    ],
+    "programowanie": [
+     3,
+     6,
+     8,
+     10
+    ],
+    "rozwiązanie": [
+     3,
+     6,
+     8
+    ],
+    "biblioteka": [
+     2,
+     6,
+     8
+    ],
+    "przedszkole": [
+     5,
+     9
+    ],
+    "współpraca": [
+     5,
+     8
+    ],
+    "wyjątkowy": [
+     2,
+     5,
+     7
+    ],
+    "uniwersytet": [
+     3,
+     6,
+     8
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}
