@@ -29,6 +29,8 @@ EXT_MAKEUP = ("00000001000 00000001100 00000001101 000000010010 000000010011 000
               "000000010111 000000011100 000000011101 000000011110 000000011111").split()  # 1792, 1856, ... 2560
 
 EOL = "000000000001"
+MODES: dict = {}   # mode name -> times the 2-D coder chose it (coverage of the cases)
+
 PASS, HORIZ = "0001", "001"
 VERT = {0: "1", 1: "011", 2: "000011", 3: "0000011", -1: "010", -2: "000010", -3: "0000010"}
 
@@ -75,12 +77,15 @@ def code_2d(row: list[int], ref: list[int]) -> str:
         b2 = next((x for x in range(b1 + 1, n) if ref[x] != ref[b1]), n) if b1 < n else n
         if b2 < a1:
             out += PASS
+            MODES["pass"] = MODES.get("pass", 0) + 1
             a0 = b2
         elif abs(a1 - b1) <= 3:
             out += VERT[a1 - b1]
+            MODES[f"v{a1 - b1:+d}"] = MODES.get(f"v{a1 - b1:+d}", 0) + 1
             a0, colour = a1, 1 - colour
         else:
             a2 = next((x for x in range(a1 + 1, n) if row[x] != row[a1]), n) if a1 < n else n
+            MODES["horizontal"] = MODES.get("horizontal", 0) + 1
             out += HORIZ + run_code(colour, a1 - max(a0, 0)) + run_code(1 - colour, a2 - a1)
             a0 = a2
     return out

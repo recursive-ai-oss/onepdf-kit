@@ -1,0 +1,359 @@
+{
+ "id": "seed:syntax/generated/raw-pattern-tiling",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-pattern-tiling.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "e67fc93d58b9407c2f6488bc0362f91dfbb95c296829c4efeb7f88c35eea7943",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    11
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         10,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        20,
+        20
+       ],
+       "PaintType": 1,
+       "PatternType": 1,
+       "Resources": {
+        "dict": {}
+       },
+       "TilingType": 1,
+       "Type": {
+        "name": "Pattern"
+       },
+       "XStep": 20,
+       "YStep": 20
+      },
+      "raw": {
+       "length": 49,
+       "sha256": "b2598819e43459e05869c1fa4bf03a964c95e624d876e5f7e16bf50e465f59ac"
+      },
+      "decoded": {
+       "length": 49,
+       "sha256": "b2598819e43459e05869c1fa4bf03a964c95e624d876e5f7e16bf50e465f59ac"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "Matrix": [
+        {
+         "real": 0.8
+        },
+        {
+         "real": 0.2
+        },
+        {
+         "real": -0.2
+        },
+        {
+         "real": 0.8
+        },
+        5,
+        5
+       ],
+       "PaintType": 2,
+       "PatternType": 1,
+       "Resources": {
+        "dict": {}
+       },
+       "TilingType": 2,
+       "Type": {
+        "name": "Pattern"
+       },
+       "XStep": 18,
+       "YStep": 18
+      },
+      "raw": {
+       "length": 35,
+       "sha256": "c0e75fcc18a53651f9058e91354fbc16b366e62d3ada7aaedf24ce950bcb5d41"
+      },
+      "decoded": {
+       "length": 35,
+       "sha256": "c0e75fcc18a53651f9058e91354fbc16b366e62d3ada7aaedf24ce950bcb5d41"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C0": [
+       1,
+       {
+        "real": 0.8
+       },
+       0
+      ],
+      "C1": [
+       0,
+       {
+        "real": 0.4
+       },
+       {
+        "real": 0.8
+       }
+      ],
+      "Domain": [
+       0,
+       1
+      ],
+      "FunctionType": 2,
+      "N": 1
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "ColorSpace": {
+       "name": "DeviceRGB"
+      },
+      "Coords": [
+       0,
+       0,
+       200,
+       0
+      ],
+      "Extend": [
+       true,
+       true
+      ],
+      "Function": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "ShadingType": 2
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Matrix": [
+       1,
+       0,
+       0,
+       1,
+       72,
+       0
+      ],
+      "PatternType": 2,
+      "Shading": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Pattern"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 323,
+       "sha256": "63c26ca4ee361837e5d1074b62074e6e29c4704ab2303a048f86d577e7e162f3"
+      },
+      "decoded": {
+       "length": 323,
+       "sha256": "63c26ca4ee361837e5d1074b62074e6e29c4704ab2303a048f86d577e7e162f3"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "ColorSpace": {
+         "dict": {
+          "CsU": [
+           {
+            "name": "Pattern"
+           },
+           {
+            "name": "DeviceRGB"
+           }
+          ]
+         }
+        },
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        },
+        "Pattern": {
+         "dict": {
+          "Pc": {
+           "ref": [
+            4,
+            0
+           ]
+          },
+          "Ps": {
+           "ref": [
+            8,
+            0
+           ]
+          },
+          "Pu": {
+           "ref": [
+            5,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,515 @@
+{
+ "id": "seed:syntax/pdf20examples/pdf-2.0-with-page-level-output-intent",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/pdf20examples/PDF 2.0 with page level output intent.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "7c13afe3078a4c202184edce3169f7bc842c8fd3db9da7140af6bc0b3b2fa44a",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    12
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Metadata": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "OutputIntents": [
+       {
+        "dict": {
+         "DestOutputProfile": {
+          "ref": [
+           9,
+           0
+          ]
+         },
+         "Info": {
+          "string_text": "Adobe RGB (1998)"
+         },
+         "OutputConditionIdentifier": {
+          "string_text": "Adobe RGB (1998)"
+         },
+         "RegistryName": {
+          "string_text": "http://www.color.org"
+         },
+         "S": {
+          "name": "GTS_PDFX"
+         },
+         "Type": {
+          "name": "OutputIntent"
+         }
+        }
+       }
+      ],
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       },
+       {
+        "ref": [
+         4,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ],
+      "MediaBox": [
+       0,
+       0,
+       612,
+       396
+      ],
+      "OutputIntents": [
+       {
+        "dict": {
+         "DestOutputProfile": {
+          "ref": [
+           10,
+           0
+          ]
+         },
+         "Info": {
+          "string_text": "European Color Initiative RGB"
+         },
+         "OutputConditionIdentifier": {
+          "string_text": "eciRGB"
+         },
+         "RegistryName": {
+          "string_text": "http://www.color.org"
+         },
+         "S": {
+          "name": "GTS_PDFX"
+         },
+         "Type": {
+          "name": "OutputIntent"
+         }
+        }
+       }
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            7,
+            0
+           ]
+          }
+         }
+        },
+        "XObject": {
+         "dict": {
+          "Im1": {
+           "ref": [
+            5,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ],
+      "MediaBox": [
+       0,
+       0,
+       612,
+       396
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            7,
+            0
+           ]
+          }
+         }
+        },
+        "XObject": {
+         "dict": {
+          "Im1": {
+           "ref": [
+            5,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Height": 12,
+       "Subtype": {
+        "name": "Image"
+       },
+       "Type": {
+        "name": "XObject"
+       },
+       "Width": 12
+      },
+      "raw": {
+       "length": 432,
+       "sha256": "9f64978c1b19ed181b4876cc4be2cee4006e6c0aa7dbf94c8ab0a799687b7059"
+      },
+      "decoded": {
+       "length": 432,
+       "sha256": "9f64978c1b19ed181b4876cc4be2cee4006e6c0aa7dbf94c8ab0a799687b7059"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 268,
+       "sha256": "fb87bfb458dd9a63ba9b5d0409725bdb0beb7661946ea652a59cffc7842400d4"
+      },
+      "decoded": {
+       "length": 268,
+       "sha256": "fb87bfb458dd9a63ba9b5d0409725bdb0beb7661946ea652a59cffc7842400d4"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "FirstChar": 33,
+      "FontDescriptor": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "LastChar": 126,
+      "Name": {
+       "name": "F1"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      },
+      "Widths": [
+       278,
+       355,
+       556,
+       556,
+       889,
+       667,
+       222,
+       333,
+       333,
+       389,
+       584,
+       278,
+       333,
+       278,
+       278,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       556,
+       278,
+       278,
+       584,
+       584,
+       584,
+       556,
+       1015,
+       667,
+       667,
+       722,
+       722,
+       667,
+       611,
+       778,
+       722,
+       278,
+       500,
+       667,
+       556,
+       833,
+       722,
+       778,
+       667,
+       778,
+       722,
+       667,
+       611,
+       722,
+       667,
+       944,
+       667,
+       667,
+       611,
+       278,
+       278,
+       278,
+       469,
+       556,
+       222,
+       556,
+       556,
+       500,
+       556,
+       556,
+       278,
+       556,
+       556,
+       222,
+       222,
+       500,
+       222,
+       833,
+       556,
+       556,
+       556,
+       556,
+       333,
+       500,
+       278,
+       556,
+       500,
+       722,
+       500,
+       500,
+       500,
+       334,
+       260,
+       334,
+       584
+      ]
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Ascent": 850,
+      "AvgWidth": 500,
+      "CapHeight": 718,
+      "Descent": -207,
+      "Flags": 4,
+      "FontBBox": [
+       -166,
+       -225,
+       1000,
+       931
+      ],
+      "FontName": {
+       "name": "Helvetica"
+      },
+      "ItalicAngle": 0,
+      "MaxWidth": 944,
+      "MissingWidth": 278,
+      "StemH": 45,
+      "StemV": 88,
+      "Type": {
+       "name": "FontDescriptor"
+      },
+      "YHeight": 523
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "N": 3
+      },
+      "raw": {
+       "length": 560,
+       "sha256": "304f569a83c1e5eddaddac54e99ed03339333db013738bb499ab64f049887e28"
+      },
+      "decoded": {
+       "length": 560,
+       "sha256": "304f569a83c1e5eddaddac54e99ed03339333db013738bb499ab64f049887e28"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "N": 3
+      },
+      "raw": {
+       "length": 1992,
+       "sha256": "362761d7c9d7b3ae4323d03cb80993b4eb56b70a6bbdc463fa2f42556b8653b6"
+      },
+      "decoded": {
+       "length": 1992,
+       "sha256": "362761d7c9d7b3ae4323d03cb80993b4eb56b70a6bbdc463fa2f42556b8653b6"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 2460,
+       "sha256": "46ef25965ebd8561d7bd6f93aa3dd022b4881b420451ee6f05cd41be0302722f"
+      },
+      "decoded": {
+       "length": 2460,
+       "sha256": "46ef25965ebd8561d7bd6f93aa3dd022b4881b420451ee6f05cd41be0302722f"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,987 @@
+{
+ "id": "seed:syntax/generated/raw-appearance-markup-needap",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-appearance-markup-needap.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "63176d2b465027b50c9000680ba6f0c3bb7fa869f4975786f90bbe59e6338460",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    21
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AcroForm": {
+       "dict": {
+        "Fields": [],
+        "NeedAppearances": true
+       }
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       },
+       {
+        "ref": [
+         7,
+         0
+        ]
+       },
+       {
+        "ref": [
+         8,
+         0
+        ]
+       },
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "ref": [
+         10,
+         0
+        ]
+       },
+       {
+        "ref": [
+         11,
+         0
+        ]
+       },
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "ref": [
+         13,
+         0
+        ]
+       },
+       {
+        "ref": [
+         14,
+         0
+        ]
+       },
+       {
+        "ref": [
+         15,
+         0
+        ]
+       },
+       {
+        "ref": [
+         16,
+         0
+        ]
+       },
+       {
+        "ref": [
+         17,
+         0
+        ]
+       },
+       {
+        "ref": [
+         18,
+         0
+        ]
+       },
+       {
+        "ref": [
+         19,
+         0
+        ]
+       },
+       {
+        "ref": [
+         20,
+         0
+        ]
+       }
+      ],
+      "Contents": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       500,
+       780
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 171,
+       "sha256": "22a63657bd4ec66d2900033a644752fb83f60749281f35da65921a06b3f22685"
+      },
+      "decoded": {
+       "length": 171,
+       "sha256": "22a63657bd4ec66d2900033a644752fb83f60749281f35da65921a06b3f22685"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BS": {
+       "dict": {
+        "S": {
+         "name": "S"
+        },
+        "W": 3
+       }
+      },
+      "C": [
+       1,
+       0,
+       0
+      ],
+      "CA": {
+       "real": 0.6
+      },
+      "F": 4,
+      "IC": [
+       1,
+       1,
+       {
+        "real": 0.6
+       }
+      ],
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       40,
+       560,
+       140,
+       620
+      ],
+      "Subtype": {
+       "name": "Square"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BS": {
+       "dict": {
+        "D": [
+         4,
+         2
+        ],
+        "S": {
+         "name": "D"
+        },
+        "W": 2
+       }
+      },
+      "C": [
+       0,
+       {
+        "real": 0.5
+       },
+       0
+      ],
+      "F": 4,
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       160,
+       560,
+       260,
+       620
+      ],
+      "Subtype": {
+       "name": "Circle"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BS": {
+       "dict": {
+        "W": 2
+       }
+      },
+      "C": [
+       0,
+       0,
+       1
+      ],
+      "F": 4,
+      "IC": [
+       0,
+       0,
+       1
+      ],
+      "L": [
+       50,
+       510,
+       290,
+       530
+      ],
+      "LE": [
+       {
+        "name": "OpenArrow"
+       },
+       {
+        "name": "ClosedArrow"
+       }
+      ],
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       40,
+       500,
+       300,
+       540
+      ],
+      "Subtype": {
+       "name": "Line"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       {
+        "real": 0.5
+       },
+       0,
+       {
+        "real": 0.5
+       }
+      ],
+      "F": 4,
+      "IC": [
+       1,
+       {
+        "real": 0.8
+       },
+       1
+      ],
+      "L": [
+       330,
+       490,
+       430,
+       490
+      ],
+      "LE": [
+       {
+        "name": "Circle"
+       },
+       {
+        "name": "Square"
+       }
+      ],
+      "LL": 20,
+      "LLE": 5,
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       320,
+       480,
+       440,
+       560
+      ],
+      "Subtype": {
+       "name": "Line"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BS": {
+       "dict": {
+        "W": 1
+       }
+      },
+      "C": [
+       0,
+       0,
+       0
+      ],
+      "F": 4,
+      "IC": [
+       {
+        "real": 0.8
+       },
+       1,
+       {
+        "real": 0.8
+       }
+      ],
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       40,
+       400,
+       140,
+       470
+      ],
+      "Subtype": {
+       "name": "Polygon"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "Vertices": [
+       50,
+       410,
+       130,
+       410,
+       90,
+       460
+      ]
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BS": {
+       "dict": {
+        "W": 2
+       }
+      },
+      "C": [
+       {
+        "real": 0.8
+       },
+       0,
+       0
+      ],
+      "F": 4,
+      "LE": [
+       {
+        "name": "None"
+       },
+       {
+        "name": "OpenArrow"
+       }
+      ],
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       160,
+       400,
+       300,
+       470
+      ],
+      "Subtype": {
+       "name": "PolyLine"
+      },
+      "Type": {
+       "name": "Annot"
+      },
+      "Vertices": [
+       170,
+       410,
+       220,
+       460,
+       260,
+       410,
+       290,
+       450
+      ]
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BS": {
+       "dict": {
+        "W": 2
+       }
+      },
+      "C": [
+       0,
+       {
+        "real": 0.4
+       },
+       {
+        "real": 0.8
+       }
+      ],
+      "F": 4,
+      "InkList": [
+       [
+        330,
+        410,
+        350,
+        460,
+        370,
+        410,
+        390,
+        460,
+        410,
+        410
+       ],
+       [
+        330,
+        440,
+        430,
+        440
+       ]
+      ],
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       320,
+       400,
+       440,
+       470
+      ],
+      "Subtype": {
+       "name": "Ink"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       1,
+       1,
+       0
+      ],
+      "F": 4,
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "QuadPoints": [
+       40,
+       715,
+       200,
+       715,
+       40,
+       695,
+       200,
+       695
+      ],
+      "Rect": [
+       40,
+       695,
+       200,
+       715
+      ],
+      "Subtype": {
+       "name": "Highlight"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       0,
+       {
+        "real": 0.6
+       },
+       0
+      ],
+      "F": 4,
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "QuadPoints": [
+       40,
+       675,
+       200,
+       675,
+       40,
+       655,
+       200,
+       655
+      ],
+      "Rect": [
+       40,
+       655,
+       200,
+       675
+      ],
+      "Subtype": {
+       "name": "Underline"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       1,
+       0,
+       0
+      ],
+      "F": 4,
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "QuadPoints": [
+       40,
+       635,
+       200,
+       635,
+       40,
+       615,
+       200,
+       615
+      ],
+      "Rect": [
+       40,
+       615,
+       200,
+       635
+      ],
+      "Subtype": {
+       "name": "StrikeOut"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       0,
+       0,
+       1
+      ],
+      "F": 4,
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "QuadPoints": [
+       40,
+       595,
+       200,
+       595,
+       40,
+       575,
+       200,
+       575
+      ],
+      "Rect": [
+       40,
+       575,
+       200,
+       595
+      ],
+      "Subtype": {
+       "name": "Squiggly"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BS": {
+       "dict": {
+        "W": 2
+       }
+      },
+      "C": [
+       1,
+       1,
+       {
+        "real": 0.8
+       }
+      ],
+      "CL": [
+       240,
+       335,
+       300,
+       300
+      ],
+      "Contents": {
+       "string_text": "Free text with a callout line pointing away from the box"
+      },
+      "DA": {
+       "string_text": "/Helv 12 Tf 0 0 0.6 rg"
+      },
+      "F": 4,
+      "LE": {
+       "name": "OpenArrow"
+      },
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Q": 1,
+      "Rect": [
+       40,
+       300,
+       240,
+       370
+      ],
+      "Subtype": {
+       "name": "FreeText"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       1,
+       {
+        "real": 0.9
+       },
+       {
+        "real": 0.2
+       }
+      ],
+      "Contents": {
+       "string_text": "A note"
+      },
+      "F": 4,
+      "Name": {
+       "name": "Note"
+      },
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       320,
+       340,
+       340,
+       360
+      ],
+      "Subtype": {
+       "name": "Text"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       {
+        "real": 0.6
+       },
+       {
+        "real": 0.9
+       },
+       1
+      ],
+      "Contents": {
+       "string_text": "A comment"
+      },
+      "F": 4,
+      "Name": {
+       "name": "Comment"
+      },
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       360,
+       340,
+       380,
+       360
+      ],
+      "Subtype": {
+       "name": "Text"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C": [
+       {
+        "real": 0.7
+       },
+       1,
+       {
+        "real": 0.7
+       }
+      ],
+      "Contents": {
+       "string_text": "Help"
+      },
+      "F": 4,
+      "Name": {
+       "name": "Help"
+      },
+      "P": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Rect": [
+       400,
+       340,
+       420,
+       360
+      ],
+      "Subtype": {
+       "name": "Text"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,402 @@
+{
+ "id": "seed:syntax/generated/raw-base-objstm",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.objstm",
+  "feature:xref.stream"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-base-objstm.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "452b18a94dcb5ff735c552733760bc7927c47e7671020b11c4af637f57dbfff4",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    13
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "First": 38,
+       "N": 7,
+       "Type": {
+        "name": "ObjStm"
+       }
+      },
+      "raw": {
+       "length": 298,
+       "sha256": "1b415a7c9f4fe69f6c8ad6cc93b42c7425bda42a21f97df7e1957b7365b57e2a"
+      },
+      "decoded": {
+       "length": 665,
+       "sha256": "8f947860a93c28278b31759ef4fe23bfa7546d6bdbfaf9b18f05cfb9c6dab3e4"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 3,
+      "Kids": [
+       {
+        "ref": [
+         6,
+         0
+        ]
+       },
+       {
+        "ref": [
+         7,
+         0
+        ]
+       },
+       {
+        "ref": [
+         8,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "OnePdf"
+      },
+      "CreationDate": {
+       "string_text": "D:20260101000000Z"
+      },
+      "Producer": {
+       "string_text": "hand-assembled"
+      },
+      "Title": {
+       "string_text": "OnePdf test document"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            4,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 116,
+       "sha256": "04f6facfd33f13cabafff313389d14421be4346ab586f7031176062232d1866c"
+      },
+      "decoded": {
+       "length": 126,
+       "sha256": "3d02e35cc2efa3af411079c017be2534bfa66157a18bd5f07cdfc1c5a50c8197"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 116,
+       "sha256": "d58965042f99e72fee28b2d1ebc01076b55a690d9c4e803549dd1bdc29e122b3"
+      },
+      "decoded": {
+       "length": 126,
+       "sha256": "b3978cc709783f2f72c59172a51ea819eb98ddcebad40a9f5b5beb935de53c2b"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 86,
+       "sha256": "f1ed433e6d152a2d4bfbc69ba3c67a3337d1f86a47a04391de394779733cef89"
+      },
+      "decoded": {
+       "length": 82,
+       "sha256": "371deadcce335896462722c262e550dc5f5e9889878aa00af34e4d8c3f23ba13"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "DecodeParms": {
+        "dict": {
+         "Columns": 4,
+         "Predictor": 12
+        }
+       },
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "ID": [
+        {
+         "string_text": "OnePdfTestOnePdf "
+        },
+        {
+         "string": "934b8aebea371d2905d6ee6fa40e9a87"
+        }
+       ],
+       "Info": {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       "Root": {
+        "ref": [
+         2,
+         0
+        ]
+       },
+       "Size": 13,
+       "Type": {
+        "name": "XRef"
+       },
+       "W": [
+        1,
+        2,
+        1
+       ]
+      },
+      "raw": {
+       "length": 41,
+       "sha256": "a8b36e4da530a891a52cd2b003802814b1e711cd12bb5e8c4a8af064574235c7"
+      },
+      "decoded": {
+       "length": 52,
+       "sha256": "a5896fa852b530a127a2cde06ecd82c2983cf3659ef613f6cbe39145f251a631"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

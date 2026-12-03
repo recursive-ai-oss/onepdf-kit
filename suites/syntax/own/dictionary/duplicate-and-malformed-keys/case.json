@@ -1,0 +1,86 @@
+{
+ "id": "own:syntax/dictionary/duplicate-and-malformed-keys",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.7 (dictionary objects): keys are unique names, each followed by a value; a file that breaks this is read leniently, so only the entries that are well formed are judged, and a key given twice may keep either value"
+ ],
+ "tags": [
+  "feature:cos.dict.duplicate"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen",
+  "witness": "qpdf 12.3.2 keeps the last of a duplicated key and the entries around a stray token"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    8
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict_subset": {
+      "A": {
+       "any_of": [
+        1,
+        2
+       ]
+      },
+      "B": 3
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict_subset": {
+      "A": 1,
+      "B": 4,
+      "C": {
+       "name": "D"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict_subset": {
+      "A": {
+       "name": "B"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict_subset": {
+      "K": {
+       "name": "V"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

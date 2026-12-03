@@ -6,6 +6,7 @@
 set -eu
 QPDF_VERSION=12.4.2
 PYPDFIUM2_VERSION=5.9.0
+PILLOW_VERSION=11.3.0
 QPDF_SHA256=db367d897829f22c4198ce1094143c9d467bd6ee7dfabc44ba6f02056b24f8b1
 dir=$(cd "$(dirname "$0")/.." && pwd)
 cache=${KIT_CACHE:-$dir/out/cache}
@@ -27,4 +28,6 @@ fi
 "$cache/venv/bin/python" -c "import pypdfium2" 2>/dev/null || \
   uv pip install --python "$cache/venv/bin/python" "pypdfium2==$PYPDFIUM2_VERSION"
 "$cache/tools/qpdf/qpdf" --version | head -1
+"$cache/venv/bin/python" -c "import PIL" 2>/dev/null || \
+  uv pip install --python "$cache/venv/bin/python" "pillow==$PILLOW_VERSION"
 "$cache/venv/bin/python" -c "import pypdfium2; print('pypdfium2', pypdfium2.version.PYPDFIUM_INFO)"
