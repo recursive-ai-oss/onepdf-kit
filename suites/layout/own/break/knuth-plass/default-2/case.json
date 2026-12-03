@@ -1,0 +1,116 @@
+{
+ "id": "own:layout/break/knuth-plass/default-2",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Knuth-Plass line breaking",
+  "Knuth-Plass: the default options (TeX's plain values)"
+ ],
+ "tags": [
+  "feature:layouttext.linebreak.optimal"
+ ],
+ "requires": [
+  "layout_paragraph"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_paragraph",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "fonts": {
+    "add": [
+     {
+      "input": "mono",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "input": "mono_b",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "input": "mono_i",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "input": "mono_bi",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": true
+     }
+    ],
+    "default_family": "Kit Mono"
+   },
+   "empty_registry": true,
+   "width": 72,
+   "spans": [
+    {
+     "text": "aa a aaaa aa a a a aaa aaa a aaa aaaaaa aa­aaaa aaa aa aaaa aa aaaa aa aaaa aaa aaa­aaa",
+     "style": {
+      "families": [
+       "Kit Mono"
+      ],
+      "size": 10
+     }
+    }
+   ],
+   "paragraph": {
+    "alignment": "justify",
+    "line_break_mode": "knuth_plass"
+   }
+  }
+ },
+ "expect": {
+  "lines": [
+   {
+    "text": "aa a aaaa aa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "a a a aaa aaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "a aaa aaaaaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aaaaaa aaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aa aaaa aa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aaaa aa aaaa",
+    "ends_with_hyphen": false
+   },
+   {
+    "text": "aaa aaaaaa",
+    "ends_with_hyphen": false
+   }
+  ]
+ }
+}

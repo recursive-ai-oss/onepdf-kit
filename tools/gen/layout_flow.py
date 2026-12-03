@@ -356,7 +356,7 @@ def tree(rng, depth, counter, kinds):
         return node, [t for x in kids for t in x[1]]
     if k == "b":
         node, toks = tree(rng, depth + 1, counter, kinds)
-        return N(decorate=[("padding", rng.choice([1, 4])), ("border", 1, RED)], **{kk: v for kk, v in node.items() if kk != "decorate"}) if False else node, toks
+        return node, toks
     counter[0] += 1
     return BR(), []
 

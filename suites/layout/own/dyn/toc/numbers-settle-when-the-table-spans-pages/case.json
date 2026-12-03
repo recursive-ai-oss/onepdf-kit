@@ -1,0 +1,1612 @@
+{
+ "id": "own:layout/dyn/toc/numbers-settle-when-the-table-spans-pages",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Table of contents: entries from Heading and TocEntry; Levels, Leader, Indent, Gap, Spacing, Style and Level",
+  "onepdf-csharp docs/layout.md, Pages, numbers, links: laid out until the numbers settle"
+ ],
+ "tags": [
+  "feature:layoutdyn.toc"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "toc": {
+           "style": {
+            "size": 10,
+            "line_spacing": 1.0
+           }
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter01",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter02",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter03",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter04",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter05",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter06",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter07",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter08",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter09",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter10",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter11",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter12",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter13",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter14",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter15",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter16",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter17",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter18",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter19",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter20",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter21",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter22",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter23",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter24",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter25",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter26",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter27",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter28",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter29",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Chapter30",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "text",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "toc": {
+     "page": 0,
+     "entries": [
+      {
+       "title": "Chapter01",
+       "number": "3",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 8.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter02",
+       "number": "4",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 21.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter03",
+       "number": "5",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 34.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter04",
+       "number": "6",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 47.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter05",
+       "number": "7",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 60.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter06",
+       "number": "8",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 73.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter07",
+       "number": "9",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 86.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter08",
+       "number": "10",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 99.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter09",
+       "number": "11",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 112.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter10",
+       "number": "12",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 125.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter11",
+       "number": "13",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 138.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter12",
+       "number": "14",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 151.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter13",
+       "number": "15",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 164.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter14",
+       "number": "16",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 177.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter15",
+       "number": "17",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 190.0,
+       "min_gap": 6.0
+      }
+     ]
+    }
+   },
+   {
+    "toc": {
+     "page": 1,
+     "entries": [
+      {
+       "title": "Chapter16",
+       "number": "18",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 8.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter17",
+       "number": "19",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 21.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter18",
+       "number": "20",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 34.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter19",
+       "number": "21",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 47.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter20",
+       "number": "22",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 60.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter21",
+       "number": "23",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 73.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter22",
+       "number": "24",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 86.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter23",
+       "number": "25",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 99.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter24",
+       "number": "26",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 112.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter25",
+       "number": "27",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 125.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter26",
+       "number": "28",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 138.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter27",
+       "number": "29",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 151.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter28",
+       "number": "30",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 164.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter29",
+       "number": "31",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 177.0,
+       "min_gap": 6.0
+      },
+      {
+       "title": "Chapter30",
+       "number": "32",
+       "x_title": 0.0,
+       "x_end": 200.0,
+       "leader_chars": [
+        "."
+       ],
+       "baseline": 190.0,
+       "min_gap": 6.0
+      }
+     ]
+    }
+   }
+  ],
+  "pages": 32
+ }
+}

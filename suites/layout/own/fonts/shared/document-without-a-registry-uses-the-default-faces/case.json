@@ -1,0 +1,77 @@
+{
+ "id": "own:layout/fonts/shared/document-without-a-registry-uses-the-default-faces",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: TextFontRegistry.Shared holds the default faces and serves documents that set no registry of their own"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.register",
+  "feature:layouttext.fonts.default"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {},
+  "args": {
+   "document": {
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "AB",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "bold"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "x1": 14.44,
+     "tol": 0.02,
+     "font_contains": "LiberationSans-Bold",
+     "run": true
+    }
+   },
+   {
+    "subset_fonts": {
+     "names": [
+      "LiberationSans"
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

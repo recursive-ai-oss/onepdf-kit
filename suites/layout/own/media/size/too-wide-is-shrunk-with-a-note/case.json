@@ -1,0 +1,119 @@
+{
+ "id": "own:layout/media/size/too-wide-is-shrunk-with-a-note",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Barcodes: size is measured in modules, never rounded; the quiet zone is part of the box",
+  "onepdf-csharp docs/layout.md, Barcodes: a symbol too wide or tall for its space is shrunk to fit, with a note"
+ ],
+ "tags": [
+  "feature:layoutmedia.barcode.size"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "barcode": {
+           "symbology": "code39",
+           "value": "ABCDEFGHIJ",
+           "calls": [
+            [
+             "module_size",
+             3
+            ],
+            [
+             "bar_height",
+             20
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "diagnostic": {
+     "contains": ""
+    }
+   },
+   {
+    "barcode": {
+     "sym": "code39",
+     "value": "ABCDEFGHIJ",
+     "module": 0.9478672985781991,
+     "modules": 191
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

@@ -92,6 +92,11 @@ internal sealed class LayoutDocOperation : IOperation
         {
             Refused(w, "argument", e.Message);
         }
+        catch (FormatException e)
+        {
+            // LayoutColor.FromHex documents a FormatException for text that is not a colour: an invalid argument.
+            Refused(w, "argument", e.Message);
+        }
         catch (InvalidOperationException e)
         {
             Refused(w, "invalid_operation", e.Message);
@@ -349,6 +354,25 @@ internal static class LayoutProbe
             if (node.TryGetProperty("toc_doc", out _))
             {
                 slot.TableOfContents(_ => { });
+                return true;
+            }
+
+            if (node.TryGetProperty("box", out JsonElement bx))
+            {
+                // A Box element with a background and no child: the area it is given, painted (the documented way to bleed a page background).
+                var box = new Box();
+                if (bx.TryGetProperty("background", out JsonElement bg))
+                {
+                    box.Background = (LayoutColor)LayoutConvert.To(bg, typeof(LayoutColor))!;
+                }
+
+                slot.Element(box);
+                return true;
+            }
+
+            if (node.TryGetProperty("picture", out JsonElement pic))
+            {
+                slot.Image(inputs[pic.GetProperty("input").GetString()!]);
                 return true;
             }
 

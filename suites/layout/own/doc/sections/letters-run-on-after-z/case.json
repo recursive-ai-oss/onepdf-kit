@@ -4,7 +4,7 @@
  "origin": "own",
  "refs": [
   "package XML documentation of OnePdf.Layout: each section has NumberStyle (default decimal), StartNumber (default: continue from the section before) and LabelPrefix, written as the document's page labels (ISO 32000-2 12.4.2) only where numbering does not simply continue",
-  "package XML documentation of OnePdf.Layout: a, b, ..., z, aa, ab, ..."
+  "ISO 32000-2 12.4.2 Table 159: a to z for the first 26 pages, then aa to zz for the next 26, and so on (the letter repeats)"
  ],
  "tags": [
   "feature:layoutdoc.page.sections"
@@ -615,7 +615,7 @@
     "y",
     "z",
     "aa",
-    "ab"
+    "bb"
    ]
   }
  }

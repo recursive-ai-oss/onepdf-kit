@@ -1,0 +1,84 @@
+{
+ "id": "own:tagging/happy/artifact-null-and-default-roles",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "ISO 32000-2 14.8.2.2 (artifacts)"
+ ],
+ "tags": [
+  "feature:tagging.happy"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "tag",
+     "roles": {
+      "default": "P",
+      "blocks": {
+       "0:1": "ARTIFACT",
+       "0:2": "NULL",
+       "0:3": "DEFAULT"
+      }
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "artifact_sequences": 3,
+    "content_sequences": 1
+   }
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "P",
+        "k": [
+         "0|Kept text"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sequences": [
+    [
+     "P",
+     "Artifact",
+     "Artifact",
+     "Artifact"
+    ]
+   ]
+  }
+ }
+}

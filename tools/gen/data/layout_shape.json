@@ -1,0 +1,896 @@
+{
+ "samples": {
+  "ar-digits": {
+   "direction": "ltr",
+   "font": "arabic",
+   "glyphs": [
+    [
+     "gid676",
+     0,
+     280,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid1055",
+     1,
+     487,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid1038",
+     2,
+     583,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ar",
+   "script": "Arab",
+   "text": "١٢٣",
+   "upem": 1000
+  },
+  "ar-forms": {
+   "direction": "rtl",
+   "font": "arabic",
+   "glyphs": [
+    [
+     "gid70",
+     2,
+     1093,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid72",
+     1,
+     343,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid71",
+     0,
+     269,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ar",
+   "script": "Arab",
+   "text": "ببب",
+   "upem": 1000
+  },
+  "ar-isolated": {
+   "direction": "rtl",
+   "font": "arabic",
+   "glyphs": [
+    [
+     "gid69",
+     0,
+     993,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ar",
+   "script": "Arab",
+   "text": "ب",
+   "upem": 1000
+  },
+  "ar-lam-alef": {
+   "direction": "rtl",
+   "font": "arabic",
+   "glyphs": [
+    [
+     "gid507",
+     0,
+     582,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ar",
+   "script": "Arab",
+   "text": "لا",
+   "upem": 1000
+  },
+  "ar-marks": {
+   "direction": "rtl",
+   "font": "arabic",
+   "glyphs": [
+    [
+     "gid141",
+     7,
+     532,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid865",
+     4,
+     0,
+     0,
+     128,
+     -96
+    ],
+    [
+     "gid572",
+     4,
+     578,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid198",
+     2,
+     0,
+     0,
+     -6,
+     -106
+    ],
+    [
+     "gid297",
+     2,
+     637,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid154",
+     0,
+     0,
+     0,
+     130,
+     -100
+    ],
+    [
+     "gid571",
+     0,
+     525,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ar",
+   "script": "Arab",
+   "text": "مُحَمَّد",
+   "upem": 1000
+  },
+  "ar-two-words": {
+   "direction": "rtl",
+   "font": "arabic",
+   "glyphs": [
+    [
+     "gid333",
+     7,
+     486,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid481",
+     6,
+     300,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid480",
+     5,
+     260,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid31",
+     4,
+     238,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid1",
+     3,
+     260,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid570",
+     2,
+     562,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid807",
+     1,
+     850,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid71",
+     0,
+     269,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ar",
+   "script": "Arab",
+   "text": "بسم الله",
+   "upem": 1000
+  },
+  "ar-word": {
+   "direction": "rtl",
+   "font": "arabic",
+   "glyphs": [
+    [
+     "gid32",
+     4,
+     291,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid72",
+     3,
+     343,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid296",
+     2,
+     549,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid734",
+     1,
+     396,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid571",
+     0,
+     525,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ar",
+   "script": "Arab",
+   "text": "مرحبا",
+   "upem": 1000
+  },
+  "bn-conjunct": {
+   "direction": "ltr",
+   "font": "bengali",
+   "glyphs": [
+    [
+     "gid70",
+     0,
+     859,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "bn",
+   "script": "Beng",
+   "text": "ক্ষ",
+   "upem": 1000
+  },
+  "bn-matra": {
+   "direction": "ltr",
+   "font": "bengali",
+   "glyphs": [
+    [
+     "gid44",
+     0,
+     266,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid9",
+     0,
+     807,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "bn",
+   "script": "Beng",
+   "text": "কি",
+   "upem": 1000
+  },
+  "bn-word": {
+   "direction": "ltr",
+   "font": "bengali",
+   "glyphs": [
+    [
+     "gid31",
+     0,
+     596,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid43",
+     0,
+     266,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid7",
+     0,
+     438,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid36",
+     3,
+     731,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid43",
+     3,
+     266,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "bn",
+   "script": "Beng",
+   "text": "বাংলা",
+   "upem": 1000
+  },
+  "deva-conjunct": {
+   "direction": "ltr",
+   "font": "deva",
+   "glyphs": [
+    [
+     "gid73",
+     0,
+     555,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid78",
+     1,
+     598,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid193",
+     2,
+     389,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid69",
+     4,
+     570,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid38",
+     4,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "hi",
+   "script": "Deva",
+   "text": "नमस्ते",
+   "upem": 1000
+  },
+  "deva-hindi": {
+   "direction": "ltr",
+   "font": "deva",
+   "glyphs": [
+    [
+     "gid478",
+     0,
+     259,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid86",
+     0,
+     531,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid182",
+     2,
+     309,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid71",
+     4,
+     531,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid31",
+     4,
+     259,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "hi",
+   "script": "Deva",
+   "text": "हिन्दी",
+   "upem": 1000
+  },
+  "deva-ksha": {
+   "direction": "ltr",
+   "font": "deva",
+   "glyphs": [
+    [
+     "gid88",
+     0,
+     717,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "hi",
+   "script": "Deva",
+   "text": "क्ष",
+   "upem": 1000
+  },
+  "deva-matra": {
+   "direction": "ltr",
+   "font": "deva",
+   "glyphs": [
+    [
+     "gid479",
+     0,
+     259,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid54",
+     0,
+     768,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "hi",
+   "script": "Deva",
+   "text": "कि",
+   "upem": 1000
+  },
+  "deva-plain": {
+   "direction": "ltr",
+   "font": "deva",
+   "glyphs": [
+    [
+     "gid54",
+     0,
+     768,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid55",
+     1,
+     818,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid56",
+     2,
+     563,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "hi",
+   "script": "Deva",
+   "text": "कखग",
+   "upem": 1000
+  },
+  "deva-reph": {
+   "direction": "ltr",
+   "font": "deva",
+   "glyphs": [
+    [
+     "gid54",
+     0,
+     768,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid440",
+     0,
+     0,
+     0,
+     -221,
+     0
+    ]
+   ],
+   "language": "hi",
+   "script": "Deva",
+   "text": "र्क",
+   "upem": 1000
+  },
+  "he-word": {
+   "direction": "rtl",
+   "font": "hebrew",
+   "glyphs": [
+    [
+     "gid21",
+     3,
+     684,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid121",
+     2,
+     291,
+     0,
+     -10,
+     0
+    ],
+    [
+     "gid53",
+     1,
+     522,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid93",
+     0,
+     730,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "he",
+   "script": "Hebr",
+   "text": "שלום",
+   "upem": 1000
+  },
+  "mark-acute": {
+   "direction": "ltr",
+   "font": "mark",
+   "glyphs": [
+    [
+     "u0061",
+     0,
+     600,
+     0,
+     0,
+     0
+    ],
+    [
+     "u0301",
+     0,
+     0,
+     0,
+     -300,
+     -100
+    ],
+    [
+     "u006F",
+     2,
+     600,
+     0,
+     0,
+     0
+    ],
+    [
+     "u0301",
+     2,
+     0,
+     0,
+     -300,
+     -100
+    ]
+   ],
+   "language": "en",
+   "script": "Latn",
+   "text": "áó",
+   "upem": 1000
+  },
+  "serif-av": {
+   "direction": "ltr",
+   "font": "serif",
+   "glyphs": [
+    [
+     "u0041",
+     0,
+     300,
+     0,
+     0,
+     0
+    ],
+    [
+     "u0056",
+     1,
+     500,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "en",
+   "script": "Latn",
+   "text": "AV",
+   "upem": 1000
+  },
+  "serif-fi": {
+   "direction": "ltr",
+   "font": "serif",
+   "glyphs": [
+    [
+     "f_i",
+     0,
+     700,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "en",
+   "script": "Latn",
+   "text": "fi",
+   "upem": 1000
+  },
+  "ta-split-vowel": {
+   "direction": "ltr",
+   "font": "tamil",
+   "glyphs": [
+    [
+     "gid31",
+     0,
+     901,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid3",
+     0,
+     825,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid26",
+     0,
+     640,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ta",
+   "script": "Taml",
+   "text": "கொ",
+   "upem": 1000
+  },
+  "ta-word": {
+   "direction": "ltr",
+   "font": "tamil",
+   "glyphs": [
+    [
+     "gid10",
+     0,
+     825,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid14",
+     1,
+     858,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid27",
+     1,
+     262,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid66",
+     3,
+     858,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "ta",
+   "script": "Taml",
+   "text": "தமிழ்",
+   "upem": 1000
+  },
+  "thai-plain": {
+   "direction": "ltr",
+   "font": "thai",
+   "glyphs": [
+    [
+     "gid26",
+     0,
+     600,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid20",
+     1,
+     547,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid23",
+     2,
+     614,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "th",
+   "script": "Thai",
+   "text": "กขค",
+   "upem": 1000
+  },
+  "thai-word": {
+   "direction": "ltr",
+   "font": "thai",
+   "glyphs": [
+    [
+     "gid99",
+     0,
+     572,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid120",
+     1,
+     492,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid42",
+     1,
+     0,
+     0,
+     10,
+     0
+    ],
+    [
+     "gid99",
+     3,
+     572,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid10",
+     4,
+     616,
+     0,
+     0,
+     0
+    ],
+    [
+     "gid83",
+     4,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "language": "th",
+   "script": "Thai",
+   "text": "สวัสดี",
+   "upem": 1000
+  }
+ },
+ "witness": {
+  "harfbuzz": "15.0.0",
+  "uharfbuzz": "0.57.0"
+ }
+}

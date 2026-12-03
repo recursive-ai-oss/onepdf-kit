@@ -141,7 +141,13 @@
   ],
   "password": "open",
   "encryption": {
-   "wrong_password_fails": "nope"
+   "opens_with": [
+    "open"
+   ],
+   "refuses": [
+    "nope",
+    ""
+   ]
   }
  }
 }

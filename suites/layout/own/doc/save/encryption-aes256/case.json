@@ -143,7 +143,16 @@
   "password": "open",
   "encryption": {
    "R": 6,
-   "stream": "AESv3"
+   "V": 5,
+   "bits": 256,
+   "streammethod": "AESv3",
+   "stringmethod": "AESv3",
+   "opens_with": [
+    "open"
+   ],
+   "refuses": [
+    "wrong"
+   ]
   },
   "invariants": true
  }

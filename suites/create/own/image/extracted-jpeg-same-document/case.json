@@ -1,0 +1,85 @@
+{
+ "id": "own:create/image/extracted-jpeg-same-document",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.8 (DCTDecode)",
+  "docs/content-creation.md: an image drawn again keeps its stored bytes"
+ ],
+ "tags": [
+  "feature:create.content.images"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "capture_image",
+     "page": 0,
+     "as": "e"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "draw_image",
+       "a": [
+        100,
+        100,
+        60,
+        40
+       ],
+       "var": "e"
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "images": {
+     "items": [
+      {
+       "width": 16,
+       "height": 8,
+       "filter": "/DCTDecode",
+       "raw_equals": {
+        "kind": "file",
+        "file": "rgb.jpg"
+       }
+      }
+     ]
+    },
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt",
+      "mask": [
+       "image_encoding"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -85,26 +85,49 @@
        }
       },
       "background": {
-       "decorate": [
-        [
-         "expand_height"
-        ],
-        [
-         "background",
-         "#808080"
-        ]
-       ],
-       "text": {
-        "content": "",
-        "format": [
-         [
-          "font_size",
-          10
-         ],
-         [
-          "line_height",
-          1.0
-         ]
+       "layers": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "align_bottom"
+           ],
+           [
+            "align_right"
+           ],
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {},
+          "primary": true
+         },
+         {
+          "decorate": [
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {}
+         }
         ]
        }
       },
@@ -134,9 +157,21 @@
     "fill": {
      "bbox": [
       5,
-      6,
+      8,
+      15,
+      18
+     ],
+     "color": "#808080",
+     "artifact": true
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      99,
+      84,
       109,
-      92
+      94
      ],
      "color": "#808080",
      "artifact": true

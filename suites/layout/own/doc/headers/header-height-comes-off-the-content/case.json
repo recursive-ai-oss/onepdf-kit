@@ -252,6 +252,15 @@
     "text": {
      "text": "c5",
      "x0": 10,
+     "baseline": 78,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "c6",
+     "x0": 10,
      "baseline": 38,
      "page": 1,
      "run": true
