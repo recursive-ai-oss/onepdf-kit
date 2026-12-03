@@ -4,12 +4,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 
 	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/fonts"
 )
 
 // tag_work and struct_work (docs/suite-tagging.md, docs/suite-structure.md): one script engine. The kit sends
@@ -20,6 +20,7 @@ import (
 func init() {
 	register(&operation{name: "tag_work", run: opTagWork})
 	register(&operation{name: "struct_work", run: opTagWork})
+	register(&operation{name: "ua_work", run: opTagWork})
 }
 
 // tagScript is the state of one script.
@@ -39,6 +40,11 @@ func opTagWork(c *call) result {
 		Editing *bool `json:"editing"`
 	}
 	json.Unmarshal(args["open"], &open)
+	var regFonts bool
+	json.Unmarshal(args["register_fonts_package"], &regFonts)
+	if regFonts {
+		fonts.Register()
+	}
 	opts, _ := inspectOptions(args)
 	if open.Editing == nil || *open.Editing {
 		opts = append(opts, onepdf.WithEditing())
@@ -77,27 +83,18 @@ func opTagWork(c *call) result {
 		answers = append(answers, ans)
 	}
 	out := result{"steps": answers}
-	var save struct {
-		Mode       string `json:"mode"`
-		DocumentID string `json:"document_id"`
+	sopts, mode, why, err := conformSaveOptions(args["save"], c.req.Op == "ua_work")
+	if err != nil {
+		return result{"status": "crash", "detail": err.Error()}
 	}
-	json.Unmarshal(args["save"], &save)
-	if save.Mode == "none" {
+	if why != "" {
+		return unsupported(why)
+	}
+	if mode == "none" {
 		return out
 	}
-	var sopts []onepdf.SaveOption
-	if save.DocumentID != "" {
-		id, err := hex.DecodeString(save.DocumentID)
-		if err != nil {
-			return result{"status": "crash", "detail": "document_id is not hex"}
-		}
-		sopts = append(sopts, onepdf.WithDocumentID(id))
-	}
-	if opts := tagConformanceSave(args["save"]); opts != nil {
-		return unsupported("a PDF/UA or PDF/A save waits on the PDF/UA support")
-	}
 	var buf bytes.Buffer
-	if save.Mode == "incremental" {
+	if mode == "incremental" {
 		err = doc.SaveIncremental(&buf, sopts...)
 	} else {
 		err = doc.Save(&buf, sopts...)
@@ -114,7 +111,11 @@ func opTagWork(c *call) result {
 func tagErrorAnswer(err error) map[string]any {
 	e := map[string]any{"message": err.Error()}
 	var te *onepdf.TagError
+	var ue *onepdf.PDFUAError
 	switch {
+	case errors.As(err, &ue):
+		e["type"] = "PdfUAException"
+		e["violations"] = uaViolations(ue.Violations)
 	case errors.As(err, &te):
 		e["type"] = "PdfTaggingException"
 		e["reason"] = te.Reason.String()
@@ -169,6 +170,9 @@ func flag(step map[string]json.RawMessage, key string, def bool) bool {
 func (s *tagScript) step(step map[string]json.RawMessage, ans map[string]any) error {
 	kind := argString(step, "do")
 	if ok, err := s.tagStep(kind, step, ans); ok {
+		return err
+	}
+	if ok, err := s.conformStep(kind, step, ans); ok {
 		return err
 	}
 	return s.structStep(kind, step, ans)
@@ -299,8 +303,6 @@ func (s *tagScript) structStep(kind string, step map[string]json.RawMessage, ans
 		return err
 	case "remove_tags":
 		return s.removeTags(step, ans)
-	case "check_ua", "prepare_ua", "xmp":
-		return errUnsupportedStep(kind + " waits on the PDF/UA support")
 	default:
 		return errUnsupportedStep(kind)
 	}
@@ -583,18 +585,4 @@ func (s *tagScript) writeItem(c onepdf.StructChild, text bool) any {
 		m["annot_index"] = idx
 	}
 	return m
-}
-
-// tagConformanceSave returns the save options the engine cannot honour yet (conformance saves), or nil.
-func tagConformanceSave(raw json.RawMessage) map[string]json.RawMessage {
-	var save struct {
-		Options map[string]json.RawMessage `json:"options"`
-	}
-	json.Unmarshal(raw, &save)
-	for _, k := range []string{"pdfua", "pdfa"} {
-		if _, ok := save.Options[k]; ok {
-			return save.Options
-		}
-	}
-	return nil
 }
