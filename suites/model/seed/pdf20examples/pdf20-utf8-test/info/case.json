@@ -1,0 +1,40 @@
+{
+ "id": "seed:model/pdf20examples/pdf20-utf8-test/info",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 14.3.3 (document information dictionary), read by pdfium",
+  "suites/syntax/seed/pdf20examples/pdf20-utf8-test"
+ ],
+ "tags": [
+  "feature:model.info"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/pdf20examples/pdf20-utf8-test/input.pdf (SOURCE.md)",
+  "sha256": "a7ca717ef062df0a65e58487d26358c81424b76084a2000ca1c74b9e5776b7a1",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/pdf20examples/pdf20-utf8-test/input.pdf"
+  },
+  "args": {
+   "view": "info"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "title": "表ポあA鷗ŒéＢ逍Üßªąñ丂㐀𠀀",
+   "author": "Peter Wyatt",
+   "subject": "PDF 2.0 UTF-8 test file",
+   "keywords": null,
+   "creator": "By hand",
+   "producer": "By hand"
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "own:model/destinations/named/outline-items-resolve-names",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.3.3 (document outline, Tables 150 and 151)",
+  "ISO 32000-2 12.3.2.3 (named destinations): the catalog /Dests dictionary (1.1) and the /Names /Dests name tree (1.2)",
+  "12.3.2.3: a destination given as a string is looked up in the name tree, one given as a name in /Dests"
+ ],
+ "tags": [
+  "feature:model.destinations.named",
+  "feature:model.outline"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "outline"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "items": [
+    {
+     "title": "by string",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": [],
+     "destination": {
+      "fit": "XYZ",
+      "page": 1,
+      "remote": false,
+      "structure": false,
+      "left": 10,
+      "top": 190,
+      "zoom": 1
+     }
+    },
+    {
+     "title": "by name object",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": [],
+     "destination": {
+      "fit": "FitH",
+      "page": 2,
+      "remote": false,
+      "structure": false,
+      "top": 50
+     }
+    },
+    {
+     "title": "by action",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": [],
+     "action": {
+      "type": "GoTo",
+      "destination": {
+       "fit": "XYZ",
+       "page": 1,
+       "remote": false,
+       "structure": false,
+       "left": 10,
+       "top": 190,
+       "zoom": 1
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "own:model/outline/destination-per-page",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.3.3 (document outline, Tables 150 and 151)",
+  "ISO 32000-2 12.3.2.2 (explicit destinations, Table 149)"
+ ],
+ "tags": [
+  "feature:model.outline",
+  "feature:model.destinations"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "outline"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "items": [
+    {
+     "title": "Page 1",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": [],
+     "destination": {
+      "fit": "Fit",
+      "page": 0,
+      "remote": false,
+      "structure": false
+     }
+    },
+    {
+     "title": "Page 2",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": [],
+     "destination": {
+      "fit": "Fit",
+      "page": 1,
+      "remote": false,
+      "structure": false
+     }
+    },
+    {
+     "title": "Page 3",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": [],
+     "destination": {
+      "fit": "Fit",
+      "page": 2,
+      "remote": false,
+      "structure": false
+     }
+    }
+   ]
+  }
+ }
+}

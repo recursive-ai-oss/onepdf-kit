@@ -1,0 +1,40 @@
+{
+ "id": "own:model/outline/missing-last-and-count",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.3.3 (document outline, Tables 150 and 151): /Next links give the order; /Last and /Count are redundant"
+ ],
+ "tags": [
+  "feature:model.outline"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "outline"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "items": [
+    {
+     "title": "A"
+    },
+    {
+     "title": "B"
+    }
+   ]
+  }
+ }
+}

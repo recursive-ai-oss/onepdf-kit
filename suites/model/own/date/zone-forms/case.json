@@ -1,0 +1,52 @@
+{
+ "id": "own:model/date/zone-forms",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional",
+  "onepdf-csharp XML docs, PdfDate.TryParse: the zone may be Z, +HH'mm', +HHmm or +HH"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "D:20200317093045Z",
+    "D:20200317093045+05'30'",
+    "D:20200317093045+05'30",
+    "D:20200317093045-08'00'",
+    "D:20200317093045+0530",
+    "D:20200317093045+05",
+    "D:20200317093045+00'00'",
+    "D:20200317093045-00'00'",
+    "D:20200317093045+05'"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    "2020-03-17T09:30:45Z",
+    "2020-03-17T04:00:45Z",
+    "2020-03-17T04:00:45Z",
+    "2020-03-17T17:30:45Z",
+    "2020-03-17T04:00:45Z",
+    "2020-03-17T04:30:45Z",
+    "2020-03-17T09:30:45Z",
+    "2020-03-17T09:30:45Z",
+    "2020-03-17T04:30:45Z"
+   ]
+  }
+ }
+}

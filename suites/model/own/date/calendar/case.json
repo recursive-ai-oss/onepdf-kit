@@ -1,0 +1,47 @@
+{
+ "id": "own:model/date/calendar",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "D:20200229235959Z",
+    "D:20000229000000Z",
+    "D:19991231235959Z",
+    "D:19700101000000Z",
+    "D:20380119031408Z",
+    "D:99991231235959Z",
+    "D:00010101000000Z"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    "2020-02-29T23:59:59Z",
+    "2000-02-29T00:00:00Z",
+    "1999-12-31T23:59:59Z",
+    "1970-01-01T00:00:00Z",
+    "2038-01-19T03:14:08Z",
+    "9999-12-31T23:59:59Z",
+    "0001-01-01T00:00:00Z"
+   ]
+  }
+ }
+}
