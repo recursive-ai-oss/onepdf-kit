@@ -1,0 +1,123 @@
+{
+ "id": "own:layout/flow/canvas/default-width-is-the-offered-width",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Rows, columns, layers, lists, images: Canvas hands you a clipped drawing surface; the origin of the surface is its bottom left"
+ ],
+ "tags": [
+  "feature:layoutflow.canvas"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       150,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "canvas": {
+        "height": 20,
+        "ops": [
+         [
+          "set_fill_rgb",
+          0,
+          1,
+          0
+         ],
+         [
+          "rectangle",
+          0,
+          0,
+          500,
+          20
+         ],
+         [
+          "fill"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      500,
+      20
+     ],
+     "color": "#00ff00",
+     "clip": [
+      0,
+      0,
+      150,
+      20
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

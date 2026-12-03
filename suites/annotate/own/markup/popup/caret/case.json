@@ -1,0 +1,75 @@
+{
+ "id": "own:annotate/markup/popup/caret",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.14 (pop-up annotations)",
+  "docs/markup-annotations.md"
+ ],
+ "tags": [
+  "feature:annotate.markup.popup"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "caret",
+     "rectangle": [
+      100,
+      200,
+      130,
+      230
+     ],
+     "popup": {
+      "rect": [
+       150,
+       250,
+       290,
+       350
+      ],
+      "open": false
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 2,
+     "annots": [
+      {
+       "subtype": "Caret",
+       "popup_index": 1
+      },
+      {
+       "subtype": "Popup",
+       "parent_index": 0
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

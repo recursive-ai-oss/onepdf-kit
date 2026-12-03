@@ -1,0 +1,72 @@
+{
+ "id": "own:annotate/regions/glyphs/only-the-areas-page-changes",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (a page with no area keeps its content)"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.5,
+        329.0,
+        121.5,
+        338.0
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 11,
+     "pages_processed": 1
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "absent": [
+     [
+      0,
+      "ALPHASECRET"
+     ]
+    ],
+    "contains": [
+     [
+      1,
+      "ALPHASECRET"
+     ]
+    ]
+   }
+  }
+ }
+}

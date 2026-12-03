@@ -1,0 +1,70 @@
+{
+ "id": "own:create/font/embed-measure-and-ascent",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Fonts (embedded): a Type 0 font with Identity-H, /W and /ToUnicode",
+  "the test font's advances are in tools/gen/fonts_make.py"
+ ],
+ "tags": [
+  "feature:create.font.embed"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "font",
+     "file": "f",
+     "as": "f",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      },
+      {
+       "text": "AB",
+       "size": 10
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "base_font": "re:^[A-Z]{6}\\+KitText",
+    "ascent": 0.8,
+    "descent": -0.2
+   }
+  }
+ }
+}

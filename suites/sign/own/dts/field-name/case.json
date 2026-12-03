@@ -1,0 +1,52 @@
+{
+ "id": "own:sign/dts/field-name",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.8.5"
+ ],
+ "tags": [
+  "feature:sign.sign.dts.field"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "dts",
+     "options": {
+      "field_name": "Stamp"
+     },
+     "tsa": {
+      "mode": "ok"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "output": {
+     "sig": {
+      "sub_filter": "ETSI.RFC3161",
+      "type": "DocTimeStamp",
+      "no_name": true,
+      "token_digest": "sha256",
+      "field_name": "Stamp"
+     }
+    }
+   }
+  ]
+ }
+}

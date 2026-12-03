@@ -1,0 +1,70 @@
+{
+ "id": "own:create/stamp/shared-form",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Builders (Stamps)",
+  "docs/content-creation.md: stamps draw into one shared form and place it on each chosen page"
+ ],
+ "tags": [
+  "feature:create.stamp.text"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "blank_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "blank_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "blank_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "f"
+    },
+    {
+     "do": "text_stamp",
+     "text": "COPY",
+     "font": "f",
+     "size": 12
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "form_xobjects": 1
+ }
+}

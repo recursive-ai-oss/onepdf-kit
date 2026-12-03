@@ -1,0 +1,88 @@
+{
+ "id": "own:create/image/png-trns-gray-color-key",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "W3C PNG specification (ISO 15948) 7.2, 11.2",
+  "docs/content-creation.md, PNG images"
+ ],
+ "tags": [
+  "feature:create.image.png"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "img": {
+    "file": "gray8-trns.png"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "png",
+     "file": "img",
+     "as": "i"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "draw_image",
+       "a": [
+        10,
+        10,
+        50,
+        40
+       ],
+       "var": "i"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "images": {
+     "count": 1,
+     "items": [
+      {
+       "width": 5,
+       "height": 4,
+       "bpc": 8,
+       "cs": "/DeviceGray",
+       "samples": "032b537ba30d355d85ad173f678fb721497199c1",
+       "mask": [
+        103,
+        103
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

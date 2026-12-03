@@ -1,0 +1,66 @@
+{
+ "id": "own:annotate/markup/errors/not-editable",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/markup-annotations.md (a document opened without AllowEditing refuses edits)"
+ ],
+ "tags": [
+  "feature:annotate.markup.kinds"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ]
+    }
+   ],
+   "open": {
+    "allow_editing": false
+   },
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "InvalidOperationException"
+    }
+   }
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 0
+    }
+   ]
+  }
+ }
+}

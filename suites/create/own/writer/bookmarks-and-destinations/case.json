@@ -1,0 +1,101 @@
+{
+ "id": "own:create/writer/bookmarks-and-destinations",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "ISO 32000-2 7.5 (file structure)"
+ ],
+ "tags": [
+  "feature:create.writer.outline"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": [
+      {
+       "op": "rect",
+       "a": [
+        10,
+        10,
+        50,
+        30
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": []
+    },
+    {
+     "do": "bookmark",
+     "title": "One",
+     "level": 0,
+     "page": 0,
+     "top": 90
+    },
+    {
+     "do": "bookmark",
+     "title": "Two",
+     "level": 1,
+     "page": 1,
+     "top": 50
+    },
+    {
+     "do": "named_dest",
+     "name": "d1",
+     "page": 1,
+     "top": 40
+    },
+    {
+     "do": "label_range",
+     "page": 0,
+     "style": "lower_roman"
+    }
+   ],
+   "writer": {},
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "page_count": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "own:sign/dts/reserve",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "docs/signatures.md (space for /Contents)"
+ ],
+ "tags": [
+  "feature:sign.sign.dts.reserve"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "dts",
+     "options": {
+      "contents_reserve": 9000
+     },
+     "tsa": {
+      "mode": "ok"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "output": {
+     "sig": {
+      "sub_filter": "ETSI.RFC3161",
+      "type": "DocTimeStamp",
+      "no_name": true,
+      "token_digest": "sha256",
+      "field_name": "Timestamp1",
+      "contents_padding": 9000
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "id": "own:create/content/begin/shields-unbalanced-content",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md: the page's own content is wrapped in q ... Q with one extra Q per q it leaves open, so a stray state cannot reach new content"
+ ],
+ "tags": [
+  "feature:create.content.begin"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "fill_rgb",
+       "a": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "op": "rect",
+       "a": [
+        100,
+        100,
+        20,
+        20
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt"
+     }
+    ]
+   }
+  ]
+ }
+}

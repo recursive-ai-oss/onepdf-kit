@@ -36,6 +36,11 @@
   Independent witnesses for 37 cases: pdftotext 26.01.0 (poppler) and pdfium via pypdfium2 5.9.0, run as black boxes by
   `python3 tools/gen/build.py --suite extract --witness` with `$KIT_CACHE/venv/bin/python`.
 
+- `suites/layout/own/`: written by `tools/gen/layout_*.py`; expectations by construction from the test fonts' metrics and the documented box
+  arithmetic. `suites/layout/fonts/kit-*.ttf|ttc|png`: written by `tools/record/layout_fonts.py` (fontTools 4.55.3 writes the tables; `--check`
+  reports 0 differ), CC0. `suites/layout/fonts/noto/`: Noto Sans Arabic, Devanagari, Hebrew, Thai and CJK subsets copied byte for byte from the source
+  project's `testdata/fonts` (upstream https://github.com/notofonts, SIL OFL 1.1, `OFL.txt` beside them; SHA-256 in that project's `fonts/README.md`).
+
 - `suites/safety/own/` (except `limits/`): written by `tools/gen/safety_*.py` (CC0). The files are hostile on purpose and carry
   no expected content: each case judges survival (`docs/suite-safety.md`). Every byte is chosen by the generator or is a
   seeded mutation of a file it built (the seed and the byte positions are in each case's `provenance.attack`).
@@ -75,3 +80,34 @@ unwitnessed in the generator and named in its suite page.
   used only to sign the test input of `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing.
 - Witnesses at run time: qpdf (`--check`, `--json=2`, `--show-xref`; pin above), `openssl cms -verify` for signatures, `pdftotext`
   (poppler) where installed.
+
+## forms and annotate suites
+
+Every input is written by `tools/gen/forms_*.py` and `tools/gen/annotate_*.py` (CC0). The one signed input,
+`tools/gen/data/signed-base.pdf`, was made by `tools/record/annotate_signed.py` with `openssl cms -sign` and a throwaway key
+that was not kept. Expectations come from the clauses named in each case's `refs`; witnesses: qpdf (`--check`, `--json`),
+pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
+
+- `suites/create/own/` and `suites/fonts/own/`: written by `tools/gen/create_cases*.py` and `tools/gen/fonts_cases.py` (CC0). Each drawing case
+  carries a reference document's display list (`expected.txt`) recorded by the recorder of `tools/record` from the operators the script
+  asks for; text expectations come from the Adobe Core 14 AFMs' published advances (Courier 600; Helvetica H 722, e 556, l 222, o 556,
+  A 667; Times-Roman A 722) and the Core 14 ascender/descender figures; image samples from the pixel functions of `tools/gen/images_make.py`,
+  which Pillow 11.3.0 decodes to the same pixels (the check done when the PNGs were written).
+- `tools/gen/data/fonts/`: fonts built by `tools/gen/fonts_make.py` (fontTools 4.55.3, build tool and inspector, not a library under test);
+  every glyph is a rectangle, so ids, advances and names are known by construction. CC0.
+- `tools/gen/data/images/`: PNGs written by the encoder in `tools/gen/images_make.py` and JPEGs written by Pillow 11.3.0 from pixel arrays
+  defined there. CC0.
+
+## sign suite
+
+- `suites/sign/pki/`: a throwaway PKI made by `tools/gen/sign_make.py` with openssl 3.6.2 (`req`, `ca`, `pkcs12`, `ocsp`): a root, an intermediate,
+  a second root nobody trusts, and leaf certificates for each key type, key usage and extended key usage the cases need, an expired one, a
+  not-yet-valid one, a revoked one (with a CRL and OCSP answers), time-stamp authorities, a self-signed one and one whose issuer signature is
+  damaged. PKCS#12 files use the password `kit`. CC0; every key protects nothing. Keys, ECDSA nonces and RSASSA-PSS salts are random, so the
+  recipe makes a different but equally valid set each time; the committed files are the data.
+- `tools/gen/data/sign/*.pdf`: signed base documents made by `tools/gen/sign_fixtures.py` (openssl `cms -sign`, `ts -reply`, with
+  `tools/gen/fake_time.c` fixing the clock so signing and time-stamp times are chosen). CC0. The case generator derives every other input
+  from them by byte edits and unsigned incremental updates, so `build.py --check` stays deterministic.
+- `suites/sign/own/`: written by `tools/gen/sign_cases.py` and `sign_cases_write.py`; expectations come from the clauses each case cites and
+  from openssl (`cms -verify`, `ts -verify`, `ts -query -text`, `pkcs7 -print_certs`) and qpdf 12.3.2 run over the library's outputs.
+  The library under test is asked only for its report or its bytes.

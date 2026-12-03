@@ -1,0 +1,46 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /Shading << /Sh0 7 0 R >> >>  >>
+endobj
+6 0 obj
+<< /FunctionType 2 /Domain [0 1] /C0 [1 0 0] /C1 [0 0 1] /N 1 >>
+endobj
+7 0 obj
+<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [20 0 80 0] /Function 6 0 R /Extend [true true] >>
+endobj
+8 0 obj
+<<  /Length 75 >>
+stream
+q 20 200 60 40 re W n /Sh0 sh Q
+BT /F1 10 Tf 20 360 Td (Shading page) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000217 00000 n 
+0000000314 00000 n 
+0000000477 00000 n 
+0000000557 00000 n 
+0000000672 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /ID [<4B49544B49544B49544B49544B49544B> <4B49544B49544B49544B49544B49544B>] >>
+startxref
+798
+%%EOF

@@ -1,0 +1,70 @@
+{
+ "id": "own:sign/twophase/same-field-handling-as-sign",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "docs/signatures.md (two-phase signing)"
+ ],
+ "tags": [
+  "feature:sign.twophase.placeholder"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "placeholder",
+     "options": {
+      "certify": 2,
+      "lock": {
+       "action": "include",
+       "fields": [
+        "Name"
+       ]
+      },
+      "rect": [
+       50,
+       50,
+       150,
+       100
+      ],
+      "field_name": "Approval",
+      "signing_time": "2024-06-01T12:00:00Z"
+     },
+     "reserve": 6000
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "output": {
+     "sig": {
+      "certify": 2,
+      "lock": {
+       "action": "include",
+       "fields": [
+        "Name"
+       ]
+      },
+      "visible": true
+     }
+    },
+    "hole": {
+     "shape": true
+    }
+   }
+  ]
+ }
+}

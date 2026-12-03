@@ -29,10 +29,16 @@ SUITES = [
     "interpret",
     "write",
     "pages",
+    "create",
+    "fonts",
     "extract",
     "repair",
     "decrypt",
     "safety",
+    "layout",
+    "forms",
+    "annotate",
+    "sign",
 ]
 
 
@@ -79,9 +85,27 @@ def all_specs(suites: list[str]) -> list:
     if "pages" in suites:
         from gen import pages_cases3
         out += pages_cases3.cases()
+    if "create" in suites:
+        from gen import create_cases
+        out += create_cases.cases()
+    if "fonts" in suites:
+        from gen import fonts_cases
+        out += fonts_cases.cases()
     if "extract" in suites:
         from gen import extract_cases
         out += extract_cases.cases()
+    if "layout" in suites:
+        from gen import layout_all
+        out += layout_all.cases()
+    if "forms" in suites:
+        from gen import forms_cases, forms_cases2
+        out += forms_cases.cases() + forms_cases2.cases()
+    if "annotate" in suites:
+        from gen import annotate_cases, annotate_red
+        out += annotate_cases.cases() + annotate_red.cases()
+    if "sign" in suites:
+        from gen import sign_cases
+        out += sign_cases.cases()
     return out
 
 

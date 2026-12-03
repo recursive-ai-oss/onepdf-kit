@@ -1,0 +1,59 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [7 0 R] /DR << /Font << /Helv 3 0 R >> >> /DA (/Helv 12 Tf 0 g)  >>  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> /Annots [7 0 R 9 0 R 10 0 R]  >>
+endobj
+5 0 obj
+<<  /Length 49 >>
+stream
+BT /F1 12 Tf 20 370 Td (Static page text 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 160 20] /Resources << /Font << /Helv 3 0 R >> >>  /Length 54 >>
+stream
+/Tx BMC q BT /Helv 12 Tf 2 4 Td (ValueOne) Tj ET Q EMC
+endstream
+endobj
+7 0 obj
+<< /FT /Tx /T (t1) /Type /Annot /Subtype /Widget /Rect [20 340 180 360] /P 4 0 R /F 4  /V (ValueOne) /AP << /N 6 0 R >> >>
+endobj
+8 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 100 12] /Length 24 >>
+stream
+1 1 0 rg 0 0 100 12 re f
+endstream
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Highlight /Rect [20 300 120 312] /QuadPoints [20 312 120 312 20 300 120 300] /C [1 1 0] /P 4 0 R /F 4 /AP << /N 8 0 R >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [20 260 120 280] /Border [0 0 0] /A << /S /URI /URI (https://example.com/) >> /P 4 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000154 00000 n 
+0000000211 00000 n 
+0000000308 00000 n 
+0000000464 00000 n 
+0000000564 00000 n 
+0000000759 00000 n 
+0000000897 00000 n 
+0000001020 00000 n 
+0000001185 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /ID [<4B49544B49544B49544B49544B49544B> <4B49544B49544B49544B49544B49544B>] >>
+startxref
+1328
+%%EOF

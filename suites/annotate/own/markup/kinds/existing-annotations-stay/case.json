@@ -1,0 +1,74 @@
+{
+ "id": "own:annotate/markup/kinds/existing-annotations-stay",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.10 (text markup annotations)",
+  "docs/markup-annotations.md (the annotation is appended to the page's /Annots)"
+ ],
+ "tags": [
+  "feature:annotate.markup.kinds"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 2,
+     "annots": [
+      {
+       "subtype": "Link",
+       "rect": [
+        20,
+        300,
+        80,
+        320
+       ]
+      },
+      {
+       "subtype": "Highlight"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
