@@ -178,17 +178,6 @@ func opFontwork(c *call) result {
 	s.ws = &writeScript{args: c.req.Args, doc: doc, vars: map[string]onepdf.Ref{}}
 	var steps []json.RawMessage
 	json.Unmarshal(c.req.Args["steps"], &steps)
-	// The suite's reference starts with installed fonts on; the library starts
-	// with them off, so a script that inspects the switch turns them on first.
-	for _, raw := range steps {
-		var st fwStep
-		json.Unmarshal(raw, &st)
-		if st.str("do") == "provider_state" {
-			onepdf.UseSystemFonts(true)
-			defer onepdf.UseSystemFonts(false)
-			break
-		}
-	}
 	var reports []any
 	for i, raw := range steps {
 		var st fwStep
