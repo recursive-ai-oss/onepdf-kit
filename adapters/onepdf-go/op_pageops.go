@@ -104,7 +104,7 @@ func (m *marksArgs) marks() *onepdf.PrinterMarks {
 		return nil
 	}
 	return &onepdf.PrinterMarks{Crop: m.Crop, Registration: m.Registration, Length: m.Length,
-		Offset: m.Offset, LineWidth: m.LineWidth, RegistrationSize: m.RegistrationSize}
+		Offset: m.Offset, LineWidth: m.LineWidth, Circle: m.RegistrationSize}
 }
 
 var boxNames = map[string]onepdf.PageBox{
@@ -119,9 +119,9 @@ func parseBox(name string) (onepdf.PageBox, error) {
 }
 
 // margins reads a number or a left, bottom, right, top array.
-func margins(raw json.RawMessage) onepdf.Margins {
+func margins(raw json.RawMessage) onepdf.PrintMargins {
 	if len(raw) == 0 {
-		return onepdf.Margins{}
+		return onepdf.PrintMargins{}
 	}
 	var one float64
 	if json.Unmarshal(raw, &one) == nil {
@@ -129,9 +129,9 @@ func margins(raw json.RawMessage) onepdf.Margins {
 	}
 	var four []float64
 	if json.Unmarshal(raw, &four) == nil && len(four) == 4 {
-		return onepdf.Margins{Left: four[0], Bottom: four[1], Right: four[2], Top: four[3]}
+		return onepdf.PrintMargins{Left: four[0], Bottom: four[1], Right: four[2], Top: four[3]}
 	}
-	return onepdf.Margins{Left: -1}
+	return onepdf.PrintMargins{Left: -1}
 }
 
 func importOptions(o map[string]bool, at *int) []onepdf.ImportOption {
