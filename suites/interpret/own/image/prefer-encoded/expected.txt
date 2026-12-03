@@ -1,0 +1,15 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[40 0 0 -30 10 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /A bytes=27 fnv=2bd15ff5e2f77bc7 data=decoded:2x2:rgb:add135621f0fa0fa dict=<</BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /DCTDecode /Height 2 /Intent /Saturation /Interpolate true /Length 27 /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 55 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /B bytes=22 fnv=ce102b553c2bc3f5 data=decoded:2x2:rgb:f78360815d32c97d dict=<</BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /JPXDecode /Height 2 /Length 22 /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 100 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /C bytes=34 fnv=ac813a691783667d data=decoded:2x2:rgb:add135621f0fa0fa dict=<</BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter [/FlateDecode /DCTDecode] /Height 2 /Length 34 /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 145 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /D bytes=27 fnv=2bd15ff5e2f77bc7 data=decoded:2x2:rgb:cac3de61355225d2 dict=<</BitsPerComponent 8 /ColorSpace /DeviceRGB /Decode [1 0 1 0 1 0] /Filter /DCTDecode /Height 2 /Length 27 /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 190 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /E bytes=27 fnv=2bd15ff5e2f77bc7 data=decoded:2x2:rgb:add135621f0fa0fa:alpha=2x2:6e046a7dfdbfba59 dict=<</BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /DCTDecode /Height 2 /Length 27 /SMask 5 0 R /Subtype /Image /Type /XObject /Width 2>>
+  gs ctm=[40 0 0 -30 235 190] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  image /F bytes=12 fnv=2d7d4819416d7fb9 data=decoded:2x2:rgb:2d7d4819416d7fb9 dict=<</BitsPerComponent 8 /ColorSpace /DeviceRGB /Height 2 /Length 12 /Subtype /Image /Type /XObject /Width 2>>
+end-page

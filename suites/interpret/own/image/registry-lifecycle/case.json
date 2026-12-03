@@ -1,0 +1,276 @@
+{
+ "id": "own:interpret/image/registry-lifecycle",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs: PdfImageDecoderRegistry registers or replaces the decoder of one codec, Unregister answers whether one was removed, Clone copies the registrations and is independent afterwards; a filter that is not an image codec is refused",
+  "ISO 32000-2 7.4.1 (the image codec filters DCTDecode, JPXDecode and JBIG2Decode)"
+ ],
+ "tags": [
+  "feature:interpret.image.decoders"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:decoders",
+  "interpret:registry"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "registry_ops": [
+    {
+     "op": "has",
+     "filter": "DCTDecode"
+    },
+    {
+     "op": "probe",
+     "target": "default"
+    },
+    {
+     "op": "register",
+     "filter": "DCTDecode",
+     "decoder": {
+      "id": "A",
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "bits": 8,
+      "samples": "ff000000ff000000ff112233"
+     }
+    },
+    {
+     "op": "has",
+     "filter": "DCTDecode"
+    },
+    {
+     "op": "probe",
+     "target": "default"
+    },
+    {
+     "op": "register",
+     "filter": "DCTDecode",
+     "decoder": {
+      "id": "B",
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "bits": 8,
+      "samples": "102030405060708090a0b0c0"
+     }
+    },
+    {
+     "op": "probe",
+     "target": "default"
+    },
+    {
+     "op": "clone",
+     "to": "c1"
+    },
+    {
+     "op": "unregister",
+     "filter": "DCTDecode"
+    },
+    {
+     "op": "unregister",
+     "filter": "DCTDecode"
+    },
+    {
+     "op": "probe",
+     "target": "default"
+    },
+    {
+     "op": "probe",
+     "target": "c1"
+    },
+    {
+     "op": "register",
+     "target": "c1",
+     "filter": "DCTDecode",
+     "decoder": {
+      "id": "A",
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "bits": 8,
+      "samples": "ff000000ff000000ff112233"
+     }
+    },
+    {
+     "op": "unregister",
+     "target": "c1",
+     "filter": "JPXDecode"
+    },
+    {
+     "op": "register",
+     "filter": "FlateDecode",
+     "decoder": {
+      "id": "A",
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "bits": 8,
+      "samples": "ff000000ff000000ff112233"
+     }
+    },
+    {
+     "op": "register",
+     "filter": "JPXDecode",
+     "decoder": {
+      "id": "A",
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "bits": 8,
+      "samples": "ff000000ff000000ff112233"
+     }
+    },
+    {
+     "op": "has",
+     "filter": "JPXDecode"
+    },
+    {
+     "op": "has",
+     "filter": "DCTDecode"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "registry_results": [
+   {
+    "op": "has",
+    "present": false
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "decoded": false,
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7",
+      "width": 2,
+      "height": 2
+     }
+    ]
+   },
+   {
+    "op": "register"
+   },
+   {
+    "op": "has",
+    "present": true
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "add135621f0fa0fa",
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7"
+     }
+    ]
+   },
+   {
+    "op": "register"
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "c040057ded63bb55",
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7"
+     }
+    ]
+   },
+   {
+    "op": "clone"
+   },
+   {
+    "op": "unregister",
+    "removed": true
+   },
+   {
+    "op": "unregister",
+    "removed": false
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "decoded": false,
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7",
+      "width": 2,
+      "height": 2
+     }
+    ]
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "c040057ded63bb55",
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7"
+     }
+    ]
+   },
+   {
+    "op": "register"
+   },
+   {
+    "op": "unregister",
+    "removed": false
+   },
+   {
+    "op": "register",
+    "error": "argument"
+   },
+   {
+    "op": "register"
+   },
+   {
+    "op": "has",
+    "present": true
+   },
+   {
+    "op": "has",
+    "present": false
+   }
+  ]
+ },
+ "isolate": true
+}

@@ -1,0 +1,128 @@
+{
+ "id": "own:interpret/annotation/generated-text-markup",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.5.6.10; docs/appearance-generation.md: Highlight, Underline, StrikeOut, Squiggly: one shape per /QuadPoints quadrilateral; Highlight is yellow by default and blends with Multiply"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Highlight",
+    "shapes": [
+     {
+      "kind": "fill",
+      "fill": "rgb(0 1 0)",
+      "bm": "Multiply",
+      "box": [
+       20,
+       10,
+       120,
+       30
+      ]
+     }
+    ]
+   },
+   {
+    "subtype": "Highlight",
+    "shapes": [
+     {
+      "kind": "fill",
+      "fill": "rgb(1 1 0)",
+      "bm": "Multiply",
+      "min": 2,
+      "max": 2
+     },
+     {
+      "kind": "fill",
+      "box": [
+       20,
+       35,
+       120,
+       45
+      ]
+     },
+     {
+      "kind": "fill",
+      "box": [
+       20,
+       50,
+       70,
+       60
+      ]
+     }
+    ]
+   },
+   {
+    "subtype": "Underline",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(1 0 0)",
+      "within": [
+       130,
+       10,
+       190,
+       30
+      ],
+      "min": 1
+     }
+    ]
+   },
+   {
+    "subtype": "StrikeOut",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0 1)",
+      "within": [
+       130,
+       40,
+       190,
+       60
+      ],
+      "min": 1
+     }
+    ]
+   },
+   {
+    "subtype": "Squiggly",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0.5 0)",
+      "within": [
+       20,
+       68,
+       120,
+       92
+      ],
+      "min": 1
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

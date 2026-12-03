@@ -22,9 +22,24 @@
   written by `tools/gen/interpret_*.py`; the expected display list of each is recorded by `tools/record/record_interpret.py`
   from the operator semantics of the standard (`record_interpret.py --check` reports 0 differ) and never from a library's
   output. CC0.
-- `suites/interpret/fonts/`: five fonts made by `tools/gen/interpret_fonts_make.py` (fontTools 4.55.3 builds the TrueType and
+- `suites/interpret/fonts/`: the test fonts made by `tools/gen/interpret_fonts_make.py` (fontTools 4.55.3 builds the TrueType and
   OpenType files, the Type 1 program is written by the script itself). Every glyph is a rectangle or triangle listed in
-  `tools/gen/interpret_font_data.py`, so each outline is known by construction. CC0.
+  `tools/gen/interpret_font_data.py`, so each outline is known by construction; the `kit-tricky-*` fonts hold one composite
+  glyph whose second component is moved by the composite's own instructions (names chosen to trigger or not trigger the
+  library's recognition of such fonts). CC0.
+- The Type 1 and CFF font programs of the interpretation suite are not files: `tools/gen/interpret_fonts2.py` writes them byte by
+  byte (Adobe Type 1 Font Format, Technical Notes 5176 and 5177) inside each case's PDF, with a reference charstring interpreter
+  that computes the expected outlines from the same token lists. CC0.
+- `suites/interpret/fonts/core14-widths.json`: the advance widths of the 14 standard fonts, reduced by `tools/gen/interpret_core14.py`
+  from the Adobe Core 14 AFM files (Core14_AFMs.zip as mirrored at https://github.com/tecnickcom/tc-font-core14-afms, a data mirror
+  of Adobe's download; the AFM files themselves are not copied here). Derived data under Adobe's notice: "This file and the 14
+  PostScript(R) AFM files it accompanies may be used, copied, and distributed for any purpose and without charge, with or without
+  modification, provided that all copyright notices are retained; that the AFM files are not distributed without this file; that
+  all modifications to this file or any of the AFM files are prominently noted in the modified file(s); and that this paragraph is
+  not modified. Adobe Systems has no responsibility or obligation to support the use of the AFM files." The widths are a
+  modification (converted to JSON, widths only). Copyright (c) 1985 to 1997 Adobe Systems
+  Incorporated, All Rights Reserved (each AFM header lists its years); Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries; Times is a trademark of
+  Linotype-Hell AG; ITC Zapf Dingbats is a registered trademark of International Typeface Corporation.
 
 - `suites/extract/own/`: written by `tools/gen/extract_*.py` (CC0). Truth is the construction: a recorder follows each text
   operator through ISO 32000-2 9.3 and 9.4. Data the generator reads, all checked in:

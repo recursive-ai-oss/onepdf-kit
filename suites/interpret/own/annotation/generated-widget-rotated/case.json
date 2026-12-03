@@ -1,0 +1,50 @@
+{
+ "id": "own:interpret/annotation/generated-widget-rotated",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.7.4.1 (/MK /R); docs/appearance-generation.md: /MK /R rotates the widget's appearance through /Matrix"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Widget",
+    "rect": [
+     20,
+     100,
+     40,
+     180
+    ],
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "Hello",
+      "angle": 90
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

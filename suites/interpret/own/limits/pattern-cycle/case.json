@@ -1,0 +1,30 @@
+{
+ "id": "own:interpret/limits/pattern-cycle",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs: PdfLimits.MaxRecursionDepth (32) bounds the chain of form XObjects, patterns, Type 3 glyphs and annotations, with cycle detection",
+  "ISO 32000-2 8.7.3.3 (a pattern's content stream shall not paint with itself), 9.6.5 (Type 3 glyph procedures)"
+ ],
+ "tags": [
+  "feature:interpret.limits"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "invariants_only": true,
+  "records_max": 4000
+ }
+}

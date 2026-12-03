@@ -1,0 +1,97 @@
+{
+ "id": "own:interpret/annotation/generated-widget-choice-comb",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.7.4.3, 12.7.4.4; docs/appearance-generation.md: comb fields (/MaxLen) centre one character per cell and draw cell separators; a combo box shows the display string of the exported value; a list box draws one row per 1.15 x size (size 12 when auto) with the selected rows highlighted; signature fields get nothing"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "stroke",
+      "vertical_at": [
+       40,
+       60,
+       80,
+       100
+      ],
+      "tol": 1.0
+     },
+     {
+      "kind": "text",
+      "text": "A"
+     },
+     {
+      "kind": "text",
+      "text": "B"
+     },
+     {
+      "kind": "text",
+      "text": "C"
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "Banana"
+     },
+     {
+      "kind": "text",
+      "text": "Apple",
+      "max": 0
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "One"
+     },
+     {
+      "kind": "text",
+      "text": "Two"
+     },
+     {
+      "kind": "text",
+      "text": "Three"
+     },
+     {
+      "kind": "fill",
+      "height": 13.8,
+      "min": 1
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

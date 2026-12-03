@@ -1,0 +1,309 @@
+{
+ "id": "own:interpret/font/type1-pfb-seac-flex-hints",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "Adobe Type 1 Font Format 6.4 (seac), 8.3 (flex through OtherSubrs 0, 1 and 2), 8.4 (hint replacement, OtherSubr 3), 6.2 (hsbw, sbw, div, curve operators, Subrs),  PFB segment headers",
+  "ISO 32000-2 9.9 (embedded font programs)"
+ ],
+ "tags": [
+  "feature:interpret.font.type1"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ],
+  "outlines": [
+   {
+    "code": 1,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 2,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ],
+     [
+      [
+       0.25,
+       0.6
+      ],
+      [
+       0.35,
+       0.6
+      ],
+      [
+       0.35,
+       0.7
+      ],
+      [
+       0.25,
+       0.7
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 3,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.5,
+       0.1
+      ],
+      [
+       0.51,
+       0.3
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.1,
+       0.5
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 4,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.4,
+       0.0
+      ],
+      [
+       0.4,
+       0.4
+      ],
+      [
+       0.1,
+       0.4
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 5,
+    "contours": [
+     [
+      [
+       0.05,
+       0.05
+      ],
+      [
+       0.25,
+       0.05
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.05,
+       0.25
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 6,
+    "contours": [
+     [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.2,
+       0.0
+      ],
+      [
+       1.2,
+       0.3
+      ],
+      [
+       0.0,
+       0.3
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 7,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.5,
+       0.1
+      ],
+      [
+       0.5,
+       0.4
+      ],
+      [
+       0.1,
+       0.4
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 8,
+    "contours": [
+     [
+      [
+       0.15,
+       0.12
+      ],
+      [
+       0.45,
+       0.12
+      ],
+      [
+       0.45,
+       0.42
+      ],
+      [
+       0.15,
+       0.42
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 9,
+    "contours": [
+     [
+      [
+       0.35,
+       0.0
+      ],
+      [
+       0.6,
+       0.2
+      ],
+      [
+       0.35,
+       0.4
+      ],
+      [
+       0.1,
+       0.2
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 10,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.4,
+       0.3
+      ],
+      [
+       0.1,
+       0.3
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 11,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.2,
+       0.0
+      ],
+      [
+       0.2,
+       0.1
+      ],
+      [
+       0.1,
+       0.1
+      ]
+     ]
+    ]
+   }
+  ],
+  "outlines_unordered": true
+ }
+}

@@ -1,0 +1,33 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources <<  >> /Annots 5 0 R >>
+endobj
+4 0 obj
+<< /Length 0 >>
+stream
+
+endstream
+endobj
+5 0 obj
+[<< /Type /Annot /Subtype /Highlight /Rect [20 170 120 190] /F 4 /C [0 1 0] /QuadPoints [20 190 120 190 20 170 120 170] >> << /Type /Annot /Subtype /Highlight /Rect [20 140 120 165] /F 4 /QuadPoints [20 165 120 165 20 155 120 155 20 150 70 150 20 140 70 140] >> << /Type /Annot /Subtype /Underline /Rect [130 170 190 190] /F 4 /C [1 0 0] /QuadPoints [130 190 190 190 130 170 190 170] >> << /Type /Annot /Subtype /StrikeOut /Rect [130 140 190 160] /F 4 /C [0 0 1] /QuadPoints [130 160 190 160 130 140 190 140] >> << /Type /Annot /Subtype /Squiggly /Rect [20 110 120 130] /F 4 /C [0 0.5 0] /QuadPoints [20 130 120 130 20 110 120 110] >>]
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000241 00000 n 
+0000000290 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+941
+%%EOF

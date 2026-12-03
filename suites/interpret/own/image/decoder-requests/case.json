@@ -1,0 +1,141 @@
+{
+ "id": "own:interpret/image/decoder-requests",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs: PdfImageDecodeRequest carries the filter name (abbreviations expanded), the data after the filters that precede the codec, the declared width, height and bits, the DCT /ColorTransform parameter and the JBIG2 globals bytes",
+  "ISO 32000-2 7.4.8 (DCTDecode ColorTransform), 7.4.7 (JBIG2Decode, JBIG2Globals), 8.9.7 (inline image abbreviations)"
+ ],
+ "tags": [
+  "feature:interpret.image.decoders"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:decoders",
+  "interpret:registry"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "decoders": [
+    {
+     "id": "D",
+     "width": 2,
+     "height": 2,
+     "components": 3,
+     "bits": 8,
+     "samples": "ff000000ff000000ff112233",
+     "filter": "DCTDecode"
+    },
+    {
+     "id": "J",
+     "width": 8,
+     "height": 2,
+     "components": 1,
+     "bits": 1,
+     "samples": "a53c",
+     "filter": "JBIG2Decode"
+    }
+   ],
+   "decoder_calls": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "decoder_calls": [
+   {
+    "filter": "DCTDecode",
+    "data_length": 27,
+    "data_fnv": "2bd15ff5e2f77bc7",
+    "globals_length": 0,
+    "declared_width": 3,
+    "declared_height": 5,
+    "declared_bits": 8,
+    "decoder": "D",
+    "color_transform": 0
+   },
+   {
+    "filter": "DCTDecode",
+    "data_length": 27,
+    "data_fnv": "2bd15ff5e2f77bc7",
+    "globals_length": 0,
+    "declared_width": 2,
+    "declared_height": 2,
+    "declared_bits": 8,
+    "decoder": "D",
+    "color_transform": 1
+   },
+   {
+    "filter": "DCTDecode",
+    "data_length": 27,
+    "data_fnv": "2bd15ff5e2f77bc7",
+    "globals_length": 0,
+    "declared_width": 4,
+    "declared_height": 1,
+    "declared_bits": 8,
+    "decoder": "D"
+   },
+   {
+    "filter": "DCTDecode",
+    "data_length": 27,
+    "data_fnv": "2bd15ff5e2f77bc7",
+    "globals_length": 0,
+    "declared_width": 2,
+    "declared_height": 2,
+    "declared_bits": 8,
+    "decoder": "D"
+   },
+   {
+    "filter": "JBIG2Decode",
+    "data_length": 23,
+    "data_fnv": "e9278d0a4b6eccec",
+    "globals_length": 23,
+    "declared_width": 8,
+    "declared_height": 2,
+    "declared_bits": 1,
+    "decoder": "J",
+    "globals_fnv": "3040e161bad36883"
+   },
+   {
+    "filter": "JBIG2Decode",
+    "data_length": 23,
+    "data_fnv": "e9278d0a4b6eccec",
+    "globals_length": 28,
+    "declared_width": 8,
+    "declared_height": 2,
+    "declared_bits": 1,
+    "decoder": "J",
+    "globals_fnv": "ff7431eda3de7e2c"
+   },
+   {
+    "filter": "JBIG2Decode",
+    "data_length": 23,
+    "data_fnv": "e9278d0a4b6eccec",
+    "globals_length": 0,
+    "declared_width": 8,
+    "declared_height": 2,
+    "declared_bits": 1,
+    "decoder": "J"
+   },
+   {
+    "filter": "DCTDecode",
+    "data_length": 27,
+    "data_fnv": "2bd15ff5e2f77bc7",
+    "globals_length": 0,
+    "declared_width": 2,
+    "declared_height": 2,
+    "declared_bits": 8,
+    "decoder": "D"
+   }
+  ]
+ },
+ "isolate": true
+}

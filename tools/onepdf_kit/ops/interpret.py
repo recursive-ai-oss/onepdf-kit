@@ -2,7 +2,8 @@
 
 Request: the file as `input`; `args`: `page` (index, default 0), `options` (`box`, `apply_rotation`, `apply_user_unit`,
 `scale`, `dpi`, `annotations` none|view|print, `generate_appearances`, `glyph_outlines`, `oc_override`
-{`show`,`hide`} lists of group names), `decoders` (fixed test decoders, below).
+{`show`,`hide`} lists of group names), `decoders` (fixed test decoders, below), and the optional answers
+`registry_ops`, `decoder_calls` and `meshes` (docs/suite-interpret.md).
 
 Answer: `text` (display-list format 6) and `diagnostics` (list of {severity, message}).
 
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 from ..cases import CaseError, b64, read_ref
 from . import interpret_dlist as dl
+from .interpret_extra import judge_more
 
 
 def request(case):
@@ -28,7 +30,7 @@ def check(case) -> None:
     ex = case.expect
     if "bounds_ops" in case.operation.get("args", {}):
         return
-    if ex.get("status") == "ok" and "file" not in ex:
+    if ex.get("status") == "ok" and "file" not in ex and not ex.get("invariants_only"):
         raise CaseError(f"{case.where}: expect.file names the recorded display list")
     if "file" in ex:
         read_ref(case.base, {"file": ex["file"]})
@@ -41,6 +43,8 @@ def judge(case, resp) -> str | None:
             return f"expected error {ex['category']!r}, the library interpreted the page"
         cat = resp["error"]["category"]
         return None if cat == ex["category"] else f"expected error category {ex['category']!r}, got {cat!r}"
+    if resp["status"] == "error" and ex.get("also_error") and resp["error"]["category"] == ex["also_error"]:
+        return None       # a page over a limit may be refused with that error or skipped leniently; both are allowed
     if resp["status"] == "error":
         return f"the library refused the page ({resp['error']['category']}): {resp['error'].get('message', '')[:300]}"
     if resp["status"] != "ok":
@@ -61,6 +65,8 @@ def judge(case, resp) -> str | None:
     text = resp.get("text")
     if not isinstance(text, str):
         return "the answer has no display list text"
+    if ex.get("invariants_only"):
+        return judge_invariants(ex, text)
     expected = read_ref(case.base, {"file": ex["file"]}).decode("utf-8")
     why = dl.compare(expected, text, set(ex.get("mask", [])))
     if why:
@@ -76,6 +82,25 @@ def judge(case, resp) -> str | None:
         n = sum(1 for d in resp.get("diagnostics", []) if d.get("severity") in ("warning", "error"))
         if n < w.get("min", 0) or n > w.get("max", 10**9):
             return f"diagnostics: {n} warnings, expected {w}"
+    return None
+
+
+def judge_invariants(ex, text: str):
+    """Cases whose exact output the standard leaves open (a runaway recursion): the list is well formed and bounded."""
+    lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
+    if not lines or lines[0] != "onepdf-display-list 6" or lines[-1] != "end-page":
+        return "the display list is not a complete page"
+    if len(lines) > ex.get("records_max", 10**9):
+        return f"{len(lines)} records, expected at most {ex['records_max']}"
+    depth = 0
+    for ln in lines:
+        k = ln.split(" ", 1)[0]
+        depth += 1 if k in dl.OPEN or k in ("clip", "text-clip", "begin-mc", "page") else 0
+        depth -= 1 if k in dl.CLOSERS or k in ("pop-clip", "end-mc", "end-page") else 0
+        if depth < 0:
+            return "a bracket is closed that was not opened"
+    if depth != 0:
+        return "the display list leaves a bracket open"
     return None
 
 
@@ -112,6 +137,9 @@ def _tight(text: str):
 
 def judge_extras(case, resp, expected_text: str):
     ex = case.expect
+    more = judge_more(case, resp)
+    if more:
+        return more
     if "items" in ex:
         items = resp.get("items")
         want = _tight(expected_text)
@@ -169,7 +197,7 @@ def judge_extras(case, resp, expected_text: str):
         for k, (e, g) in enumerate(zip(ex["outlines"], got)):
             if e["code"] != g.get("code") or ("gid" in e and e["gid"] != g.get("gid")):
                 return f"glyph {k}: expected code {e['code']} gid {e.get('gid')}, got code {g.get('code')} gid {g.get('gid')}"
-            why = None if e["contours"] is None else _same_outline(e["contours"], g.get("path", []))
+            why = None if e["contours"] is None else _same_outline(e["contours"], g.get("path", []), ex.get("outlines_unordered", False))
             if why:
                 return f"glyph {k} (code {e['code']}): {why}"
     if "base_device" in ex:
@@ -212,10 +240,21 @@ def _contours(path):
     return out
 
 
-def _same_outline(expected, path):
+def _canon(c):
+    """A closed contour as the lexicographically smallest rotation of its points rounded to 1e-4."""
+    if len(c) > 1 and c[-1] == c[0]:
+        c = c[:-1]
+    pts = [(round(x, 4), round(y, 4)) for x, y in c]
+    return min(tuple(pts[i:] + pts[:i]) for i in range(len(pts))) if pts else ()
+
+
+def _same_outline(expected, path, unordered=False):
     got = _contours(path)
     if len(got) != len(expected):
         return f"{len(got)} contours, expected {len(expected)}"
+    if unordered:
+        a, b = sorted(_canon(c) for c in expected), sorted(_canon(c) for c in got)
+        return None if a == b else f"contours {b} differ from {a}"
     for e, g in zip(expected, got):
         if g and len(g) == len(e) + 1 and g[-1] == g[0]:
             g = g[:-1]

@@ -1,0 +1,28 @@
+{
+ "id": "own:interpret/function/calculator-stack-100",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs: PdfLimits.MaxType4Operations (100,000 by default) bounds one evaluation of a Type 4 function; ISO 32000-2 Annex C: the operand stack of a PostScript calculator function holds 100 elements"
+ ],
+ "tags": [
+  "feature:interpret.function.calculator"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}
