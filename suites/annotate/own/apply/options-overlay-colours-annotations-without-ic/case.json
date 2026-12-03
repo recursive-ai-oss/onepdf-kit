@@ -1,0 +1,78 @@
+{
+ "id": "own:annotate/apply/options-overlay-colours-annotations-without-ic",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (drawn over with its /IC colour, or the options' overlay)"
+ ],
+ "tags": [
+  "feature:annotate.redact.annotations",
+  "feature:annotate.redact.overlay.color"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "apply_redact",
+     "options": {
+      "overlay": {
+       "color": [
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pixels": [
+    {
+     "page": 0,
+     "at": [
+      85.0,
+      304
+     ],
+     "colour": [
+      0,
+      255,
+      0
+     ]
+    },
+    {
+     "page": 0,
+     "at": [
+      89.0,
+      335
+     ],
+     "colour": [
+      0,
+      0,
+      255
+     ]
+    }
+   ]
+  }
+ }
+}

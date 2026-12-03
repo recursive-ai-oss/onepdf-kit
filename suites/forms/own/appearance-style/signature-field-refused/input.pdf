@@ -1,0 +1,74 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [6 0 R 13 0 R] /DR << /Font << /Helv 3 0 R >> >> /DA (/Helv 12 Tf 0 g)  >>  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> /Annots [8 0 R 10 0 R 11 0 R 13 0 R]  >>
+endobj
+5 0 obj
+<<  /Length 49 >>
+stream
+BT /F1 12 Tf 20 370 Td (Static page text 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /T (g)  /Kids [8 0 R 10 0 R 11 0 R] >>
+endobj
+7 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 160 20] /Resources << /Font << /Helv 3 0 R >> >>  /Length 47 >>
+stream
+/Tx BMC q BT /Helv 12 Tf 2 4 Td (A) Tj ET Q EMC
+endstream
+endobj
+8 0 obj
+<< /FT /Tx /T (a) /Type /Annot /Subtype /Widget /Rect [20 340 180 360] /P 4 0 R /F 4  /V (A) /AP << /N 7 0 R >> /Parent 6 0 R >>
+endobj
+9 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 160 20] /Resources << /Font << /Helv 3 0 R >> >>  /Length 47 >>
+stream
+/Tx BMC q BT /Helv 12 Tf 2 4 Td (B) Tj ET Q EMC
+endstream
+endobj
+10 0 obj
+<< /FT /Tx /T (b) /Type /Annot /Subtype /Widget /Rect [20 310 180 330] /P 4 0 R /F 4  /V (B) /AP << /N 9 0 R >> /Parent 6 0 R >>
+endobj
+11 0 obj
+<< /FT /Sig /T (sg) /Type /Annot /Subtype /Widget /Rect [200 20 280 60] /P 4 0 R /F 4   /Parent 6 0 R >>
+endobj
+12 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 160 20] /Resources << /Font << /Helv 3 0 R >> >>  /Length 47 >>
+stream
+/Tx BMC q BT /Helv 12 Tf 2 4 Td (C) Tj ET Q EMC
+endstream
+endobj
+13 0 obj
+<< /FT /Tx /T (c) /Type /Annot /Subtype /Widget /Rect [20 250 180 270] /P 4 0 R /F 4  /V (C) /AP << /N 12 0 R >> >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000161 00000 n 
+0000000218 00000 n 
+0000000315 00000 n 
+0000000479 00000 n 
+0000000579 00000 n 
+0000000636 00000 n 
+0000000824 00000 n 
+0000000968 00000 n 
+0000001156 00000 n 
+0000001301 00000 n 
+0000001422 00000 n 
+0000001611 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /ID [<4B49544B49544B49544B49544B49544B> <4B49544B49544B49544B49544B49544B>] >>
+startxref
+1743
+%%EOF

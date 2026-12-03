@@ -1,0 +1,89 @@
+{
+ "id": "own:annotate/contained/fully-contained-only-keeps-glyphs-that-stick-out",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (FullyContainedOnly removes only glyphs wholly inside)"
+ ],
+ "tags": [
+  "feature:annotate.redact.contained"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        69.0,
+        327,
+        107.0,
+        340
+       ]
+      }
+     ],
+     "options": {
+      "fully_contained": true
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 5
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "absent": [
+     [
+      0,
+      "HASEC"
+     ]
+    ],
+    "contains": [
+     [
+      0,
+      "ALP"
+     ],
+     [
+      0,
+      "RET"
+     ],
+     [
+      0,
+      "zeta1"
+     ]
+    ]
+   },
+   "positions": [
+    {
+     "page": 0,
+     "text": "zeta1",
+     "same_as_original": true
+    }
+   ]
+  }
+ }
+}

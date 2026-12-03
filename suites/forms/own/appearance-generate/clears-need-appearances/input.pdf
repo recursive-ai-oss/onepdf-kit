@@ -1,0 +1,57 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R] /DR << /Font << /Helv 3 0 R >> >> /DA (/Helv 12 Tf 0 g) /NeedAppearances true  >>  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> /Annots [6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R]  >>
+endobj
+5 0 obj
+<<  /Length 49 >>
+stream
+BT /F1 12 Tf 20 370 Td (Static page text 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /FT /Tx /T (name) /Type /Annot /Subtype /Widget /Rect [20 340 180 360] /P 4 0 R /F 4  /V (Generated)  >>
+endobj
+7 0 obj
+<< /FT /Tx /T (notes) /Ff 4096 /Type /Annot /Subtype /Widget /Rect [20 220 180 290] /P 4 0 R /F 4  /V (one two three four five six seven eight nine ten) /DA (/Helv 10 Tf 0 g)  >>
+endobj
+8 0 obj
+<< /FT /Ch /T (country) /Ff 131072 /Type /Annot /Subtype /Widget /Rect [20 70 180 90] /P 4 0 R /F 4 /Opt [(Norway) [(DK) (Denmark)]]  /V (DK)  >>
+endobj
+9 0 obj
+<< /FT /Ch /T (lang) /Type /Annot /Subtype /Widget /Rect [200 60 280 140] /P 4 0 R /F 4 /Opt [(en) (fr) (de)]  /V (fr)  >>
+endobj
+10 0 obj
+<< /FT /Btn /T (agree) /Type /Annot /Subtype /Widget /Rect [20 130 36 146] /P 4 0 R /F 4 /V /Yes /AS /Yes   >>
+endobj
+11 0 obj
+<< /FT /Btn /T (go) /Ff 65536 /Type /Annot /Subtype /Widget /Rect [200 20 250 40] /P 4 0 R /F 4 /MK << /CA (Go) /BG [0.8 0.8 0.8] >>   >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000208 00000 n 
+0000000265 00000 n 
+0000000362 00000 n 
+0000000537 00000 n 
+0000000637 00000 n 
+0000000760 00000 n 
+0000000954 00000 n 
+0000001115 00000 n 
+0000001253 00000 n 
+0000001380 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /ID [<4B49544B49544B49544B49544B49544B> <4B49544B49544B49544B49544B49544B>] >>
+startxref
+1534
+%%EOF

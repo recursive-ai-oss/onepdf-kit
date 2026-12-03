@@ -1,0 +1,90 @@
+{
+ "id": "own:annotate/annots/alternate-texts-are-removed",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (/ActualText, /Alt and /E of the marked-content sequences and structure elements that cover removed content are removed)",
+  "ISO 32000-2 14.8 and 12.5.6.23: content removed by redaction is not recoverable from the file"
+ ],
+ "tags": [
+  "feature:annotate.redact.annots"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.5,
+        329.0,
+        121.5,
+        338.0
+       ]
+      },
+      {
+       "page": 0,
+       "rect": [
+        50.5,
+        299.0,
+        109.5,
+        308.0
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "alternate_texts_removed": {
+      "min": 1
+     },
+     "glyphs_removed": 21
+    }
+   }
+  ],
+  "output": {
+   "bytes_absent": [
+    "ALTSECRET",
+    "STRUCTSECRET",
+    "STRUCTALT",
+    "INLINEALT",
+    "ALPHASECRET",
+    "BETASECRET"
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "zeta1"
+     ],
+     [
+      0,
+      "zeta2"
+     ]
+    ]
+   }
+  }
+ }
+}

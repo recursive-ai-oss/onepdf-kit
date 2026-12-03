@@ -32,3 +32,10 @@ unwitnessed in the generator and named in its suite page.
 ## Library under test
 
 `adapters/onepdf-csharp`: `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout`, `.Layout.Core` 1.25.2 from nuget.org.
+
+## forms and annotate suites
+
+Every input is written by `tools/gen/forms_*.py` and `tools/gen/annotate_*.py` (CC0). The one signed input,
+`tools/gen/data/signed-base.pdf`, was made by `tools/record/annotate_signed.py` with `openssl cms -sign` and a throwaway key
+that was not kept. Expectations come from the clauses named in each case's `refs`; witnesses: qpdf (`--check`, `--json`),
+pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.

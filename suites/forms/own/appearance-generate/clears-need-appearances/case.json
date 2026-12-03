@@ -1,0 +1,97 @@
+{
+ "id": "own:forms/appearance-generate/clears-need-appearances",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.3 Table 224",
+  "docs/forms.md (filling) (cleared once every widget has an appearance)"
+ ],
+ "tags": [
+  "feature:forms.appearance.generate",
+  "feature:forms.fill.appearances"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "generate_missing"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "widgets": {
+    "name": [
+     {
+      "ap": "stream",
+      "text": "Generated",
+      "bbox_fits": true
+     }
+    ],
+    "notes": [
+     {
+      "ap": "stream",
+      "text_contains": [
+       "onetwothree"
+      ],
+      "bbox_fits": true
+     }
+    ],
+    "country": [
+     {
+      "ap": "stream",
+      "text": "Denmark",
+      "bbox_fits": true
+     }
+    ],
+    "lang": [
+     {
+      "ap": "stream",
+      "text_contains": [
+       "fr"
+      ],
+      "bbox_fits": true
+     }
+    ],
+    "agree": [
+     {
+      "state_streams": [
+       "Yes"
+      ]
+     }
+    ],
+    "go": [
+     {
+      "ap": "stream",
+      "text_contains": [
+       "Go"
+      ],
+      "bbox_fits": true
+     }
+    ]
+   },
+   "acroform": {
+    "need_appearances": false
+   }
+  }
+ }
+}

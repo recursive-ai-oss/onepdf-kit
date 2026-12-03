@@ -1,0 +1,51 @@
+{
+ "id": "own:forms/appearance-generate/nothing-missing-changes-nothing",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (filling)"
+ ],
+ "tags": [
+  "feature:forms.appearance.generate"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "generate_missing"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "count": 0
+   }
+  ],
+  "output": {
+   "widgets": {
+    "name": [
+     {
+      "ap_unchanged": true
+     }
+    ]
+   }
+  }
+ }
+}

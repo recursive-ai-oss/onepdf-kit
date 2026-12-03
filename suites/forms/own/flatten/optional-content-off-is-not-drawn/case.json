@@ -1,0 +1,67 @@
+{
+ "id": "own:forms/flatten/optional-content-off-is-not-drawn",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.11.3.3 (an annotation in a group that is off is not shown)",
+  "docs/forms.md (flattening) (annotations hidden by optional content are not drawn but removed)"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 1,
+     "removed": 2
+    }
+   }
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 0
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "VisibleText"
+     ]
+    ],
+    "absent": [
+     [
+      0,
+      "OffLayerText"
+     ]
+    ]
+   }
+  }
+ }
+}

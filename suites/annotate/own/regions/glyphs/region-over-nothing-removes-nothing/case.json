@@ -1,0 +1,71 @@
+{
+ "id": "own:annotate/regions/glyphs/region-over-nothing-removes-nothing",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        200,
+        100,
+        280,
+        150
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 0,
+     "paths_removed": 0,
+     "images_blanked": 0
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "contains": [
+     [
+      0,
+      "ALPHASECRET"
+     ],
+     [
+      0,
+      "BETASECRET"
+     ]
+    ]
+   }
+  }
+ }
+}

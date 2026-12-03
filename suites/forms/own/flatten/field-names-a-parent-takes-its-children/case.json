@@ -1,0 +1,68 @@
+{
+ "id": "own:forms/flatten/field-names-a-parent-takes-its-children",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (flattening) (FieldNames: each name with all fields under it)"
+ ],
+ "tags": [
+  "feature:forms.flatten.names"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten",
+     "options": {
+      "field_names": [
+       "applicant"
+      ]
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "field_names": [
+    "other"
+   ],
+   "pages": [
+    {
+     "annot_count": 1
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "NameText"
+     ],
+     [
+      0,
+      "MailText"
+     ]
+    ],
+    "absent": []
+   }
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "own:forms/flatten/include-markup",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (flattening) (IncludeMarkup draws and removes annotations other than widgets, links and pop-ups)"
+ ],
+ "tags": [
+  "feature:forms.flatten.markup"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten",
+     "options": {
+      "include_markup": true
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 2
+    }
+   }
+  ],
+  "output": {
+   "acroform": "absent",
+   "pages": [
+    {
+     "annot_subtypes": [
+      "Link"
+     ],
+     "content": {
+      "q_balanced": true,
+      "contains": [
+       "Do"
+      ]
+     }
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "ValueOne"
+     ]
+    ]
+   }
+  }
+ }
+}

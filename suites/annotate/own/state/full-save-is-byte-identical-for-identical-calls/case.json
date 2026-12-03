@@ -1,0 +1,67 @@
+{
+ "id": "own:annotate/state/full-save-is-byte-identical-for-identical-calls",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/writing.md (identical input and a fixed document ID give identical bytes)"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.5,
+        329.0,
+        121.5,
+        338.0
+       ]
+      },
+      {
+       "page": 0,
+       "rect": [
+        55.5,
+        299,
+        114.5,
+        308
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "document_id": "00112233445566778899aabbccddeeff"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "deterministic": true,
+   "bytes_absent": [
+    "ALPHASECRET"
+   ]
+  }
+ }
+}
