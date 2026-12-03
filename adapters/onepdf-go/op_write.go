@@ -16,12 +16,16 @@ import (
 
 func init() {
 	register(&operation{name: "save", run: opSave})
+	register(&operation{name: "pageops", run: opSave})
 }
 
 // writeScript runs the steps of a save request (docs/suite-write.md) against one document.
 type writeScript struct {
 	args     map[string]json.RawMessage
 	doc      *onepdf.Document
+	inputs   map[string]string // the other documents of the request, base64, by name
+	sources  map[string]*onepdf.Document
+	parts    []*onepdf.Document // the documents a split produced; they are saved instead of doc
 	vars     map[string]onepdf.Ref
 	failures []map[string]any
 	steps    []any
@@ -43,9 +47,7 @@ func opSave(c *call) result {
 	json.Unmarshal(c.req.Args["create"], &create)
 	var sources map[string]json.RawMessage
 	json.Unmarshal(c.req.Args["sources"], &sources)
-	if len(sources) > 0 {
-		return unsupported("sources (merge and import) belong to the page operations")
-	}
+	s.inputs = c.req.Inputs
 	var err error
 	if create {
 		s.doc, err = onepdf.New()
@@ -61,6 +63,9 @@ func opSave(c *call) result {
 	}
 	if err != nil {
 		return fromError(err)
+	}
+	if res := s.openSources(sources); res != nil {
+		return res
 	}
 	var steps []json.RawMessage
 	json.Unmarshal(c.req.Args["steps"], &steps)
@@ -501,7 +506,7 @@ func (s *writeScript) step(raw json.RawMessage, report map[string]any) error {
 			report["version"] = v
 		}
 	default:
-		return errUnsupportedStep(a.Do)
+		return s.pageStep(&a, raw, report)
 	}
 	return nil
 }
@@ -712,25 +717,31 @@ func (s *writeScript) saveAll(stepCount int) ([]string, result) {
 	if save.Times <= 0 {
 		save.Times = 1
 	}
+	docs := s.parts
+	if docs == nil {
+		docs = []*onepdf.Document{s.doc}
+	}
 	for k := 0; k < save.Times; k++ {
-		opts, err := saveOptions(save.Options)
-		if err == nil {
-			var buf bytes.Buffer
-			if save.Mode == "incremental" {
-				err = s.doc.SaveIncremental(&buf, opts...)
-			} else {
-				err = s.doc.Save(&buf, opts...)
-			}
+		for _, doc := range docs {
+			opts, err := saveOptions(save.Options)
 			if err == nil {
-				outputs = append(outputs, base64.StdEncoding.EncodeToString(buf.Bytes()))
-				continue
+				var buf bytes.Buffer
+				if save.Mode == "incremental" {
+					err = doc.SaveIncremental(&buf, opts...)
+				} else {
+					err = doc.Save(&buf, opts...)
+				}
+				if err == nil {
+					outputs = append(outputs, base64.StdEncoding.EncodeToString(buf.Bytes()))
+					continue
+				}
 			}
+			kind, ok := failureKind(err)
+			if !ok {
+				return nil, result{"status": "crash", "detail": "save: " + err.Error()}
+			}
+			s.fail(stepCount, kind, err)
 		}
-		kind, ok := failureKind(err)
-		if !ok {
-			return nil, result{"status": "crash", "detail": "save: " + err.Error()}
-		}
-		s.fail(stepCount, kind, err)
 	}
 	return outputs, nil
 }
