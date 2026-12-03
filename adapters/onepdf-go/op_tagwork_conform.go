@@ -16,7 +16,10 @@ import (
 func uaError(err error) map[string]any {
 	e := map[string]any{"message": truncate(err.Error(), 400)}
 	var ue *onepdf.PDFUAError
+	var pe *onepdf.PDFAError
 	switch {
+	case errors.As(err, &pe):
+		e["type"] = "PdfAException"
 	case errors.As(err, &ue):
 		e["type"] = "PdfUAException"
 		e["violations"] = uaViolations(ue.Violations)
@@ -108,8 +111,8 @@ func (o uaOptions) library() onepdf.PDFUAOptions {
 		EmbedSubstituteFonts:         o.EmbedSubstituteFonts, RemoveInvisibleNotdef: o.RemoveInvisibleNotdef}
 }
 
-// conformSaveOptions turns the save object of a request into library options. A PDF/A save is not built yet, and
-// the second result says so.
+// conformSaveOptions turns the save object of a request into library options. A PDF/A save is a library option
+// beside PDF/UA; the third result stays for a request the library cannot express.
 func conformSaveOptions(raw json.RawMessage, compressByDefault bool) (opts []onepdf.SaveOption, mode string, unsupported string, err error) {
 	var sv struct {
 		Mode       string `json:"mode"`
@@ -130,7 +133,7 @@ func conformSaveOptions(raw json.RawMessage, compressByDefault bool) (opts []one
 	json.Unmarshal(raw, &sv)
 	mode = sv.Mode
 	if len(sv.Options.PDFA) > 0 && string(sv.Options.PDFA) != "null" {
-		return nil, mode, "a PDF/A save is not built yet", nil
+		opts = append(opts, onepdf.WithPDFA(pdfaOptions(map[string]json.RawMessage{"options": sv.Options.PDFA})))
 	}
 	if u := sv.Options.PDFUA; u != nil {
 		opts = append(opts, onepdf.WithPDFUA(u.library()))

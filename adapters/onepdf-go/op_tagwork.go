@@ -112,7 +112,10 @@ func tagErrorAnswer(err error) map[string]any {
 	e := map[string]any{"message": err.Error()}
 	var te *onepdf.TagError
 	var ue *onepdf.PDFUAError
+	var pe *onepdf.PDFAError
 	switch {
+	case errors.As(err, &pe):
+		e["type"] = "PdfAException"
 	case errors.As(err, &ue):
 		e["type"] = "PdfUAException"
 		e["violations"] = uaViolations(ue.Violations)
