@@ -113,6 +113,9 @@ func dictBody(d *onepdf.Dict) map[string]any {
 	return m
 }
 
+// dataFor holds the object numbers whose decoded bytes the request wants whole (args.data_for).
+var dataFor = map[int]bool{}
+
 func streamBody(s *onepdf.Stream) map[string]any {
 	out := map[string]any{"dict": dictBody(s.Dict())}
 	filters := []string{}
@@ -127,11 +130,22 @@ func streamBody(s *onepdf.Stream) map[string]any {
 		out["raw"] = withData(map[string]any{"length": len(raw), "sha256": sha(raw)}, raw)
 	}
 	data, rest, err := s.DecodePartial()
+	// Damaged filter data keeps the part that decoded and is not an error (docs/suite-repair.md);
+	// only a limit, or damage that left nothing, is reported as one.
+	if err != nil && errors.Is(err, onepdf.ErrFormat) && len(data) > 0 {
+		err = nil
+	}
 	switch {
 	case err != nil:
 		out["decoded"] = map[string]any{"error": errCategory(err)}
 	default:
-		out["decoded"] = withData(map[string]any{"length": len(data), "sha256": sha(data)}, data)
+		d := map[string]any{"length": len(data), "sha256": sha(data)}
+		if dataFor[s.Ref().Number] && len(data) <= 1<<20 {
+			d["data"] = base64.StdEncoding.EncodeToString(data)
+		} else {
+			d = withData(d, data)
+		}
+		out["decoded"] = d
 		if len(rest) > 0 {
 			out["undecoded_filter"] = string(rest[0].Name)
 		}
