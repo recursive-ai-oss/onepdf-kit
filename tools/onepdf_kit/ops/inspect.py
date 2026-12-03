@@ -169,7 +169,8 @@ def judge(case, resp) -> str | None:
         if resp["status"] != "error":
             return f"expected error {exp['category']!r}, the library opened the file"
         cat = resp["error"]["category"]
-        return None if cat == exp["category"] else f"expected error category {exp['category']!r}, got {cat!r}: {resp['error'].get('message', '')[:200]}"
+        want = exp["category"] if isinstance(exp["category"], list) else [exp["category"]]
+        return None if cat in want else f"expected error category {' or '.join(want)!r}, got {cat!r}: {resp['error'].get('message', '')[:200]}"
     if resp["status"] == "error":
         return f"the library refused the file ({resp['error']['category']}): {resp['error'].get('message', '')[:300]}"
     if resp["status"] != "ok":

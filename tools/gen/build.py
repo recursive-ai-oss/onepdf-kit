@@ -29,6 +29,9 @@ def all_specs(suites: list[str]) -> list:
     if "filters" in suites:
         from gen import filter_cases, filter_ccitt
         out += filter_cases.cases() + filter_ccitt.cases()
+    if "decrypt" in suites:
+        from gen import decrypt_cases
+        out += decrypt_cases.cases()
     if "repair" in suites:
         from gen import repair_cases, repair_pages_cases, repair_syntax_cases
         out += repair_cases.cases() + repair_syntax_cases.cases() + repair_pages_cases.cases()
@@ -54,7 +57,9 @@ def main() -> int:
             if not w:
                 continue
             try:
-                probs = witness.check(w["pdf"], w["objects"], w["probe"])
+                probs = witness.check(w["pdf"], w["objects"], w["probe"], w.get("password"), w.get("skip", ()))
+                if not probs and w.get("encryption"):
+                    probs = witness.check_encryption(w["pdf"], w.get("password"), w["encryption"]["revision"], w["encryption"]["p"])
             except RuntimeError as e:
                 probs = [str(e)]
             if probs:
