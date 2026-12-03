@@ -1,0 +1,128 @@
+{
+ "id": "own:layout/media/size/box-includes-the-quiet-zone-code39",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Barcodes: size is measured in modules, never rounded; the quiet zone is part of the box",
+  "the margin the standard requires is part of the element's box: 4 modules for QR, 10 for Code 128 and Code 39, 11 left and 7 right for EAN-13"
+ ],
+ "tags": [
+  "feature:layoutmedia.barcode.size"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       400,
+       400
+      ],
+      "margin": 0,
+      "content": {
+       "row": {
+        "items": [
+         {
+          "barcode": {
+           "symbology": "code39",
+           "value": "AB",
+           "calls": [
+            [
+             "module_size",
+             2
+            ],
+            [
+             "bar_height",
+             20
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "|",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "|",
+     "x0": 166.0,
+     "run": true
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

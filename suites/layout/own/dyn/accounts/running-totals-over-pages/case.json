@@ -1,0 +1,1084 @@
+{
+ "id": "own:layout/dyn/accounts/running-totals-over-pages",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Values that depend on the page: Accumulate adds an amount on the page where the content starts",
+  "onepdf-csharp docs/layout.md, Values that depend on the page: Sum, Total and BroughtForward of PageValues"
+ ],
+ "tags": [
+  "feature:layoutdyn.accounts"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            1.25
+           ]
+          ],
+          "text": {
+           "content": "R1",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            2.5
+           ]
+          ],
+          "text": {
+           "content": "R2",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            3.75
+           ]
+          ],
+          "text": {
+           "content": "R3",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            5.0
+           ]
+          ],
+          "text": {
+           "content": "R4",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            6.25
+           ]
+          ],
+          "text": {
+           "content": "R5",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            7.5
+           ]
+          ],
+          "text": {
+           "content": "R6",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            8.75
+           ]
+          ],
+          "text": {
+           "content": "R7",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            10.0
+           ]
+          ],
+          "text": {
+           "content": "R8",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            11.25
+           ]
+          ],
+          "text": {
+           "content": "R9",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            12.5
+           ]
+          ],
+          "text": {
+           "content": "R10",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            13.75
+           ]
+          ],
+          "text": {
+           "content": "R11",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            15.0
+           ]
+          ],
+          "text": {
+           "content": "R12",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            16.25
+           ]
+          ],
+          "text": {
+           "content": "R13",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            17.5
+           ]
+          ],
+          "text": {
+           "content": "R14",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            18.75
+           ]
+          ],
+          "text": {
+           "content": "R15",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            20.0
+           ]
+          ],
+          "text": {
+           "content": "R16",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            21.25
+           ]
+          ],
+          "text": {
+           "content": "R17",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            22.5
+           ]
+          ],
+          "text": {
+           "content": "R18",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            23.75
+           ]
+          ],
+          "text": {
+           "content": "R19",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            25.0
+           ]
+          ],
+          "text": {
+           "content": "R20",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            26.25
+           ]
+          ],
+          "text": {
+           "content": "R21",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            27.5
+           ]
+          ],
+          "text": {
+           "content": "R22",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            28.75
+           ]
+          ],
+          "text": {
+           "content": "R23",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            30.0
+           ]
+          ],
+          "text": {
+           "content": "R24",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            31.25
+           ]
+          ],
+          "text": {
+           "content": "R25",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            32.5
+           ]
+          ],
+          "text": {
+           "content": "R26",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            33.75
+           ]
+          ],
+          "text": {
+           "content": "R27",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            35.0
+           ]
+          ],
+          "text": {
+           "content": "R28",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            36.25
+           ]
+          ],
+          "text": {
+           "content": "R29",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            37.5
+           ]
+          ],
+          "text": {
+           "content": "R30",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            38.75
+           ]
+          ],
+          "text": {
+           "content": "R31",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            40.0
+           ]
+          ],
+          "text": {
+           "content": "R32",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            41.25
+           ]
+          ],
+          "text": {
+           "content": "R33",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            42.5
+           ]
+          ],
+          "text": {
+           "content": "R34",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            43.75
+           ]
+          ],
+          "text": {
+           "content": "R35",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            45.0
+           ]
+          ],
+          "text": {
+           "content": "R36",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            46.25
+           ]
+          ],
+          "text": {
+           "content": "R37",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            47.5
+           ]
+          ],
+          "text": {
+           "content": "R38",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            48.75
+           ]
+          ],
+          "text": {
+           "content": "R39",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "accumulate",
+            "a",
+            50.0
+           ]
+          ],
+          "text": {
+           "content": "R40",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "header": {
+       "decorate": [
+        [
+         "height",
+         20
+        ]
+       ],
+       "dynamic_text": {
+        "parts": [
+         "bf=",
+         {
+          "value": "brought_forward",
+          "key": "a",
+          "format": "N2"
+         },
+         " sum=",
+         {
+          "value": "sum",
+          "key": "a",
+          "format": "N2"
+         },
+         " tot=",
+         {
+          "value": "total",
+          "key": "a",
+          "format": "N2"
+         }
+        ],
+        "calls": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "align_start"
+         ]
+        ]
+       }
+      },
+      "footer": {
+       "decorate": [
+        [
+         "height",
+         20
+        ]
+       ],
+       "dynamic_text": {
+        "parts": [
+         "cf=",
+         {
+          "value": "total",
+          "key": "a",
+          "format": "N2"
+         }
+        ],
+        "calls": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "align_start"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "bf=0.00 sum=170.00 tot=170.00",
+     "x0": 0,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "cf=170.00",
+     "x0": 0,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "bf=170.00 sum=490.00 tot=660.00",
+     "x0": 0,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "cf=660.00",
+     "x0": 0,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "bf=660.00 sum=365.00 tot=1,025.00",
+     "x0": 0,
+     "page": 2,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "cf=1,025.00",
+     "x0": 0,
+     "page": 2,
+     "run": true
+    }
+   }
+  ],
+  "pages": 3
+ }
+}

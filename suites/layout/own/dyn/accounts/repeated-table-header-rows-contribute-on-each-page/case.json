@@ -1,0 +1,1416 @@
+{
+ "id": "own:layout/dyn/accounts/repeated-table-header-rows-contribute-on-each-page",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Values that depend on the page: Accumulate adds an amount on the page where the content starts",
+  "onepdf-csharp docs/layout.md, Values that depend on the page: Sum, Total and BroughtForward of PageValues",
+  "onepdf-csharp docs/layout.md, Values that depend on the page: table header rows repeated on each page do contribute"
+ ],
+ "tags": [
+  "feature:layoutdyn.accounts"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "table": {
+        "columns": [
+         {
+          "constant": 100
+         },
+         {
+          "constant": 100
+         }
+        ],
+        "cell_padding": 0,
+        "header": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "H",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1000.0
+             ]
+            ],
+            "text": {
+             "content": "amount",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "rows": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r0",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "0",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r1",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "1",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r2",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "2",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r3",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "3",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r4",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "4",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r5",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "5",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r6",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "6",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r7",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "7",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r8",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "8",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r9",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "9",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r10",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "10",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r11",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "11",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r12",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "12",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r13",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "13",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r14",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "14",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r15",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "15",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r16",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "16",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r17",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "17",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r18",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "18",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r19",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "19",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r20",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "20",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r21",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "21",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r22",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "22",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r23",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "23",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r24",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "24",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r25",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "25",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r26",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "26",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r27",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "27",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r28",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "28",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "r29",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "decorate": [
+             [
+              "accumulate",
+              "a",
+              1.0
+             ]
+            ],
+            "text": {
+             "content": "29",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "header": {
+       "decorate": [
+        [
+         "height",
+         20
+        ]
+       ],
+       "dynamic_text": {
+        "parts": [
+         "s=",
+         {
+          "value": "sum",
+          "key": "a",
+          "format": "N2"
+         }
+        ],
+        "calls": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "align_start"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "s=1,017.00",
+     "x0": 0,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "s=1,013.00",
+     "x0": 0,
+     "page": 1,
+     "run": true
+    }
+   }
+  ],
+  "pages": 2
+ }
+}
