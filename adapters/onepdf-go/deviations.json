@@ -1,5 +1,6 @@
 {"format": "onepdf-kit-deviations/1", "entries": [
- {"case": "own:safety/limits/appearance/quads-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
+ {"case": "own:fonts/substitute/symbol-every-annex-d-code-draws-its-own-character", "suite": "fonts", "category": "library-bug", "reason": "the case cannot be passed by any library: it lists no acceptable box for codes 32, 195, 225 and 241 (glyphs without an outline), and for code 109 only a Liberation Serif glyph while every other code needs Noto Sans Math, which one subset cannot hold"}
+,{"case": "own:safety/limits/appearance/quads-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ,{"case": "own:safety/limits/appearance/quads-past-the-limit-are-left-out-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ,{"case": "own:safety/limits/appearance/text-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ,{"case": "own:safety/limits/appearance/text-past-the-limit-is-cut-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}

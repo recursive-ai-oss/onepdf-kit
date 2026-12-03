@@ -63,5 +63,19 @@ func (s *fwScript) stepNotdef(op string, st fwStep, r map[string]any) error {
 }
 
 func (s *fwScript) stepMatchWidths(st fwStep, r map[string]any) error {
-	return errUnsupportedStep("match_widths")
+	var opts []onepdf.WidthMatchOption
+	if st.has("tolerance") {
+		opts = append(opts, onepdf.WithWidthTolerance(st.number("tolerance", 0.01)))
+	}
+	rep, err := s.doc.MatchEmbeddedFontWidths(opts...)
+	if err != nil {
+		return err
+	}
+	r["fonts_rewritten"] = rep.FontsRewritten
+	entries := []any{}
+	for _, e := range rep.Entries {
+		entries = append(entries, map[string]any{"outcome": e.Outcome.String(), "base_font": e.BaseFont, "note": e.Note, "width_changes": fwChanges(e.WidthChanges)})
+	}
+	r["entries"] = entries
+	return nil
 }
