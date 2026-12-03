@@ -175,6 +175,28 @@ func (b *lcBuilder) inlineSpan(sm map[string]any) (layout.Span, *lcInlineElem, b
 		}
 		obj.Paint = func(c layout.Canvas, r layout.Rect) { c.Image(data, r) }
 		obj.AltAsText = true
+	case lcHas(sm, "page_number"):
+		slot := &layout.PageNumberSlot{}
+		switch lcStr(sm["page_number"]) {
+		case "current":
+		case "total":
+			slot.Kind = layout.DocumentPages
+		case "section":
+			slot.Kind = layout.SectionPages
+		default:
+			lcFail("page number kind %v", sm["page_number"])
+		}
+		var rest []any
+		for _, call := range lcArr(sm["calls"]) {
+			if ca := lcArr(call); len(ca) > 1 && lcStr(ca[0]) == "reserved_digits" {
+				slot.ReservedDigits = lcInt(ca[1])
+			} else {
+				rest = append(rest, call)
+			}
+		}
+		sp.Inline = &layout.InlineObject{Number: slot}
+		b.formatSpan(&sp.Style, rest)
+		return sp, nil, true
 	case lcHas(sm, "inline"):
 		el = &lcInlineElem{elem: b.node(lcObj(sm["inline"])), obj: layout.InlineObject{}}
 	default:

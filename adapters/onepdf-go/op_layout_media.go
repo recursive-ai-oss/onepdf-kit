@@ -95,6 +95,8 @@ func (b *lcBuilder) mediaKind(k string, v any) (layout.Element, bool) {
 		switch lcStr(spec["class"]) {
 		case "Barcode":
 			return b.barcodeProps(lcObj(spec["props"])), true
+		case "PageNumber":
+			return b.pageNumberElement(lcObj(spec["props"])), true
 		}
 		lcFail("element class %s", lcStr(spec["class"]))
 	}
@@ -671,9 +673,58 @@ func lcFormatAmount(a layout.Amount, f string) string {
 	return out
 }
 
+// richText is a text whose parts are spans and page numbers.
 func (b *lcBuilder) richText(spec map[string]any) layout.Element {
-	lcFail("rich text with page numbers")
-	return nil
+	var spans []any
+	for _, p := range lcArr(spec["parts"]) {
+		spans = append(spans, p)
+	}
+	return b.text(map[string]any{"spans": spans, "format": spec["format"]})
+}
+
+// pageNumberElement builds the PageNumber element from its property bag.
+func (b *lcBuilder) pageNumberElement(p map[string]any) layout.Element {
+	e := &layout.PageNumber{}
+	for _, k := range sortedKeys(p) {
+		v := p[k]
+		switch k {
+		case "kind":
+			switch lcStr(v) {
+			case "current":
+			case "document_total":
+				e.Kind = layout.DocumentPages
+			case "section_total":
+				e.Kind = layout.SectionPages
+			default:
+				lcFail("page number kind %v", v)
+			}
+		case "alignment":
+			switch lcStr(v) {
+			case "start":
+			case "end":
+				e.Align = layout.AlignEnd
+			case "center":
+				e.Align = layout.AlignCenter
+			default:
+				lcFail("page number alignment %v", v)
+			}
+		case "size":
+			e.Style.Size = lcNum(v)
+		case "weight":
+			e.Style.Weight = lcInt(v)
+		case "font_name":
+			e.Style.Families = []string{lcStr(v)}
+		case "line_spacing":
+			e.Style.LineHeight = lcNum(v)
+		case "reserved_digits":
+			e.ReservedDigits = lcInt(v)
+		case "color":
+			e.Style.Color = lcColorPtr(v)
+		default:
+			lcFail("page number property %s", k)
+		}
+	}
+	return e
 }
 
 var _ = errors.New
