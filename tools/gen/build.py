@@ -30,6 +30,7 @@ SUITES = [
     "write",
     "pages",
     "extract",
+    "sign",
 ]
 
 
@@ -58,6 +59,9 @@ def all_specs(suites: list[str]) -> list:
     if "extract" in suites:
         from gen import extract_cases
         out += extract_cases.cases()
+    if "sign" in suites:
+        from gen import sign_cases
+        out += sign_cases.cases()
     return out
 
 

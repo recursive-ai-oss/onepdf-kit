@@ -61,3 +61,17 @@ unwitnessed in the generator and named in its suite page.
   used only to sign the test input of `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing.
 - Witnesses at run time: qpdf (`--check`, `--json=2`, `--show-xref`; pin above), `openssl cms -verify` for signatures, `pdftotext`
   (poppler) where installed.
+
+## sign suite
+
+- `suites/sign/pki/`: a throwaway PKI made by `tools/gen/sign_make.py` with openssl 3.6.2 (`req`, `ca`, `pkcs12`, `ocsp`): a root, an intermediate,
+  a second root nobody trusts, and leaf certificates for each key type, key usage and extended key usage the cases need, an expired one, a
+  not-yet-valid one, a revoked one (with a CRL and OCSP answers), time-stamp authorities, a self-signed one and one whose issuer signature is
+  damaged. PKCS#12 files use the password `kit`. CC0; every key protects nothing. Keys, ECDSA nonces and RSASSA-PSS salts are random, so the
+  recipe makes a different but equally valid set each time; the committed files are the data.
+- `tools/gen/data/sign/*.pdf`: signed base documents made by `tools/gen/sign_fixtures.py` (openssl `cms -sign`, `ts -reply`, with
+  `tools/gen/fake_time.c` fixing the clock so signing and time-stamp times are chosen). CC0. The case generator derives every other input
+  from them by byte edits and unsigned incremental updates, so `build.py --check` stays deterministic.
+- `suites/sign/own/`: written by `tools/gen/sign_cases.py` and `sign_cases_write.py`; expectations come from the clauses each case cites and
+  from openssl (`cms -verify`, `ts -verify`, `ts -query -text`, `pkcs7 -print_certs`) and qpdf 12.3.2 run over the library's outputs.
+  The library under test is asked only for its report or its bytes.
