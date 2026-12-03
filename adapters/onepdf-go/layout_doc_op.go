@@ -1,10 +1,10 @@
 package main
 
 import (
-	"encoding/json"
 	"bytes"
 	"encoding/base64"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -24,11 +24,16 @@ type lcDocSpec struct {
 	after  []any
 	args   map[string]any
 	inputs map[string][]byte
+	// probe is the probe of the layout being made; probes collects every layout's.
+	probe  *lcProbe
+	probes []int64
 	// pages is what the last render-into-a-writer route reported.
 	pages int
 }
 
 func (s *lcDocSpec) compose() *lcDoc {
+	lcCurrentProbe = &lcProbe{}
+	s.probe = lcCurrentProbe
 	d := lcCompose(s.desc, s.inputs)
 	for _, call := range s.after {
 		ca := lcArr(call)
@@ -64,6 +69,8 @@ func (s *lcDocSpec) compose() *lcDoc {
 		case "direction":
 			d.doc.Direction = lcDirection(lcStr(a[0]))
 			d.desc("direction", lcStr(a[0]))
+		case "viewer_preferences":
+			d.opts = append(d.opts, layout.WithViewerPreferences(lcViewerPreferences(lcObj(a[0]))))
 		default:
 			lcFail("document call %s", name)
 		}
@@ -238,7 +245,8 @@ func (s *lcDocSpec) produce(route string, id []byte) ([]byte, []layout.Diagnosti
 	switch route {
 	case "bytes", "stream", "path":
 		var buf bytes.Buffer
-		diags, err := d.doc.WritePDF(&buf, opts...)
+		diags, err := d.doc.WritePDF(&lcCount{&buf, s.probe}, opts...)
+		s.probes = append(s.probes, s.probe.rec...)
 		if err != nil {
 			return nil, diags, err
 		}
@@ -303,7 +311,7 @@ func opLayoutDoc(c *call) result {
 				return
 			}
 			out := result{"pdf": base64.StdEncoding.EncodeToString(first), "pdf_again": base64.StdEncoding.EncodeToString(second),
-				"pages_returned": spec.pages, "probe": []int64{}}
+				"pages_returned": spec.pages, "probe": spec.probes}
 			if oid := lcStr(a["other_id"]); oid != "" {
 				b, herr := hex.DecodeString(oid)
 				if herr != nil {

@@ -82,6 +82,9 @@ func lcCompose(desc map[string]any, inputs map[string][]byte) *lcDoc {
 	for _, p := range lcArr(desc["pages"]) {
 		d.Sections = append(d.Sections, b.section(lcObj(p)))
 	}
+	if b.hasTOC && !b.tocOff {
+		d.ResolveContents = true
+	}
 	return out
 }
 
@@ -107,7 +110,10 @@ func (o *lcDoc) options(b *lcBuilder, d *layout.Document, m map[string]any) {
 			kp := lcKnuthPlass(lcObj(v))
 			b.kp = &kp
 		case "table_of_contents":
-			d.ResolveContents = lcBool(v)
+			if v != nil {
+				d.ResolveContents = lcBool(v)
+				b.tocOff = !lcBool(v)
+			}
 		case "color_palette":
 			d.Options.ColorPalette = lcPalette(v)
 		case "fonts":

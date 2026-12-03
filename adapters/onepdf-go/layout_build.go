@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"strings"
 
 	"recursiveai.org/go/onepdf/layout"
@@ -12,6 +13,8 @@ type lcBuilder struct {
 	inputs    map[string][]byte
 	breaking  layout.LineBreaking
 	kp        *layout.KnuthPlassOptions
+	hasTOC    bool               // a table of contents element was built
+	tocOff    bool               // the document option turns the table of contents off
 	slotAlign []layout.Alignment // alignment a text in the current slot takes
 	hasAlign  []bool
 }
@@ -322,7 +325,10 @@ func (b *lcBuilder) decorator(x *lcBoxer, name string, a []any) {
 		n := lcStr(a[0])
 		x.set(1, "name", func(bx *layout.Box) { bx.Name = n })
 	case "expand_height":
-		lcFail("decorator expand_height")
+		x.set(3, "expand", func(bx *layout.Box) { bx.ExpandHeight = true })
+	case "aside", "footnote", "title":
+		t := map[string]string{"aside": "Aside", "footnote": "FENote", "title": "Title"}[name]
+		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Type: t, Child: c} })
 	case "heading":
 		lvl := lcInt(a[0])
 		if len(a) > 1 && !lcBool(a[1]) {
@@ -559,6 +565,16 @@ func (b *lcBuilder) kind(k string, v any, node map[string]any) layout.Element {
 		return b.table(spec)
 	case "row_object":
 		return b.rowObject(spec)
+	case "box":
+		return layout.Spacer{}
+	case "toc_doc":
+		b.hasTOC = true
+		if b.tocOff {
+			return layout.Spacer{}
+		}
+		return &layout.TableOfContents{}
+	case "probe":
+		return lcProbeElem{h: lcLen(spec["height"]), p: lcCurrentProbe}
 	}
 	lcFail("element kind %s", k)
 	return nil
@@ -583,10 +599,7 @@ func lcItemAlign(s string) layout.HAlign {
 
 // rowObject is a lower-layer Row of texts: {"compact": true, "spacing": 4, "items": [{"text": "AB", "width": 30}]}.
 func (b *lcBuilder) rowObject(spec map[string]any) layout.Element {
-	if lcBool(spec["compact"]) {
-		lcFail("Row.Compact has no counterpart")
-	}
-	row := &layout.Row{Spacing: lcLen(spec["spacing"])}
+	row := &layout.Row{Spacing: lcLen(spec["spacing"]), Compact: lcBool(spec["compact"])}
 	for _, it := range lcArr(spec["items"]) {
 		im := lcObj(it)
 		tb := layout.Text(lcStr(im["text"]))
@@ -783,7 +796,11 @@ func (b *lcBuilder) rows(v any) []*layout.TableRow {
 			case "keep_together":
 				row.KeepTogether = lcBool(rm[key])
 			case "background":
-				row.Background = lcColorPtr(rm[key])
+				if m := lcObj(rm[key]); m != nil && lcHas(m, "gradient") {
+					row.Gradient = lcGradient(m)
+				} else {
+					row.Background = lcColorPtr(rm[key])
+				}
 			default:
 				lcFail("row setting %s", key)
 			}
@@ -822,9 +839,10 @@ func (b *lcBuilder) cellCall(c *layout.TableCell, name string, a []any) {
 		c.Padding = &in
 	case "cell_background":
 		if m := lcObj(a[0]); m != nil && lcHas(m, "gradient") {
-			lcFail("gradient cell backgrounds")
+			c.Gradient = lcGradient(m)
+		} else {
+			c.Background = lcColorPtr(a[0])
 		}
-		c.Background = lcColorPtr(a[0])
 	case "cell_align":
 		c.VAlign = map[string]layout.VAlign{"top": layout.VTop, "middle": layout.VMiddle, "bottom": layout.VBottom}[lcStr(a[0])]
 	case "cell_border":
@@ -997,4 +1015,41 @@ func (b *lcBuilder) styleCall(st *layout.TextStyle, name string, a []any) {
 	default:
 		lcFail("text format %s", name)
 	}
+}
+
+// lcProbe records how many bytes the output had received when each page was drawn.
+type lcProbe struct {
+	n   int64
+	rec []int64
+}
+
+// lcCurrentProbe is the probe the document being composed reports to.
+var lcCurrentProbe *lcProbe
+
+// lcCount counts what passes through to the output.
+type lcCount struct {
+	w io.Writer
+	p *lcProbe
+}
+
+func (c *lcCount) Write(b []byte) (int, error) {
+	n, err := c.w.Write(b)
+	c.p.n += int64(n)
+	return n, err
+}
+
+// lcProbeElem is an element of a given height that notes the output's size when its page is drawn.
+type lcProbeElem struct {
+	h float64
+	p *lcProbe
+}
+
+func (e lcProbeElem) Layout(ctx *layout.Context, c layout.Constraint) layout.Result {
+	p := e.p
+	return layout.Result{Status: layout.Complete, H: e.h, Node: &layout.Node{H: e.h, Name: "Probe",
+		Paint: func(cv layout.Canvas, d *layout.DrawState, x, y float64) {
+			if p != nil {
+				p.rec = append(p.rec, p.n)
+			}
+		}}}
 }
