@@ -1,0 +1,498 @@
+{
+ "id": "own:syntax/incremental/compressed-object-replaced",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.6 (incremental updates); ISO 32000-2 7.5.7 (object streams)"
+ ],
+ "tags": [
+  "feature:xref.revisions",
+  "feature:xref.revisions.objects",
+  "feature:xref.objstm"
+ ],
+ "requires": [
+  "dump",
+  "dump:revisions"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    11
+   ],
+   "revisions": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.5",
+  "trailer": {
+   "Size": 10,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   },
+   "Info": {
+    "ref": [
+     5,
+     0
+    ]
+   },
+   "Prev": 305
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "ObjStm"
+       },
+       "N": 3,
+       "First": 15,
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 149
+      },
+      "raw": {
+       "length": 149,
+       "sha256": "afdf1b433132ea80cd042f82e06089b33552224a87998308e0291b8ccb983260"
+      },
+      "decoded": {
+       "length": 183,
+       "sha256": "7e884cdf039397c9b6459e349074e5985afb7f73e616c60ec18735fbb2152197"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Producer": {
+       "string": "6e6f7720616e206f7264696e617279206f626a656374"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "ObjStm"
+       },
+       "N": 1,
+       "First": 4,
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 31
+      },
+      "raw": {
+       "length": 31,
+       "sha256": "10d93e8937e08da6df234feac46460f10c0421cbdc92b5055d54a2519c7ef400"
+      },
+      "decoded": {
+       "length": 23,
+       "sha256": "cb14a61e4001f01ac0a80f11bab0839e49aeae2121efb9f1f3ff1936cb224d50"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "InUpdate": true
+     }
+    }
+   }
+  ],
+  "revisions": [
+   {
+    "xref_offset": 305,
+    "xref_stream": true,
+    "end_offset": 533,
+    "page_count": 1,
+    "trailer": {
+     "Size": 7,
+     "Root": {
+      "ref": [
+       1,
+       0
+      ]
+     },
+     "Info": {
+      "ref": [
+       5,
+       0
+      ]
+     }
+    },
+    "objects": [
+     {
+      "number": 1,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Type": {
+         "name": "Catalog"
+        },
+        "Pages": {
+         "ref": [
+          2,
+          0
+         ]
+        }
+       }
+      }
+     },
+     {
+      "number": 2,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Type": {
+         "name": "Pages"
+        },
+        "Kids": [
+         {
+          "ref": [
+           3,
+           0
+          ]
+         }
+        ],
+        "Count": 1
+       }
+      }
+     },
+     {
+      "number": 3,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Type": {
+         "name": "Page"
+        },
+        "Parent": {
+         "ref": [
+          2,
+          0
+         ]
+        },
+        "MediaBox": [
+         0,
+         0,
+         200,
+         200
+        ],
+        "Resources": {
+         "dict": {}
+        }
+       }
+      }
+     },
+     {
+      "number": 4,
+      "generation": 0,
+      "value": {
+       "stream": {
+        "dict": {
+         "Type": {
+          "name": "ObjStm"
+         },
+         "N": 3,
+         "First": 15,
+         "Filter": {
+          "name": "FlateDecode"
+         },
+         "Length": 149
+        },
+        "raw": {
+         "length": 149,
+         "sha256": "afdf1b433132ea80cd042f82e06089b33552224a87998308e0291b8ccb983260"
+        },
+        "decoded": {
+         "length": 183,
+         "sha256": "7e884cdf039397c9b6459e349074e5985afb7f73e616c60ec18735fbb2152197"
+        },
+        "filters": [
+         "FlateDecode"
+        ]
+       }
+      }
+     },
+     {
+      "number": 5,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Producer": {
+         "string": "696e20616e206f626a6563742073747265616d"
+        },
+        "Pi": {
+         "real": 3.25
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "xref_offset": 734,
+    "xref_stream": true,
+    "end_offset": 965,
+    "page_count": 1,
+    "trailer": {
+     "Size": 10,
+     "Root": {
+      "ref": [
+       1,
+       0
+      ]
+     },
+     "Info": {
+      "ref": [
+       5,
+       0
+      ]
+     },
+     "Prev": 305
+    },
+    "objects": [
+     {
+      "number": 1,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Type": {
+         "name": "Catalog"
+        },
+        "Pages": {
+         "ref": [
+          2,
+          0
+         ]
+        }
+       }
+      }
+     },
+     {
+      "number": 2,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Type": {
+         "name": "Pages"
+        },
+        "Kids": [
+         {
+          "ref": [
+           3,
+           0
+          ]
+         }
+        ],
+        "Count": 1
+       }
+      }
+     },
+     {
+      "number": 3,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Type": {
+         "name": "Page"
+        },
+        "Parent": {
+         "ref": [
+          2,
+          0
+         ]
+        },
+        "MediaBox": [
+         0,
+         0,
+         200,
+         200
+        ],
+        "Resources": {
+         "dict": {}
+        }
+       }
+      }
+     },
+     {
+      "number": 4,
+      "generation": 0,
+      "value": {
+       "stream": {
+        "dict": {
+         "Type": {
+          "name": "ObjStm"
+         },
+         "N": 3,
+         "First": 15,
+         "Filter": {
+          "name": "FlateDecode"
+         },
+         "Length": 149
+        },
+        "raw": {
+         "length": 149,
+         "sha256": "afdf1b433132ea80cd042f82e06089b33552224a87998308e0291b8ccb983260"
+        },
+        "decoded": {
+         "length": 183,
+         "sha256": "7e884cdf039397c9b6459e349074e5985afb7f73e616c60ec18735fbb2152197"
+        },
+        "filters": [
+         "FlateDecode"
+        ]
+       }
+      }
+     },
+     {
+      "number": 5,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "Producer": {
+         "string": "6e6f7720616e206f7264696e617279206f626a656374"
+        }
+       }
+      }
+     },
+     {
+      "number": 7,
+      "generation": 0,
+      "value": {
+       "stream": {
+        "dict": {
+         "Type": {
+          "name": "ObjStm"
+         },
+         "N": 1,
+         "First": 4,
+         "Filter": {
+          "name": "FlateDecode"
+         },
+         "Length": 31
+        },
+        "raw": {
+         "length": 31,
+         "sha256": "10d93e8937e08da6df234feac46460f10c0421cbdc92b5055d54a2519c7ef400"
+        },
+        "decoded": {
+         "length": 23,
+         "sha256": "cb14a61e4001f01ac0a80f11bab0839e49aeae2121efb9f1f3ff1936cb224d50"
+        },
+        "filters": [
+         "FlateDecode"
+        ]
+       }
+      }
+     },
+     {
+      "number": 8,
+      "generation": 0,
+      "value": {
+       "dict": {
+        "InUpdate": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

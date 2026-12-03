@@ -1,0 +1,158 @@
+{
+ "id": "own:syntax/objstm/members-out-of-number-order",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.7 (object streams): the header lists number and offset pairs in any order"
+ ],
+ "tags": [
+  "feature:xref.objstm"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    8
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.5",
+  "trailer": {
+   "Size": 7,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   },
+   "Info": {
+    "ref": [
+     5,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "ObjStm"
+       },
+       "N": 3,
+       "First": 15,
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 147
+      },
+      "raw": {
+       "length": 147,
+       "sha256": "86b7bcd3ebfd7fe9270ee1f6dbee542490d2a601c98622f5d1203f5540f28326"
+      },
+      "decoded": {
+       "length": 183,
+       "sha256": "ebdd16247911b461c51f17b223bd1b2502bc281f2b065a10dc51e83828e05caf"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Producer": {
+       "string": "696e20616e206f626a6563742073747265616d"
+      },
+      "Pi": {
+       "real": 3.25
+      }
+     }
+    }
+   }
+  ]
+ }
+}

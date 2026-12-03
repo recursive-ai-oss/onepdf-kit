@@ -1,0 +1,75 @@
+{
+ "id": "own:filters/lzw/early-change-0-bytes-9500",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.4.2 (details of LZW encoding): code width grows from 9 to 12 bits, one entry earlier when /EarlyChange is 1"
+ ],
+ "tags": [
+  "feature:filters.lzw"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "LZWDecode"
+       },
+       "DecodeParms": {
+        "dict": {
+         "EarlyChange": 0
+        }
+       },
+       "Length": 3353
+      },
+      "raw": {
+       "length": 3353,
+       "sha256": "522c65cd609d2a2b7804115b3143608abe4f73b13c0cd2f25c2f28c98b283e8e"
+      },
+      "decoded": {
+       "length": 9500,
+       "sha256": "af55c170724b94d13f391dc39b9676d8d21e0ebecf7bea89d632afc6b1c39903"
+      },
+      "filters": [
+       "LZWDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

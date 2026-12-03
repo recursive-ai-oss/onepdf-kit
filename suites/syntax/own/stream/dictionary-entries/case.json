@@ -1,0 +1,195 @@
+{
+ "id": "own:syntax/stream/dictionary-entries",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.8 (stream objects); the stream dictionary is read like any dictionary"
+ ],
+ "tags": [
+  "feature:cos.stream.read"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    8
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 7,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      },
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Length": 5
+      },
+      "raw": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "decoded": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "Custom"
+       },
+       "Subtype": {
+        "name": "Sample"
+       },
+       "Meta": {
+        "dict": {
+         "A": 1,
+         "B": [
+          1,
+          2
+         ]
+        }
+       },
+       "Length": 5
+      },
+      "raw": {
+       "length": 5,
+       "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+      },
+      "decoded": {
+       "length": 5,
+       "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Ref": {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       "Length": 6
+      },
+      "raw": {
+       "length": 6,
+       "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "decoded": {
+       "length": 6,
+       "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "filters": []
+     }
+    }
+   }
+  ]
+ }
+}

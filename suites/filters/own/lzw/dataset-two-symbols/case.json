@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/lzw/dataset-two-symbols",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.4.2 (details of LZW encoding)"
+ ],
+ "tags": [
+  "feature:filters.lzw"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "LZWDecode"
+       },
+       "Length": 726
+      },
+      "raw": {
+       "length": 726,
+       "sha256": "bb49fe666caf8cab1fb5f0757d673d070f4c9a62bd8afe279358da87165a64b8"
+      },
+      "decoded": {
+       "length": 4000,
+       "sha256": "53e166d528ed53873b2a9a633b4fdc9cf101d68c7f86f34f9f1ec2a7ac7e2388"
+      },
+      "filters": [
+       "LZWDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

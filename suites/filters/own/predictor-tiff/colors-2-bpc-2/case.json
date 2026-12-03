@@ -1,0 +1,78 @@
+{
+ "id": "own:filters/predictor-tiff/colors-2-bpc-2",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.4.4 (LZW and Flate predictor functions); PNG 1.2 section 9; TIFF 6.0 section 14"
+ ],
+ "tags": [
+  "feature:filters.predictor.tiff"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "DecodeParms": {
+        "dict": {
+         "Predictor": 2,
+         "Colors": 2,
+         "BitsPerComponent": 2,
+         "Columns": 16
+        }
+       },
+       "Length": 67
+      },
+      "raw": {
+       "length": 67,
+       "sha256": "60f1e9d34928e7d1d15d44b15b5d47bc6543ad9c0c85cee46f880232608e4358"
+      },
+      "decoded": {
+       "length": 56,
+       "sha256": "35d3bd1e3d8c151b47a7f8047696eb05f4056a43b344539a9b229111a18f8582"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

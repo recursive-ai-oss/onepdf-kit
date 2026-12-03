@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/ascii85/length-4",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.3 (ASCII85Decode filter): a final group of 1 to 3 bytes is written with 2 to 4 characters"
+ ],
+ "tags": [
+  "feature:filters.ascii85"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "ASCII85Decode"
+       },
+       "Length": 7
+      },
+      "raw": {
+       "length": 7,
+       "sha256": "35896f0d6bcc9ac9b2d2e0d39bfe8415bb74259c7095eed222c42c50900c5df7"
+      },
+      "decoded": {
+       "length": 4,
+       "sha256": "dc82e343f452f34b62c5363e64cbd073d89573330e219fbd5aef99a70c699dc1"
+      },
+      "filters": [
+       "ASCII85Decode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

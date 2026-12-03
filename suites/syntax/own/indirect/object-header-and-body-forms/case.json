@@ -1,0 +1,250 @@
+{
+ "id": "own:syntax/indirect/object-header-and-body-forms",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 (indirect objects): `n g obj ... endobj`, white space and comments around the keywords; any object type as the body"
+ ],
+ "tags": [
+  "feature:cos.reference",
+  "feature:open.getobject",
+  "feature:cos.null"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    18
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 17,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    },
+    "offset": 15,
+    "container": -1
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    },
+    "offset": 61,
+    "container": -1
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      },
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      }
+     }
+    },
+    "offset": 114,
+    "container": -1
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Length": 5
+      },
+      "raw": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "decoded": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "filters": []
+     }
+    },
+    "offset": 211,
+    "container": -1
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Compact": true
+     }
+    },
+    "offset": 263,
+    "container": -1
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Spaced": true
+     }
+    },
+    "offset": 294,
+    "container": -1
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "CRLF": true
+     }
+    },
+    "offset": 334,
+    "container": -1
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "CR": true
+     }
+    },
+    "offset": 367,
+    "container": -1
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Comment": true
+     }
+    },
+    "offset": 395,
+    "container": -1
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": 42,
+    "offset": 456,
+    "container": -1
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "string": "6e657874206f626a656374207269676874206166746572"
+    },
+    "offset": 475,
+    "container": -1
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "name": "JustAName"
+    },
+    "offset": 517,
+    "container": -1
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": [
+     1,
+     2
+    ],
+    "offset": 544,
+    "container": -1
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": true,
+    "offset": 566,
+    "container": -1
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "real": 3.5
+    },
+    "offset": 587,
+    "container": -1
+   }
+  ]
+ }
+}

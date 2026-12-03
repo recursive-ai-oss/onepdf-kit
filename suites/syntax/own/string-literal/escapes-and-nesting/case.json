@@ -1,0 +1,218 @@
+{
+ "id": "own:syntax/string-literal/escapes-and-nesting",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.4 (string objects); ISO 32000-2 7.3.4.2 (literal strings): escape sequences, balanced parentheses; a backslash before another character is ignored"
+ ],
+ "tags": [
+  "feature:cos.string.literal"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    18
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 17,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      },
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Length": 5
+      },
+      "raw": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "decoded": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "string": "48656c6c6f2c20776f726c64"
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "string": "0a0d09080c"
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "string": "28295c"
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "string": "612962"
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "string": "28"
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "string": "656e645c"
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "string": ""
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "string": "256e6f74206120636f6d6d656e74"
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "string": "e9ff8000207261772068696768206279746573"
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "string": "612862286329642965"
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "string": "282828292929"
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "string": "617162"
+    }
+   }
+  ]
+ }
+}

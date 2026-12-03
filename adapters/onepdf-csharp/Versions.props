@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- The one place the library version is named. Every RecursiveAI.OnePdf* package is pinned to this exact
+         version; packages.lock.json records the resolved graph and the restore is locked. -->
+    <OnePdfVersion>1.25.2</OnePdfVersion>
+  </PropertyGroup>
+</Project>

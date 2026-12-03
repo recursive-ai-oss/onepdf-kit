@@ -1,0 +1,80 @@
+{
+ "id": "own:filters/chain/three-filters",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.1 (filters)"
+ ],
+ "tags": [
+  "feature:filters.chain"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": [
+        {
+         "name": "ASCII85Decode"
+        },
+        {
+         "name": "LZWDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        }
+       ],
+       "Length": 2302
+      },
+      "raw": {
+       "length": 2302,
+       "sha256": "7c2994f7cdcc96b18715a0d815f101f7950b94681582b1f5c6e8bcaba8c0c613"
+      },
+      "decoded": {
+       "length": 5000,
+       "sha256": "7c817e12d274ed3d713e8ebd00e73cc9c88a7cd5535e1519621b8de4e1182967"
+      },
+      "filters": [
+       "ASCII85Decode",
+       "LZWDecode",
+       "RunLengthDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "format": "onepdf-kit-adapter/1",
+  "name": "onepdf-csharp",
+  "language": "csharp",
+  "build": ["./build.sh"],
+  "command": ["./run.sh"],
+  "timeout_seconds": 60,
+  "deviations": "deviations.json"
+}

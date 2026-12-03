@@ -1,0 +1,197 @@
+{
+ "id": "own:syntax/string-literal/end-of-line-handling",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.4 (string objects); ISO 32000-2 7.3.4.2: a backslash before an end-of-line joins lines, an unescaped end-of-line reads as a line feed"
+ ],
+ "tags": [
+  "feature:cos.string.literal"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    15
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 14,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      },
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Length": 5
+      },
+      "raw": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "decoded": {
+       "length": 5,
+       "sha256": "9483da5ad47ae2dc7a1b7b54bf57d73011bee349e5df61125cee2b12d23a37ef"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "string": "6162"
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "string": "6162"
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "string": "6162"
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "string": "610a62"
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "string": "610a62"
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "string": "610a62"
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "string": "610a0a62"
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "string": "610a0a62"
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "string": ""
+    }
+   }
+  ]
+ }
+}

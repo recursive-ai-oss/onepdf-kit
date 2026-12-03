@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/asciihex/data-after-eod-ignored",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.2 (ASCIIHexDecode filter): `>` ends the data"
+ ],
+ "tags": [
+  "feature:filters.asciihex"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "ASCIIHexDecode"
+       },
+       "Length": 9
+      },
+      "raw": {
+       "length": 9,
+       "sha256": "42660530f1987dbd581dd6b685de521c2909d0bf2efe6d20d3004c23f02c7e04"
+      },
+      "decoded": {
+       "length": 2,
+       "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+      },
+      "filters": [
+       "ASCIIHexDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
