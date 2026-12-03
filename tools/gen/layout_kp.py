@@ -3,8 +3,9 @@
 The expected breaks come from a small reference implementation of the algorithm as the paper and the library's public notes state it
 (boxes, glue stretching by half and shrinking by a third of a space, penalties for hyphenation points; badness 100*|r|^3;
 demerits (linePenalty + badness)^2 +- penalty^2 with the consecutive-hyphen, final-hyphen and adjacent-fitness additions; passes at
-the pre-tolerance without hyphens, then at the tolerance, then with emergency stretch). It keeps every (break, fitness class, line
-count) state, so it finds the true optimum that the paper's pruned search approximates. Kit Mono at 10 pt advances 6 per character.
+the pre-tolerance without hyphens, then at the tolerance, then with emergency stretch, then the last resort that accepts any line that is not too
+full). It keeps every (break, fitness class, line count) state, so it finds the true optimum that the paper's pruned search approximates. What it
+follows where the notes are silent is in docs/suite-layout.md. Kit Mono at 10 pt advances 6 per character.
 """
 
 from __future__ import annotations
@@ -16,6 +17,15 @@ from .layout_common import pa
 from .layout_text import DR
 
 INF = 10 ** 9
+# How the last-resort pass scores a line that has no glue to stretch. The public notes say only that such a line is "as bad as can be", so the
+# reference runs the pass under each reading and a case is kept only when they agree: "cap" (the badness cap, like TeX's infinite badness),
+# "lexi" (worse than any finite line) and "big" (a very large badness).
+INFMODE = "cap"
+LATE_TIES = False
+LAST_SHRINK = True  # whether the last line of the paragraph may be squeezed like the others (the public notes do not say)
+EDGE_UPPER = False  # which class a ratio of exactly -1/2, 1/2 or 1 belongs to: the paper puts it in the lower one
+INFCLS = 3         # the fitness class of a stretchless line: very loose (3) or decent (1)
+EXPL_PASS1 = True   # a break after a hyphen in the text is an ordinary break opportunity (it only costs ExplicitHyphenPenalty), so the first pass has it
 CH = 6.0
 SH = "\u00ad"
 DEFAULT = dict(tolerance=200, pre_tolerance=100, line_penalty=10, hyphen_penalty=50, explicit_hyphen_penalty=50, consecutive_hyphen_demerits=10000,
@@ -56,24 +66,46 @@ def items_of(text: str) -> list:
 
 
 def solve(text: str, width: float, **opt):
-    """(lines, hyphen flags). `solve.last_pass` is the pass that found the breaks (1-3), or 4 when none fitted: the last resort is not
-    specified closely enough to judge, so the cases keep to paragraphs that the first three passes solve."""
+    """(lines, hyphen flags). `solve.last_pass` says which pass found the breaks: 1 (no hyphenation points, at the pre-tolerance; skipped when the
+    paragraph has no soft hyphen or the pre-tolerance is negative), 2 (hyphenation points, at the tolerance), 3 (the same with emergency stretch)
+    or 4, the last resort: any line that is not too full is accepted and a piece wider than the line goes on a line of its own."""
     o = dict(DEFAULT, **opt)
     items = items_of(text)
-    has_hyph = any(i.hyphen or (i.kind == "pen" and i.penalty == -2) for i in items)
-    for tol, hyph, emerg in ((o["pre_tolerance"], False, 0.0), (o["tolerance"], True, 0.0), (o["tolerance"], True, o["emergency_stretch"] * width)):
-        if tol == o["pre_tolerance"] and (not has_hyph or o["pre_tolerance"] < 0):
-            continue
+    passes = [(2, o["tolerance"], True, 0.0), (3, o["tolerance"], True, o["emergency_stretch"] * width)]
+    if any(i.hyphen for i in items) and o["pre_tolerance"] >= 0:
+        passes.insert(0, (1, o["pre_tolerance"], False, 0.0))
+    for number, tol, hyph, emerg in passes:
         res = run(items, width, o, tol, hyph, emerg)
-        solve.last_pass = 1 + (0 if tol == o["pre_tolerance"] and not hyph else 1 if emerg == 0 else 2)
         if res:
+            solve.last_pass = number
             return lines_text(items, res)
-    res = run(items, width, o, 10 ** 9, True, 0.0, lenient=True)
+    res = run(items, width, o, 10 ** 9, True, 0.0, lenient=True) or run(items, width, o, 10 ** 9, True, 0.0, lenient=True, overfull=True)
     solve.last_pass = 4
     if res is None:
         solve.last_pass = 5
         return [], []
     return lines_text(items, res)
+
+
+def solve_stable(text: str, width: float, **opt):
+    """solve() when the answer does not depend on how the last-resort pass scores a stretchless line or on how ties are broken (None when it does)."""
+    global INFMODE, LATE_TIES, INFCLS, EDGE_UPPER, LAST_SHRINK
+    seen = []
+    try:
+        for mode in ("cap", "lexi", "big"):
+            for late in (False, True):
+                for cls in (3, 1):
+                    for edge in (False, True):
+                        for ls in (True, False):
+                            INFMODE, LATE_TIES, INFCLS, EDGE_UPPER, LAST_SHRINK = mode, late, cls, edge, ls
+                            seen.append(solve(text, width, **opt))
+                            last = solve.last_pass
+    finally:
+        INFMODE, LATE_TIES, INFCLS, EDGE_UPPER, LAST_SHRINK = "cap", False, 3, False, True
+    if any(x != seen[0] for x in seen):
+        return None
+    solve.last_pass = last
+    return seen[0]
 
 
 def pen_value(it: Item, o) -> float:
@@ -91,27 +123,35 @@ def pen_value(it: Item, o) -> float:
 def breakpoints(items, hyph):
     bp = []
     for i, it in enumerate(items):
-        if it.kind == "glue" and i > 0 and items[i - 1].kind == "box":
+        if it.kind == "glue" and i > 0 and items[i - 1].kind == "box" and i < len(items) - 2:
             bp.append(i)
-        elif it.kind == "pen" and (hyph or not (it.hyphen or it.penalty == -2)):
+        elif it.kind == "pen" and (hyph or not (it.hyphen or (it.penalty == -2 and not EXPL_PASS1))):
             bp.append(i)
         elif it.kind == "pen" and it.penalty == -INF:
             bp.append(i)
     return bp
 
 
-def run(items, width, o, tol, hyph, emerg, lenient=False):
+def bps_first(bps, a, b):
+    """True when `b` is the first break opportunity after `a`: the line is one unbreakable piece."""
+    return not any(a < x < b for x in bps)
+
+
+def run(items, width, o, tol, hyph, emerg, lenient=False, overfull=False, only=None):
     bps = breakpoints(items, hyph)
+    if only is not None:
+        bps = [x for x in bps if x in only or items[x].penalty == -INF]
     # prefix sums over everything after a break up to the next break
     n = len(items)
     pw = [0.0] * (n + 1); ps = [0.0] * (n + 1); pk = [0.0] * (n + 1)
     for i, it in enumerate(items):
         pw[i + 1] = pw[i] + (it.width if it.kind != "pen" else 0); ps[i + 1] = ps[i] + it.stretch; pk[i + 1] = pk[i] + it.shrink
-    states = {(-1, 1, 0): (0.0, None, False)}  # (break position, fitness, lines) -> (demerits, prev, flagged)
+    states = {(-1, 1, 0): ((0, 0.0), None, False)}  # (break position, fitness, lines) -> (demerits, prev, flagged)
     order = [(-1)] + bps
     for bi, b in enumerate(order[1:], 1):
         it = items[b]
         forced = it.kind == "pen" and it.penalty == -INF
+        pending = []
         for (a, fit, ln), (dem, prev, aflag) in list(states.items()):
             if a >= b:
                 continue
@@ -124,18 +164,18 @@ def run(items, width, o, tol, hyph, emerg, lenient=False):
             sk = pk[b] - pk[start]
             if forced:
                 st = 10 ** 9
+                if not LAST_SHRINK:
+                    sk = 0.0
             if w < width:
                 r = (width - w) / st if st > 0 else math.inf
             elif w > width:
                 r = (width - w) / sk if sk > 0 else -math.inf
             else:
                 r = 0.0
-            if r < -1:
+            if r < -1 and not (overfull and bps_first(bps, a, b)):
                 continue
-            bad = min(100 * abs(r) ** 3, 10000) if r != math.inf else 10000
+            bad = min(100 * abs(r) ** 3, 10000) if r != math.inf else (1e6 if INFMODE == "big" and lenient else 10000.0)
             if bad > tol and not lenient:
-                continue
-            if r == math.inf and not lenient:
                 continue
             pv = pen_value(it, o)
             d = (o["line_penalty"] + bad) ** 2
@@ -145,30 +185,76 @@ def run(items, width, o, tol, hyph, emerg, lenient=False):
                 d += o["consecutive_hyphen_demerits"]
             if forced and aflag:
                 d += o["final_hyphen_demerits"]
-            cls = 0 if r < -0.5 else 1 if r <= 0.5 else 2 if r <= 1 else 3
+            if EDGE_UPPER:
+                cls = 0 if r <= -0.5 else 1 if r < 0.5 else 2 if r < 1 else (INFCLS if r == math.inf else 3)
+            else:
+                cls = 0 if r < -0.5 else 1 if r <= 0.5 else 2 if r <= 1 else (INFCLS if r == math.inf else 3)
             if abs(cls - fit) > 1:
                 d += o["adjacent_fitness_demerits"]
             key = (b, cls, ln + 1)
-            tot = dem + d
-            if key not in states or tot < states[key][0]:
-                states[key] = (tot, (a, fit, ln), flagged)
+            tot = (dem[0] + (1 if r == math.inf and INFMODE == "lexi" and lenient else 0), dem[1] + d)
+            pending.append((key, tot, (a, fit, ln), flagged, r == math.inf))
+        for key, tot, prev, flagged, _ in pending:
+            if key not in states or tot < states[key][0] or (LATE_TIES and tot == states[key][0]):
+                states[key] = (tot, prev, flagged)
     finals = [(k, v) for k, v in states.items() if k[0] == order[-1]]
     if not finals:
         return None
-    best_dem = min(v[0] for k, v in finals)
+    run.last = min(v[0] for k, v in finals)
+    best_dem = run.last
     base = min((k for k, v in finals if v[0] == best_dem), key=lambda k: k[2])
     target = base[2]
     if o["looseness"]:
         want = base[2] + o["looseness"]
         cand = sorted({k[2] for k, v in finals}, key=lambda c: (abs(c - want), -c if o["looseness"] > 0 else c))
         target = cand[0]
-    pick = min(((v[0], k) for k, v in finals if k[2] == target))[1]
+    cands = [(v[0], k) for k, v in finals if k[2] == target]
+    low = min(c[0] for c in cands)
+    ks = [k for d, k in cands if d == low]
+    pick = max(ks) if LATE_TIES else min(ks)
     path = []
     key = pick
     while key and key[0] != -1:
         path.append(key[0])
         key = states[key][1]
     return list(reversed(path))
+
+
+def path_of(items, lines):
+    """The break items that produce `lines` (their text without soft hyphens), or None when the lines do not follow the items."""
+    out, i, n = [], 0, len(items)
+    for ln in lines[:-1]:
+        got = 0
+        while i < n and items[i].kind == "glue" and got == 0:
+            i += 1
+        while i < n and got < len(ln):
+            it = items[i]
+            got += len(it.text) if it.kind in ("box", "glue") else 0
+            i += 1
+        if got != len(ln):
+            return None
+        out.append(i if i < n else None)
+    out.append(n - 1)
+    return None if None in out else out
+
+
+def cost_of(text, width, lines, **opt):
+    """Total demerits of `lines` for the last-resort pass under each reading of a stretchless line: {mode: (stretchless lines, demerits)} or None."""
+    global INFMODE
+    o = dict(DEFAULT, **opt)
+    items = items_of(text)
+    path = path_of(items, lines)
+    if path is None:
+        return None
+    res = {}
+    try:
+        for mode in ("cap", "lexi", "big"):
+            INFMODE = mode
+            r = run(items, width, o, 10 ** 9, True, 0.0, lenient=True, only=set(path)) or run(items, width, o, 10 ** 9, True, 0.0, lenient=True, overfull=True, only=set(path))
+            res[mode] = None if r is None else run.last
+    finally:
+        INFMODE = "cap"
+    return res
 
 
 def lines_text(items, path):
@@ -260,6 +346,88 @@ SEARCHED = {
     ],
 }
 
+# Paragraphs built so that one option, set alone, changes the optimum. Each entry is checked at generation: the default options and the option
+# give different breaks, in the passes named in DESIGNED_PASSES, and `verify()` re-checks that no reading of the unspecified details
+# (see solve_stable) changes either answer.
+#  - PreTolerance: a paragraph with a hyphenation point whose first pass (no hyphens) already sets within the default pre-tolerance, built from
+#    lines that fill to a ratio near 1 so the 2500 demerits of a hyphen can pay for themselves (pre-tolerance below 100 sends it to the second pass);
+#    and one that the default pre-tolerance rejects but a looser one accepts, so the hyphens are never tried.
+#  - ExplicitHyphenPenalty 0: a break after a hyphen in the text is an ordinary opportunity of the first pass, so freeing it changes lines there.
+#  - EmergencyStretch 0: with the default (0.1 of the width) the third pass sets the paragraph; with none that pass equals the second, which
+#    fails, so the last resort sets it. This option is observable only through the last resort.
+DESIGNED = {
+    "pre_neg": [
+        ('a aaaa aa aaa a a aaaa aa\xadaaaaaaaa', 150, {"pre_tolerance": -1}),
+        ('aa aa aaa aa a aa a a aa aa aa aa\xadaaaaaaa', 96, {"pre_tolerance": -1}),
+    ],
+    "pre_zero": [
+        ('aa a a aaa aaa aa a a aaaa aaa aa\xadaaaaaaaaaaaaaa', 96, {"pre_tolerance": 0}),
+    ],
+    "pre_150": [
+        ('aa a aaa aa a a a aaa aa\xadaaaaa aa', 150, {"pre_tolerance": 150}),
+        ('aaa aa a aaa a aa a a aaa\xadaaaaaaaaaa aa\xadaaaa', 150, {"pre_tolerance": 150}),
+    ],
+    "pre_1000": [
+        ('aaaa aa\xadaaa aa aa aaa aa aaaaaaa\xadaaa', 66, {"pre_tolerance": 1000}),
+        ('aaa aa aaa aaa aa aaaa aa\xadaaa aaa\xadaa', 150, {"pre_tolerance": 1000}),
+    ],
+    "pre_10000": [
+        ('aa aa aa aaaa aaa aaa aa\xadaaa', 48, {"pre_tolerance": 10000}),
+    ],
+    "expl0": [
+        ('aa a aaaa aaaa a a aa a aa a aaaa aaa aa-aaa', 120, {"explicit_hyphen_penalty": 0}),
+        ('a aaaa aa aa aa a aa aaaa aaaa\xadaaaaaaaaaaaaaaa aa-aaa', 150, {"explicit_hyphen_penalty": 0}),
+        ('aaaa aaaa aa aaa a aaaa a aaaa aaaa aa a aa aaa aa-aaaa', 150, {"explicit_hyphen_penalty": 0}),
+    ],
+    "emerg0": [
+        ('aaa aaa aaa\xadaaaa aaa', 48, {"emergency_stretch": 0}),
+        ('aaa aaa\xadaa aaa-aaaa aaaa', 54, {"emergency_stretch": 0}),
+        ('aaa aaa\xadaaa aaa\xadaaaaaa aa', 60, {"emergency_stretch": 0}),
+        ('aaaa aaa aaa aaaa aaaa aa aaaa\xadaaa aa', 48, {"emergency_stretch": 0}),
+    ],
+}
+DESIGNED_PASSES = {"pre_neg": (1, 2), "pre_zero": (1, 2), "pre_150": (2, 1), "pre_1000": (None, 1), "pre_10000": (None, 1), "expl0": (None, None), "emerg0": (3, 4)}
+
+# Paragraphs that no pass but the last resort can set, with every unbreakable piece narrower than the line (so no overfull line is needed):
+# drawn from a seeded generator of short paragraphs of one-letter-run words, kept when the answer is the same under every reading of
+# solve_stable, and spread over plain words, soft hyphens and hyphens in the text.
+LAST_RESORT = [
+    ('aaaa aa a', 36),
+    ('aaaaa aaaaaa aa', 54),
+    ('aaaaa a aaaaaaaaaa', 66),
+    ('a aaaaaaaaa a aaa aaa', 54),
+    ('a aaaaa aaaaa a aaaaa a', 36),
+    ('aaa aaaaaa aaa aaaaa aaaa', 36),
+    ('aaa aaa aa\xadaaaa', 36),
+    ('aaaaaa aaa\xadaaaaaa aa\xadaaaaaaa', 48),
+    ('aaaaa a aaaaaa aaa aaa a aaaa\xadaa aaaa', 36),
+    ('a aaaa aaaa-aa', 48),
+    ('aa aaaaa aaaa aaaaaaa aaaaaa-a', 42),
+    ('aaaa a aa aaaaa', 36),
+    ('a aaa aa a aa aaaaaa', 36),
+    ('aaaa aa aaa aaaaa aaaaa', 42),
+    ('aaaaa aaa a aaaa aaa aaa', 36),
+    ('aa aaa aaaa aaaa a aa aaaaa', 36),
+    ('aaa a aaaaaa aaaaa aaaaaaaaa', 60),
+    ('aa a aaaaa aaaaa aaaaaaa aaaa', 48),
+    ('aaaaaa aaaa aaaa a aaa aaaaaa', 36),
+    ('a aa\xadaaaa aaa\xadaaaa', 36),
+    ('aaaaaaa\xadaaa aaaaaa aaaaaaaa-aaaa', 60),
+    ('aaaaa\xadaaaa aa aa\xadaaa aa aaa aaa aaaaaa a a', 42),
+    ('aaa aa-a aaaa aa', 36),
+    ('a aaaaaa aaa aaaa aa aa-aaaaaaa', 42),
+]
+
+# One piece wider than the line: it goes on a line of its own, overfull, as the public notes say (a piece with a soft hyphen that fits when cut is cut).
+OVERFULL = [
+    ('aa aaaaaaaa aa', 36),
+    ('aaaaaaaaaa', 36),
+    ('aa aaa aaaaaaaaa aaa aa', 36),
+    ('a aaaaaaaaaaaa a aa', 36),
+    ('aaaa aaaaaaaaaa aaaaaaaaaaaaa aa a', 48),
+    ('aa aaaa\xadaaaaaaa aa', 36),
+]
+
 
 K = f"{DR}, Knuth-Plass line breaking"
 
@@ -277,7 +445,11 @@ ROWS = {
     "tol_hi": ("layouttext.linebreak.tolerance", "Tolerance and PreTolerance 10000: any badness accepted"),
     "tol_lo": ("layouttext.linebreak.tolerance", "a low Tolerance and PreTolerance"),
     "tol_lo2": ("layouttext.linebreak.tolerance", "Tolerance 100 and PreTolerance 50"),
-    "pre_neg": ("layouttext.linebreak.tolerance", "a negative PreTolerance: hyphens are always considered"),
+    "pre_zero": ("layouttext.linebreak.tolerance", "PreTolerance 0 alone: the first pass accepts only a perfect fit, so the hyphens are tried"),
+    "pre_150": ("layouttext.linebreak.tolerance", "PreTolerance 150 alone: the first pass, without hyphens, accepts what the default rejects"),
+    "pre_1000": ("layouttext.linebreak.tolerance", "PreTolerance 1000 alone: the first pass, without hyphens, accepts what the default rejects"),
+    "pre_10000": ("layouttext.linebreak.tolerance", "PreTolerance 10000 alone: the first pass accepts any line, including one with nothing to stretch"),
+    "pre_neg": ("layouttext.linebreak.tolerance", "a negative PreTolerance alone: hyphens are always considered"),
     "loose+1": ("layouttext.linebreak.looseness", "Looseness 1: one line more than the optimum"),
     "loose+2": ("layouttext.linebreak.looseness", "Looseness 2: two lines more than the optimum"),
     "loose-1": ("layouttext.linebreak.looseness", "Looseness -1: one line fewer than the optimum"),
@@ -287,7 +459,7 @@ ROWS = {
 }
 SLUG = {"hyph0": "hyphen-penalty-zero", "hyph_hi": "hyphen-penalty-high", "expl0": "explicit-hyphen-penalty-zero", "expl_hi": "explicit-hyphen-penalty-high",
         "lp_hi": "line-penalty-high", "adj0": "adjacent-fitness-demerits-zero", "final0": "final-hyphen-demerits-zero", "consec0": "consecutive-hyphen-demerits-zero",
-        "tol_hi": "tolerance-high", "tol_lo": "tolerance-low", "tol_lo2": "tolerance-100", "pre_neg": "pre-tolerance-negative", "loose+1": "looseness-plus-one",
+        "tol_hi": "tolerance-high", "tol_lo": "tolerance-low", "tol_lo2": "tolerance-100", "pre_neg": "pre-tolerance-negative", "pre_zero": "pre-tolerance-zero", "pre_150": "pre-tolerance-150", "pre_1000": "pre-tolerance-1000", "pre_10000": "pre-tolerance-10000", "loose+1": "looseness-plus-one",
         "loose+2": "looseness-plus-two", "loose-1": "looseness-minus-one", "loose-2": "looseness-minus-two", "emerg0": "emergency-stretch-zero",
         "emerg_hi": "emergency-stretch-half", "default": "default"}
 
@@ -299,11 +471,47 @@ def cases():
         row, what = ROWS[key]
         for n, (text, width, opts) in enumerate(items, 1):
             out.append(kp(f"break/knuth-plass/{SLUG[key]}-{n}", row, [K, f"Knuth-Plass: {what}"], text, width, opts))
+    for key, items in DESIGNED.items():
+        row, what = ROWS[key]
+        want_default, want_option = DESIGNED_PASSES[key]
+        for n, (text, width, opts) in enumerate(items, 1):
+            base, opt = solve(text, width), None
+            pd = solve.last_pass
+            opt = solve(text, width, **opts)
+            po = solve.last_pass
+            assert base != opt, (key, text, "the option changes nothing")
+            assert (want_default is None or pd == want_default) and (want_option is None or po == want_option), (key, text, pd, po)
+            out.append(kp(f"break/knuth-plass/{SLUG[key]}-{n}", row, [K, f"Knuth-Plass: {what}"], text, width, opts))
+    r = [K, "Knuth-Plass, last resort: when no pass finds breaks, any line that is not too full is accepted and the paragraph is always set"]
+    for n, (text, width) in enumerate(LAST_RESORT, 1):
+        solve(text, width)
+        assert solve.last_pass == 4, (text, width)
+        out.append(kp(f"break/knuth-plass/last-resort-{n}", "layouttext.linebreak.optimal", r, text, width))
+    r = [K, "Knuth-Plass, last resort: a piece wider than the line goes on a line of its own"]
+    for n, (text, width) in enumerate(OVERFULL, 1):
+        solve(text, width)
+        assert solve.last_pass == 4, (text, width)
+        out.append(kp(f"break/knuth-plass/overfull-piece-{n}", "layouttext.linebreak.optimal", r, text, width))
     # The breaker takes the whole paragraph into account: the greedy answer for the first of these differs.
     gtext, gw, _ = differing()
     out.append(pa("break/knuth-plass/greedy-is-the-default", "layouttext.linebreak.greedy", [K, f"{DR}, Knuth-Plass: greedy stays the default and its output does not change"],
                   [(gtext, MONO)], gw, {"lines": [L(t) for t in greedy_lines(gtext, gw)]}, paragraph={"alignment": "justify"}))
     return out + element_cases() + limit_cases()
+
+
+def verify():
+    """Re-checks the designed and last-resort paragraphs against every reading of the details the public notes leave open (slow: run it when the
+    lists change). Returns the paragraphs whose answer depends on one."""
+    bad = []
+    for key, items in DESIGNED.items():
+        for text, width, opts in items:
+            for o in ({}, opts):
+                if solve_stable(text, width, **o) is None:
+                    bad.append((key, text, width, o))
+    for text, width in LAST_RESORT:
+        if solve_stable(text, width) is None:
+            bad.append(("last-resort", text, width, {}))
+    return bad
 
 
 def greedy_lines(text, width):
