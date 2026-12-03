@@ -1,0 +1,32 @@
+{
+ "id": "own:interpret/shading/types-1-3",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.7.4.5.2 to 8.7.4.5.4 (function-based, axial and radial shadings), 8.7.4.3 (shading dictionaries)"
+ ],
+ "tags": [
+  "feature:interpret.shading.functionbased",
+  "feature:interpret.shading.axial",
+  "feature:interpret.shading.radial",
+  "feature:interpret.shading.options",
+  "feature:interpret.shading.paint"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

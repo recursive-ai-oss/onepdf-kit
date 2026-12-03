@@ -1,0 +1,53 @@
+{
+ "id": "own:model/labels/pages-before-first-range",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.4.2: the first range shall start at page index 0",
+  "onepdf-csharp XML docs, PdfPageLabels.GetLabel: pages before the first range get their one-based decimal number"
+ ],
+ "tags": [
+  "feature:model.labels"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "labels"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "ranges": [
+    {
+     "first_page": 2,
+     "style": "R",
+     "prefix": "",
+     "start": 1
+    }
+   ],
+   "labels": [
+    "1",
+    "2",
+    "I",
+    "II"
+   ],
+   "page_labels": [
+    "1",
+    "2",
+    "I",
+    "II"
+   ]
+  }
+ }
+}

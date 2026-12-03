@@ -1,0 +1,79 @@
+{
+ "id": "own:model/embedded/tree-order",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11 (file specifications) and 7.11.4 (embedded file streams, Tables 43 and 46)",
+  "7.9.6: name tree order is the order of the keys"
+ ],
+ "tags": [
+  "feature:model.embedded"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "embedded"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "files": [
+    {
+     "name": "f0.txt",
+     "has_content": true,
+     "content": {
+      "length": 20,
+      "sha256": "21359d0ec9ddcab10a1c8eee1e1f807f2f3f4fd665a1d5d7659815bfa5c62f80"
+     },
+     "page": -1,
+     "size": 20,
+     "checksum": "906872d112df7c4f33c97c6bdc1f2ea0"
+    },
+    {
+     "name": "f1.txt",
+     "has_content": true,
+     "content": {
+      "length": 20,
+      "sha256": "3b2a6c5d76fd4075035b28b892444d10e61ce3398697187bd97917260a281a8b"
+     },
+     "page": -1,
+     "size": 20,
+     "checksum": "4a0a9291e5d05dfc4c3d8497813febef"
+    },
+    {
+     "name": "f2.txt",
+     "has_content": true,
+     "content": {
+      "length": 20,
+      "sha256": "94d93c07c304e9a4ebb2c5e3da5915398c78a1e6acdfde8866ca939d38a38926"
+     },
+     "page": -1,
+     "size": 20,
+     "checksum": "5ee7c7985cc8144d247f50bdf834153f"
+    },
+    {
+     "name": "f3.txt",
+     "has_content": true,
+     "content": {
+      "length": 20,
+      "sha256": "3e3444b9839899565a71790b715bbc79405411b993b94608a4ff88a4487ffcbe"
+     },
+     "page": -1,
+     "size": 20,
+     "checksum": "bfe425fbc7623d6c192b9b24a1e5cb6f"
+    }
+   ]
+  }
+ }
+}

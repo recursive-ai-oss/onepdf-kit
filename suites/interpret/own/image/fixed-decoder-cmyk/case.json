@@ -1,0 +1,44 @@
+{
+ "id": "own:interpret/image/fixed-decoder-cmyk",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.8, 8.9.5.2: the decoder returns the components as stored; /Decode alone inverts (docs: decoder contract)"
+ ],
+ "tags": [
+  "feature:interpret.image.decoders",
+  "feature:interpret.image.decode"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:decoders"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "decoders": [
+    {
+     "filter": "DCTDecode",
+     "width": 2,
+     "height": 1,
+     "components": 4,
+     "bits": 8,
+     "samples": "00336699ff804020",
+     "adobe_transform": 2
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ },
+ "isolate": true
+}

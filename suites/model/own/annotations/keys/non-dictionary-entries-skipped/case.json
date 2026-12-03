@@ -1,0 +1,46 @@
+{
+ "id": "own:model/annotations/keys/non-dictionary-entries-skipped",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.2 (annotation dictionaries, Table 168)",
+  "an entry of /Annots that is a number or points at nothing is not an annotation and is skipped"
+ ],
+ "tags": [
+  "feature:model.annotations"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "annotations"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "index": 0,
+     "annotations": [
+      {
+       "contents": "x"
+      },
+      {
+       "contents": "y"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

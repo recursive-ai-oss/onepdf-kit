@@ -1,0 +1,36 @@
+{
+ "id": "own:interpret/option/glyph-outlines-on",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "GlyphOutlines=true (the default): Type 3 glyph procedures run"
+ ],
+ "tags": [
+  "feature:interpret.option.outlines"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "glyph_outlines": true
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ]
+ }
+}

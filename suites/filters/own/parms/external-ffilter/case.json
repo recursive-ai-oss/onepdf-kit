@@ -1,0 +1,72 @@
+{
+ "id": "own:filters/parms/external-ffilter",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11.4 (external file streams): /FFilter and /FDecodeParms describe the data of the external file, not of the stream"
+ ],
+ "tags": [
+  "feature:filters.parms",
+  "feature:cos.stream.external"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (a stream with /F is empty for a library that never opens other files)",
+  "witness": "none: qpdf does not report external streams as empty"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "F": {
+        "dict": {
+         "Type": {
+          "name": "Filespec"
+         },
+         "F": {
+          "string": "6f7574736964652e62696e"
+         }
+        }
+       },
+       "FFilter": {
+        "name": "FlateDecode"
+       },
+       "Length": 0
+      },
+      "raw": {
+       "length": 0,
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "decoded": {
+       "length": 0,
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "filters": []
+     }
+    },
+    "offset": 263,
+    "container": -1
+   }
+  ]
+ }
+}

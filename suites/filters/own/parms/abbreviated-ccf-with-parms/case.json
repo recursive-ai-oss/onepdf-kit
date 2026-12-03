@@ -1,0 +1,78 @@
+{
+ "id": "own:filters/parms/abbreviated-ccf-with-parms",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.7 (inline images), Table 6 and Table 91: the abbreviations of the filter names and of /DecodeParms; ISO 32000-2 7.4.6",
+  "ITU-T T.6"
+ ],
+ "tags": [
+  "feature:filters.parms"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (the picture is chosen by the generator, coded by its own T.6 encoder)",
+  "witness": "the same stream under its full name is decoded by pdfium in the ccitt-g4 cases; qpdf does not decode CCITT"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "CCF"
+       },
+       "DecodeParms": {
+        "dict": {
+         "K": -1,
+         "Columns": 64,
+         "Rows": 16
+        }
+       },
+       "Length": 33
+      },
+      "raw": {
+       "length": 33,
+       "sha256": "13a66e04bd30f3c1e287f055f034519f6352ba561c7130c97394ac94c1a97878"
+      },
+      "decoded": {
+       "length": 128,
+       "sha256": "6de64ce2154008886a905a42ee5144a519541479418d127cdcd023277629a7ab"
+      },
+      "filters": [
+       "CCITTFaxDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

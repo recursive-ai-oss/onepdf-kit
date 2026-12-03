@@ -1,0 +1,47 @@
+{
+ "id": "own:model/viewerprefs/dictionary-keeps-unknown-entries",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.2 (Table 147, viewer preferences dictionary)",
+  "onepdf-csharp docs/print-preferences.md: .Dictionary is the raw dictionary with every entry, including ones not modelled"
+ ],
+ "tags": [
+  "feature:model.viewerprefs"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "viewerprefs"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "hide_toolbar": true,
+   "dictionary": {
+    "HideToolbar": true,
+    "Direction": {
+     "name": "R2L"
+    },
+    "Enforce": [
+     {
+      "name": "PrintScaling"
+     }
+    ],
+    "Custom": 7
+   },
+   "present": true
+  }
+ }
+}

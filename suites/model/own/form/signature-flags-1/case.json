@@ -1,0 +1,35 @@
+{
+ "id": "own:model/form/signature-flags-1",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7 (interactive forms): 12.7.4.1 field dictionaries (Tables 226 and 227), 12.7.4.2 field flags",
+  "ISO 32000-2 12.7.3.1 (Table 224): /SigFlags bit 1 SignaturesExist, bit 2 AppendOnly"
+ ],
+ "tags": [
+  "feature:model.form.document"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "form"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "signature_flags": 1,
+   "present": true
+  }
+ }
+}

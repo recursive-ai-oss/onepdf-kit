@@ -1,0 +1,58 @@
+{
+ "id": "seed:model/pdf20examples/simple-pdf-2.0-file/pages",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree, inherited attributes) and 14.11.2 (page boundaries), read from the raw objects",
+  "suites/syntax/seed/pdf20examples/simple-pdf-2.0-file"
+ ],
+ "tags": [
+  "feature:model.pages.collection",
+  "feature:model.pages.inherit",
+  "feature:model.geometry.boxes",
+  "feature:model.geometry.rotate"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/pdf20examples/simple-pdf-2.0-file/input.pdf (SOURCE.md)",
+  "sha256": "296d2a0b2ce19b606f29265694f194a754fbc61783982b5b8d730e8637482236",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/pdf20examples/simple-pdf-2.0-file/input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "object": 4,
+     "index_of": 0,
+     "media": [
+      0,
+      0,
+      612,
+      396
+     ],
+     "crop": [
+      0,
+      0,
+      612,
+      396
+     ],
+     "rotate": 0
+    }
+   ]
+  }
+ }
+}

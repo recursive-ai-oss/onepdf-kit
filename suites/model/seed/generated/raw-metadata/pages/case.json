@@ -1,0 +1,58 @@
+{
+ "id": "seed:model/generated/raw-metadata/pages",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree, inherited attributes) and 14.11.2 (page boundaries), read from the raw objects",
+  "suites/syntax/seed/generated/raw-metadata"
+ ],
+ "tags": [
+  "feature:model.pages.collection",
+  "feature:model.pages.inherit",
+  "feature:model.geometry.boxes",
+  "feature:model.geometry.rotate"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-metadata/input.pdf (SOURCE.md)",
+  "sha256": "df8a4d72885e3f185a26d7a7dc0020dbf6827c2209d45d8e04637cae7bebcc86",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-metadata/input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "object": 5,
+     "index_of": 0,
+     "media": [
+      0,
+      0,
+      595,
+      842
+     ],
+     "crop": [
+      0,
+      0,
+      595,
+      842
+     ],
+     "rotate": 0
+    }
+   ]
+  }
+ }
+}

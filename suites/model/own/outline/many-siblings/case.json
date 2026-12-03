@@ -1,0 +1,314 @@
+{
+ "id": "own:model/outline/many-siblings",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.3.3 (document outline, Tables 150 and 151)"
+ ],
+ "tags": [
+  "feature:model.outline"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "outline"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "items": [
+    {
+     "title": "Item 0",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 1",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 2",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 3",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 4",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 5",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 6",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 7",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 8",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 9",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 10",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 11",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 12",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 13",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 14",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 15",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 16",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 17",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 18",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 19",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 20",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 21",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 22",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 23",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 24",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 25",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 26",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 27",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 28",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 29",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 30",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 31",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 32",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 33",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 34",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 35",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 36",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 37",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 38",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    },
+    {
+     "title": "Item 39",
+     "open": false,
+     "bold": false,
+     "italic": false,
+     "children": []
+    }
+   ]
+  }
+ }
+}

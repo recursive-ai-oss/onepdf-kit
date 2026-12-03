@@ -1,0 +1,39 @@
+{
+ "id": "own:interpret/oc/override-show-b",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "the OptionalContentOverride decides a group's visibility; hidden content is never emitted"
+ ],
+ "tags": [
+  "feature:interpret.option.optionalcontent",
+  "feature:interpret.optionalcontent"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:ocoverride"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "oc_override": {
+     "show": [
+      "Layer B"
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

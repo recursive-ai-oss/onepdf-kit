@@ -3,7 +3,7 @@
  "suite": "syntax",
  "origin": "own",
  "refs": [
-  "ISO 32000-2 7.5.5 (file trailer): a PDF file needs a trailer whose /Root is the document catalog"
+  "ISO 32000-2 7.5.5 (file trailer): a PDF file needs a trailer whose /Root is the document catalog; the error names no object or offset (-1) when the damage is in no object"
  ],
  "tags": [
   "feature:open.tryopen",
@@ -28,6 +28,8 @@
  "expect": {
   "status": "ok",
   "opened": false,
-  "category": "format"
+  "category": "format",
+  "object_number": -1,
+  "offset": -1
  }
 }
