@@ -1,0 +1,44 @@
+{
+ "id": "own:write/catalog/old-style-destinations",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.2 (document catalog)"
+ ],
+ "tags": [
+  "feature:write.catalog"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "named_dests": {
+     "dest1": 1,
+     "dest2": 2,
+     "dest3": 3
+    },
+    "same_graph_as_input": true
+   }
+  ]
+ }
+}

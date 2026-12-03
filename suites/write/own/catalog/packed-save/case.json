@@ -1,0 +1,281 @@
+{
+ "id": "own:write/catalog/packed-save",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.2 (document catalog)"
+ ],
+ "tags": [
+  "feature:write.catalog"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "xref": "stream"
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 1",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 2,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 2",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 3,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 3",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 4,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 4",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 5,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 5",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 1,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     }
+    ],
+    "outlines": [
+     {
+      "title": "Chapter 1",
+      "page": 1,
+      "kids": []
+     },
+     {
+      "title": "Chapter 2",
+      "page": 2,
+      "kids": [
+       {
+        "title": "Section",
+        "page": 5,
+        "kids": []
+       }
+      ]
+     },
+     {
+      "title": "Chapter 3",
+      "page": 3,
+      "kids": []
+     },
+     {
+      "title": "Chapter 4",
+      "page": 4,
+      "kids": []
+     },
+     {
+      "title": "Chapter 5",
+      "page": 5,
+      "kids": []
+     }
+    ],
+    "labels": [
+     "i",
+     "ii",
+     "1",
+     "2",
+     "3"
+    ],
+    "named_dests": {
+     "dest1": 1,
+     "dest2": 2,
+     "dest3": 3,
+     "dest4": 4,
+     "dest5": 5
+    },
+    "fields": [
+     {
+      "name": "f1",
+      "page": 1
+     },
+     {
+      "name": "f2",
+      "page": 2
+     },
+     {
+      "name": "f3",
+      "page": 3
+     },
+     {
+      "name": "f4",
+      "page": 4
+     },
+     {
+      "name": "f5",
+      "page": 5
+     }
+    ],
+    "struct": {
+     "types": [
+      "Document",
+      "P",
+      "P",
+      "P",
+      "P",
+      "P"
+     ],
+     "pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "at": [
+     {
+      "path": "Root/ViewerPreferences/HideToolbar",
+      "is": true
+     },
+     {
+      "path": "Root/ViewerPreferences/DisplayDocTitle",
+      "is": true
+     },
+     {
+      "path": "Root/MarkInfo/Marked",
+      "is": true
+     },
+     {
+      "path": "Info/Author",
+      "is": {
+       "text": "Kit"
+      }
+     },
+     {
+      "path": "Root/Metadata/Subtype",
+      "is": {
+       "name": "XML"
+      }
+     }
+    ],
+    "same_graph_as_input": true,
+    "objstm": "some"
+   }
+  ]
+ }
+}

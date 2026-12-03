@@ -41,3 +41,13 @@ unwitnessed in the generator and named in its suite page.
 ## Library under test
 
 `adapters/onepdf-csharp`: `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout`, `.Layout.Core` 1.25.2 from nuget.org.
+
+## write and pages suites
+
+- `suites/write/own/` and `suites/pages/own/`: written by `tools/gen/write_cases*.py` and `pages_cases*.py`. Inputs are built byte by byte
+  (`tools/gen/write_docs.py`; encrypted ones by `tools/gen/pdfcrypt.py`, our own RC4 and AES); expectations come from the clauses each
+  case cites. CC0.
+- `tools/gen/data/signer-cert.pem`, `signer-key.pem`: a self-signed test certificate and key, generated once with `openssl req -x509`,
+  used only to sign the test input of `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing.
+- Witnesses at run time: qpdf (`--check`, `--json=2`, `--show-xref`; pin above), `openssl cms -verify` for signatures, `pdftotext`
+  (poppler) where installed.

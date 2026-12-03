@@ -21,6 +21,17 @@ from gen import casegen, common  # noqa: E402
 KIT = casegen.KIT
 
 
+# Every suite with generated cases, one per line so suites added side by side merge cleanly.
+SUITES = [
+    "syntax",
+    "filters",
+    "model",
+    "interpret",
+    "write",
+    "pages",
+]
+
+
 def all_specs(suites: list[str]) -> list:
     out = []
     if "syntax" in suites:
@@ -37,17 +48,23 @@ def all_specs(suites: list[str]) -> list:
     if "interpret" in suites:
         from gen import interpret_cases
         out += interpret_cases.cases()
+    if "write" in suites:
+        from gen import write_cases
+        out += write_cases.cases()
+    if "pages" in suites:
+        from gen import pages_cases3
+        out += pages_cases3.cases()
     return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", action="append", choices=["syntax", "filters", "model", "interpret"])
+    ap.add_argument("--suite", action="append", choices=SUITES)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--witness", action="store_true")
     a = ap.parse_args()
-    suites = a.suite or ["syntax", "filters", "model", "interpret"]
+    suites = a.suite or SUITES
     specs = all_specs(suites)
     print(f"{len(specs)} generated cases")
     rc = 0

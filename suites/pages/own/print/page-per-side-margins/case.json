@@ -1,0 +1,98 @@
+{
+ "id": "own:pages/print/page-per-side-margins",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.11.2 (page boundaries)",
+  "ISO 32000-2 14.11.3 (printer's marks)"
+ ],
+ "tags": [
+  "feature:pages.print.page"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "page_print_geometry",
+     "index": 0,
+     "trim": [
+      36,
+      36,
+      164,
+      164
+     ],
+     "bleed": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "slug": [
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "skip_pdftotext": true,
+    "pages": [
+     {
+      "text": "Page 1",
+      "media": [
+       30,
+       28,
+       174,
+       176
+      ],
+      "crop": [
+       30,
+       28,
+       174,
+       176
+      ],
+      "bleed": [
+       35,
+       34,
+       167,
+       168
+      ],
+      "trim": [
+       36,
+       36,
+       164,
+       164
+      ],
+      "art": [
+       30,
+       28,
+       174,
+       176
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

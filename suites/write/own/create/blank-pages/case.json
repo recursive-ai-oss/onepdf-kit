@@ -1,0 +1,101 @@
+{
+ "id": "own:write/create/blank-pages",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.2 (document catalog)",
+  "ISO 32000-2 7.7.3 (page tree)"
+ ],
+ "tags": [
+  "feature:write.create"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "args": {
+   "create": true,
+   "steps": [
+    {
+     "do": "insert_blank",
+     "index": 0,
+     "width": 612,
+     "height": 792
+    },
+    {
+     "do": "insert_blank",
+     "index": 1,
+     "width": 200,
+     "height": 300
+    },
+    {
+     "do": "insert_blank",
+     "index": 1,
+     "width": 100.5,
+     "height": 50.25
+    },
+    {
+     "do": "report_doc"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": {
+   "3": {
+    "page_count": 3,
+    "editable": true
+   }
+  },
+  "outputs": [
+   {
+    "header_version": "1.7",
+    "pages": [
+     {
+      "media": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "text": ""
+     },
+     {
+      "media": [
+       0,
+       0,
+       100.5,
+       50.25
+      ]
+     },
+     {
+      "media": [
+       0,
+       0,
+       200,
+       300
+      ]
+     }
+    ],
+    "at": [
+     {
+      "path": "Root/Pages/Kids/0/Resources",
+      "is": {
+       "dict": {}
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

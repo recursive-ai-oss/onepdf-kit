@@ -30,3 +30,6 @@ python3 tools/record/syntax_seeds.py --source <testdata dir> [--write|--check]  
 
 Heavy runs (full sweeps of every suite) belong on a leased machine; a single suite on the C# adapter takes under a
 minute.
+
+The `write` and `pages` suites read every saved file with qpdf (installed by `tools/fetch-tools.sh`), with `openssl` for
+signatures and with `pdftotext` when it is on the PATH; a missing qpdf fails those cases with a message that says so.

@@ -42,7 +42,7 @@ matching cases and a row marked `unmapped` has none.
 <!-- totals:begin -->
 | Area | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
-| open | 20 | 7 | 3 | 7 | 3 |
+| open | 20 | 8 | 3 | 6 | 3 |
 | cos | 16 | 16 | 0 | 0 | 0 |
 | xref | 11 | 11 | 0 | 0 | 0 |
 | filters | 16 | 13 | 0 | 3 | 0 |
@@ -52,8 +52,8 @@ matching cases and a row marked `unmapped` has none.
 | model | 35 | 33 | 1 | 0 | 1 |
 | extract | 36 | 0 | 0 | 35 | 1 |
 | interpret | 70 | 61 | 8 | 1 | 0 |
-| write | 33 | 0 | 0 | 32 | 1 |
-| pages | 23 | 0 | 0 | 23 | 0 |
+| write | 33 | 32 | 0 | 0 | 1 |
+| pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 0 | 0 | 20 | 0 |
 | create | 55 | 0 | 0 | 54 | 1 |
 | fonts | 34 | 0 | 0 | 34 | 0 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 141 | 12 | 550 | 13 |
+| **total** | 716 | 197 | 12 | 494 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -81,13 +81,13 @@ matching cases and a row marked `unmapped` has none.
 | decrypt | 19 | 0 | 0 | 19 | 0 |
 | repair | 21 | 0 | 0 | 21 | 0 |
 | safety | 21 | 0 | 1 | 20 | 0 |
-| write | 33 | 0 | 0 | 33 | 0 |
+| write | 33 | 33 | 0 | 0 | 0 |
 | model | 36 | 35 | 1 | 0 | 0 |
 | - | 13 | 0 | 0 | 0 | 13 |
 | filters | 15 | 15 | 0 | 0 | 0 |
 | extract | 35 | 0 | 0 | 35 | 0 |
 | interpret | 70 | 61 | 8 | 1 | 0 |
-| pages | 23 | 0 | 0 | 23 | 0 |
+| pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 0 | 0 | 20 | 0 |
 | create | 53 | 0 | 0 | 53 | 0 |
 | fonts | 34 | 0 | 0 | 34 | 0 |
@@ -101,7 +101,7 @@ matching cases and a row marked `unmapped` has none.
 | layout | 132 | 0 | 0 | 132 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 141 | 12 | 550 | 13 |
+| **total** | 716 | 197 | 12 | 494 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -117,7 +117,7 @@ matching cases and a row marked `unmapped` has none.
 | open.password | `Password` opens an encrypted file with the user or owner password | `PdfOpenOptions.Password` | decrypt | qpdf | unmapped | |
 | open.strict | `Strict` turns every repair warning into a `PdfFormatException`; informational notes never throw | `PdfOpenOptions.Strict` | repair | construction | unmapped | |
 | open.limits | `Limits` replaces the defaults for the document and `PdfDocument.Limits` reports them | `PdfOpenOptions.Limits`, `PdfDocument.Limits` | safety | construction | unmapped | |
-| open.allowediting | `AllowEditing` opens the mutable view; `IsEditable` reports it and edits throw without it | `PdfOpenOptions.AllowEditing`, `PdfDocument.IsEditable` | write | construction | unmapped | |
+| open.allowediting | `AllowEditing` opens the mutable view; `IsEditable` reports it and edits throw without it | `PdfOpenOptions.AllowEditing`, `PdfDocument.IsEditable` | write | construction+readback+qpdf | covered | own:write/open-editing/* |
 | open.diagnostics | Repairs are recorded as diagnostics with severity, object number, offset and message, in file order | `PdfDocument.Diagnostics`, `PdfDiagnostic.*`, `PdfSeverity.*` | repair | construction | unmapped | |
 | open.error.format | A file that is not a PDF or has no catalog raises the format error; its object number and offset are -1 where not known (a known location comes with damage inside an object: `repair.*` and `open.strict`) | `PdfFormatException.*`, `PdfException.*` | syntax | construction | covered | own:syntax/not-a-pdf/*, own:syntax/try-open/empty, own:syntax/try-open/header-only, own:syntax/try-open/no-catalog, own:syntax/try-open/not-a-pdf |
 | open.error.password | A missing or wrong password raises the password error, never a partial document | `PdfPasswordException.*` | decrypt | construction | unmapped | |
@@ -406,67 +406,67 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| write.save | Full save of an opened document: every object kept, page tree and content identical on read-back, accepted by `qpdf --check` | `PdfDocument.Save`, `PdfSaveOptions.*` | write | readback+qpdf+mutool | unmapped | |
+| write.save | Full save of an opened document: every object kept, page tree and content identical on read-back, accepted by `qpdf --check` | `PdfDocument.Save`, `PdfSaveOptions.*` | write | construction+readback+qpdf | covered | own:write/save/* |
 | write.save.path | Save to a path writes the same bytes as save to a stream | `PdfDocument.Save` | - | - | api-shape-only | File-path overload of the stream form; the bytes are identical, so write.save judges both. |
-| write.save.compress | `CompressStreams` on and off; already-compressed streams are not recompressed | `PdfSaveOptions.CompressStreams` | write | readback+qpdf | unmapped | |
-| write.save.objstm | `UseObjectStreams` packs eligible objects and never the catalog, streams or encryption dictionary | `PdfSaveOptions.UseObjectStreams` | write | qpdf | unmapped | |
-| write.save.xref | `XrefFormat` Auto, Table and Stream: the form written and the version it requires | `PdfSaveOptions.XrefFormat`, `PdfXrefFormat.*` | write | qpdf | unmapped | |
-| write.save.version | `MinimumVersion` raises the header version and never lowers it | `PdfSaveOptions.MinimumVersion` | write | qpdf | unmapped | |
-| write.save.id | `DocumentId` sets `/ID`; without it the id is derived from the output; output is byte-identical for identical input | `PdfSaveOptions.DocumentId` | write | readback+invariant | unmapped | |
-| write.save.deterministic | The same document and options write the same bytes, twice and across runs | `PdfDocument.Save` | write | invariant | unmapped | |
-| write.save.signed | Saving a signed document in full rewrites it and drops the validity of earlier signatures; incremental save keeps them | `PdfDocument.Save`, `PdfDocument.SaveIncremental` | write | readback | unmapped | |
-| write.incremental | Incremental save appends a revision: original bytes untouched, changed objects only, new xref section, `/Prev` | `PdfDocument.SaveIncremental`, `PdfDocument.Revisions` | write | readback+qpdf | unmapped | |
-| write.incremental.revisions | Each revision reads back as it was; the original revision still opens | `PdfRevision.GetObject`, `PdfRevision.Catalog` | write | qpdf | unmapped | |
-| write.encrypt.keep | `Encryption` Keep writes the file encrypted as it was, with the same passwords | `PdfSaveOptions.Encryption`, `PdfEncryptionAction.*` | write | qpdf | unmapped | |
-| write.encrypt.remove | `Encryption` Remove writes a clear file | `PdfSaveOptions.Encryption` | write | qpdf | unmapped | |
-| write.encrypt.set.cipher | `Encryption` Set with `NewEncryption`: cipher Rc4, Aes128 and Aes256; the file opens in qpdf with the password | `PdfSaveOptions.NewEncryption`, `PdfEncryptionOptions.Cipher`, `PdfCipher.*` | write | qpdf+mutool | unmapped |  |
-| write.encrypt.set.userpassword | `UserPassword` opens the file with user access; empty means no password to open | `PdfEncryptionOptions.UserPassword` | write | qpdf | unmapped |  |
-| write.encrypt.set.ownerpassword | `OwnerPassword` opens the file with owner access; absent means a generated one | `PdfEncryptionOptions.OwnerPassword` | write | qpdf | unmapped |  |
-| write.encrypt.set.permissions | `Permissions` bits written as the `/P` entry, every flag | `PdfEncryptionOptions.Permissions`, `PdfPermissions.*` | write | qpdf | unmapped |  |
-| write.encrypt.set.metadata | `EncryptMetadata` false leaves the metadata stream clear | `PdfEncryptionOptions.EncryptMetadata` | write | qpdf | unmapped |  |
-| write.encrypt.aes256 | AES-256 output states PDF 2.0 or the extension level the writer documents, and passes qpdf | `PdfEncryptionOptions.Cipher`, `PdfSaveOptions.MinimumVersion` | write | qpdf | unmapped | |
-| write.edit.objects | Add, replace and remove indirect objects in the editable view and save them | `PdfDocument.AddObject`, `PdfDocument.SetObject`, `PdfDocument.RemoveObject` | write | readback+qpdf | unmapped | |
-| write.edit.cos | Edit arrays, dictionaries and streams in place: append, insert, remove, set, clear, entries | `PdfArray.Append`, `PdfArray.Insert`, `PdfArray.RemoveAt`, `PdfArray.SetItem`, `PdfArray.Clear`, `PdfDictionary.SetEntry`, `PdfDictionary.RemoveEntry` | write | readback+qpdf | unmapped | |
-| write.edit.stream | New streams from bytes, compressed or not; replacing a stream's data; setting stored bytes with their filters | `PdfDocument.CreateStream`, `PdfStream.SetData`, `PdfStream.SetStoredBytes` | write | readback+qpdf | unmapped | |
-| write.edit.constructors | New COS values built by the caller: names, strings, numbers, booleans, arrays, dictionaries, references | `PdfName.*`, `PdfString.*`, `PdfInteger.*`, `PdfReal.*`, `PdfBoolean.*`, `PdfArray.*`, `PdfDictionary.*`, `PdfReference.*` | write | readback | unmapped | |
-| write.edit.info | `SetInfo` sets and removes Info entries; `SetXmp` writes the metadata stream | `PdfDocument.SetInfo`, `PdfDocument.SetXmp` | write | readback+qpdf | unmapped | |
-| write.edit.notediting | Edits on a document not opened with `AllowEditing` fail with a clear error | `PdfDocument.IsEditable` | write | construction | unmapped | |
-| write.create | A new empty document with options; blank pages by size | `PdfDocument.CreateEmpty`, `PdfDocument.InsertBlankPage` | write | readback+qpdf | unmapped | |
-| write.attach | `AttachFile` writes an embedded file with its size and checksum | `PdfDocument.AttachFile` | write | readback+qpdf | unmapped |  |
-| write.attach.description | `Description` | `PdfAttachmentOptions.Description` | write | readback+qpdf | unmapped |  |
-| write.attach.mimetype | `MimeType` | `PdfAttachmentOptions.MimeType` | write | readback+qpdf | unmapped |  |
-| write.attach.dates | `CreationDate` and `ModificationDate` | `PdfAttachmentOptions.CreationDate`, `PdfAttachmentOptions.ModificationDate` | write | readback+qpdf | unmapped |  |
-| write.attach.relationship | `Relationship` associated-file relationship | `PdfAttachmentOptions.Relationship`, `PdfAttachmentRelationship.*` | write | readback+qpdf | unmapped |  |
-| write.catalog | Catalog entries survive: names, outlines, labels, viewer preferences, AcroForm, structure tree, metadata | `PdfDocument.Save` | write | readback+qpdf | unmapped | |
-| write.unused | Objects no longer reachable are dropped in a full save and kept in an incremental one | `PdfDocument.Save`, `PdfDocument.SaveIncremental` | write | qpdf | unmapped | |
+| write.save.compress | `CompressStreams` on and off; already-compressed streams are not recompressed | `PdfSaveOptions.CompressStreams` | write | construction+readback+qpdf | covered | own:write/compress/* |
+| write.save.objstm | `UseObjectStreams` packs eligible objects and never the catalog, streams or encryption dictionary | `PdfSaveOptions.UseObjectStreams` | write | construction+readback+qpdf | covered | own:write/objstm/*, own:write/encrypt-keep/aes-256-packed, own:write/encrypt-set/aes-128-packed |
+| write.save.xref | `XrefFormat` Auto, Table and Stream: the form written and the version it requires | `PdfSaveOptions.XrefFormat`, `PdfXrefFormat.*` | write | construction+readback+qpdf | covered | own:write/xref/*, own:write/objstm/off, own:write/objstm/on, own:write/save/packed-input |
+| write.save.version | `MinimumVersion` raises the header version and never lowers it | `PdfSaveOptions.MinimumVersion` | write | construction+readback+qpdf | covered | own:write/version/*, own:write/encrypt-set/aes-256 |
+| write.save.id | `DocumentId` sets `/ID`; without it the id is derived from the output; output is byte-identical for identical input | `PdfSaveOptions.DocumentId` | write | construction+readback+qpdf+invariant | covered | own:write/id/*, own:write/deterministic/packed-compressed |
+| write.save.deterministic | The same document and options write the same bytes, twice and across runs | `PdfDocument.Save` | write | construction+readback+qpdf+invariant | covered | own:write/deterministic/* |
+| write.save.signed | Saving a signed document in full rewrites it and drops the validity of earlier signatures; incremental save keeps them | `PdfDocument.Save`, `PdfDocument.SaveIncremental` | write | construction+readback+qpdf+openssl | covered | own:write/signed/* |
+| write.incremental | Incremental save appends a revision: original bytes untouched, changed objects only, new xref section, `/Prev` | `PdfDocument.SaveIncremental`, `PdfDocument.Revisions` | write | construction+readback+qpdf | covered | own:write/compress/incremental-new-streams, own:write/deterministic/incremental, own:write/encrypt-keep/incremental-r3, own:write/encrypt-keep/incremental-r6, own:write/id/incremental-keeps-first, own:write/id/incremental-new-second, own:write/incremental/continues-stream-form, own:write/incremental/no-changes, own:write/incremental/refuses-new-encryption, own:write/incremental/refuses-removing-encryption, own:write/incremental/removed-object-is-freed, own:write/incremental/same-update-twice, own:write/incremental/table, own:write/signed/incremental-keeps-signature, own:write/version/incremental-keeps-header |
+| write.incremental.revisions | Each revision reads back as it was; the original revision still opens | `PdfRevision.GetObject`, `PdfRevision.Catalog` | write | construction+readback+qpdf | covered | own:write/revisions/* |
+| write.encrypt.keep | `Encryption` Keep writes the file encrypted as it was, with the same passwords | `PdfSaveOptions.Encryption`, `PdfEncryptionAction.*` | write | construction+readback+qpdf | covered | own:write/encrypt-keep/* |
+| write.encrypt.remove | `Encryption` Remove writes a clear file | `PdfSaveOptions.Encryption` | write | construction+readback+qpdf | covered | own:write/encrypt-remove/* |
+| write.encrypt.set.cipher | `Encryption` Set with `NewEncryption`: cipher Aes128 and Aes256 open in qpdf with the password; Rc4 is not offered for new encryption and is refused | `PdfSaveOptions.NewEncryption`, `PdfEncryptionOptions.Cipher`, `PdfCipher.*` | write | construction+readback+qpdf | covered | own:write/encrypt-set/*, own:write/objstm/encryption-dictionary-stays-plain |
+| write.encrypt.set.userpassword | `UserPassword` opens the file with user access; empty means no password to open | `PdfEncryptionOptions.UserPassword` | write | construction+readback+qpdf | covered | own:write/encrypt-passwords/aes-128-user-and-owner, own:write/encrypt-passwords/empty-user-password, own:write/encrypt-passwords/user-and-owner-differ |
+| write.encrypt.set.ownerpassword | `OwnerPassword` opens the file with owner access; absent or empty means the user password is used for both | `PdfEncryptionOptions.OwnerPassword` | write | construction+readback+qpdf | covered | own:write/encrypt-passwords/aes-128-user-and-owner, own:write/encrypt-passwords/empty-owner-defaults-to-user, own:write/encrypt-passwords/owner-defaults-to-user, own:write/encrypt-passwords/user-and-owner-differ |
+| write.encrypt.set.permissions | `Permissions` bits written as the `/P` entry, every flag | `PdfEncryptionOptions.Permissions`, `PdfPermissions.*` | write | construction+readback+qpdf | covered | own:write/encrypt-permissions/* |
+| write.encrypt.set.metadata | `EncryptMetadata` false leaves the metadata stream clear | `PdfEncryptionOptions.EncryptMetadata` | write | construction+readback+qpdf | covered | own:write/encrypt-metadata/* |
+| write.encrypt.aes256 | AES-256 output states PDF 2.0 or the extension level the writer documents, and passes qpdf | `PdfEncryptionOptions.Cipher`, `PdfSaveOptions.MinimumVersion` | write | construction+readback+qpdf | covered | own:write/encrypt-set/aes-256 |
+| write.edit.objects | Add, replace and remove indirect objects in the editable view and save them | `PdfDocument.AddObject`, `PdfDocument.SetObject`, `PdfDocument.RemoveObject` | write | construction+readback+qpdf | covered | own:write/edit-objects/* |
+| write.edit.cos | Edit arrays, dictionaries and streams in place: append, insert, remove, set, clear, entries | `PdfArray.Append`, `PdfArray.Insert`, `PdfArray.RemoveAt`, `PdfArray.SetItem`, `PdfArray.Clear`, `PdfDictionary.SetEntry`, `PdfDictionary.RemoveEntry` | write | construction+readback+qpdf | covered | own:write/edit-cos/* |
+| write.edit.stream | New streams from bytes, compressed or not; replacing a stream's data; setting stored bytes with their filters | `PdfDocument.CreateStream`, `PdfStream.SetData`, `PdfStream.SetStoredBytes` | write | construction+readback+qpdf | covered | own:write/edit-stream/* |
+| write.edit.constructors | New COS values built by the caller: names, strings, numbers, booleans, arrays, dictionaries, references | `PdfName.*`, `PdfString.*`, `PdfInteger.*`, `PdfReal.*`, `PdfBoolean.*`, `PdfArray.*`, `PdfDictionary.*`, `PdfReference.*` | write | construction+readback+qpdf | covered | own:write/edit-constructors/* |
+| write.edit.info | `SetInfo` sets and removes Info entries; `SetXmp` writes the metadata stream | `PdfDocument.SetInfo`, `PdfDocument.SetXmp` | write | construction+readback+qpdf | covered | own:write/edit-info/* |
+| write.edit.notediting | Edits on a document not opened with `AllowEditing` fail with a clear error | `PdfDocument.IsEditable` | write | construction+readback+qpdf | covered | own:write/open-editing/edits-refused-without-allow-editing |
+| write.create | A new empty document with options; blank pages by size | `PdfDocument.CreateEmpty`, `PdfDocument.InsertBlankPage` | write | construction+readback+qpdf | covered | own:write/create/* |
+| write.attach | `AttachFile` writes an embedded file with its size (and the checksum when one is written), in the name tree and `/AF` | `PdfDocument.AttachFile` | write | construction+readback+qpdf | covered | own:write/attach/empty-name-refused, own:write/attach/file-with-size-and-checksum, own:write/attach/incremental, own:write/attach/keeps-existing-names, own:write/attach/names-sorted |
+| write.attach.description | `Description` | `PdfAttachmentOptions.Description` | write | construction+readback+qpdf | covered | own:write/attach/description |
+| write.attach.mimetype | `MimeType` | `PdfAttachmentOptions.MimeType` | write | construction+readback+qpdf | covered | own:write/attach/mimetype |
+| write.attach.dates | `CreationDate` and `ModificationDate` | `PdfAttachmentOptions.CreationDate`, `PdfAttachmentOptions.ModificationDate` | write | construction+readback+qpdf | covered | own:write/attach/dates |
+| write.attach.relationship | `Relationship` associated-file relationship | `PdfAttachmentOptions.Relationship`, `PdfAttachmentRelationship.*` | write | construction+readback+qpdf | covered | own:write/attach/relationship-alternative, own:write/attach/relationship-data, own:write/attach/relationship-formdata, own:write/attach/relationship-schema, own:write/attach/relationship-source, own:write/attach/relationship-supplement, own:write/attach/relationship-unspecified |
+| write.catalog | Catalog entries survive: names, outlines, labels, viewer preferences, AcroForm, structure tree, metadata | `PdfDocument.Save` | write | construction+readback+qpdf | covered | own:write/catalog/* |
+| write.unused | Objects no longer reachable are dropped in a full save and kept in an incremental one | `PdfDocument.Save`, `PdfDocument.SaveIncremental` | write | construction+readback+qpdf | covered | own:write/unused/*, own:write/incremental/removed-object-is-freed, own:write/incremental/unused-objects-kept, own:write/save/history-dropped |
 
 ## pages: page operations, geometry editing and print setup
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| pages.reorder | Reorder pages by a new order; move a page | `PdfDocument.ReorderPages`, `PdfDocument.MovePage` | pages | readback+qpdf+mutool | unmapped | |
-| pages.delete | Delete one or several pages; outlines, links, names, labels and form fields that pointed at them are repaired | `PdfDocument.RemovePage`, `PdfDocument.RemovePages` | pages | readback+qpdf | unmapped | |
-| pages.insert | Insert a blank page at an index with a size | `PdfDocument.InsertBlankPage` | pages | readback | unmapped | |
-| pages.duplicate | Duplicate a page as an independent copy | `PdfDocument.DuplicatePage` | pages | readback+qpdf | unmapped | |
-| pages.rotate | Rotate a page by a delta or set its rotation; non-multiples of 90 refused | `PdfDocument.RotatePage`, `PdfDocument.SetPageRotation` | pages | readback+pdfium | unmapped | |
-| pages.import | Import pages from another document at an index, copying the dependency graph, inherited attributes materialised | `PdfDocument.ImportPages` | pages | readback+qpdf+mutool | unmapped | |
-| pages.import.fields | `ImportFormFields`: fields are copied and name clashes get `_2`, `_3` | `PdfImportOptions.ImportFormFields` | pages | readback | unmapped |  |
-| pages.import.outlines | `ImportOutlines`: outline entries for the imported pages | `PdfImportOptions.ImportOutlines` | pages | readback+qpdf | unmapped |  |
-| pages.import.structure | `ImportStructure`: the structure tree pruned to the imported pages | `PdfImportOptions.ImportStructure` | pages | readback+qpdf | unmapped |  |
-| pages.import.appearances | A source with `/NeedAppearances` has its generated appearances baked into the copied widgets | `PdfDocument.ImportPages` | pages | readback+mutool | unmapped | |
-| pages.merge | Merge documents in order into a new one | `PdfDocument.Merge` | pages | readback+qpdf+mutool | unmapped | |
-| pages.split | Split by ranges and by pages per part; shared resources copied whole | `PdfDocument.Split`, `PdfPageRange.*` | pages | readback+qpdf | unmapped | |
-| pages.refs | Imports and splits through the same document drop references past the starting object mark | `PdfDocument.ImportPages` | pages | invariant | unmapped | |
-| pages.box.set | Set and clear the media, crop, bleed, trim and art boxes | `PdfPage.SetMediaBox`, `PdfPage.SetCropBox`, `PdfPage.SetBleedBox`, `PdfPage.SetTrimBox`, `PdfPage.SetArtBox`, `PdfPage.ClearCropBox`, `PdfPage.ClearBleedBox`, `PdfPage.ClearTrimBox`, `PdfPage.ClearArtBox` | pages | readback+qpdf | unmapped | |
-| pages.box.rotate | `SetRotate`, `ClearRotate`, `SetUserUnit`, `ClearUserUnit` | `PdfPage.SetRotate`, `PdfPage.ClearRotate`, `PdfPage.SetUserUnit`, `PdfPage.ClearUserUnit` | pages | readback | unmapped | |
-| pages.box.color | Box colour information written per box | `PdfPage.SetBoxColorInfo` | pages | readback | unmapped | |
-| pages.print.page | Page print geometry: trim, bleed and slug margins, printer marks | `PdfPage.SetPrintGeometry`, `PdfPrintMargins.*`, `PdfPrinterMarks.*` | pages | readback+invariant | unmapped | |
-| pages.print.document | Document print geometry for every page | `PdfDocument.SetPrintGeometry` | pages | readback | unmapped | |
-| pages.viewerprefs | Set viewer preferences; print preferences with scaling, duplex, copies, page ranges | `PdfDocument.SetViewerPreferences`, `PdfDocument.SetPrintPreferences`, `PdfViewerPreferences.ForPrint` | pages | readback+qpdf | unmapped | |
-| pages.viewerprefs.window | Write window flags | `PdfViewerPreferences.CenterWindow`, `PdfViewerPreferences.FitWindow`, `PdfViewerPreferences.HideMenubar`, `PdfViewerPreferences.HideToolbar`, `PdfViewerPreferences.HideWindowUI`, `PdfViewerPreferences.DisplayDocTitle` | pages | readback | unmapped |  |
-| pages.viewerprefs.print | Write print scaling, duplex, copies, tray choice and page ranges | `PdfViewerPreferences.PrintScaling`, `PdfViewerPreferences.Duplex`, `PdfViewerPreferences.NumCopies`, `PdfViewerPreferences.PickTrayByPdfSize`, `PdfViewerPreferences.PrintPageRange`, `PdfViewerPreferences.Dictionary` | pages | readback | unmapped |  |
-| pages.viewerprefs.areas | Write view and print areas and clips | `PdfViewerPreferences.PrintArea`, `PdfViewerPreferences.PrintClip`, `PdfViewerPreferences.ViewArea`, `PdfViewerPreferences.ViewClip` | pages | readback | unmapped |  |
-| pages.errors | Out-of-range indexes, empty ranges and duplicate indexes fail with an argument error and leave the document unchanged | `PdfDocument.RemovePages`, `PdfDocument.ReorderPages` | pages | construction | unmapped | |
+| pages.reorder | Reorder pages by a new order; move a page | `PdfDocument.ReorderPages`, `PdfDocument.MovePage` | pages | construction+readback+qpdf | covered | own:pages/reorder/*, own:pages/errors/reorder-move-out-of-range, own:pages/errors/reorder-not-a-permutation, own:pages/errors/reorder-out-of-range, own:pages/errors/reorder-too-short |
+| pages.delete | Delete one or several pages; outlines, links, names, labels and form fields that pointed at them are repaired | `PdfDocument.RemovePage`, `PdfDocument.RemovePages` | pages | construction+readback+qpdf | covered | own:pages/delete/* |
+| pages.insert | Insert a blank page at an index with a size | `PdfDocument.InsertBlankPage` | pages | construction+readback+qpdf | covered | own:pages/insert/* |
+| pages.duplicate | Duplicate a page as an independent copy | `PdfDocument.DuplicatePage` | pages | construction+readback+qpdf | covered | own:pages/duplicate/*, own:pages/errors/duplicate-out-of-range |
+| pages.rotate | Rotate a page by a delta or set its rotation; non-multiples of 90 refused | `PdfDocument.RotatePage`, `PdfDocument.SetPageRotation` | pages | construction+readback+qpdf | covered | own:pages/rotate/* |
+| pages.import | Import pages from another document at an index, copying the dependency graph, inherited attributes materialised | `PdfDocument.ImportPages` | pages | construction+readback+qpdf | covered | own:pages/import/all-appended, own:pages/import/annotations-and-links-follow, own:pages/import/at-start, own:pages/import/chosen-pages-at-index, own:pages/import/editable-source, own:pages/import/encrypted-source-into-plain, own:pages/import/from-the-same-document, own:pages/import/incremental, own:pages/import/inherited-attributes-materialised, own:pages/import/into-empty-document, own:pages/import/labels-follow-pages, own:pages/import/named-destinations-renamed, own:pages/import/no-labels-no-entry, own:pages/import/same-pages-twice-get-own-annotations, own:pages/import/version-not-lowered, own:pages/import/version-raised-to-source |
+| pages.import.fields | `ImportFormFields`: fields are copied and name clashes get `_2`, `_3` | `PdfImportOptions.ImportFormFields` | pages | construction+readback+qpdf | covered | own:pages/import-fields/* |
+| pages.import.outlines | `ImportOutlines`: outline entries for the imported pages | `PdfImportOptions.ImportOutlines` | pages | construction+readback+qpdf | covered | own:pages/import-outlines/* |
+| pages.import.structure | `ImportStructure`: the structure tree pruned to the imported pages | `PdfImportOptions.ImportStructure` | pages | construction+readback+qpdf | covered | own:pages/import-structure/* |
+| pages.import.appearances | A source with `/NeedAppearances` has its generated appearances baked into the copied widgets | `PdfDocument.ImportPages` | pages | construction+readback+qpdf | covered | own:pages/import-appearances/baked-into-widgets |
+| pages.merge | Merge documents in order into a new one | `PdfDocument.Merge` | pages | construction+readback+qpdf | covered | own:pages/merge/* |
+| pages.split | Split by ranges and by pages per part; shared resources copied whole | `PdfDocument.Split`, `PdfPageRange.*` | pages | construction+readback+qpdf | covered | own:pages/split/*, own:pages/errors/split-ranges |
+| pages.refs | Imports and splits through the same document drop references past the starting object mark | `PdfDocument.ImportPages` | pages | construction+readback+qpdf+invariant | covered | own:pages/import/from-the-same-document, own:pages/import/self-import-of-rich-document, own:pages/import/twice-from-the-same-document |
+| pages.box.set | Set and clear the media, crop, bleed, trim and art boxes | `PdfPage.SetMediaBox`, `PdfPage.SetCropBox`, `PdfPage.SetBleedBox`, `PdfPage.SetTrimBox`, `PdfPage.SetArtBox`, `PdfPage.ClearCropBox`, `PdfPage.ClearBleedBox`, `PdfPage.ClearTrimBox`, `PdfPage.ClearArtBox` | pages | construction+readback+qpdf | covered | own:pages/box/* |
+| pages.box.rotate | `SetRotate`, `ClearRotate`, `SetUserUnit`, `ClearUserUnit` | `PdfPage.SetRotate`, `PdfPage.ClearRotate`, `PdfPage.SetUserUnit`, `PdfPage.ClearUserUnit` | pages | construction+readback+qpdf | covered | own:pages/rotate-unit/* |
+| pages.box.color | Box colour information written per box | `PdfPage.SetBoxColorInfo` | pages | construction+readback+qpdf | covered | own:pages/box-color/* |
+| pages.print.page | Page print geometry: trim, bleed and slug margins, printer marks | `PdfPage.SetPrintGeometry`, `PdfPrintMargins.*`, `PdfPrinterMarks.*` | pages | construction+readback+qpdf+invariant | covered | own:pages/print/page-bleed, own:pages/print/page-bleed-and-slug, own:pages/print/page-clears-existing-crop, own:pages/print/page-crop-and-registration-marks, own:pages/print/page-crop-marks, own:pages/print/page-empty-trim-refused, own:pages/print/page-incremental, own:pages/print/page-marks-sized-by-options, own:pages/print/page-no-marks-leaves-content, own:pages/print/page-per-side-margins, own:pages/print/page-registration-marks-only, own:pages/print/page-slug-at-minimum, own:pages/print/page-slug-too-small-for-marks, own:pages/print/page-uniform-margins-equal-numbers |
+| pages.print.document | Document print geometry for every page | `PdfDocument.SetPrintGeometry` | pages | construction+readback+qpdf | covered | own:pages/print/document-bleed, own:pages/print/document-bleed-and-slug, own:pages/print/document-keeps-trim-of-each-page, own:pages/print/document-marks, own:pages/print/document-per-side-margins, own:pages/print/document-slug-too-small |
+| pages.viewerprefs | Set viewer preferences; print preferences with scaling, duplex, copies, page ranges | `PdfDocument.SetViewerPreferences`, `PdfDocument.SetPrintPreferences`, `PdfViewerPreferences.ForPrint` | pages | construction+readback+qpdf | covered | own:pages/viewerprefs/copies-tray-and-ranges, own:pages/viewerprefs/existing-entries-kept, own:pages/viewerprefs/for-print, own:pages/viewerprefs/for-print-minimal, own:pages/viewerprefs/incremental, own:pages/viewerprefs/print-preferences, own:pages/viewerprefs/print-preferences-keep-window-flags, own:pages/viewerprefs/print-preferences-partial, own:pages/viewerprefs/print-preferences-refused, own:pages/viewerprefs/refused-beyond-page-count, own:pages/viewerprefs/refused-descending-ranges, own:pages/viewerprefs/refused-empty-range-pair, own:pages/viewerprefs/refused-num-copies-zero, own:pages/viewerprefs/refused-overlapping-ranges, own:pages/viewerprefs/refused-reversed-range, own:pages/viewerprefs/refused-undefined-duplex, own:pages/viewerprefs/refused-undefined-scaling, own:pages/viewerprefs/unknown-entries-kept, own:pages/viewerprefs/window-flags-true |
+| pages.viewerprefs.window | Write window flags | `PdfViewerPreferences.CenterWindow`, `PdfViewerPreferences.FitWindow`, `PdfViewerPreferences.HideMenubar`, `PdfViewerPreferences.HideToolbar`, `PdfViewerPreferences.HideWindowUI`, `PdfViewerPreferences.DisplayDocTitle` | pages | construction+readback+qpdf | covered | own:pages/viewerprefs/window-center-window-alone, own:pages/viewerprefs/window-display-doc-title-alone, own:pages/viewerprefs/window-fit-window-alone, own:pages/viewerprefs/window-flags-false, own:pages/viewerprefs/window-flags-true, own:pages/viewerprefs/window-hide-menubar-alone, own:pages/viewerprefs/window-hide-toolbar-alone, own:pages/viewerprefs/window-hide-window-ui-alone |
+| pages.viewerprefs.print | Write print scaling, duplex, copies, tray choice and page ranges | `PdfViewerPreferences.PrintScaling`, `PdfViewerPreferences.Duplex`, `PdfViewerPreferences.NumCopies`, `PdfViewerPreferences.PickTrayByPdfSize`, `PdfViewerPreferences.PrintPageRange`, `PdfViewerPreferences.Dictionary` | pages | construction+readback+qpdf | covered | own:pages/viewerprefs/copies-tray-and-ranges, own:pages/viewerprefs/duplex-long-edge, own:pages/viewerprefs/duplex-short-edge, own:pages/viewerprefs/duplex-simplex, own:pages/viewerprefs/for-print, own:pages/viewerprefs/page-range-spans, own:pages/viewerprefs/scaling-app-default, own:pages/viewerprefs/scaling-none |
+| pages.viewerprefs.areas | Write view and print areas and clips | `PdfViewerPreferences.PrintArea`, `PdfViewerPreferences.PrintClip`, `PdfViewerPreferences.ViewArea`, `PdfViewerPreferences.ViewClip` | pages | construction+readback+qpdf | covered | own:pages/viewerprefs/print-area-art, own:pages/viewerprefs/print-area-bleed, own:pages/viewerprefs/print-area-crop, own:pages/viewerprefs/print-area-media, own:pages/viewerprefs/print-area-trim, own:pages/viewerprefs/print-clip-art, own:pages/viewerprefs/print-clip-bleed, own:pages/viewerprefs/print-clip-crop, own:pages/viewerprefs/print-clip-media, own:pages/viewerprefs/print-clip-trim, own:pages/viewerprefs/view-area-art, own:pages/viewerprefs/view-area-bleed, own:pages/viewerprefs/view-area-crop, own:pages/viewerprefs/view-area-media, own:pages/viewerprefs/view-area-trim, own:pages/viewerprefs/view-clip-art, own:pages/viewerprefs/view-clip-bleed, own:pages/viewerprefs/view-clip-crop, own:pages/viewerprefs/view-clip-media, own:pages/viewerprefs/view-clip-trim |
+| pages.errors | Out-of-range indexes, empty ranges and duplicate indexes fail with an argument error and leave the document unchanged | `PdfDocument.RemovePages`, `PdfDocument.ReorderPages` | pages | construction+readback+qpdf | covered | own:pages/errors/*, own:pages/box-color/media-box-has-none, own:pages/box/box-index-out-of-range, own:pages/box/empty-rectangles-refused, own:pages/print/document-slug-too-small, own:pages/print/page-empty-trim-refused, own:pages/print/page-slug-too-small-for-marks, own:pages/rotate-unit/refused, own:pages/rotate/not-a-multiple-of-90, own:pages/viewerprefs/print-preferences-refused, own:pages/viewerprefs/refused-beyond-page-count, own:pages/viewerprefs/refused-descending-ranges, own:pages/viewerprefs/refused-empty-range-pair, own:pages/viewerprefs/refused-num-copies-zero, own:pages/viewerprefs/refused-overlapping-ranges, own:pages/viewerprefs/refused-reversed-range, own:pages/viewerprefs/refused-undefined-duplex, own:pages/viewerprefs/refused-undefined-scaling |
 
 ## forms: filling, resetting, renaming and flattening
 
