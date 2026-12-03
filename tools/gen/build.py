@@ -38,6 +38,7 @@ SUITES = [
     "layout",
     "forms",
     "annotate",
+    "sign",
 ]
 
 
@@ -90,6 +91,9 @@ def all_specs(suites: list[str]) -> list:
     if "annotate" in suites:
         from gen import annotate_cases, annotate_red
         out += annotate_cases.cases() + annotate_red.cases()
+    if "sign" in suites:
+        from gen import sign_cases
+        out += sign_cases.cases()
     return out
 
 
