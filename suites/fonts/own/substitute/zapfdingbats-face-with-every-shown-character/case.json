@@ -1,0 +1,99 @@
+{
+ "id": "own:fonts/substitute/zapfdingbats-face-with-every-shown-character",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Which face each font gets) (the first face that has every shown character: Noto Sans Symbols when Symbols 2 lacks one)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.embed",
+  "feature:fonts.package.faces"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "package"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "match": "ZapfDingbats",
+       "expect": {
+        "has_tag": true,
+        "name_without_tag": "ZapfDingbats",
+        "program": {
+         "has_name": false,
+         "advances_match_widths": true
+        }
+       },
+       "boxes": {
+        "61": [
+         [
+          0.051,
+          0.0,
+          0.577,
+          0.775
+         ]
+        ],
+        "62": [
+         [
+          0.051,
+          -0.072,
+          0.669,
+          0.793
+         ]
+        ],
+        "63": [
+         [
+          0.051,
+          -0.038,
+          0.597,
+          0.758
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "entries": [
+     {
+      "base_font": "ZapfDingbats",
+      "outcome": "Embedded",
+      "missing_codes": []
+     }
+    ]
+   }
+  }
+ }
+}

@@ -56,7 +56,7 @@ matching cases and a row marked `unmapped` has none.
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
 | create | 55 | 40 | 9 | 5 | 1 |
-| fonts | 34 | 6 | 5 | 23 | 0 |
+| fonts | 35 | 34 | 0 | 0 | 1 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 50 | 0 | 0 | 48 | 2 |
 | pdfa | 12 | 0 | 0 | 12 | 0 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 424 | 27 | 252 | 13 |
+| **total** | 717 | 452 | 22 | 229 | 14 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -83,14 +83,14 @@ matching cases and a row marked `unmapped` has none.
 | safety | 21 | 14 | 0 | 7 | 0 |
 | write | 33 | 33 | 0 | 0 | 0 |
 | model | 36 | 36 | 0 | 0 | 0 |
-| - | 13 | 0 | 0 | 0 | 13 |
+| - | 14 | 0 | 0 | 0 | 14 |
 | filters | 15 | 15 | 0 | 0 | 0 |
 | extract | 35 | 35 | 0 | 0 | 0 |
 | interpret | 70 | 61 | 8 | 1 | 0 |
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
 | create | 53 | 40 | 9 | 4 | 0 |
-| fonts | 34 | 6 | 5 | 23 | 0 |
+| fonts | 34 | 34 | 0 | 0 | 0 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 48 | 0 | 0 | 48 | 0 |
 | pdfa | 12 | 0 | 0 | 12 | 0 |
@@ -101,7 +101,7 @@ matching cases and a row marked `unmapped` has none.
 | layout | 132 | 42 | 3 | 87 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 716 | 424 | 27 | 252 | 13 |
+| **total** | 717 | 452 | 22 | 229 | 14 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -557,40 +557,41 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| fonts.file.open | Open TrueType, OpenType-CFF and bare CFF programs; face index; kind | `PdfFontFile.Open`, `PdfFontFile.Kind`, `PdfFontFile.Data`, `PdfFontFile.PostScriptName`, `PdfFontFile.GlyphCount`, `PdfFontFile.UnitsPerEm`, `PdfFontFileKind.*` | fonts | construction | partial | own:fonts/file/open-lookups |
-| fonts.file.lookup | Glyph lookup by Unicode, name and symbolic code; glyph names; advance widths | `PdfFontFile.GetGlyphForUnicode`, `PdfFontFile.GetGlyphForName`, `PdfFontFile.GetGlyphForSymbolicCode`, `PdfFontFile.GetGlyphName`, `PdfFontFile.GetAdvanceWidth`, `PdfFontFile.TryGetAdvanceWidth`, `PdfFontFile.HasGlyphNames`, `PdfFontFile.HasSymbolicCmap`, `PdfFontFile.HasUnicodeCmap` | fonts | construction | partial | own:fonts/file/open-lookups |
-| fonts.file.rights | Embedding rights from `fsType`: installable, editable, preview and print, restricted, bitmap only; subsetting allowed | `PdfFontFile.FsType`, `PdfFontFile.EmbeddingRights`, `PdfFontFile.AllowsEmbedding`, `PdfFontFile.AllowsSubsetting`, `PdfFontEmbeddingRights.*` | fonts | spec | partial | own:fonts/file/open-lookups |
-| fonts.embed.program | Embed a font program into an existing non-embedded font: subset, widths, `/ToUnicode`, symbolic fonts | `PdfDocument.EmbedFontProgram`, `PdfFontEmbedResult.*` | fonts | readback+verapdf | partial | own:fonts/embed/program-subset-keeps-widths |
-| fonts.embed.widths | Width policy: adjust the program to the PDF's widths, keep the program's, or refuse; changes reported; tolerance | `PdfFontEmbedOptions.Widths`, `PdfFontEmbedOptions.MaxWidthDifference`, `PdfFontWidthPolicy.*`, `PdfFontWidthChange.*` | fonts | readback+verapdf | covered | own:fonts/embed/program-subset-keeps-widths, own:fonts/embed/widths-adjust-program, own:fonts/embed/widths-keep-program, own:fonts/embed/widths-refuse |
-| fonts.embed.missing | Missing glyphs: refuse, or use `.notdef` | `PdfFontEmbedOptions.MissingGlyphs`, `PdfMissingGlyphPolicy.*` | fonts | readback | covered | own:fonts/embed/missing-glyph-refused, own:fonts/embed/missing-glyph-uses-notdef |
+| fonts.file.open | Open TrueType, OpenType-CFF and bare CFF programs; face index; kind | `PdfFontFile.Open`, `PdfFontFile.Kind`, `PdfFontFile.Data`, `PdfFontFile.PostScriptName`, `PdfFontFile.GlyphCount`, `PdfFontFile.UnitsPerEm`, `PdfFontFileKind.*` | fonts | construction | covered | own:fonts/file/open-bare-cff, own:fonts/file/open-collection-face-index, own:fonts/file/open-damaged-refused, own:fonts/file/open-face-index-out-of-range, own:fonts/file/open-lookups, own:fonts/file/open-negative-face-index, own:fonts/file/open-opentype-cff, own:fonts/file/open-symbolic-cmap, own:fonts/file/open-without-cmap |
+| fonts.file.lookup | Glyph lookup by Unicode, name and symbolic code; glyph names; advance widths | `PdfFontFile.GetGlyphForUnicode`, `PdfFontFile.GetGlyphForName`, `PdfFontFile.GetGlyphForSymbolicCode`, `PdfFontFile.GetGlyphName`, `PdfFontFile.GetAdvanceWidth`, `PdfFontFile.TryGetAdvanceWidth`, `PdfFontFile.HasGlyphNames`, `PdfFontFile.HasSymbolicCmap`, `PdfFontFile.HasUnicodeCmap` | fonts | construction | covered | own:fonts/file/advance-of-missing-glyph, own:fonts/file/open-bare-cff, own:fonts/file/open-lookups, own:fonts/file/open-opentype-cff, own:fonts/file/open-symbolic-cmap, own:fonts/file/open-without-cmap, own:fonts/file/try-advance-never-throws |
+| fonts.file.rights | Embedding rights from `fsType`: installable, editable, preview and print, restricted, bitmap only; subsetting allowed | `PdfFontFile.FsType`, `PdfFontFile.EmbeddingRights`, `PdfFontFile.AllowsEmbedding`, `PdfFontFile.AllowsSubsetting`, `PdfFontEmbeddingRights.*` | fonts | spec | covered | own:fonts/file/open-lookups, own:fonts/file/rights-bitmaponly, own:fonts/file/rights-editable, own:fonts/file/rights-installable, own:fonts/file/rights-nosubset, own:fonts/file/rights-preview, own:fonts/file/rights-restricted, own:fonts/file/rights-restricted-preview-mix |
+| fonts.embed.program | Embed a font program into an existing non-embedded font: subset, widths, `/ToUnicode`, symbolic fonts | `PdfDocument.EmbedFontProgram`, `PdfFontEmbedResult.*` | fonts | readback+verapdf | covered | own:fonts/embed/adjust-program-satisfies-widths, own:fonts/embed/keep-program-leaves-widths-disagreeing, own:fonts/embed/largest-program-whole, own:fonts/embed/program-removes-input-defect, own:fonts/embed/program-subset-keeps-widths, own:fonts/embed/symbolic-program |
+| fonts.embed.widths | Width policy: adjust the program to the PDF's widths, keep the program's, or refuse; changes reported; tolerance | `PdfFontEmbedOptions.Widths`, `PdfFontEmbedOptions.MaxWidthDifference`, `PdfFontWidthPolicy.*`, `PdfFontWidthChange.*` | fonts | readback+verapdf | covered | own:fonts/embed/adjust-program-satisfies-widths, own:fonts/embed/keep-program-leaves-widths-disagreeing, own:fonts/embed/program-subset-keeps-widths, own:fonts/embed/widths-adjust-program, own:fonts/embed/widths-keep-program, own:fonts/embed/widths-refuse |
+| fonts.embed.missing | Missing glyphs: refuse, or use `.notdef` | `PdfFontEmbedOptions.MissingGlyphs`, `PdfMissingGlyphPolicy.*` | fonts | readback | covered | own:fonts/embed/cids-no-unicode-means-missing, own:fonts/embed/code-to-unicode-absent-means-missing, own:fonts/embed/missing-glyph-refused, own:fonts/embed/missing-glyph-uses-notdef |
 | fonts.embed.codes | `Codes` limits the embedded subset to those codes | `PdfFontEmbedOptions.Codes` | fonts | readback | covered | own:fonts/embed/codes-limit-subset |
-| fonts.embed.subset | `Subset` subset or whole program | `PdfFontEmbedOptions.Subset` | fonts | readback | covered | own:fonts/embed/program-subset-keeps-widths, own:fonts/embed/program-whole |
-| fonts.embed.replace | `Replace` swaps an embedded program for another | `PdfFontEmbedOptions.Replace` | fonts | readback | unmapped |  |
-| fonts.embed.glyphforcode | `GlyphForCode` chooses the glyph of a code | `PdfFontEmbedOptions.GlyphForCode` | fonts | readback | unmapped |  |
-| fonts.embed.cids | `CidsAreGlyphIds` for Type 0 fonts | `PdfFontEmbedOptions.CidsAreGlyphIds` | fonts | readback | unmapped |  |
+| fonts.embed.subset | `Subset` subset or whole program | `PdfFontEmbedOptions.Subset` | fonts | readback | covered | own:fonts/embed/largest-program-whole, own:fonts/embed/program-subset-keeps-widths, own:fonts/embed/program-whole |
+| fonts.embed.replace | `Replace` swaps an embedded program for another | `PdfFontEmbedOptions.Replace` | fonts | readback | covered | own:fonts/embed/replace-off-keeps-first-program, own:fonts/embed/replace-swaps-program |
+| fonts.embed.glyphforcode | `GlyphForCode` chooses the glyph of a code | `PdfFontEmbedOptions.GlyphForCode` | fonts | readback | covered | own:fonts/embed/glyph-for-code, own:fonts/embed/glyph-for-code-nonpositive-defaults |
+| fonts.embed.cids | `CidsAreGlyphIds` for Type 0 fonts | `PdfFontEmbedOptions.CidsAreGlyphIds` | fonts | readback | covered | own:fonts/embed/cids-are-glyph-ids, own:fonts/embed/cids-glyph-id-out-of-range, own:fonts/embed/cids-no-unicode-means-missing, own:fonts/embed/cids-through-unicode |
 | fonts.embed.rights | `IgnoreEmbeddingRestrictions` overrides the program's rights | `PdfFontEmbedOptions.IgnoreEmbeddingRestrictions` | fonts | construction | covered | own:fonts/embed/rights-ignored, own:fonts/embed/rights-restricted-refused |
-| fonts.embed.writetounicode | `WriteToUnicode` writes a `/ToUnicode` from the program | `PdfFontEmbedOptions.WriteToUnicode` | fonts | readback+pdftotext | unmapped |  |
-| fonts.embed.overridetounicode | `OverrideToUnicode` replaces an existing map; off keeps it | `PdfFontEmbedOptions.OverrideToUnicode` | fonts | readback+pdftotext | unmapped |  |
-| fonts.embed.codetounicode | `CodeToUnicode` gives caller text for codes | `PdfFontEmbedOptions.CodeToUnicode` | fonts | readback+pdftotext | unmapped |  |
-| fonts.embed.errors | Failures with a reason and the codes: no glyph, rights forbid, already embedded, Type 3, unsupported font or program, width mismatch, too large | `PdfFontEmbedException.*`, `PdfFontEmbedFailure.*`, `PdfFontEmbeddingException.*` | fonts | construction | partial | own:fonts/embed/already-embedded-refused, own:fonts/embed/cff-program-unsupported, own:fonts/embed/rights-restricted-refused |
+| fonts.embed.writetounicode | `WriteToUnicode` writes a `/ToUnicode` from the program | `PdfFontEmbedOptions.WriteToUnicode` | fonts | readback+pdftotext | covered | own:fonts/embed/write-tounicode-not-needed, own:fonts/embed/write-tounicode-off, own:fonts/embed/write-tounicode-on |
+| fonts.embed.overridetounicode | `OverrideToUnicode` replaces an existing map; off keeps it | `PdfFontEmbedOptions.OverrideToUnicode` | fonts | readback+pdftotext | covered | own:fonts/embed/override-tounicode-off-keeps-entry, own:fonts/embed/override-tounicode-on-replaces-entry |
+| fonts.embed.codetounicode | `CodeToUnicode` gives caller text for codes | `PdfFontEmbedOptions.CodeToUnicode` | fonts | readback+pdftotext | covered | own:fonts/embed/code-to-unicode-absent-means-missing, own:fonts/embed/code-to-unicode-selects-glyph, own:fonts/embed/code-to-unicode-text-only |
+| fonts.embed.errors | Failures with a reason and the codes: no glyph, rights forbid, already embedded, Type 3, unsupported font or program, width mismatch | `PdfFontEmbedException.*`, `PdfFontEmbedFailure.*`, `PdfFontEmbeddingException.*` | fonts | construction | covered | own:fonts/embed/already-embedded-refused, own:fonts/embed/cff-program-unsupported, own:fonts/embed/cid-font-type0-descendant-unsupported, own:fonts/embed/cids-glyph-id-out-of-range, own:fonts/embed/rights-restricted-refused, own:fonts/embed/type3-refused |
+| fonts.embed.toolarge | The refusal `TooLarge` for a program or character id range past a bound | `PdfFontEmbedFailure.TooLarge` | - | - | api-shape-only | The bound sits at the format's own maxima (65 535 glyphs, 16-bit character ids), so no valid font program reaches it: a 65 535-glyph program embeds (own:fonts/embed/largest-program-whole) and ids beyond the program are reported as missing codes. |
 | fonts.tounicode.set | Set a font's `/ToUnicode` from a map, with code length and override | `PdfDocument.SetToUnicode` | fonts | readback+pdftotext | covered | own:fonts/tounicode/set |
-| fonts.tounicode.fill | Add missing `/ToUnicode` maps across the document, with a caller chooser for codes no source can read; the report lists fonts and codes | `PdfDocument.AddMissingToUnicode`, `PdfToUnicodeOptions.*`, `PdfToUnicodeReport.*`, `PdfToUnicodeEntry.*`, `PdfUnmappedCode.*` | fonts | readback+pdftotext | unmapped | |
-| fonts.widths.match | Make embedded programs' advance widths match the PDF's `/Widths` within a tolerance | `PdfDocument.MatchEmbeddedFontWidths`, `PdfWidthMatchOptions.*`, `PdfWidthMatchReport.*`, `PdfWidthMatchEntry.*`, `PdfWidthMatchOutcome.*` | fonts | readback+verapdf | unmapped | |
-| fonts.substitute.embed | Embed substitute subsets for non-embedded fonts; the report says what happened per font | `PdfDocument.EmbedSubstituteFonts`, `PdfSubstituteEmbedReport.*`, `PdfSubstituteEntry.*`, `PdfSubstituteOutcome.*` | fonts | readback+verapdf | unmapped |  |
-| fonts.substitute.provider | `Provider` supplies the faces; none registered is reported | `PdfSubstituteEmbedOptions.Provider` | fonts | readback | unmapped |  |
-| fonts.substitute.widths | `Widths` policy for the subset's advances | `PdfSubstituteEmbedOptions.Widths` | fonts | readback+verapdf | unmapped |  |
-| fonts.substitute.subset | `Subset` | `PdfSubstituteEmbedOptions.Subset` | fonts | readback | unmapped |  |
-| fonts.substitute.face | A caller's face for fonts with no substitute | `PdfSubstituteEmbedOptions.FaceForFont`, `PdfSubstituteRequest.*` | fonts | readback | unmapped | |
-| fonts.notdef.find | Find text that shows `.notdef`, by source (page, form, annotation appearance), visibility and optional content | `PdfDocument.FindNotdefText`, `PdfNotdefRun.*`, `PdfNotdefSource.*` | fonts | construction | unmapped | |
-| fonts.notdef.remove | Remove `.notdef` text and report what was removed and what was kept and why | `PdfDocument.RemoveNotdefText`, `PdfNotdefRemoval.*`, `PdfNotdefKept.*`, `PdfNotdefKeepReason.*` | fonts | readback+pdftotext | unmapped |  |
-| fonts.notdef.scope | `Scope` invisible only or all | `PdfNotdefRemoveOptions.Scope`, `PdfNotdefScope.*` | fonts | readback | unmapped |  |
-| fonts.notdef.dryrun | `DryRun` reports without changing | `PdfNotdefRemoveOptions.DryRun` | fonts | readback | unmapped |  |
-| fonts.notdef.include | `Include` filters runs | `PdfNotdefRemoveOptions.Include` | fonts | readback | unmapped |  |
-| fonts.provider | The font provider contract: a request describes name, family, flags and ordering; the answer is a face with fallbacks and a code-point map | `IPdfFontProvider.*`, `PdfFontRequest.*`, `PdfSubstituteFont.*` | fonts | construction | unmapped | |
-| fonts.provider.registry | Registering a provider, the default provider, and the system-font switch (off by default) | `PdfFontProviders.Register`, `PdfFontProviders.Default`, `PdfFontProviders.UseSystemFonts`, `PdfDocument.FontProvider` | fonts | invariant | unmapped | |
-| fonts.package.register | The Fonts package registers itself as the default provider and names itself | `FontsPackage.*` | fonts | construction | unmapped | |
-| fonts.package.faces | Liberation Sans, Serif and Mono for the twelve Helvetica, Times and Courier faces; symbol and dingbat substitutes; family, bold, italic, bytes and stream | `SubstituteFace.*`, `SubstituteFonts.AllFaces`, `SubstituteFonts.StandardNames` | fonts | construction | unmapped | |
-| fonts.package.lookup | Look up a face and its fallback chain by base font name; remap Symbol code points | `SubstituteFonts.TryFind`, `SubstituteFonts.GetChain`, `SubstituteFonts.RemapSymbolCodePoint` | fonts | construction | unmapped | |
+| fonts.tounicode.fill | Add missing `/ToUnicode` maps across the document, with a caller chooser for codes no source can read; the report lists fonts and codes | `PdfDocument.AddMissingToUnicode`, `PdfToUnicodeOptions.*`, `PdfToUnicodeReport.*`, `PdfToUnicodeEntry.*`, `PdfUnmappedCode.*` | fonts | readback+pdftotext | covered | own:fonts/tounicode/fill-caller-text, own:fonts/tounicode/fill-from-glyph-names, own:fonts/tounicode/fill-rewrites-boundary-crossing-range, own:fonts/tounicode/fill-skips-fonts-the-encoding-explains, own:fonts/tounicode/fill-unreadable-codes-reported |
+| fonts.widths.match | Make embedded programs' advance widths match the PDF's `/Widths` within a tolerance | `PdfDocument.MatchEmbeddedFontWidths`, `PdfWidthMatchOptions.*`, `PdfWidthMatchReport.*`, `PdfWidthMatchEntry.*`, `PdfWidthMatchOutcome.*` | fonts | readback+verapdf | covered | own:fonts/widths/match-already-matching, own:fonts/widths/match-rewrites-cff-charstring-widths, own:fonts/widths/match-satisfies-the-widths-clause, own:fonts/widths/match-tolerance-below-difference-rewrites, own:fonts/widths/match-tolerance-ignores-small-differences, own:fonts/widths/match-truetype-is-not-rewritten |
+| fonts.substitute.embed | Embed substitute subsets for non-embedded fonts; the report says what happened per font | `PdfDocument.EmbedSubstituteFonts`, `PdfSubstituteEmbedReport.*`, `PdfSubstituteEntry.*`, `PdfSubstituteOutcome.*` | fonts | readback+verapdf | covered | own:fonts/substitute/caller-face-for-a-font-with-no-substitute, own:fonts/substitute/entry-outcomes-embedded-already-none, own:fonts/substitute/pdf-widths-win-over-the-faces-advances, own:fonts/substitute/standard-faces-keep-widths-and-names, own:fonts/substitute/symbol-every-annex-d-code-draws-its-own-character, own:fonts/substitute/symbol-first-face-with-every-shown-character, own:fonts/substitute/symbol-greek-uses-noto-sans-math, own:fonts/substitute/type0-without-tounicode-is-not-done, own:fonts/substitute/zapfdingbats-codes-no-face-covers-are-reported-missing, own:fonts/substitute/zapfdingbats-face-with-every-shown-character, own:fonts/substitute/zapfdingbats-uses-noto-sans-symbols-2 |
+| fonts.substitute.provider | `Provider` supplies the faces; none registered is reported | `PdfSubstituteEmbedOptions.Provider` | fonts | readback | covered | own:fonts/provider/registered-provider-serves-embedding, own:fonts/substitute/no-provider-is-reported, own:fonts/substitute/provider-of-the-caller-supplies-the-face, own:fonts/substitute/provider-set-on-the-document |
+| fonts.substitute.widths | `Widths` policy for the subset's advances | `PdfSubstituteEmbedOptions.Widths` | fonts | readback+verapdf | covered | own:fonts/substitute/pdf-widths-win-over-the-faces-advances, own:fonts/substitute/widths-keep-program-leaves-advances, own:fonts/substitute/widths-refuse-leaves-font-unembedded |
+| fonts.substitute.subset | `Subset` | `PdfSubstituteEmbedOptions.Subset` | fonts | readback | covered | own:fonts/substitute/subset-off-embeds-the-whole-face, own:fonts/substitute/subset-on-keeps-the-shown-glyphs |
+| fonts.substitute.face | A caller's face for fonts with no substitute | `PdfSubstituteEmbedOptions.FaceForFont`, `PdfSubstituteRequest.*` | fonts | readback | covered | own:fonts/substitute/caller-face-for-a-font-with-no-substitute, own:fonts/substitute/caller-face-restricted-font-is-refused, own:fonts/substitute/caller-face-with-cff-outlines-is-refused |
+| fonts.notdef.find | Find text that shows `.notdef`, by source (page, form, annotation appearance), visibility and optional content | `PdfDocument.FindNotdefText`, `PdfNotdefRun.*`, `PdfNotdefSource.*` | fonts | construction | covered | own:fonts/notdef/find-sources-visibility-and-groups |
+| fonts.notdef.remove | Remove `.notdef` text and report what was removed and what was kept and why | `PdfDocument.RemoveNotdefText`, `PdfNotdefRemoval.*`, `PdfNotdefKept.*`, `PdfNotdefKeepReason.*` | fonts | readback+pdftotext | covered | own:fonts/notdef/remove-all-scope, own:fonts/notdef/remove-dry-run-changes-nothing, own:fonts/notdef/remove-include-filter-by-page-and-font, own:fonts/notdef/remove-include-keeps-matching-runs, own:fonts/notdef/remove-invisible-only-by-default |
+| fonts.notdef.scope | `Scope` invisible only or all | `PdfNotdefRemoveOptions.Scope`, `PdfNotdefScope.*` | fonts | readback | covered | own:fonts/notdef/remove-all-scope, own:fonts/notdef/remove-invisible-only-by-default |
+| fonts.notdef.dryrun | `DryRun` reports without changing | `PdfNotdefRemoveOptions.DryRun` | fonts | readback | covered | own:fonts/notdef/remove-dry-run-changes-nothing |
+| fonts.notdef.include | `Include` filters runs | `PdfNotdefRemoveOptions.Include` | fonts | readback | covered | own:fonts/notdef/remove-include-filter-by-page-and-font, own:fonts/notdef/remove-include-keeps-matching-runs |
+| fonts.provider | The font provider contract: a request describes name, family, flags and ordering; the answer is a face with fallbacks and a code-point map | `IPdfFontProvider.*`, `PdfFontRequest.*`, `PdfSubstituteFont.*` | fonts | construction | covered | own:fonts/package/provider-answers-by-name-and-style, own:fonts/package/provider-symbol-answer-carries-fallbacks-and-code-point-map, own:fonts/provider/caller-provider-answers-with-face-and-cache-key, own:fonts/provider/caller-provider-sees-the-request, own:fonts/substitute/provider-of-the-caller-supplies-the-face |
+| fonts.provider.registry | Registering a provider, the default provider, and the system-font switch (on by default; off makes the chain independent of the machine) | `PdfFontProviders.Register`, `PdfFontProviders.Default`, `PdfFontProviders.UseSystemFonts`, `PdfDocument.FontProvider` | fonts | invariant | covered | own:fonts/provider/registered-provider-serves-embedding, own:fonts/provider/registry-register-adds-a-provider-behind-system-fonts, own:fonts/provider/registry-system-fonts-switch, own:fonts/substitute/provider-set-on-the-document |
+| fonts.package.register | The Fonts package registers itself as the default provider and names itself | `FontsPackage.*` | fonts | construction | covered | own:fonts/package/faces-are-the-upstream-releases-byte-for-byte, own:fonts/package/provider-answers-by-name-and-style, own:fonts/provider/registry-register-adds-a-provider-behind-system-fonts |
+| fonts.package.faces | Liberation Sans, Serif and Mono for the twelve Helvetica, Times and Courier faces; symbol and dingbat substitutes; family, bold, italic, bytes and stream | `SubstituteFace.*`, `SubstituteFonts.AllFaces`, `SubstituteFonts.StandardNames` | fonts | construction | covered | own:fonts/package/faces-are-the-upstream-releases-byte-for-byte, own:fonts/substitute/standard-faces-keep-widths-and-names, own:fonts/substitute/symbol-every-annex-d-code-draws-its-own-character, own:fonts/substitute/symbol-first-face-with-every-shown-character, own:fonts/substitute/symbol-greek-uses-noto-sans-math, own:fonts/substitute/zapfdingbats-codes-no-face-covers-are-reported-missing, own:fonts/substitute/zapfdingbats-face-with-every-shown-character, own:fonts/substitute/zapfdingbats-uses-noto-sans-symbols-2 |
+| fonts.package.lookup | Look up a face and its fallback chain by base font name; remap Symbol code points | `SubstituteFonts.TryFind`, `SubstituteFonts.GetChain`, `SubstituteFonts.RemapSymbolCodePoint` | fonts | construction | covered | own:fonts/package/lookup-by-base-font-name-and-symbol-remap, own:fonts/package/provider-symbol-answer-carries-fallbacks-and-code-point-map |
 
 ## annotate: markup annotations and redaction
 

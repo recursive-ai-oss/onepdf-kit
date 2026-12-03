@@ -49,6 +49,7 @@
 | pypdfium2 | 5.9.0 (PyPI) | https://pypi.org/project/pypdfium2/5.9.0/ | standing second witness: opens every generated file and compares the page count; renders every CCITT picture |
 | fontTools | 4.55.3 (PyPI) | https://pypi.org/project/fonttools/4.55.3/ | builds the interpretation suite's test fonts (`tools/gen/interpret_fonts_make.py`); a build tool, not a witness |
 | Pillow (libtiff 4.7.0) | 11.3.0 (PyPI) | https://pypi.org/project/pillow/11.3.0/ | decodes the CCITT data in a TIFF wrapper where libtiff has the mode |
+| veraPDF | 1.28.2 greenfield installer (needs Java 17 or newer) | https://software.verapdf.org/releases/1.28/verapdf-greenfield-1.28.2-installer.zip, SHA-256 `d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89` | the `fonts` suite: which clauses of ISO 14289-1 (`--flavour ua1`) a file fails, chiefly 7.21.4.1 (fonts embedded) and 7.21.5 (advance widths agree with `/Widths`); run as a black box |
 
 qpdf is run as a black box only. Where qpdf and the generator disagree and the standard decides, the case is marked
 unwitnessed in the generator and named in its suite page.

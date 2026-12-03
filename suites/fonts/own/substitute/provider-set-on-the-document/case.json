@@ -1,0 +1,70 @@
+{
+ "id": "own:fonts/substitute/provider-set-on-the-document",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (doc.FontProvider is the second way to name a provider)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.provider",
+  "feature:fonts.provider.registry"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "p": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "provider_setup",
+     "faces": {
+      "Helvetica": {
+       "file": "p"
+      }
+     },
+     "on_document": true
+    },
+    {
+     "do": "embed_substitutes",
+     "options": {}
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "provider_missing": false,
+    "embedded_count": 1,
+    "entries": [
+     {
+      "outcome": "Embedded",
+      "substitute": "Helvetica"
+     }
+    ]
+   }
+  }
+ },
+ "isolate": true
+}

@@ -1,0 +1,90 @@
+{
+ "id": "own:fonts/substitute/entry-outcomes-embedded-already-none",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (a PdfSubstituteEntry says per font whether it was Embedded, AlreadyEmbedded or had NoSubstitute, for example Verdana)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.embed"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "package"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 3,
+     "items": [
+      {
+       "match": "Arial",
+       "expect": {
+        "has_tag": true,
+        "descriptor": {
+         "file_key": "FontFile2"
+        }
+       }
+      },
+      {
+       "match": "Verdana",
+       "expect": {
+        "has_tag": false,
+        "descriptor": {
+         "file_key": null
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "provider_missing": false,
+    "embedded_count": 1,
+    "entries": [
+     {
+      "base_font": "Arial",
+      "outcome": "Embedded",
+      "substitute": "LiberationSans-Regular"
+     },
+     {
+      "base_font": "KitText",
+      "outcome": "AlreadyEmbedded"
+     },
+     {
+      "base_font": "Verdana",
+      "outcome": "NoSubstitute",
+      "substitute": null
+     }
+    ]
+   }
+  }
+ }
+}

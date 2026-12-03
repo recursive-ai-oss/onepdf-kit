@@ -11,6 +11,8 @@ checks the keys of `expect` that belong to these suites:
   states the operators and geometry the script asked for (docs/suite-interpret.md, docs/tolerance.md).
 * `fonts`: `{count, items}`: every font dictionary of the file read with qpdf and, for embedded programs, with fontTools
   (tools/onepdf_kit/fontinspect.py), compared item by item (see `font_infos`).
+* `verapdf`: `{flavour, absent, present}` clauses the output file must pass or fail by veraPDF (tools/onepdf_kit/verapdf.py); `input_verapdf`
+  the same for the case's input, so a case shows the defect it repairs.
 * `words`: positions of words as `pdftotext -bbox` reads them.
 """
 
@@ -25,7 +27,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .. import readback
+from .. import readback, verapdf
 from ..cases import read_ref
 from . import interpret_dlist as dl
 
@@ -161,6 +163,16 @@ def font_infos(pdf: bytes, r: readback.Reading) -> list[dict]:
         info["name_without_tag"] = bf.split("+", 1)[1] if info["has_tag"] else bf
         enc = r.deref(d.get("/Encoding"))
         info["encoding"] = _nm(enc) if isinstance(enc, str) else None
+        info["differences"] = {}
+        if isinstance(enc, dict):
+            info["encoding"] = _nm(enc.get("/BaseEncoding")) if enc.get("/BaseEncoding") else None
+            code = 0
+            for it in r.deref(enc.get("/Differences")) or []:
+                if isinstance(it, int):
+                    code = it
+                elif isinstance(it, str):
+                    info["differences"][str(code)] = it[1:]
+                    code += 1
         info["first_char"] = d.get("/FirstChar")
         widths = r.deref(d.get("/Widths"))
         info["widths"] = widths if isinstance(widths, list) else None
@@ -198,15 +210,41 @@ def font_infos(pdf: bytes, r: readback.Reading) -> list[dict]:
                         prog["advances_match_widths"] = _cid_match(prog, wm, cid["c2g"], info.get("dw"))
                     else:
                         prog["advances_match_widths"] = _simple_match(prog, info)
+                    prog["bounds_of"] = _bounds_of(prog, info, cid["c2g"] if cid else None)
         info["program"] = prog
         infos.append(info)
     infos.sort(key=lambda i: (i["base_font"], i["object"]))
     return infos
 
 
+def _glyph_unicode(name: str):
+    """The code point a glyph name stands for: `uniXXXX` and the one-letter names of the Adobe Glyph List."""
+    m = re.fullmatch(r"uni([0-9A-F]{4})", name)
+    if m:
+        return int(m.group(1), 16)
+    return ord(name) if len(name) == 1 and name.isalpha() else None
+
+
+def _simple_gid(prog: dict, info: dict, code: int):
+    """The glyph a simple font's code selects in an embedded sfnt (ISO 32000-2 9.6.5.4): a glyph name of `/Differences` or the
+    WinAnsi or MacRoman character through the (3,1) cmap, else the symbolic cmaps."""
+    cm = prog.get("cmap", {})
+    name = info.get("differences", {}).get(str(code))
+    if name is not None:
+        u = _glyph_unicode(name)
+        return cm.get("3,1", {}).get(str(u)) if u is not None else None
+    if info["encoding"] in ("WinAnsiEncoding", "MacRomanEncoding") or (info["encoding"] is None and "3,1" in cm and "3,0" not in cm):
+        try:
+            ch = bytes([code]).decode("cp1252" if info["encoding"] != "MacRomanEncoding" else "mac_roman")
+        except UnicodeDecodeError:
+            return None
+        return cm.get("3,1", {}).get(str(ord(ch)))
+    return cm.get("3,0", {}).get(str(0xF000 + code), cm.get("1,0", {}).get(str(code)))
+
+
 def _simple_match(prog: dict, info: dict):
     """7.21.5 for a simple font: the program's advance of the glyph each code selects equals the code's /Widths entry."""
-    adv, upem, cm = prog.get("advances"), 1000, prog.get("cmap", {})
+    adv = prog.get("advances")
     if adv is None or info["widths"] is None or info["first_char"] is None:
         return None
     upem = prog.get("units_per_em") or 1000
@@ -215,20 +253,30 @@ def _simple_match(prog: dict, info: dict):
         code = info["first_char"] + k
         if not wd:
             continue
-        gid = None
-        if info["encoding"] in ("WinAnsiEncoding", "MacRomanEncoding"):
-            try:
-                ch = bytes([code]).decode("cp1252" if info["encoding"] == "WinAnsiEncoding" else "mac_roman")
-            except UnicodeDecodeError:
-                continue
-            gid = cm.get("3,1", {}).get(str(ord(ch)))
-        else:
-            gid = cm.get("3,0", {}).get(str(0xF000 + code), cm.get("1,0", {}).get(str(code)))
+        gid = _simple_gid(prog, info, code)
         if gid is None or gid >= len(adv):
             continue
         if abs(adv[gid] * 1000 / upem - wd) > 0.51:
             bad.append((code, wd, adv[gid]))
     return not bad
+
+
+def _bounds_of(prog: dict, info: dict, c2g) -> dict:
+    """Code (or CID) -> bounding box of the glyph the font draws for it, for every code the font gives a width."""
+    bounds = prog.get("bounds")
+    if bounds is None:
+        return {}
+    out = {}
+    if info["subtype"] == "Type0":
+        for cid_s in info["w_map"]:
+            cid = int(cid_s)
+            gid = cid if c2g is None else (int.from_bytes(c2g[2 * cid:2 * cid + 2], "big") if 2 * cid + 2 <= len(c2g) else None)
+            out[cid_s] = bounds[gid] if gid is not None and gid < len(bounds) else None
+    elif info["widths"] is not None and info["first_char"] is not None:
+        for k in range(len(info["widths"])):
+            gid = _simple_gid(prog, info, info["first_char"] + k)
+            out[str(info["first_char"] + k)] = bounds[gid] if gid is not None and gid < len(bounds) else None
+    return out
 
 
 def _cid_match(prog: dict, wm: dict, c2g, dw):
@@ -244,6 +292,21 @@ def _cid_match(prog: dict, wm: dict, c2g, dw):
         if abs(adv[gid] * 1000 / upem - wd) > 0.51:
             return False
     return True
+
+
+def _judge_boxes(boxes: dict, info: dict) -> str | None:
+    """`boxes`: `{code: [candidate boxes]}`: the outline box the font's program draws for each code, divided by its units per em, is one of the
+    candidates (the box of that character's glyph in a face the package may use) within 0.002 em. `null` as the only candidate means no outline."""
+    prog = info["program"] or {}
+    upem = prog.get("units_per_em") or 1000
+    got = prog.get("bounds_of", {})
+    for code, cands in boxes.items():
+        b = got.get(code)
+        nb = [v / upem for v in b] if b else None
+        ok = any((c is None and nb is None) or (c is not None and nb is not None and all(abs(x - y) <= 0.002 for x, y in zip(c, nb))) for c in cands)
+        if not ok:
+            return f"font[{info['base_font']}]: the glyph for code {code} has box {nb and [round(x, 4) for x in nb]}, expected one of {cands}"
+    return None
 
 
 def judge_fonts(e: dict, pdf: bytes, r: readback.Reading) -> str | None:
@@ -262,6 +325,10 @@ def judge_fonts(e: dict, pdf: bytes, r: readback.Reading) -> str | None:
         d = match(item["expect"], cands[pos], f"font[{cands[pos]['base_font']}]")
         if d:
             return d
+        if "boxes" in item:
+            d = _judge_boxes(item["boxes"], cands[pos])
+            if d:
+                return d
     return None
 
 
@@ -432,6 +499,79 @@ def judge_ptext(e: dict, pdf: bytes) -> str | None:
     return None
 
 
+# ---- shown codes ---------------------------------------------------------------------------------------------
+
+_TOKEN = re.compile(rb"\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]*>|\[|\]|[A-Za-z'\"*]+|[-+]?\d*\.?\d+|/[^\s/\[\]()<>]*", re.S)
+_ESC = {ord("n"): 10, ord("r"): 13, ord("t"): 9, ord("b"): 8, ord("f"): 12, ord("("): 40, ord(")"): 41, ord("\\"): 92}
+
+
+def _string_codes(tok: bytes) -> list[int]:
+    if tok[:1] == b"<":
+        h = re.sub(rb"\s", b"", tok[1:-1])
+        return list(bytes.fromhex((h + b"0" * (len(h) % 2)).decode()))
+    body, out, i = tok[1:-1], [], 0
+    while i < len(body):
+        c = body[i]
+        if c == 92 and i + 1 < len(body):
+            n = body[i + 1]
+            if 48 <= n <= 55:
+                j = i + 1
+                while j < len(body) and j < i + 4 and 48 <= body[j] <= 55:
+                    j += 1
+                out.append(int(body[i + 1:j], 8) & 255)
+                i = j
+                continue
+            out.append(_ESC.get(n, n))
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return out
+
+
+def shown_codes(content: bytes) -> list[list[int]]:
+    """The character codes each text-showing operator (Tj, TJ, ', ") of a content stream shows, in order, however it spells the strings."""
+    out, pending = [], []
+    for m in _TOKEN.finditer(content):
+        t = m.group(0)
+        if t[:1] in (b"(", b"<") and not t.startswith(b"<<"):
+            pending.append(_string_codes(t))
+        elif t in (b"Tj", b"TJ", b"'", b'"'):
+            out.append([c for s in pending for c in s])
+            pending = []
+        elif t.isalpha() or t in (b"T*",):
+            pending = []
+    return out
+
+
+def judge_shown(e: dict, pdf: bytes) -> str | None:
+    """`shown`: `{page: [[codes]...], forms: [[[codes]...]...], annots: [...]}`: the codes shown by each text operator of the page's content, of each
+    Form XObject that has text (in object order) and of each annotation's normal appearance, read from the qpdf-uncompressed file."""
+    r = readback.Reading(qdf(pdf))
+    got: dict = {"page": [], "forms": [], "annots": []}
+    pm = r.page_model(0)
+    got["page"] = shown_codes(pm["content"])
+    ap_ids = set()
+    for ent in r.objs.values():
+        v = ent.get("value")
+        if isinstance(v, dict) and v.get("/Subtype") not in (None,) and "/AP" in v:
+            ap = r.deref(v["/AP"])
+            n = ap.get("/N") if isinstance(ap, dict) else None
+            if isinstance(n, str):
+                ap_ids.add(n)
+    for key, ent in sorted(r.objs.items()):
+        st = ent.get("stream")
+        if st and st["dict"].get("/Subtype") == "/Form":
+            codes = shown_codes(r.stream_bytes(f"{key[0]} {key[1]} R") or b"")
+            if not codes:
+                continue
+            (got["annots"] if f"{key[0]} {key[1]} R" in ap_ids else got["forms"]).append(codes)
+    for k, want in e["shown"].items():
+        if got[k] != want:
+            return f"shown codes ({k}): expected {want}, got {got[k]}"
+    return None
+
+
 # ---- the judge -----------------------------------------------------------------------------------------------
 
 def judge(case, resp, input_pdf=None) -> str | None:
@@ -451,6 +591,13 @@ def judge(case, resp, input_pdf=None) -> str | None:
         if d:
             return d
     outs = resp.get("_outputs", [])
+    if "input_verapdf" in exp and input_pdf is not None:
+        try:
+            d = verapdf.judge(exp["input_verapdf"], input_pdf)
+        except readback.ToolMissing as ex:
+            return str(ex)
+        if d:
+            return "the input: " + d
     if "form_xobjects" in exp and outs:
         r0 = readback.Reading(outs[0])
         n = sum(1 for ent in r0.objs.values() if ent.get("stream") and ent["stream"]["dict"].get("/Subtype") == "/Form")
@@ -486,6 +633,14 @@ def judge(case, resp, input_pdf=None) -> str | None:
                     return pre + d
             if "program_is" in eo:
                 d = _program_is(case, eo, pdf)
+                if d:
+                    return pre + d
+            if "shown" in eo:
+                d = judge_shown(eo, pdf)
+                if d:
+                    return pre + d
+            if "verapdf" in eo:
+                d = verapdf.judge(eo["verapdf"], pdf)
                 if d:
                     return pre + d
         except readback.ToolMissing as ex:

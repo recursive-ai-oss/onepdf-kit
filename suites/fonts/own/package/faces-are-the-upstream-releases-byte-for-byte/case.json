@@ -1,0 +1,231 @@
+{
+ "id": "own:fonts/package/faces-are-the-upstream-releases-byte-for-byte",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Which face each font gets) (the fonts ship byte-for-byte; each OFL notice with them)",
+  "Liberation Fonts 2.1.5, Noto Sans Math 3.000, Noto Sans Symbols 2 2.008, Noto Sans Symbols 2.003 (unhinted TrueType builds)"
+ ],
+ "tags": [
+  "feature:fonts.package.faces",
+  "feature:fonts.package.register"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "package"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "0": {
+    "name": "OnePdf.Fonts",
+    "faces": [
+     {
+      "name": "LiberationSans-Regular",
+      "family": "Liberation Sans",
+      "bold": false,
+      "italic": false,
+      "length": 410712,
+      "stream_length": 410712,
+      "magic": "00010000",
+      "sha256": "76d04c18ea243f426b7de1f3ad208e927008f961dc5945e5aad352d0dfde8ee8",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationSans-Bold",
+      "family": "Liberation Sans",
+      "bold": true,
+      "italic": false,
+      "length": 414456,
+      "stream_length": 414456,
+      "magic": "00010000",
+      "sha256": "788abee4c806d660e8aee46689dd8540cd4bb98da03dcc9d171ce3efd99a9173",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationSans-Italic",
+      "family": "Liberation Sans",
+      "bold": false,
+      "italic": true,
+      "length": 415816,
+      "stream_length": 415816,
+      "magic": "00010000",
+      "sha256": "e5bae5c4cde31f22142753855f4f8fb86da6ff39955ed3c0a11248b0d16948b0",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationSans-BoldItalic",
+      "family": "Liberation Sans",
+      "bold": true,
+      "italic": true,
+      "length": 408996,
+      "stream_length": 408996,
+      "magic": "00010000",
+      "sha256": "698da70fc191cc5f33ad4d6d3fe830fe4624b898ea2e3169955928b7c491f1ee",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationSerif-Regular",
+      "family": "Liberation Serif",
+      "bold": false,
+      "italic": false,
+      "length": 393576,
+      "stream_length": 393576,
+      "magic": "00010000",
+      "sha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationSerif-Bold",
+      "family": "Liberation Serif",
+      "bold": true,
+      "italic": false,
+      "length": 370096,
+      "stream_length": 370096,
+      "magic": "00010000",
+      "sha256": "d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationSerif-Italic",
+      "family": "Liberation Serif",
+      "bold": false,
+      "italic": true,
+      "length": 375632,
+      "stream_length": 375632,
+      "magic": "00010000",
+      "sha256": "0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationSerif-BoldItalic",
+      "family": "Liberation Serif",
+      "bold": true,
+      "italic": true,
+      "length": 376772,
+      "stream_length": 376772,
+      "magic": "00010000",
+      "sha256": "f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationMono-Regular",
+      "family": "Liberation Mono",
+      "bold": false,
+      "italic": false,
+      "length": 319508,
+      "stream_length": 319508,
+      "magic": "00010000",
+      "sha256": "f2b83c763e8afd21709333370bed4774337fae82267937e2b5aea7e2fbd922c1",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationMono-Bold",
+      "family": "Liberation Mono",
+      "bold": true,
+      "italic": false,
+      "length": 307996,
+      "stream_length": 307996,
+      "magic": "00010000",
+      "sha256": "bd62a0672d0b9b6710b01df434c80ad54fa5f0835207eb7b17b7a761463067bb",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationMono-Italic",
+      "family": "Liberation Mono",
+      "bold": false,
+      "italic": true,
+      "length": 281536,
+      "stream_length": 281536,
+      "magic": "00010000",
+      "sha256": "605c01c711b44480a7508d349dfbf3264e81fa43d69e61cfa7d10b86e764c4d1",
+      "rights": "Installable"
+     },
+     {
+      "name": "LiberationMono-BoldItalic",
+      "family": "Liberation Mono",
+      "bold": true,
+      "italic": true,
+      "length": 284068,
+      "stream_length": 284068,
+      "magic": "00010000",
+      "sha256": "79451f3c09fe25116098853b7a2ca6e2436220ccc11af022979adbcf195be130",
+      "rights": "Installable"
+     },
+     {
+      "name": "NotoSansMath-Regular",
+      "family": "Noto Sans Math",
+      "bold": false,
+      "italic": false,
+      "length": 657440,
+      "stream_length": 657440,
+      "magic": "00010000",
+      "sha256": "b127e84699212b6b2ef50aff58e0ebebeec04ffe6db1b9eb9e209c8c3d97b4aa",
+      "rights": "Installable"
+     },
+     {
+      "name": "NotoSansSymbols2-Regular",
+      "family": "Noto Sans Symbols 2",
+      "bold": false,
+      "italic": false,
+      "length": 671568,
+      "stream_length": 671568,
+      "magic": "00010000",
+      "sha256": "c4a0a80f0041ce4be81e2478faad22776d23edb98ae3f0d19bd37044820ecf9d",
+      "rights": "Installable"
+     },
+     {
+      "name": "NotoSansSymbols-Regular",
+      "family": "Noto Sans Symbols",
+      "bold": false,
+      "italic": false,
+      "length": 145508,
+      "stream_length": 145508,
+      "magic": "00010000",
+      "sha256": "6eea9cb4cd39269ea9f95ba5c2735f80ae74049dfc9e1a7c932a5cfc8f0c3030",
+      "rights": "Installable"
+     }
+    ],
+    "standard_names": [
+     "Courier",
+     "Courier-Bold",
+     "Courier-Oblique",
+     "Courier-BoldOblique",
+     "Helvetica",
+     "Helvetica-Bold",
+     "Helvetica-Oblique",
+     "Helvetica-BoldOblique",
+     "Times-Roman",
+     "Times-Bold",
+     "Times-Italic",
+     "Times-BoldItalic",
+     "Symbol",
+     "ZapfDingbats"
+    ]
+   }
+  }
+ }
+}
