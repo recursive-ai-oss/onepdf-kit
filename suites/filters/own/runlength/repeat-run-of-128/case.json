@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/runlength/repeat-run-of-128",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.5 (RunLengthDecode filter): length byte 129-255 repeats the next byte 257-length times"
+ ],
+ "tags": [
+  "feature:filters.runlength"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "RunLengthDecode"
+       },
+       "Length": 3
+      },
+      "raw": {
+       "length": 3,
+       "sha256": "17b6590a46863459f83e798472ba38c85908be8944d2971750b67265ff57a86d"
+      },
+      "decoded": {
+       "length": 128,
+       "sha256": "b6ac3cc10386331c765f04f041c147d0f278f2aed8eaa021e2d0057fc6f6ff9e"
+      },
+      "filters": [
+       "RunLengthDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

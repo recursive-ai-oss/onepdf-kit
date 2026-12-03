@@ -1,0 +1,210 @@
+{
+ "id": "own:syntax/objstm/every-object-type",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.7 (object streams): any object that is not a stream, including numbers, arrays and strings"
+ ],
+ "tags": [
+  "feature:xref.objstm"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    18
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.5",
+  "trailer": {
+   "Size": 17,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "ObjStm"
+       },
+       "N": 9,
+       "First": 58,
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 193
+      },
+      "raw": {
+       "length": 193,
+       "sha256": "5bad3fac3ff6333e491560a8644c22087cc935d9873e3b7c7fa429e80994a5fd"
+      },
+      "decoded": {
+       "length": 264,
+       "sha256": "5fe4ebce35fee7b9384e2c2a9e93cd2b37e03e1fded0d837354e400f6f3a5eba"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": true
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": 42
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "real": -1.5
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "string": "00ff6279746573"
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "name": "A#20Name"
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": [
+     1,
+     [
+      2,
+      [
+       3,
+       null
+      ]
+     ],
+     {
+      "dict": {
+       "K": {
+        "ref": [
+         2,
+         0
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Nested": {
+       "dict": {
+        "Deeper": [
+         {
+          "string": "78"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

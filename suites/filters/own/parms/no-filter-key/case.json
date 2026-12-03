@@ -1,0 +1,65 @@
+{
+ "id": "own:filters/parms/no-filter-key",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.1 (filters): a stream without /Filter is stored as is"
+ ],
+ "tags": [
+  "feature:cos.stream.read"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Length": 672
+      },
+      "raw": {
+       "length": 672,
+       "sha256": "648db97f4af1ed32d9821c4aee5aacd4a5deedcae8ae2d1676f98e5faacbf736"
+      },
+      "decoded": {
+       "length": 672,
+       "sha256": "648db97f4af1ed32d9821c4aee5aacd4a5deedcae8ae2d1676f98e5faacbf736"
+      },
+      "filters": []
+     }
+    }
+   }
+  ]
+ }
+}

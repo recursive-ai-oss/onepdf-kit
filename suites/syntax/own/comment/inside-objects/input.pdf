@@ -1,0 +1,66 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<</Type /Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type /Pages/Kids [3 0 R]/Count 1>>
+endobj
+3 0 obj
+<</Type /Page/Parent 2 0 R/MediaBox [0 0 200 200]/Resources <<>>/Contents 4 0 R>>
+endobj
+4 0 obj
+<</Length 5>>
+stream
+BT ET
+endstream
+endobj
+5 0 obj
+<< % a comment
+/A 1 % another/B 2
+>>
+endobj
+6 0 obj
+[1 % c
+ 2 %% d
+ 3]
+endobj
+7 0 obj
+<</A 1 % ( [ < / unbalanced delimiters in a comment
+/B 2>>
+endobj
+8 0 obj
+% first
+% second
+42
+endobj
+9 0 obj
+(not % a comment)
+endobj
+10 0 obj
+/Name%comment right after
+
+endobj
+11 0 obj
+[ % empty array with a comment
+]
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000061 00000 n 
+0000000114 00000 n 
+0000000211 00000 n 
+0000000263 00000 n 
+0000000316 00000 n 
+0000000351 00000 n 
+0000000425 00000 n 
+0000000460 00000 n 
+0000000493 00000 n 
+0000000536 00000 n 
+trailer
+<</Size 12/Root 1 0 R>>
+startxref
+585
+%%EOF

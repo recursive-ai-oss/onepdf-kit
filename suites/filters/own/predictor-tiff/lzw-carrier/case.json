@@ -1,0 +1,78 @@
+{
+ "id": "own:filters/predictor-tiff/lzw-carrier",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.4.4 (LZW and Flate predictor functions); PNG 1.2 section 9; TIFF 6.0 section 14"
+ ],
+ "tags": [
+  "feature:filters.predictor.tiff",
+  "feature:filters.lzw"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "LZWDecode"
+       },
+       "DecodeParms": {
+        "dict": {
+         "Predictor": 2,
+         "Colors": 3,
+         "Columns": 20
+        }
+       },
+       "Length": 386
+      },
+      "raw": {
+       "length": 386,
+       "sha256": "96cd6de7b803d37b29cbb3ad7a1aba4b74fcc569f58230ba2c5d65582a227f93"
+      },
+      "decoded": {
+       "length": 540,
+       "sha256": "2e303c920b620de57349eb010d65e56ba43c7eb123b0f2f6b466a78d82a3ed32"
+      },
+      "filters": [
+       "LZWDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

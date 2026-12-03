@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/flate/several-blocks-with-flushes",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.4 (LZWDecode and FlateDecode filters); RFC 1950, RFC 1951"
+ ],
+ "tags": [
+  "feature:filters.flate"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 3424
+      },
+      "raw": {
+       "length": 3424,
+       "sha256": "0648c21042946c571a035dbfcb910c25bd0ca7b4d10e36cb1d974cf4579dbe3e"
+      },
+      "decoded": {
+       "length": 15000,
+       "sha256": "bba9b51b15991e64ed6be9d1ced02e38cd68822470b3cc125caebf30ceb4ddd3"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/ascii85/dataset-text",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.3 (ASCII85Decode filter)"
+ ],
+ "tags": [
+  "feature:filters.ascii85"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "ASCII85Decode"
+       },
+       "Length": 842
+      },
+      "raw": {
+       "length": 842,
+       "sha256": "f7a407faa74950d9aea9986b89fdb1ee6ed742405d87e57410c73c9906b1b8be"
+      },
+      "decoded": {
+       "length": 672,
+       "sha256": "648db97f4af1ed32d9821c4aee5aacd4a5deedcae8ae2d1676f98e5faacbf736"
+      },
+      "filters": [
+       "ASCII85Decode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

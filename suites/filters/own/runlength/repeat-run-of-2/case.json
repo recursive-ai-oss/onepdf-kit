@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/runlength/repeat-run-of-2",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.5 (RunLengthDecode filter)"
+ ],
+ "tags": [
+  "feature:filters.runlength"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "RunLengthDecode"
+       },
+       "Length": 3
+      },
+      "raw": {
+       "length": 3,
+       "sha256": "70373073d4f7e470bc7256008dd40a9a5bc620441265a9a8dbd11413167dd3c1"
+      },
+      "decoded": {
+       "length": 2,
+       "sha256": "fc686c314491e1f68bf1899fc54b2327353c44dd1ab4ed56538ef623edd1e866"
+      },
+      "filters": [
+       "RunLengthDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

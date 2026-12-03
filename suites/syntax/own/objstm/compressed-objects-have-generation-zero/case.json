@@ -1,0 +1,180 @@
+{
+ "id": "own:syntax/objstm/compressed-objects-have-generation-zero",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.7 (object streams); ISO 32000-2 7.5.8.3: a compressed object's generation number is zero"
+ ],
+ "tags": [
+  "feature:xref.objstm",
+  "feature:cos.reference"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    9
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.5",
+  "trailer": {
+   "Size": 8,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   },
+   "Info": {
+    "ref": [
+     5,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    },
+    "offset": 15,
+    "container": -1
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    },
+    "offset": -1,
+    "container": 4
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      }
+     }
+    },
+    "offset": -1,
+    "container": 4
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "ObjStm"
+       },
+       "N": 3,
+       "First": 15,
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 149
+      },
+      "raw": {
+       "length": 149,
+       "sha256": "afdf1b433132ea80cd042f82e06089b33552224a87998308e0291b8ccb983260"
+      },
+      "decoded": {
+       "length": 183,
+       "sha256": "7e884cdf039397c9b6459e349074e5985afb7f73e616c60ec18735fbb2152197"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    },
+    "offset": 92,
+    "container": -1
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Producer": {
+       "string": "696e20616e206f626a6563742073747265616d"
+      },
+      "Pi": {
+       "real": 3.25
+      }
+     }
+    },
+    "offset": -1,
+    "container": 4
+   },
+   {
+    "number": 7,
+    "generation": 2,
+    "value": {
+     "dict": {
+      "Plain": true
+     }
+    },
+    "offset": 61,
+    "container": -1
+   }
+  ]
+ }
+}

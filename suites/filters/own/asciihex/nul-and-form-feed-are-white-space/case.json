@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/asciihex/nul-and-form-feed-are-white-space",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.2 (ASCIIHexDecode filter); ISO 32000-2 7.2.3 (white-space characters include NUL and form feed)"
+ ],
+ "tags": [
+  "feature:filters.asciihex"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "ASCIIHexDecode"
+       },
+       "Length": 15
+      },
+      "raw": {
+       "length": 15,
+       "sha256": "7b500703445a0476f46fa87349d7f30a96231a309a12ae701e6b62c923b01c33"
+      },
+      "decoded": {
+       "length": 4,
+       "sha256": "e314ec0e5963f2f9f74ff4e884cf1f09abaf4fde9024f4cd4a47807f8da9f096"
+      },
+      "filters": [
+       "ASCIIHexDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

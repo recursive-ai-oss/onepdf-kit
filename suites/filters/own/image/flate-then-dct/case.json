@@ -1,0 +1,78 @@
+{
+ "id": "own:filters/image/flate-then-dct",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.8 (DCTDecode), 7.4.9 (JBIG2Decode), 7.4.9 (JPXDecode)"
+ ],
+ "tags": [
+  "feature:filters.image",
+  "feature:filters.chain"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": [
+        {
+         "name": "FlateDecode"
+        },
+        {
+         "name": "DCTDecode"
+        }
+       ],
+       "Length": 317
+      },
+      "raw": {
+       "length": 317,
+       "sha256": "27c28a73d03657bb0f48e8f3df381a66175450df25133eda2f9537d7234d1fc1"
+      },
+      "decoded": {
+       "length": 306,
+       "sha256": "c08eb0824d58df49896d30203d488a9425e09a72c3e81c5fce994a9cb7845219"
+      },
+      "filters": [
+       "FlateDecode",
+       "DCTDecode"
+      ],
+      "undecoded_filter": "DCTDecode"
+     }
+    }
+   }
+  ]
+ }
+}

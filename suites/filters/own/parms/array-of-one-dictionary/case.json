@@ -1,0 +1,79 @@
+{
+ "id": "own:filters/parms/array-of-one-dictionary",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.1 (filters)"
+ ],
+ "tags": [
+  "feature:filters.parms"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "DecodeParms": [
+        {
+         "dict": {
+          "Predictor": 15,
+          "Colors": 3,
+          "Columns": 16
+         }
+        }
+       ],
+       "Length": 293
+      },
+      "raw": {
+       "length": 293,
+       "sha256": "7c6309ef9e11d81587670832c803772707e0c5a2a56b3e6c5112d7ca1173ce83"
+      },
+      "decoded": {
+       "length": 288,
+       "sha256": "c305d5d9c76c9ad4917df7973d3aee18746bbdd0657a655040503527cb0bdb8a"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

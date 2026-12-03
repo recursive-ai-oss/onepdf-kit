@@ -1,0 +1,78 @@
+{
+ "id": "own:filters/chain/ascii85-then-flate",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.1 (filters): a filter array lists the filters in the order a reader applies them"
+ ],
+ "tags": [
+  "feature:filters.chain",
+  "feature:filters.ascii85",
+  "feature:filters.flate"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": [
+        {
+         "name": "ASCII85Decode"
+        },
+        {
+         "name": "FlateDecode"
+        }
+       ],
+       "Length": 90
+      },
+      "raw": {
+       "length": 90,
+       "sha256": "bdbbf52bd2d1cd59e613a17ca4e93167babb70b433a18db6d881fc0de3eca5a3"
+      },
+      "decoded": {
+       "length": 672,
+       "sha256": "648db97f4af1ed32d9821c4aee5aacd4a5deedcae8ae2d1676f98e5faacbf736"
+      },
+      "filters": [
+       "ASCII85Decode",
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

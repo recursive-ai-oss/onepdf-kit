@@ -1,0 +1,70 @@
+{
+ "id": "own:filters/asciihex/uppercase",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.2 (ASCIIHexDecode filter)"
+ ],
+ "tags": [
+  "feature:filters.asciihex"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "ASCIIHexDecode"
+       },
+       "Length": 6001
+      },
+      "raw": {
+       "length": 6001,
+       "sha256": "3084042be7293160b9f8d2a9d33f8f855c3cf9bfed62e4ba9643026f536fa288"
+      },
+      "decoded": {
+       "length": 3000,
+       "sha256": "937d284d73d0af10c7d974d2004438a781c56c51b9853cdfd04ce55b37b30afd"
+      },
+      "filters": [
+       "ASCIIHexDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
