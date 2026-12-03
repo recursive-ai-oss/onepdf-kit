@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/fonts"
 	"recursiveai.org/go/onepdf/layout"
 )
@@ -123,8 +124,17 @@ func lcFonts(spec map[string]any, inputs map[string][]byte, empty bool) (*layout
 			reg.AddAlias(k, lcStr(al[k]))
 		}
 	}
-	if lcHas(spec, "use_system_fonts") {
-		lcFail("system font providers are not part of the layout package")
+	if sf := lcObj(spec["use_system_fonts"]); sf != nil {
+		// A provider that answers the listed families from the case's inputs.
+		prov := lcFamilyProvider{}
+		for _, fam := range sortedKeys(sf) {
+			data, ok := inputs[lcStr(sf[fam])]
+			if !ok {
+				lcFail("font input %q is not supplied", lcStr(sf[fam]))
+			}
+			prov[strings.ToLower(fam)] = data
+		}
+		reg.UseProvider(prov)
 	}
 	if lcHas(spec, "default_family") {
 		reg.Default = lcStr(spec["default_family"])
@@ -342,4 +352,15 @@ func lcDirection(s string) layout.Direction {
 	}
 	lcFail("direction %q", s)
 	return 0
+}
+
+// lcFamilyProvider is a font provider with a fixed set of families.
+type lcFamilyProvider map[string][]byte
+
+func (p lcFamilyProvider) FindFont(req onepdf.FontRequest) (*onepdf.Substitute, bool) {
+	data, ok := p[strings.ToLower(req.Family)]
+	if !ok {
+		return nil, false
+	}
+	return &onepdf.Substitute{Name: req.Family, Data: data}, true
 }

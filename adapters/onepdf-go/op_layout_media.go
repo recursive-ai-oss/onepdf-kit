@@ -75,7 +75,7 @@ func opLayoutMedia(c *call) result {
 func (b *lcBuilder) mediaKind(k string, v any) (layout.Element, bool) {
 	spec := lcObj(v)
 	switch k {
-	case "image":
+	case "image", "picture":
 		return b.image(spec), true
 	case "svg":
 		return b.svg(spec), true
@@ -92,6 +92,10 @@ func (b *lcBuilder) mediaKind(k string, v any) (layout.Element, bool) {
 	case "rich_text":
 		return b.richText(spec), true
 	case "element":
+		switch lcStr(spec["class"]) {
+		case "Barcode":
+			return b.barcodeProps(lcObj(spec["props"])), true
+		}
 		lcFail("element class %s", lcStr(spec["class"]))
 	}
 	return nil, false
@@ -343,6 +347,50 @@ func lcSymbology(s string) layout.Symbology {
 	return 0
 }
 
+// barcodeProps builds a barcode from the property bag of a stored element.
+func (b *lcBuilder) barcodeProps(p map[string]any) layout.Element {
+	calls := []any{}
+	add := func(name string, args ...any) { calls = append(calls, append([]any{name}, args...)) }
+	var fg, bg any
+	for _, k := range sortedKeys(p) {
+		v := p[k]
+		switch k {
+		case "symbology", "value", "font_name", "text_size", "weight":
+		case "foreground":
+			fg = v
+		case "background":
+			bg = v
+		case "human_readable_text", "min_version", "max_version", "module_size", "bar_height", "quiet_zone", "error_correction",
+			"code39_check_digit", "character_set", "alt_text":
+			add(k, v)
+		default:
+			lcFail("barcode property %s", k)
+		}
+	}
+	if fg != nil || bg != nil {
+		if fg == nil {
+			fg = "#000000"
+		}
+		if bg != nil {
+			add("colors", fg, bg)
+		} else {
+			add("colors", fg)
+		}
+	}
+	spec := map[string]any{"value": p["value"], "calls": calls}
+	e := b.barcode(spec, lcSymbology(lcStr(p["symbology"]))).(*layout.Barcode)
+	if lcHas(p, "font_name") {
+		e.Text.Families = []string{lcStr(p["font_name"])}
+	}
+	if lcHas(p, "text_size") {
+		e.Text.Size = lcNum(p["text_size"])
+	}
+	if lcHas(p, "weight") {
+		e.Text.Weight = lcInt(p["weight"])
+	}
+	return e
+}
+
 func (b *lcBuilder) barcode(spec map[string]any, sym layout.Symbology) layout.Element {
 	bc := &layout.Barcode{Symbology: sym, Value: lcStr(spec["value"])}
 	lcCalls(spec, func(name string, a []any) {
@@ -426,10 +474,16 @@ func (b *lcBuilder) toc(spec map[string]any) layout.Element {
 			t.MinLevel, t.MaxLevel = lcInt(a[0]), lcInt(a[1])
 		case "indent":
 			t.Indent = lcNum(a[0])
+			if t.Indent == 0 {
+				t.Indent = -1
+			}
 		case "gap":
 			t.Gap = lcNum(a[0])
 		case "spacing":
 			t.Spacing = lcNum(a[0])
+			if t.Spacing == 0 {
+				t.Spacing = -1
+			}
 		case "leader":
 			switch s := ""; {
 			case len(a) == 0 || a[0] == nil:
@@ -451,11 +505,17 @@ func (b *lcBuilder) toc(spec map[string]any) layout.Element {
 	}
 	if ls := lcObj(spec["level_styles"]); ls != nil {
 		styles := map[int]layout.TextStyle{}
+		before := map[int]float64{}
 		for _, k := range sortedKeys(ls) {
 			n := 0
 			fmt.Sscanf(k, "%d", &n)
-			styles[n] = lcTocStyleOver(t.Style, lcObj(ls[k]))
+			o := lcObj(ls[k])
+			styles[n] = lcTocStyleOver(t.Style, o)
+			if lcHas(o, "space_before") {
+				before[n] = lcNum(o["space_before"])
+			}
 		}
+		t.LevelSpaceBefore = func(level int) float64 { return before[level] }
 		t.LevelStyle = func(level int) layout.TextStyle {
 			if s, ok := styles[level]; ok {
 				return s
@@ -483,6 +543,7 @@ func lcTocStyleOver(st layout.TextStyle, m map[string]any) layout.TextStyle {
 			st.Color = lcColorPtr(m[k])
 		case "line_spacing":
 			st.LineHeight = lcNum(m[k])
+		case "space_before":
 		default:
 			lcFail("table of contents style %s", k)
 		}
@@ -510,20 +571,11 @@ func (b *lcBuilder) pageNumberText(spec map[string]any) layout.Element {
 
 func (b *lcBuilder) dynamicText(spec map[string]any) layout.Element {
 	parts := lcArr(spec["parts"])
-	for _, p := range parts {
-		if m := lcObj(p); m != nil {
-			switch lcStr(m["value"]) {
-			case "page_index", "section_index", "page_number", "page_label":
-			default:
-				lcFail("page value %v (needs dynamic content from the pagination work)", m["value"])
-			}
-		}
-	}
 	d := layout.DynamicText{}
 	if n := len(b.hasAlign); n > 0 && b.hasAlign[n-1] {
 		d.Align = b.slotAlign[n-1]
 	}
-	d.Make = func(pi layout.PageInfo) string {
+	d.MakeValues = func(pv layout.PageValues) string {
 		var sb strings.Builder
 		for _, p := range parts {
 			m := lcObj(p)
@@ -531,15 +583,47 @@ func (b *lcBuilder) dynamicText(spec map[string]any) layout.Element {
 				sb.WriteString(lcStr(p))
 				continue
 			}
+			key := lcStr(m["key"])
+			opt := func(v string, ok bool) string {
+				if ok {
+					return v
+				}
+				if lcHas(m, "none") {
+					return lcStr(m["none"])
+				}
+				return ""
+			}
+			amount := func(a layout.Amount) string {
+				if f := lcStr(m["format"]); f != "" {
+					return lcFormatAmount(a, f)
+				}
+				return a.String()
+			}
 			switch lcStr(m["value"]) {
 			case "page_index":
-				fmt.Fprint(&sb, pi.Index)
+				fmt.Fprint(&sb, pv.Index)
 			case "section_index":
-				fmt.Fprint(&sb, pi.Section)
+				fmt.Fprint(&sb, pv.Section)
 			case "page_number":
-				fmt.Fprint(&sb, pi.Number)
+				fmt.Fprint(&sb, pv.Number)
 			case "page_label":
-				sb.WriteString(pi.Label)
+				sb.WriteString(strings.TrimPrefix(pv.Label, pv.LabelPrefix))
+			case "sum":
+				sb.WriteString(amount(pv.Sum(key)))
+			case "total":
+				sb.WriteString(amount(pv.Total(key)))
+			case "brought_forward":
+				sb.WriteString(amount(pv.BroughtForward(key)))
+			case "first":
+				sb.WriteString(opt(pv.First(key)))
+			case "last":
+				sb.WriteString(opt(pv.Last(key)))
+			case "current":
+				sb.WriteString(opt(pv.Current(key)))
+			case "entering":
+				sb.WriteString(opt(pv.Entering(key)))
+			default:
+				lcFail("page value %v", m["value"])
 			}
 		}
 		return sb.String()
@@ -551,12 +635,40 @@ func (b *lcBuilder) dynamicText(spec map[string]any) layout.Element {
 			d.Align = map[layout.HAlign]layout.Alignment{layout.HLeft: layout.AlignLeft, layout.HRight: layout.AlignRight,
 				layout.HCenter: layout.AlignCenter, layout.HStart: layout.AlignStart, layout.HEnd: layout.AlignEnd}[h]
 		case "sample":
-			lcFail("dynamic text sample (needs dynamic content from the pagination work)")
+			d.Sample = lcStr(a[0])
 		default:
 			b.styleCall(&d.Style, name, a)
 		}
 	})
 	return d
+}
+
+// lcFormatAmount writes an amount in the invariant culture's "N<places>" form: digit groups of three
+// separated by commas and the given number of decimals.
+func lcFormatAmount(a layout.Amount, f string) string {
+	places := 2
+	if len(f) > 1 {
+		fmt.Sscanf(f[1:], "%d", &places)
+	}
+	s := a.Fixed(places)
+	neg := strings.HasPrefix(s, "-")
+	s = strings.TrimPrefix(s, "-")
+	whole, frac, _ := strings.Cut(s, ".")
+	var g []byte
+	for i := range whole {
+		if i > 0 && (len(whole)-i)%3 == 0 {
+			g = append(g, ',')
+		}
+		g = append(g, whole[i])
+	}
+	out := string(g)
+	if frac != "" {
+		out += "." + frac
+	}
+	if neg {
+		out = "-" + out
+	}
+	return out
 }
 
 func (b *lcBuilder) richText(spec map[string]any) layout.Element {

@@ -331,10 +331,30 @@ func (b *lcBuilder) decorator(x *lcBoxer, name string, a []any) {
 		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Type: t, Child: c} })
 	case "heading":
 		lvl := lcInt(a[0])
-		if len(a) > 1 && !lcBool(a[1]) {
-			lcFail("heading left out of the table of contents")
+		out := len(a) > 1 && !lcBool(a[1])
+		listed := ""
+		if len(a) > 2 && a[2] != nil {
+			listed = lcStr(a[2])
 		}
-		x.wrap(func(c layout.Element) layout.Element { return layout.Heading{Level: lvl, Child: c} })
+		x.wrap(func(c layout.Element) layout.Element {
+			return layout.Heading{Level: lvl, NoContents: out, ListedAs: listed, Child: c}
+		})
+	case "accumulate":
+		acct := lcStr(a[0])
+		amt, err := layout.AmountFromFloat(lcNum(a[1]))
+		if err != nil {
+			panic(lcError{err})
+		}
+		x.wrap(func(c layout.Element) layout.Element { return layout.Accumulate{Account: acct, Amount: amt, Child: c} })
+	case "marker":
+		key, text := lcStr(a[0]), lcStr(a[1])
+		x.wrap(func(c layout.Element) layout.Element { return layout.Marker{Key: key, Text: text, Child: c} })
+	case "toc_entry":
+		title, lv := lcStr(a[0]), 1
+		if len(a) > 1 {
+			lv = lcInt(a[1])
+		}
+		x.wrap(func(c layout.Element) layout.Element { return &layout.TocEntry{Title: title, Level: lv, Child: c} })
 	case "keep_together":
 		x.wrap(func(c layout.Element) layout.Element { return layout.KeepTogether{Child: c} })
 	case "keep_with_next":
@@ -402,7 +422,14 @@ func (b *lcBuilder) decorator(x *lcBoxer, name string, a []any) {
 		x.wrap(func(c layout.Element) layout.Element { return layout.Artifact{Child: c} })
 	case "alt_text":
 		t := lcStr(a[0])
-		x.wrap(func(c layout.Element) layout.Element { return layout.Tagged{Role: "Figure", Alt: t, Child: c} })
+		x.wrap(func(c layout.Element) layout.Element {
+			if im, ok := c.(*layout.Image); ok && im.Alt == "" {
+				cp := *im
+				cp.Alt = t
+				return &cp
+			}
+			return layout.Tagged{Role: "Figure", Alt: t, Child: c}
+		})
 	case "group":
 		r := lcStr(a[0])
 		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Type: r, Child: c} })
@@ -604,7 +631,10 @@ func lcItemAlign(s string) layout.HAlign {
 
 // rowObject is a lower-layer Row of texts: {"compact": true, "spacing": 4, "items": [{"text": "AB", "width": 30}]}.
 func (b *lcBuilder) rowObject(spec map[string]any) layout.Element {
-	row := &layout.Row{Spacing: lcLen(spec["spacing"]), Compact: lcBool(spec["compact"])}
+	row := &layout.Row{Compact: lcBool(spec["compact"])}
+	if lcHas(spec, "spacing") {
+		row.Spacing = lcLen(spec["spacing"])
+	}
 	for _, it := range lcArr(spec["items"]) {
 		im := lcObj(it)
 		tb := layout.Text(lcStr(im["text"]))

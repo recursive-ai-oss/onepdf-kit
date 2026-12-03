@@ -174,6 +174,7 @@ func (b *lcBuilder) inlineSpan(sm map[string]any) (layout.Span, *lcInlineElem, b
 			panic(lcError{err})
 		}
 		obj.Paint = func(c layout.Canvas, r layout.Rect) { c.Image(data, r) }
+		obj.AltAsText = true
 	case lcHas(sm, "inline"):
 		el = &lcInlineElem{elem: b.node(lcObj(sm["inline"])), obj: layout.InlineObject{}}
 	default:

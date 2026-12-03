@@ -117,7 +117,11 @@ func (o *lcDoc) options(b *lcBuilder, d *layout.Document, m map[string]any) {
 		case "color_palette":
 			d.Options.ColorPalette = lcPalette(v)
 		case "fonts":
-			lcFail("a separate font registry in the options")
+			reg, err := lcFonts(lcObj(v), b.inputs, false)
+			if err != nil {
+				panic(lcError{err})
+			}
+			d.Fonts = reg
 		default:
 			lcFail("document option %s", k)
 		}

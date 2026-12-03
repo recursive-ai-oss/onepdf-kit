@@ -494,22 +494,34 @@ func lcModel(s *lcDocSpec) map[string]any {
 	_ = d
 	return map[string]any{
 		"document": map[string]any{"title": set("title"), "author": set("author"), "subject": set("subject"), "keywords": set("keywords"),
-			"language": set("language"), "direction": docDir, "print": lcHas(s.desc, "print"), "viewer_preferences": lcHas(s.desc, "viewer_preferences")},
+			"language": set("language"), "direction": docDir, "print": lcHas(s.desc, "print"), "viewer_preferences": lcHas(s.desc, "viewer_preferences") || lcAfter(s, "viewer_preferences")},
 		"options": map[string]any{"tagged": tagged, "max_pages": maxPages, "widows": widows, "orphans": orphans, "line_break_mode": mode,
 			"debug": lcBool(lcUnwrap(s.desc["debug"])) || lcBool(opts["debug"]), "table_of_contents": toc},
 		"pages": pages,
 	}
 }
 
-// lcSaveOptions reads the core save options of a case. A PDF/A save is not
-// available yet.
+// lcSaveOptions reads the core save options of a case.
 func lcSaveOptions(m map[string]any) []onepdf.SaveOption {
 	var o []onepdf.SaveOption
 	for _, k := range sortedKeys(m) {
 		v := m[k]
 		switch k {
 		case "pdf_a":
-			lcFail("PDF/A save in flight")
+			pa := onepdf.PDFAOptions{}
+			if sm := lcObj(v); sm != nil {
+				if lcStr(sm["part"]) == "part3" {
+					pa.Part = onepdf.PDFAPart3
+				}
+				switch lcStr(sm["conformance"]) {
+				case "u":
+					pa.Conformance = onepdf.PDFAConformanceU
+				case "a":
+					pa.Conformance = onepdf.PDFAConformanceA
+				}
+				pa.Language = lcStr(sm["language"])
+			}
+			o = append(o, onepdf.WithPDFA(pa))
 		case "pdf_ua":
 			ua := onepdf.PDFUAOptions{}
 			if sm := lcObj(v); sm != nil {
@@ -569,4 +581,14 @@ func lcSaveOptions(m map[string]any) []onepdf.SaveOption {
 		}
 	}
 	return o
+}
+
+// lcAfter reports whether a call of that name was made on the document after composing.
+func lcAfter(s *lcDocSpec, name string) bool {
+	for _, call := range s.after {
+		if ca := lcArr(call); len(ca) > 0 && lcStr(ca[0]) == name {
+			return true
+		}
+	}
+	return false
 }
