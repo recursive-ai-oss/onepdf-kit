@@ -38,6 +38,8 @@ SUITES = [
     "layout",
     "forms",
     "annotate",
+    "pdfa",
+    "convert",
 ]
 
 
@@ -75,6 +77,12 @@ def all_specs(suites: list[str]) -> list:
     if "create" in suites:
         from gen import create_cases
         out += create_cases.cases()
+    if "pdfa" in suites:
+        from gen import pdfa_cases, pdfa_cases2
+        out += pdfa_cases.cases() + pdfa_cases2.cases()
+    if "convert" in suites:
+        from gen import convert_cases
+        out += convert_cases.cases()
     if "fonts" in suites:
         from gen import fonts_cases
         out += fonts_cases.cases()

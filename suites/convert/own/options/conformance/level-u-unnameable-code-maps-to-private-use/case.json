@@ -1,0 +1,71 @@
+{
+ "id": "own:convert/options/conformance/level-u-unnameable-code-maps-to-private-use",
+ "suite": "convert",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.2.11.7.2 (a private-use code point is allowed)",
+  "Unicode 15 section 23.5 (private-use area U+E000..U+F8FF)"
+ ],
+ "tags": [
+  "feature:convert.changes",
+  "feature:convert.document",
+  "feature:convert.options.conformance"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "generator": "tools/gen/convert_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every converted file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every converted file; what was removed is read from the file as qpdf writes it",
+  "note": "the glyph is named kitaltone: no character can be derived, so the code gets a code point in the private use area and a warning says so"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "conformance": "U"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "input_verapdf": {
+   "flavour": "2u",
+   "fails": [
+    "6.2.11.7.2"
+   ]
+  },
+  "outputs": [
+   {
+    "verapdf": "2u",
+    "xmp": {
+     "part": "2",
+     "conformance": "U"
+    },
+    "header_version": "1.7",
+    "grep": {
+     "present": [
+      "/ToUnicode",
+      "<E[0-9A-F]{3}>|<F[0-8][0-9A-F]{2}>"
+     ]
+    }
+   }
+  ],
+  "changes": {
+   "has": [
+    {
+     "kind": "FontsRepaired",
+     "min": 1
+    }
+   ]
+  },
+  "warnings": {
+   "match": [
+    "private.use"
+   ]
+  }
+ }
+}
