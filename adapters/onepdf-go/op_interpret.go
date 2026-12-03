@@ -10,7 +10,7 @@ import (
 )
 
 func init() {
-	register(&operation{name: "interpret", caps: []string{"interpret:ocoverride"}, run: opInterpret})
+	register(&operation{name: "interpret", caps: []string{"interpret:ocoverride", "interpret:meshes", "interpret:decoders", "interpret:registry", "interpret:fontprovider"}, run: opInterpret})
 }
 
 func opInterpret(c *call) result {
@@ -63,6 +63,13 @@ func opInterpret(c *call) result {
 		second := displaylist.NewRecorder()
 		list.Replay(second, clip)
 		res["replay_text"] = second.List().Text()
+	}
+	if argBool(args, "meshes") {
+		cd := &meshDevice{}
+		if err := pg.Interpret(cd, opts...); err != nil {
+			return fromError(err)
+		}
+		res["meshes"] = cd.meshes
 	}
 	if argBool(args, "outlines") {
 		cap := &outlineDevice{}
@@ -255,4 +262,37 @@ func boundsOps(raw json.RawMessage) result {
 		}
 	}
 	return result{"bounds_results": out}
+}
+
+// meshDevice collects the decoded mesh of every shading the page paints.
+type meshDevice struct {
+	device.Base
+	meshes []map[string]any
+}
+
+func (d *meshDevice) PaintShading(sh *device.Shading, _ *device.State) {
+	m := sh.Mesh
+	if m == nil {
+		return
+	}
+	nc := sh.Space.NumComps()
+	if sh.Function != nil {
+		nc = 1
+	}
+	verts := make([]any, 0, len(m.Vertices)*(2+nc))
+	for _, v := range m.Vertices {
+		verts = append(verts, v.X, v.Y)
+		for i := 0; i < nc; i++ {
+			verts = append(verts, v.V[i])
+		}
+	}
+	tris := make([]any, len(m.Triangles))
+	for i, t := range m.Triangles {
+		tris[i] = t
+	}
+	d.meshes = append(d.meshes, map[string]any{
+		"stride": 2 + nc, "vertex_count": m.NumVertices(), "triangle_count": m.NumTriangles(),
+		"patch_count": m.Patches, "patch_divisions": m.Div, "truncated": m.Truncated,
+		"vertices": verts, "triangles": tris,
+	})
 }
