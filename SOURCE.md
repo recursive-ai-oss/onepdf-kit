@@ -26,6 +26,16 @@
   OpenType files, the Type 1 program is written by the script itself). Every glyph is a rectangle or triangle listed in
   `tools/gen/interpret_font_data.py`, so each outline is known by construction. CC0.
 
+- `suites/extract/own/`: written by `tools/gen/extract_*.py` (CC0). Truth is the construction: a recorder follows each text
+  operator through ISO 32000-2 9.3 and 9.4. Data the generator reads, all checked in:
+  - `tools/gen/data/glyphlist.txt`: the Adobe Glyph List, https://github.com/adobe-type-tools/agl-aglfn (glyphlist.txt), BSD-3-Clause,
+    (c) Adobe; the licence text is the file's own header.
+  - `tools/gen/data/encodings.json`: the encoding tables of ISO 32000-1 Annex D (D.2, D.4, D.5, D.6) read by `tools/gen/extract_tables.py`
+    from the text of the PDF published at https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf (tables of names and codes only).
+  - `extract_ttf.py` writes a small TrueType file (square glyphs); fontTools and fontconfig read it back without complaint.
+  Independent witnesses for 37 cases: pdftotext 26.01.0 (poppler) and pdfium via pypdfium2 5.9.0, run as black boxes by
+  `python3 tools/gen/build.py --suite extract --witness` with `$KIT_CACHE/venv/bin/python`.
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |

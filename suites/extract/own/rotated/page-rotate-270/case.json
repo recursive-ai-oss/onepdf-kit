@@ -1,0 +1,1864 @@
+{
+ "id": "own:extract/rotated/page-rotate-270",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3.3 (/Rotate; page space is the page as a viewer shows it); docs/extraction-json.md (upright page space)"
+ ],
+ "tags": [
+  "feature:extract.order.rotated",
+  "feature:extract.glyph",
+  "feature:extract.block"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 200,
+    "height": 300,
+    "used_structure_tree": false,
+    "text": "Rotation keeps\nthe words intact\n\nSecond paragraph\nalso two lines",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       29.2,
+       30.0,
+       57.4,
+       120.0
+      ],
+      "lines": [
+       {
+        "text": "Rotation keeps",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         29.2,
+         30.0,
+         42.4,
+         111.0
+        ],
+        "words": [
+         {
+          "text": "Rotation",
+          "bounds": [
+           29.2,
+           30.0,
+           42.4,
+           78.0
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ]
+         },
+         {
+          "text": "keeps",
+          "bounds": [
+           29.2,
+           81.0,
+           42.4,
+           111.0
+          ],
+          "visible": true,
+          "glyphs": [
+           9,
+           10,
+           11,
+           12,
+           13
+          ]
+         }
+        ]
+       },
+       {
+        "text": "the words intact",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         44.2,
+         30.0,
+         57.4,
+         120.0
+        ],
+        "words": [
+         {
+          "text": "the",
+          "bounds": [
+           44.2,
+           30.0,
+           57.4,
+           48.0
+          ],
+          "visible": true,
+          "glyphs": [
+           14,
+           15,
+           16
+          ]
+         },
+         {
+          "text": "words",
+          "bounds": [
+           44.2,
+           51.0,
+           57.4,
+           81.0
+          ],
+          "visible": true,
+          "glyphs": [
+           18,
+           19,
+           20,
+           21,
+           22
+          ]
+         },
+         {
+          "text": "intact",
+          "bounds": [
+           44.2,
+           84.0,
+           57.4,
+           120.0
+          ],
+          "visible": true,
+          "glyphs": [
+           24,
+           25,
+           26,
+           27,
+           28,
+           29
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       69.2,
+       30.0,
+       97.4,
+       123.0
+      ],
+      "lines": [
+       {
+        "text": "Second paragraph",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         69.2,
+         30.0,
+         82.4,
+         123.0
+        ],
+        "words": [
+         {
+          "text": "Second",
+          "bounds": [
+           69.2,
+           30.0,
+           82.4,
+           66.0
+          ],
+          "visible": true,
+          "glyphs": [
+           30,
+           31,
+           32,
+           33,
+           34,
+           35
+          ]
+         },
+         {
+          "text": "paragraph",
+          "bounds": [
+           69.2,
+           69.0,
+           82.4,
+           123.0
+          ],
+          "visible": true,
+          "glyphs": [
+           37,
+           38,
+           39,
+           40,
+           41,
+           42,
+           43,
+           44,
+           45
+          ]
+         }
+        ]
+       },
+       {
+        "text": "also two lines",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         84.2,
+         30.0,
+         97.4,
+         108.0
+        ],
+        "words": [
+         {
+          "text": "also",
+          "bounds": [
+           84.2,
+           30.0,
+           97.4,
+           54.0
+          ],
+          "visible": true,
+          "glyphs": [
+           46,
+           47,
+           48,
+           49
+          ]
+         },
+         {
+          "text": "two",
+          "bounds": [
+           84.2,
+           57.0,
+           97.4,
+           75.0
+          ],
+          "visible": true,
+          "glyphs": [
+           51,
+           52,
+           53
+          ]
+         },
+         {
+          "text": "lines",
+          "bounds": [
+           84.2,
+           78.0,
+           97.4,
+           108.0
+          ],
+          "visible": true,
+          "glyphs": [
+           55,
+           56,
+           57,
+           58,
+           59
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "glyphs": [
+     {
+      "text": "R",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       30.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       30.0,
+       42.4,
+       36.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "o",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       36.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       36.0,
+       42.4,
+       42.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "t",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       42.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       42.0,
+       42.4,
+       48.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "a",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       48.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       48.0,
+       42.4,
+       54.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "t",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       54.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       54.0,
+       42.4,
+       60.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "i",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       60.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       60.0,
+       42.4,
+       66.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "o",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       66.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       66.0,
+       42.4,
+       72.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "n",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       72.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       72.0,
+       42.4,
+       78.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": " ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       78.0
+      ],
+      "advance": 0.25,
+      "bounds": [
+       29.2,
+       78.0,
+       42.4,
+       81.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "k",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       81.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       81.0,
+       42.4,
+       87.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "e",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       87.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       87.0,
+       42.4,
+       93.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "e",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       93.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       93.0,
+       42.4,
+       99.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "p",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       99.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       99.0,
+       42.4,
+       105.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "s",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       40.0,
+       105.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       29.2,
+       105.0,
+       42.4,
+       111.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "t",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       30.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       30.0,
+       57.4,
+       36.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "h",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       36.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       36.0,
+       57.4,
+       42.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "e",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       42.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       42.0,
+       57.4,
+       48.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": " ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       48.0
+      ],
+      "advance": 0.25,
+      "bounds": [
+       44.2,
+       48.0,
+       57.4,
+       51.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "w",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       51.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       51.0,
+       57.4,
+       57.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "o",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       57.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       57.0,
+       57.4,
+       63.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "r",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       63.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       63.0,
+       57.4,
+       69.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "d",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       69.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       69.0,
+       57.4,
+       75.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "s",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       75.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       75.0,
+       57.4,
+       81.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": " ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       81.0
+      ],
+      "advance": 0.25,
+      "bounds": [
+       44.2,
+       81.0,
+       57.4,
+       84.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "i",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       84.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       84.0,
+       57.4,
+       90.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "n",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       90.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       90.0,
+       57.4,
+       96.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "t",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       96.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       96.0,
+       57.4,
+       102.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "a",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       102.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       102.0,
+       57.4,
+       108.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "c",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       108.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       108.0,
+       57.4,
+       114.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "t",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       55.0,
+       114.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       44.2,
+       114.0,
+       57.4,
+       120.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "S",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       30.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       30.0,
+       82.4,
+       36.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "e",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       36.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       36.0,
+       82.4,
+       42.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "c",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       42.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       42.0,
+       82.4,
+       48.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "o",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       48.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       48.0,
+       82.4,
+       54.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "n",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       54.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       54.0,
+       82.4,
+       60.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "d",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       60.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       60.0,
+       82.4,
+       66.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": " ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       66.0
+      ],
+      "advance": 0.25,
+      "bounds": [
+       69.2,
+       66.0,
+       82.4,
+       69.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "p",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       69.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       69.0,
+       82.4,
+       75.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "a",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       75.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       75.0,
+       82.4,
+       81.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "r",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       81.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       81.0,
+       82.4,
+       87.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "a",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       87.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       87.0,
+       82.4,
+       93.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "g",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       93.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       93.0,
+       82.4,
+       99.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "r",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       99.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       99.0,
+       82.4,
+       105.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "a",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       105.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       105.0,
+       82.4,
+       111.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "p",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       111.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       111.0,
+       82.4,
+       117.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "h",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       80.0,
+       117.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       69.2,
+       117.0,
+       82.4,
+       123.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "a",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       30.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       30.0,
+       97.4,
+       36.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "l",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       36.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       36.0,
+       97.4,
+       42.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "s",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       42.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       42.0,
+       97.4,
+       48.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "o",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       48.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       48.0,
+       97.4,
+       54.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": " ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       54.0
+      ],
+      "advance": 0.25,
+      "bounds": [
+       84.2,
+       54.0,
+       97.4,
+       57.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "t",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       57.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       57.0,
+       97.4,
+       63.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "w",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       63.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       63.0,
+       97.4,
+       69.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "o",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       69.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       69.0,
+       97.4,
+       75.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": " ",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       75.0
+      ],
+      "advance": 0.25,
+      "bounds": [
+       84.2,
+       75.0,
+       97.4,
+       78.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "l",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       78.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       78.0,
+       97.4,
+       84.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "i",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       84.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       84.0,
+       97.4,
+       90.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "n",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       90.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       90.0,
+       97.4,
+       96.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "e",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       96.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       96.0,
+       97.4,
+       102.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     },
+     {
+      "text": "s",
+      "font": "Helvetica",
+      "size": 12.0,
+      "matrix": [
+       0.0,
+       12.0,
+       -12,
+       0.0,
+       95.0,
+       102.0
+      ],
+      "advance": 0.5,
+      "bounds": [
+       84.2,
+       102.0,
+       97.4,
+       108.0
+      ],
+      "vertical": false,
+      "color": "#000000",
+      "renderMode": 0,
+      "visible": true,
+      "mcid": -1,
+      "fontGroup": 0
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<</Type /Pages /Kids [7 0 R] /Count 1>>
+endobj
+2 0 obj
+<</Type /Catalog /Pages 1 0 R>>
+endobj
+3 0 obj
+<</Length 108>>
+stream
+BT
+/L 12 Tf
+20 170 Td
+<21222E2425202F2127> Tj
+ET
+BT
+/L 12 Tf
+20 155 Td
+<25302423252829202A2B312C202D> Tj
+ET
+
+endstream
+endobj
+4 0 obj
+<</Type /FontDescriptor /FontName /Helvetica /Flags 32 /FontBBox [-100 -250 1000 900] /ItalicAngle 0 /Ascent 900 /Descent -200 /CapHeight 700 /StemV 80>>
+endobj
+5 0 obj
+<</Length 537>>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /Adobe-Identity-UCS def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+18 beginbfchar
+<20> <0020>
+<21> <006F>
+<22> <0066>
+<23> <0069>
+<24> <0063>
+<25> <0065>
+<26> <006C>
+<27> <0077>
+<28> <006E>
+<29> <0074>
+<2A> <0073>
+<2B> <0075>
+<2C> <0078>
+<2D> <FB00>
+<2E> <FB01>
+<2F> <FB02>
+<30> <FB03>
+<31> <FB04>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+
+endstream
+endobj
+6 0 obj
+<</Type /Font /Subtype /Type1 /BaseFont /Helvetica /FirstChar 32 /LastChar 255 /Widths [250 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500] /Encoding /WinAnsiEncoding /FontDescriptor 4 0 R /ToUnicode 5 0 R>>
+endobj
+7 0 obj
+<</Type /Page /Parent 1 0 R /MediaBox [0 0 300 200] /Contents 3 0 R /Resources <</Font <</L 6 0 R>>>>>>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000070 00000 n 
+0000000117 00000 n 
+0000000274 00000 n 
+0000000443 00000 n 
+0000001029 00000 n 
+0000002097 00000 n 
+trailer
+<</Size 8 /Root 2 0 R>>
+startxref
+2216
+%%EOF

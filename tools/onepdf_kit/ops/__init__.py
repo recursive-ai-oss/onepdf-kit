@@ -12,6 +12,7 @@ def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
     from . import access
     from . import dump
+    from . import extract
     from . import interpret
     from . import model
     from . import open_read
@@ -26,6 +27,7 @@ def handlers() -> dict:
     return {
         "access": access,
         "dump": dump,
+        "extract": extract,
         "interpret": interpret,
         "model": model,
         "open_read": open_read,

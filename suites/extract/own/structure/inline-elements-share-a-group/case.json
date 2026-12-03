@@ -1,0 +1,147 @@
+{
+ "id": "own:extract/structure/inline-elements-share-a-group",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7 (logical structure), 14.8 (tagged PDF); docs/text-layout.md (Structure tree)",
+  "docs/text-layout.md (Structure tree: inline-level elements such as Span share the group of the element around them)"
+ ],
+ "tags": [
+  "feature:extract.option.structure",
+  "feature:extract.line",
+  "feature:extract.word"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": true,
+    "text": "Start of a bold ending",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       157.6,
+       140.0,
+       170.8
+      ],
+      "lines": [
+       {
+        "text": "Start of a bold ending",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         157.6,
+         140.0,
+         170.8
+        ],
+        "words": [
+         {
+          "text": "Start",
+          "bounds": [
+           20.0,
+           157.6,
+           50.0,
+           170.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1,
+           2,
+           3,
+           4
+          ]
+         },
+         {
+          "text": "of",
+          "bounds": [
+           53.0,
+           157.6,
+           65.0,
+           170.8
+          ],
+          "visible": true,
+          "glyphs": [
+           6,
+           7
+          ]
+         },
+         {
+          "text": "a",
+          "bounds": [
+           68.0,
+           157.6,
+           74.0,
+           170.8
+          ],
+          "visible": true,
+          "glyphs": [
+           9
+          ]
+         },
+         {
+          "text": "bold",
+          "bounds": [
+           77.0,
+           157.6,
+           101.0,
+           170.8
+          ],
+          "visible": true,
+          "glyphs": [
+           11,
+           12,
+           13,
+           14
+          ]
+         },
+         {
+          "text": "ending",
+          "bounds": [
+           104.0,
+           157.6,
+           140.0,
+           170.8
+          ],
+          "visible": true,
+          "glyphs": [
+           16,
+           17,
+           18,
+           19,
+           20,
+           21
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
