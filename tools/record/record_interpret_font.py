@@ -39,6 +39,32 @@ def glyph_name_unicode(n: str) -> int | None:
     return None
 
 
+_CORE14 = None
+
+
+def _core14():
+    global _CORE14
+    if _CORE14 is None:
+        import json
+        from pathlib import Path
+        f = Path(__file__).resolve().parents[2] / "suites" / "interpret" / "fonts" / "core14-widths.json"
+        _CORE14 = json.loads(f.read_text()) if f.exists() else {}
+    return _CORE14
+
+
+# glyph names of the printable ASCII range (the same in StandardEncoding and WinAnsiEncoding except the two quotes)
+_ASCII_NAMES = ("space exclam quotedbl numbersign dollar percent ampersand quoteright parenleft parenright asterisk plus comma hyphen period slash "
+                "zero one two three four five six seven eight nine colon semicolon less equal greater question at "
+                + " ".join("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + " bracketleft backslash bracketright asciicircum underscore quoteleft "
+                + " ".join("abcdefghijklmnopqrstuvwxyz") + " braceleft bar braceright asciitilde").split()
+# the high codes the cases use, by encoding (ISO 32000-2 Annex D)
+_ENC_NAMES = {}
+for _c, _n in {147: "quotedblleft", 148: "quotedblright", 149: "bullet", 150: "endash", 151: "emdash", 163: "sterling", 169: "copyright",
+               174: "registered", 223: "germandbls", 233: "eacute", 241: "ntilde", 252: "udieresis"}.items():
+    _ENC_NAMES[("WinAnsiEncoding", _c)] = _n
+_ENC_NAMES[("StandardEncoding", 0xA4)] = "fraction"
+
+
 class Glyph:
     def __init__(self, code: int, nbytes: int, w: float, gid, uni, v=None) -> None:
         self.code, self.nbytes, self.w, self.gid, self.uni, self.v = code, nbytes, w, gid, uni, v
@@ -269,9 +295,32 @@ class Font:
         i = code - self.first
         if 0 <= i < len(self.widths):
             return self.widths[i] / 1000.0
-        if self.widths or not self.courier:
+        if self.widths:
             return self.missing / 1000.0
-        return 0.6
+        w = self._core14_width(code)
+        if w is not None:
+            return w / 1000.0
+        return 0.6 if self.courier else self.missing / 1000.0
+
+    def _core14_width(self, code: int):
+        """A standard-14 font with no /Widths takes the Adobe AFM advance (ISO 32000-2 9.6.2.2); None for any other font."""
+        import json
+        from pathlib import Path
+        base = self.base
+        tab = _core14().get(base)
+        if tab is None:
+            return None
+        if base in ("Symbol", "ZapfDingbats") and code not in self.names:
+            return tab["codes"].get(str(code), 0)
+        n = self.names.get(code)
+        if n is None:
+            enc = self.encname or "StandardEncoding"
+            n = _ENC_NAMES.get((enc, code))
+            if n is None and 32 <= code < 127:
+                n = {39: "quotesingle" if enc != "StandardEncoding" else "quoteright", 96: "grave" if enc != "StandardEncoding" else "quoteleft"}.get(code)
+                if n is None:
+                    n = next((k for k, v in tab["codes"].items() if int(k) == code and False), None) or _ASCII_NAMES[code - 32]
+        return tab["names"].get(n, 0) if n else 0
 
     # -- composite fonts
     def _init_cid(self) -> None:

@@ -23,6 +23,7 @@ def box(l, b, r, t):
 
 
 def build(m) -> None:
+    core14(m)
     Pdf, add = m.Pdf, m.add
     FONT = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
 
@@ -156,11 +157,43 @@ def build(m) -> None:
     co = W("20 130 120 150", "/FT /Ch /T (o) /Ff 131072 /Opt [[(a) (Apple)] [(b) (Banana)]] /V (b) /DA (/Helv 12 Tf 0 g)")
     li = W("20 60 120 120", "/FT /Ch /T (l) /Opt [(One) (Two) (Three)] /V (Two) /DA (/Helv 0 Tf 0 g)")
     sig = W("130 160 190 180", "/FT /Sig /T (s)")
-    page([cm, co, li, sig], "annotation/generated-widget-choice-comb", gen, [f"{SPEC} 12.7.4.3, 12.7.4.4; {DOC}: comb fields (/MaxLen) centre one character per cell and draw cell separators; a combo box shows the display string of the exported value; a list box draws one row per 1.15 x size (12 for auto) with the selected rows highlighted; signature fields get nothing"],
+    page([cm, co, li, sig], "annotation/generated-widget-choice-comb", gen, [f"{SPEC} 12.7.4.3, 12.7.4.4; {DOC}: comb fields (/MaxLen) centre one character per cell and draw cell separators; a combo box shows the display string of the exported value; a list box draws one row per 1.15 x size (size 12 when auto) with the selected rows highlighted; signature fields get nothing"],
          [{"subtype": "Widget", "shapes": [{"kind": "stroke", "vertical_at": [20 + 20 * k for k in (1, 2, 3, 4)], "tol": 1.0}] + [{"kind": "text", "text": c} for c in "ABC"]},
           {"subtype": "Widget", "shapes": [{"kind": "text", "text": "Banana"}, {"kind": "text", "text": "Apple", "max": 0}]},
-          {"subtype": "Widget", "shapes": [{"kind": "text", "text": "One"}, {"kind": "text", "text": "Two"}, {"kind": "text", "text": "Three"}, {"kind": "fill", "height": 12, "min": 1}]}],
+          {"subtype": "Widget", "shapes": [{"kind": "text", "text": "One"}, {"kind": "text", "text": "Two"}, {"kind": "text", "text": "Three"}, {"kind": "fill", "height": 13.8, "min": 1}]}],
          n_diag=1)
     rot = W("20 100 40 180", "/FT /Tx /T (rot) /V (Hello) /DA (/Helv 12 Tf 0 g) /MK << /R 90 /BC [0 0 0] >>")
     page([rot], "annotation/generated-widget-rotated", gen, [f"{SPEC} 12.7.4.1 (/MK /R); {DOC}: /MK /R rotates the widget's appearance through /Matrix"],
          [{"subtype": "Widget", "rect": [20, 100, 40, 180], "shapes": [{"kind": "text", "text": "Hello", "angle": 90}]}])
+
+
+def core14(m) -> None:
+    """Every standard-14 face, shown without /Widths: the advances come from the Adobe AFM files (Adobe Core 14 AFMs, APAFML notice in SOURCE.md)."""
+    Pdf, add = m.Pdf, m.add
+    faces = ["Courier", "Courier-Bold", "Courier-Oblique", "Courier-BoldOblique", "Helvetica", "Helvetica-Bold", "Helvetica-Oblique",
+             "Helvetica-BoldOblique", "Times-Roman", "Times-Bold", "Times-Italic", "Times-BoldItalic", "Symbol", "ZapfDingbats"]
+    ascii_codes = [c for c in range(32, 127) if c not in (39, 96)]
+    hi = [147, 148, 149, 150, 151, 163, 169, 174, 223, 233, 241, 252]
+    for face in faces:
+        symbolic = face in ("Symbol", "ZapfDingbats")
+        pdf = Pdf()
+        enc = "" if symbolic else "/Encoding /WinAnsiEncoding"
+        f1 = pdf.add(f"<< /Type /Font /Subtype /Type1 /BaseFont /{face} {enc} >>")
+        codes = list(range(32, 127)) if symbolic else ascii_codes + hi
+        parts = [bytes(codes[i:i + 20]).hex() for i in range(0, len(codes), 20)]
+        pdf.content = ("BT /F1 8 Tf 10 190 Td 9 TL " + " ".join(f"<{h}> Tj T*" for h in parts) + " ET\n").encode()
+        pdf.resources = f"/Font << /F1 {f1} 0 R >>"
+        add(f"font/standard14-afm-{face.lower()}", "interpret.font.standard14",
+            [f"{SPEC_FONT}: a standard-14 font with no /Widths takes the advances of the Adobe Core 14 AFM file of its face", "Adobe Core 14 AFM files (Core14_AFMs.zip), APAFML licence"],
+            pdf, mask=["glyph_ids"] + (["unicode"] if symbolic else []))
+    # a font that is not standard 14 and not embedded: widths from /Widths, a missing width from /MissingWidth, glyphs scaled to the widths
+    pdf = Pdf()
+    fd = pdf.add("<< /Type /FontDescriptor /FontName /NotAStandardFont /Flags 32 /FontBBox [0 0 1000 800] /ItalicAngle 0 /Ascent 800 /Descent -200 /CapHeight 700 /StemV 80 /MissingWidth 444 >>")
+    f1 = pdf.add(f"<< /Type /Font /Subtype /TrueType /BaseFont /NotAStandardFont /FirstChar 65 /LastChar 69 /Widths [300 400 500 600 900] /FontDescriptor {fd} 0 R /Encoding /WinAnsiEncoding >>")
+    pdf.content = b"BT /F1 20 Tf 10 150 Td (ABCDE FGH) Tj ET\n"
+    pdf.resources = f"/Font << /F1 {f1} 0 R >>"
+    add("font/nonstandard-widths", "interpret.font.standard14", [f"{SPEC_FONT}: a font that is neither embedded nor standard 14 is drawn with the widths of /Widths (a code outside the range takes /MissingWidth) and a substitute scaled to them"],
+        pdf, mask=["glyph_ids"])
+
+
+SPEC_FONT = "ISO 32000-2 9.6.2.2 (the standard 14 fonts), 9.7.4.3 (widths)"

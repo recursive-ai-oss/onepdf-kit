@@ -3,7 +3,7 @@
  "suite": "interpret",
  "origin": "own",
  "refs": [
-  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.7.4.3, 12.7.4.4; docs/appearance-generation.md: comb fields (/MaxLen) centre one character per cell and draw cell separators; a combo box shows the display string of the exported value; a list box draws one row per 1.15 x size (12 for auto) with the selected rows highlighted; signature fields get nothing"
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.7.4.3, 12.7.4.4; docs/appearance-generation.md: comb fields (/MaxLen) centre one character per cell and draw cell separators; a combo box shows the display string of the exported value; a list box draws one row per 1.15 x size (size 12 when auto) with the selected rows highlighted; signature fields get nothing"
  ],
  "tags": [
   "feature:interpret.appearance.generated"
@@ -86,7 +86,7 @@
      },
      {
       "kind": "fill",
-      "height": 12,
+      "height": 13.8,
       "min": 1
      }
     ]
