@@ -76,6 +76,38 @@ features, links, palette), `fonts/` (registry, width, weight, collections, alias
 justification, Knuth-Plass), `engine/` (normalisation, content widths, line boxes, split, limits, alignment, default style), `inline/`, `table/`.
 Test fonts: `tools/record/layout_fonts.py` (Kit Locl adds a `locl` substitution under the German language system); Noto Bengali and Tamil subsets join the others.
 
+## Knuth-Plass reference
+
+`tools/gen/layout_kp.py` keeps every (break, fitness class, line count) state, so it returns the true optimum. It follows the library's public notes
+(`layout-text.md`) and Knuth and Plass (1981); where those are silent it follows TeX's documented behaviour, and where neither decides, a case is kept
+only when every reading gives the same lines (`solve_stable`, re-checked by `verify()`):
+
+- Passes: 1 has no soft hyphens and accepts badness up to `PreTolerance` (skipped without a soft hyphen or when it is negative); 2 adds them at
+  `Tolerance`; 3 adds `EmergencyStretch` times the width of stretch to every line; 4, the last resort, accepts any line that is not too full
+  (badness capped at 10000) and puts a piece wider than the line on a line of its own. Each pass runs only when the earlier ones found nothing.
+- A break after a hyphen in the text is an ordinary break opportunity from the first pass; it only costs `ExplicitHyphenPenalty`, like the other
+  UAX #14 breaks the notes list. (Black-box check: freeing it changes a paragraph's lines in the first pass, as the case `explicit-hyphen-penalty-zero-1` shows.)
+- A line with no space to stretch has infinite badness, which the cap turns into 10000 (TeX's `inf_bad`): `Tolerance` or `PreTolerance` 10000 accepts it, any
+  lower value does not.
+- The glue that ends a paragraph is not a break opportunity; a paragraph that ends in an overfull piece has no empty last line.
+- Details the notes leave open, each varied by `solve_stable`: how a stretchless line is scored in the last resort (as the cap, worse than any finite
+  line, or a very large badness); how ties are broken; which fitness class a ratio of exactly -1/2, 1/2 or 1 falls in and which a stretchless line has;
+  whether the last line may be squeezed. Cases are kept only where all readings give the same breaks, so they judge what the notes say and not these.
+
+Option cases (`DESIGNED`): each paragraph is built so that the option, set alone, changes the optimum, and the generator asserts it and the pass that
+finds the breaks. `PreTolerance` negative or 0 sends a paragraph whose first pass already succeeds to the second, where a hyphen pays for itself (its lines
+fill to a ratio near 1, so the 2500 demerits of a hyphen are cheaper than the badness they remove); 150, 1000 and 10000 accept in the first pass what the
+default rejects. `ExplicitHyphenPenalty` 0 frees the break after a hyphen. `EmergencyStretch` 0 is observable only through the last resort: the default
+sets the paragraph in pass 3, none leaves pass 3 equal to pass 2 and the last resort sets it.
+
+Last-resort cases (`last-resort-N`, `overfull-piece-N`): short paragraphs no earlier pass can set, with plain words, soft hyphens and hyphens in the text.
+Of the 24 `last-resort` paragraphs 11 pass on the C# adapter and 13 are recorded library bugs (all six `overfull-piece` cases pass): the library returns
+lines whose total demerits are higher than another valid
+set's (the deviation reason gives both totals; the reference is cheaper under every reading of a stretchless line). Over 1,200 stable random paragraphs the
+library matched the reference on 88 %, and in none was the library's answer cheaper. Observed but not judged, because the notes do not decide them (the
+stable filter keeps such paragraphs out): the library never squeezes the last line of a paragraph, and on an exact tie it takes the later break although the
+notes say ties go to the earlier one.
+
 ## Not covered
 
 - Rows `layoutdyn.*` (10) and `layoutmedia.*` (16): none. `layoutmedia.svg.limits.scan` (`SvgLimits.MaxRootTagScanBytes`) is api-shape-only:
@@ -87,8 +119,6 @@ Test fonts: `tools/record/layout_fonts.py` (Kit Locl adds a `locl` substitution 
   `layoutbox.showonce`: table header/footer rows wait for the table cases.
 - The default marker gap of lists, the default line height of `Text`, `TextFontRegistry.Shared`, `UseSystemFonts(provider)`.
 
-- Knuth-Plass: `PreTolerance` alone, `ExplicitHyphenPenalty` 0 and `EmergencyStretch` 0 found no paragraph that the reference solves in its first three passes and
-  whose breaks they change, so they are judged together with the options beside them. The reference's last pass (a paragraph no earlier pass can set) is not
-  specified closely enough to judge; the cases keep to paragraphs the first three passes solve.
-- `KnuthPlassOptions.MaxItems` is a constant: the limit is judged at its default (500000 clusters), above and below.
+- `KnuthPlassOptions.MaxItems` is a public constant (500000), not a setting, although its documentation says "Default 500000": no call can change it, so the
+  limit is judged at that value, above and below. Every other Knuth-Plass option has a case that changes its result when set alone (see the reference notes above).
 - The default marker gap of lists, the default line height of `Text`, the default table cell padding (cases state their own).
