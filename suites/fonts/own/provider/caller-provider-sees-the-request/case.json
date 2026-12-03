@@ -1,0 +1,98 @@
+{
+ "id": "own:fonts/provider/caller-provider-sees-the-request",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/pdf-fonts.md (font providers), docs/fonts.md (Fonts package) (a request describes name, family, flags and ordering)"
+ ],
+ "tags": [
+  "feature:fonts.provider"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "p": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "provider_setup",
+     "faces": {
+      "Gothic": {
+       "file": "p"
+      }
+     }
+    },
+    {
+     "do": "provider_find",
+     "provider": "script",
+     "ask": [
+      {
+       "font_name": "Gothic-BoldItalic",
+       "family": "Gothic",
+       "bold": true,
+       "italic": true,
+       "serif": true,
+       "fixed": false,
+       "symbolic": false,
+       "vertical": true,
+       "ordering": "Japan1"
+      },
+      {
+       "font_name": "Missing"
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "answers": [
+     {
+      "name": "Gothic",
+      "cache_key": "kit:Gothic"
+     },
+     null
+    ],
+    "seen": [
+     {
+      "font_name": "Gothic-BoldItalic",
+      "family": "Gothic",
+      "ordering": "Japan1",
+      "bold": true,
+      "italic": true,
+      "serif": true,
+      "fixed": false,
+      "symbolic": false,
+      "vertical": true
+     },
+     {
+      "font_name": "Missing"
+     }
+    ]
+   }
+  }
+ }
+}

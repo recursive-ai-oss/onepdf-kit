@@ -1,0 +1,132 @@
+{
+ "id": "own:create/writer/structure-elements-nest-and-carry-options",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "ISO 32000-2 7.5 (file structure)",
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure attributes), 14.8.4 (tagged PDF structure types)"
+ ],
+ "tags": [
+  "feature:create.writer.structure"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "begin_struct",
+     "type": "Document",
+     "as": "doc"
+    },
+    {
+     "do": "begin_struct",
+     "type": "Sect",
+     "as": "sect",
+     "parent": "doc"
+    },
+    {
+     "do": "begin_struct",
+     "type": "P",
+     "as": "p",
+     "parent": "sect",
+     "options": {
+      "lang": "en-US",
+      "alt": "alt text",
+      "actual_text": "actual",
+      "title": "T",
+      "id": "p1",
+      "expansion": "ex"
+     }
+    },
+    {
+     "do": "tagged_content",
+     "element": "p"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": [
+      {
+       "op": "rect",
+       "a": [
+        10,
+        10,
+        50,
+        30
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "current_struct"
+    },
+    {
+     "do": "end_struct"
+    },
+    {
+     "do": "end_struct"
+    },
+    {
+     "do": "end_struct"
+    }
+   ],
+   "writer": {
+    "language": "en-US"
+   },
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "struct": {
+     "types": [
+      "Document",
+      "P",
+      "Sect"
+     ],
+     "pages": [
+      1
+     ]
+    },
+    "at": [
+     {
+      "path": "Root/StructTreeRoot/K",
+      "optional": true
+     },
+     {
+      "path": "Root/MarkInfo/Marked",
+      "is": true
+     }
+    ]
+   }
+  ],
+  "report": {
+   "6": {
+    "type": "P"
+   }
+  }
+ }
+}
