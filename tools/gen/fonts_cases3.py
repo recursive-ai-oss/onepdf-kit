@@ -161,6 +161,16 @@ def symbol_zapf():
         p.resources = f"/Font << /F1 {n} 0 R >>"
         return p.finish()
 
+    def symbol_candidates(face_boxes):
+        """The box of the character in each face the chain may embed: Noto Sans Math, then Liberation Serif. One subset comes from one face, so
+        a character that face has no outline for (space, or a letter only the other face has) is drawn as no outline: `null` is a candidate
+        whenever some face of the chain lacks it, and the only one for a character no face has."""
+        cands = []
+        for v in face_boxes.values():
+            if v not in cands:
+                cands.append(v)
+        return cands
+
     def one_font(base, boxes, **ex):
         return {"fonts": {"count": 1, "items": [{"match": base, "expect": {"has_tag": True, "name_without_tag": base, "program": {"has_name": False, "advances_match_widths": True}, **ex}, "boxes": boxes}]}}
     greek = [97, 98, 100]                              # alpha beta delta: Noto Sans Math has them
@@ -174,7 +184,7 @@ def symbol_zapf():
              outputs=[one_font("Symbol", {str(c): [v for v in S[str(c)]["boxes"].values() if v] for c in both})])
     allsym = sorted(int(c) for c in S)
     sub_case("symbol-every-annex-d-code-draws-its-own-character", rows, [RP, f"{ISO} Annex D.5: each code of the Symbol set draws the character the table names"], PKG, sdoc("symbol", allsym),
-             outputs=[one_font("Symbol", {c: [v for v in S[c]["boxes"].values() if v] for c in S})])
+             outputs=[one_font("Symbol", {c: symbol_candidates(S[c]["boxes"]) for c in S})])
     zshown = [33, 66, 97]                              # in Noto Sans Symbols 2
     sub_case("zapfdingbats-uses-noto-sans-symbols-2", rows, [RP, f"{ISO} Annex D.6 (ZapfDingbats set and encoding)"], PKG, sdoc("zapf", zshown),
              report={0: {"entries": [{"base_font": "ZapfDingbats", "outcome": "Embedded", "substitute": "NotoSansSymbols2-Regular", "missing_codes": []}]}},
