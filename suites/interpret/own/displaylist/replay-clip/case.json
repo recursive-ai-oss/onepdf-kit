@@ -1,0 +1,48 @@
+{
+ "id": "own:interpret/displaylist/replay-clip",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "Replay(device, clipRect) culls items whose bounds miss the rectangle"
+ ],
+ "tags": [
+  "feature:interpret.displaylist.replay"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "replay": {
+    "clip": [
+     0,
+     140,
+     60,
+     200
+    ]
+   },
+   "items": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "replay": {
+   "clip": [
+    0,
+    140,
+    60,
+    200
+   ]
+  },
+  "items": {}
+ }
+}

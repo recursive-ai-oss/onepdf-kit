@@ -103,6 +103,8 @@ class Lexer:
         j = self.i
         while j < len(s) and s[j] not in WS and s[j] not in DELIM:
             j += 1
+        if j == self.i:           # a stray delimiter such as `)` or `>`: skipped as a one-character keyword
+            j = self.i + 1
         w = s[self.i:j]
         self.i = j
         if re.fullmatch(rb"[+-]?\d+", w):

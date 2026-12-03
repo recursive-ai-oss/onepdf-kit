@@ -24,6 +24,8 @@ def build(m) -> None:
     shadings(m)
     patterns(m)
     annots(m)
+    from gen import interpret_cases4
+    interpret_cases4.build(m)
 
 
 def images(m) -> None:

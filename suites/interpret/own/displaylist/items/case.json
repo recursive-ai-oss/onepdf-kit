@@ -1,0 +1,32 @@
+{
+ "id": "own:interpret/displaylist/items",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "docs/display-list-format.md: the recording device keeps every call with a device-space bounding box per item"
+ ],
+ "tags": [
+  "feature:interpret.displaylist.record"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "items": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "items": {}
+ }
+}

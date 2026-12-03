@@ -85,6 +85,15 @@ def describe(rec, d: dict, stream: Stream, res: dict, raw: bytes) -> str:
         if out is None:
             return f"encoded:{w}x{h}"
         samples, ncomp, bpc2, adobe = out
+        if rec.decoder_alpha(codec):
+            # the codestream's last channel is opacity: it counts only with SMaskInData 1 or 2 (ISO 32000-2 8.9.5.1)
+            n0 = ncomp - 1
+            colour = [samples[i] for i in range(len(samples)) if i % ncomp < n0]
+            alpha = bytes(samples[i] for i in range(len(samples)) if i % ncomp == n0)
+            body = finish(rec, d, stream, res, w, h, colour, n0, bpc2, dec, is_mask)
+            if int(r(d.get("SMaskInData", 0)) or 0) in (1, 2):
+                body += f":alpha={w}x{h}:{fnv(alpha)}"
+            return body
         return finish(rec, d, stream, res, w, h, samples, ncomp, bpc2, dec, is_mask)
     if is_mask:
         samples = bits_to_samples(decoded, w, h, 1, 1)
@@ -189,12 +198,16 @@ def alpha_plane(rec, d, stream, res, w, h, samples, n, bpc):
     return None
 
 
+def decoder_alpha(self, codec):
+    return any(x["filter"] == codec and x.get("has_alpha") for x in (self.args.get("decoders") or []))
+
+
 def decoder_output(self, codec, d, data, w, h, res):
     """Samples from the case's fixed test decoder (docs/suite-interpret.md), or None when none is registered for the codec."""
     dec = self.args.get("decoders") or []
     for x in dec:
         if x["filter"] == codec:
-            ncomp = x["components"]
+            ncomp = x["components"] + (1 if x.get("has_alpha") else 0)
             bits = x.get("bits", 8)
             raw = bytes.fromhex(x["samples"])
             samples = bits_to_samples(raw, x["width"], x["height"], ncomp, bits)
@@ -205,3 +218,4 @@ def decoder_output(self, codec, d, data, w, h, res):
 from record_interpret_core import Rec  # noqa: E402
 
 Rec.decoder_output = decoder_output
+Rec.decoder_alpha = decoder_alpha

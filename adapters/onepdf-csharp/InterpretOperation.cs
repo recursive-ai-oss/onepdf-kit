@@ -35,6 +35,12 @@ internal sealed class InterpretOperation : IOperation
             }
         }
 
+        if (args.TryGetProperty("bounds_ops", out JsonElement bops))
+        {
+            BoundsOps(bops, w);
+            return;
+        }
+
         using PdfDocument doc = PdfDocument.Open(req.Input, new PdfOpenOptions());
         PdfPage page = doc.Pages[pageIndex];
         var list = new PdfDisplayList();
@@ -50,7 +56,120 @@ internal sealed class InterpretOperation : IOperation
         }
 
         w.WriteEndArray();
-        w.WriteNumber("items", list.ItemCount);
+        w.WriteNumber("item_count", list.ItemCount);
+        if (args.TryGetProperty("items", out JsonElement wantItems) && wantItems.GetBoolean())
+        {
+            // The recording device's per-item kind and device-space bounds (PdfDisplayList.GetItemKind, GetItemBounds).
+            w.WriteStartArray("items");
+            for (int i = 0; i < list.ItemCount; i++)
+            {
+                PdfBounds b = list.GetItemBounds(i);
+                w.WriteStartObject();
+                w.WriteString("kind", list.GetItemKind(i));
+                w.WriteStartArray("bounds");
+                Num(w, b.Left);
+                Num(w, b.Bottom);
+                Num(w, b.Right);
+                Num(w, b.Top);
+                w.WriteEndArray();
+                w.WriteEndObject();
+            }
+
+            w.WriteEndArray();
+        }
+
+        if (args.TryGetProperty("replay", out JsonElement rp))
+        {
+            // Replay into a second recording device, optionally culled by a device-space rectangle.
+            var second = new PdfDisplayList();
+            PdfBounds? clip = null;
+            if (rp.TryGetProperty("clip", out JsonElement c) && c.ValueKind == JsonValueKind.Array)
+            {
+                clip = new PdfBounds(c[0].GetDouble(), c[1].GetDouble(), c[2].GetDouble(), c[3].GetDouble());
+            }
+
+            list.Replay(second, clip);
+            w.WriteString("replay_text", second.ToText());
+        }
+
+        if (args.TryGetProperty("base_device", out JsonElement bd) && bd.GetBoolean())
+        {
+            // A device that overrides only some calls, on the no-op base class (PdfDevice).
+            var counter = new CountingDevice();
+            using PdfDocument doc2 = PdfDocument.Open(req.Input, new PdfOpenOptions());
+            doc2.Pages[pageIndex].Interpret(counter, o, CancellationToken.None);
+            w.WriteStartObject("base_device");
+            w.WriteNumber("fills", counter.Fills);
+            w.WriteNumber("text_runs", counter.Runs);
+            w.WriteEndObject();
+        }
+    }
+
+    private static double D(JsonElement e) => e.ValueKind == JsonValueKind.String ? e.GetString() switch { "nan" => double.NaN, "inf" => double.PositiveInfinity, _ => double.NegativeInfinity } : e.GetDouble();
+
+    private static PdfBounds B(JsonElement a) => new(D(a[0]), D(a[1]), D(a[2]), D(a[3]));
+
+    private static void BoundsOps(JsonElement ops, Utf8JsonWriter w)
+    {
+        w.WriteStartArray("bounds_results");
+        foreach (JsonElement o in ops.EnumerateArray())
+        {
+            PdfBounds a = B(o.GetProperty("a"));
+            switch (o.GetProperty("op").GetString())
+            {
+                case "union":
+                    {
+                        PdfBounds b = B(o.GetProperty("b"));
+                        PdfBounds u = a.Union(in b);
+                        w.WriteStartArray();
+                        Num(w, u.Left); Num(w, u.Bottom); Num(w, u.Right); Num(w, u.Top);
+                        w.WriteEndArray();
+                        break;
+                    }
+
+                case "intersects":
+                    {
+                        PdfBounds b = B(o.GetProperty("b"));
+                        w.WriteBooleanValue(a.Intersects(in b));
+                        break;
+                    }
+
+                case "inflate":
+                    {
+                        PdfBounds u = a.Inflate(D(o.GetProperty("amount")));
+                        w.WriteStartArray();
+                        Num(w, u.Left); Num(w, u.Bottom); Num(w, u.Right); Num(w, u.Top);
+                        w.WriteEndArray();
+                        break;
+                    }
+
+                case "finite":
+                    w.WriteBooleanValue(a.IsFinite);
+                    break;
+                case "size":
+                    w.WriteStartArray();
+                    Num(w, a.Width); Num(w, a.Height);
+                    w.WriteEndArray();
+                    break;
+                default:
+                    w.WriteNullValue();
+                    break;
+            }
+        }
+
+        w.WriteEndArray();
+    }
+
+    private static void Num(Utf8JsonWriter w, double v)
+    {
+        if (double.IsFinite(v))
+        {
+            w.WriteNumberValue(v);
+        }
+        else
+        {
+            w.WriteNullValue();
+        }
     }
 
     private static int Int(JsonElement e, string key, int def) => e.TryGetProperty(key, out JsonElement v) ? v.GetInt32() : def;
@@ -119,12 +238,23 @@ internal sealed class InterpretOperation : IOperation
     private static HashSet<string> Names(JsonElement e, string key) =>
         e.TryGetProperty(key, out JsonElement a) ? a.EnumerateArray().Select(x => x.GetString()!).ToHashSet(StringComparer.Ordinal) : new HashSet<string>();
 
+    private sealed class CountingDevice : PdfDevice
+    {
+        public int Fills;
+        public int Runs;
+
+        public override void FillPath(in PdfPath path, bool evenOdd, in PdfGraphicsState state) => Fills++;
+
+        public override void ShowGlyphRun(in PdfGlyphRun run, in PdfGraphicsState state) => Runs++;
+    }
+
     /// <summary>The kit's test decoder: ignores the bytes and answers the samples the case gives.</summary>
     private sealed class FixedDecoder : IPdfImageDecoder
     {
         private readonly int _w, _h, _comps, _bits;
         private readonly byte[] _samples;
         private readonly int? _adobe;
+        private readonly bool _alpha;
 
         public FixedDecoder(JsonElement d)
         {
@@ -132,11 +262,12 @@ internal sealed class InterpretOperation : IOperation
             _h = d.GetProperty("height").GetInt32();
             _comps = d.GetProperty("components").GetInt32();
             _bits = d.TryGetProperty("bits", out JsonElement b) ? b.GetInt32() : 8;
-            _samples = Convert.FromHexString(d.GetProperty("samples").GetString()!);
+            _samples = Convert.FromHexString(d.GetProperty("samples").GetString()!.Replace(" ", string.Empty));
+            _alpha = d.TryGetProperty("has_alpha", out JsonElement ha) && ha.GetBoolean();
             _adobe = d.TryGetProperty("adobe_transform", out JsonElement a) && a.ValueKind == JsonValueKind.Number ? a.GetInt32() : null;
         }
 
         public PdfDecodedImage Decode(in PdfImageDecodeRequest request, CancellationToken cancellationToken) =>
-            new(_w, _h, _comps, _bits, _samples) { AdobeTransform = _adobe };
+            new(_w, _h, _comps, _bits, _samples) { AdobeTransform = _adobe, HasAlpha = _alpha };
     }
 }

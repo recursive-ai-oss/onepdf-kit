@@ -26,6 +26,8 @@ def request(case):
 
 def check(case) -> None:
     ex = case.expect
+    if "bounds_ops" in case.operation.get("args", {}):
+        return
     if ex.get("status") == "ok" and "file" not in ex:
         raise CaseError(f"{case.where}: expect.file names the recorded display list")
     if "file" in ex:
@@ -43,6 +45,19 @@ def judge(case, resp) -> str | None:
         return f"the library refused the page ({resp['error']['category']}): {resp['error'].get('message', '')[:300]}"
     if resp["status"] != "ok":
         return f"unexpected status {resp['status']!r}"
+    if "bounds_ops" in case.operation.get("args", {}):
+        ops = case.operation["args"]["bounds_ops"]
+        got = resp.get("bounds_results")
+        if not isinstance(got, list) or len(got) != len(ops):
+            return "the answer has no bounds_results for every operation"
+        for k, (op, g) in enumerate(zip(ops, got)):
+            e = _bounds_expected(op)
+            if isinstance(e, list):
+                if not isinstance(g, list) or len(g) != len(e) or any(abs(x - y) > 1e-9 for x, y in zip(e, g)):
+                    return f"bounds_ops[{k}] {op['op']}: expected {e}, got {g}"
+            elif e != g:
+                return f"bounds_ops[{k}] {op['op']}: expected {e}, got {g}"
+        return None
     text = resp.get("text")
     if not isinstance(text, str):
         return "the answer has no display list text"
@@ -50,6 +65,9 @@ def judge(case, resp) -> str | None:
     why = dl.compare(expected, text, set(ex.get("mask", [])))
     if why:
         return why
+    extra = judge_extras(case, resp, expected)
+    if extra:
+        return extra
     dmin = ex.get("diagnostics_min")
     if dmin is not None and len(resp.get("diagnostics", [])) < dmin:
         return f"diagnostics: {len(resp.get('diagnostics', []))}, expected at least {dmin}"
@@ -58,4 +76,112 @@ def judge(case, resp) -> str | None:
         n = sum(1 for d in resp.get("diagnostics", []) if d.get("severity") in ("warning", "error"))
         if n < w.get("min", 0) or n > w.get("max", 10**9):
             return f"diagnostics: {n} warnings, expected {w}"
+    return None
+
+
+def _tight(text: str):
+    """The device-space bounding box of every record that has geometry, aligned with the display list's items: one entry
+    per record other than `gs`, null where the case does not judge the item (docs/suite-interpret.md, Items)."""
+    out = []
+    _, items = dl.parse(text)
+    import re
+    for kind, line, state in items:
+        if kind in ("fill", "stroke", "fillstroke"):
+            nums = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", line.split(" ", 2)[2] if kind != "stroke" else line.split(" ", 1)[1])]
+            m = re.search(r"ctm=\[([^\]]*)\]", state)
+            a, b, c, d, e, f = (float(x) for x in m.group(1).split())
+            pts = []
+            toks = (line.split(" ", 2)[2] if kind != "stroke" else line.split(" ", 1)[1]).split()
+            i = 0
+            while i < len(toks):
+                t = toks[i]
+                if t in "ML":
+                    pts.append((float(toks[i + 1]), float(toks[i + 2])))
+                    i += 3
+                elif t == "C":
+                    pts += [(float(toks[i + j]), float(toks[i + j + 1])) for j in (1, 3, 5)]
+                    i += 7
+                else:
+                    i += 1
+            dev = [(x * a + y * c + e, x * b + y * d + f) for x, y in pts]
+            out.append([min(p[0] for p in dev), min(p[1] for p in dev), max(p[0] for p in dev), max(p[1] for p in dev)])
+        else:
+            out.append(None)
+    return out
+
+
+def judge_extras(case, resp, expected_text: str):
+    ex = case.expect
+    if "items" in ex:
+        items = resp.get("items")
+        want = _tight(expected_text)
+        if not isinstance(items, list):
+            return "the answer has no items"
+        # one item per record other than `gs`, plus the page's begin and end
+        if len(items) != len(want) - 0 and ex["items"].get("count_exact", True):
+            return f"items: {len(items)}, expected {len(want)} (one per record other than gs)"
+        for k, (it, w) in enumerate(zip(items, want)):
+            if w is None:
+                continue
+            b = it.get("bounds")
+            if not b or any(v is None for v in b):
+                return f"item {k}: no bounds"
+            if not (b[0] <= w[0] + 1e-3 and b[1] <= w[1] + 1e-3 and b[2] >= w[2] - 1e-3 and b[3] >= w[3] - 1e-3):
+                return f"item {k}: bounds {b} do not contain the geometry {[round(v, 3) for v in w]}"
+    if "replay" in ex:
+        r = ex["replay"]
+        full = resp.get("text", "")
+        rep = resp.get("replay_text")
+        if not isinstance(rep, str):
+            return "the answer has no replay_text"
+        clip = r.get("clip")
+        if clip is None:
+            if dl.compare(full, rep, set()):
+                return "a replay without a clip rectangle differs from the original display list"
+        else:
+            _, fi = dl.parse(full)
+            _, ri = dl.parse(rep)
+            fl = [x[1] for x in fi]
+            rl = [x[1] for x in ri]
+            j = 0
+            for line in rl:
+                while j < len(fl) and fl[j] != line:
+                    j += 1
+                if j == len(fl):
+                    return f"replay record not found in order in the original: {line[:80]}"
+                j += 1
+            tight = _tight(expected_text)
+            for k, w in enumerate(tight):
+                if w is None:
+                    continue
+                hit = not (w[2] < clip[0] or w[0] > clip[2] or w[3] < clip[1] or w[1] > clip[3])
+                if hit and fl[k] not in rl:
+                    return f"replay dropped a record that touches the clip rectangle: {fl[k][:80]}"
+            if len(rl) >= len(fl):
+                return "the clip rectangle culled nothing"
+            for k in r.get("culled", []):
+                if fl[k] in rl:
+                    return f"replay kept a record far outside the clip rectangle: {fl[k][:80]}"
+    if "base_device" in ex:
+        got = resp.get("base_device") or {}
+        if got != ex["base_device"]:
+            return f"a device on the base class saw {got}, expected {ex['base_device']}"
+    return None
+
+
+def _bounds_expected(op):
+    a = [float(x) for x in op["a"]]
+    if op["op"] == "union":
+        b = [float(x) for x in op["b"]]
+        return [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+    if op["op"] == "intersects":
+        b = [float(x) for x in op["b"]]
+        return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
+    if op["op"] == "inflate":
+        d = float(op["amount"])
+        return [a[0] - d, a[1] - d, a[2] + d, a[3] + d]
+    if op["op"] == "finite":
+        return all(not (isinstance(x, str)) for x in op["a"])
+    if op["op"] == "size":
+        return [a[2] - a[0], a[3] - a[1]]
     return None

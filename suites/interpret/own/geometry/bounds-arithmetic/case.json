@@ -1,0 +1,162 @@
+{
+ "id": "own:interpret/geometry/bounds-arithmetic",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "rectangle arithmetic: union, intersection test, inflate, finiteness and size"
+ ],
+ "tags": [
+  "feature:interpret.geometry.bounds"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases4.py",
+  "recorder": "the arithmetic is computed by the judge from the definitions in the case"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "bounds_ops": [
+    {
+     "op": "union",
+     "a": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "b": [
+      5,
+      5,
+      20,
+      30
+     ]
+    },
+    {
+     "op": "union",
+     "a": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "b": [
+      -5,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "op": "intersects",
+     "a": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "b": [
+      5,
+      5,
+      20,
+      20
+     ]
+    },
+    {
+     "op": "intersects",
+     "a": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "b": [
+      11,
+      0,
+      20,
+      5
+     ]
+    },
+    {
+     "op": "intersects",
+     "a": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "b": [
+      2,
+      2,
+      3,
+      3
+     ]
+    },
+    {
+     "op": "inflate",
+     "a": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "amount": 2
+    },
+    {
+     "op": "inflate",
+     "a": [
+      -1.5,
+      2,
+      3,
+      4
+     ],
+     "amount": 0.25
+    },
+    {
+     "op": "finite",
+     "a": [
+      0,
+      0,
+      10,
+      10
+     ]
+    },
+    {
+     "op": "finite",
+     "a": [
+      0,
+      0,
+      "inf",
+      1
+     ]
+    },
+    {
+     "op": "finite",
+     "a": [
+      0,
+      "nan",
+      1,
+      1
+     ]
+    },
+    {
+     "op": "size",
+     "a": [
+      1,
+      2,
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok"
+ }
+}

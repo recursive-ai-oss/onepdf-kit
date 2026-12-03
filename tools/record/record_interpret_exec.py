@@ -601,7 +601,7 @@ def show_string(self: Rec, g: GState, res: dict, s: bytes, tm: list, ctx: Ctx):
     if g.mode != 3 or True:
         self.put_gs(g)
         self.emit(f"text font={name_text(g.fontname)} size={fmt(g.size)} mode={g.mode} tc={fmt(g.tc)} tw={fmt(g.tw)} th={fmt(g.th)} rise={fmt(g.rise)} tm={mtext(tm)} vert={1 if vert else 0} adv={fmt(advx)} {fmt(advy)} codes={s.hex()} glyphs=[{' '.join(parts)}]")
-    if f.type3 and g.mode != 3:
+    if f.type3 and g.mode != 3 and self.opts.get("glyph_outlines", True):
         for gl, (px, py) in zip(glyphs, positions):
             f.type3_glyph(self, g, gl, tm, px, py)
     return mmul([1, 0, 0, 1, advx, advy], tm), clipping
