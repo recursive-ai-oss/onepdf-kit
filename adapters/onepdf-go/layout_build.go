@@ -179,6 +179,16 @@ func lcHAlign(name string) (layout.HAlign, layout.VAlign, bool) {
 // decorate wraps inner in the decorators, outside in.
 func (b *lcBuilder) decorate(inner layout.Element, decos []any) layout.Element {
 	x := &lcBoxer{}
+	// A language reaches every element inside, so it is the outermost wrapper whatever its place in the list.
+	var langs, rest []any
+	for _, d := range decos {
+		if c, ok := d.([]any); ok && len(c) > 0 && lcStr(c[0]) == "language" {
+			langs = append(langs, d)
+		} else {
+			rest = append(rest, d)
+		}
+	}
+	decos = append(langs, rest...)
 	for _, d := range decos {
 		call := lcArr(d)
 		if len(call) == 0 {
@@ -389,10 +399,10 @@ func (b *lcBuilder) decorator(x *lcBoxer, name string, a []any) {
 		x.wrap(func(c layout.Element) layout.Element { return layout.Tagged{Role: "Figure", Alt: t, Child: c} })
 	case "group":
 		r := lcStr(a[0])
-		x.wrap(func(c layout.Element) layout.Element { return layout.Tagged{Role: r, Child: c} })
+		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Type: r, Child: c} })
 	case "language":
 		l := lcStr(a[0])
-		x.wrap(func(c layout.Element) layout.Element { return layout.Tagged{Role: "Div", Lang: l, Child: c} })
+		x.wrap(func(c layout.Element) layout.Element { return layout.Language{Tag: l, Child: c} })
 	default:
 		lcFail("decorator %s", name)
 	}
@@ -967,6 +977,9 @@ func (b *lcBuilder) styleCall(st *layout.TextStyle, name string, a []any) {
 		st.Script = layout.Subscript
 	case "language":
 		st.Language = lcStr(a[0])
+	case "palette":
+		p := lcPalette(a[0])
+		st.Palette = &p
 	case "feature":
 		st.Features = append(st.Features, lcFeature(a))
 	case "kerning":

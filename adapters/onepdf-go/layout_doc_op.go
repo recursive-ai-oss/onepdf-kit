@@ -23,6 +23,8 @@ type lcDocSpec struct {
 	after  []any
 	args   map[string]any
 	inputs map[string][]byte
+	// pages is what the last render-into-a-writer route reported.
+	pages int
 }
 
 func (s *lcDocSpec) compose() *lcDoc {
@@ -189,10 +191,11 @@ func lcViewerPreferences(m map[string]any) onepdf.ViewerPreferences {
 func (s *lcDocSpec) produce(route string, id []byte) ([]byte, []layout.Diagnostic, error) {
 	d := s.compose()
 	wo := lcWriterOptions(lcObj(s.args["writer"]), id)
+	opts := append([]layout.PDFOption{}, d.opts...)
 	if vp := lcObj(s.desc["viewer_preferences"]); vp != nil {
-		wo = append(wo, onepdf.WithWriterViewerPreferences(lcViewerPreferences(vp)))
+		opts = append(opts, layout.WithViewerPreferences(lcViewerPreferences(vp)))
 	}
-	opts := append([]layout.PDFOption{layout.WithWriterOptions(wo...)}, d.opts...)
+	opts = append(opts, layout.WithWriterOptions(wo...))
 	switch route {
 	case "bytes", "stream", "path":
 		var buf bytes.Buffer
@@ -221,6 +224,7 @@ func (s *lcDocSpec) produce(route string, id []byte) ([]byte, []layout.Diagnosti
 		if err != nil {
 			return nil, diags, err
 		}
+		s.pages = w.PageCount()
 		if err := w.Finish(); err != nil {
 			return nil, diags, err
 		}
@@ -265,7 +269,7 @@ func opLayoutDoc(c *call) result {
 				return
 			}
 			out := result{"pdf": base64.StdEncoding.EncodeToString(first), "pdf_again": base64.StdEncoding.EncodeToString(second),
-				"pages_returned": 0, "probe": []int64{}}
+				"pages_returned": spec.pages, "probe": []int64{}}
 			if oid := lcStr(a["other_id"]); oid != "" {
 				b, herr := hex.DecodeString(oid)
 				if herr != nil {
@@ -307,7 +311,7 @@ func lcRefused(err error) result {
 		return result{"refused": map[string]any{"kind": "font_not_registered", "message": err.Error()}}
 	case errors.Is(err, layout.ErrLimit), errors.Is(err, layout.ErrNoProgress):
 		return result{"refused": map[string]any{"kind": "layout", "path": "", "message": err.Error()}}
-	case errors.Is(err, layout.ErrInvalid):
+	case errors.Is(err, layout.ErrInvalid), errors.Is(err, onepdf.ErrArgument):
 		return result{"refused": map[string]any{"kind": "argument", "message": err.Error()}}
 	}
 	return result{"refused": map[string]any{"kind": "pdf", "message": err.Error()}}
@@ -317,35 +321,39 @@ func lcRefused(err error) result {
 func lcModel(s *lcDocSpec) map[string]any {
 	d := lcCompose(s.desc, s.inputs)
 	set := func(k string) any {
-		if k == "keywords" {
-			if v, ok := s.desc[k]; ok {
+		var out any
+		found := false
+		for _, call := range s.after {
+			ca := lcArr(call)
+			switch name := lcStr(ca[0]); {
+			case name == "set_keywords" && k == "keywords":
+				var ks []string
+				for _, x := range lcArr(ca[1]) {
+					if t := strings.TrimSpace(lcStr(x)); t != "" {
+						ks = append(ks, t)
+					}
+				}
+				out, found = nil, true
+				if len(ks) > 0 {
+					out = strings.Join(ks, ", ")
+				}
+			case name == k:
+				out, found = lcStr(ca[1]), true
+			}
+		}
+		if found {
+			return out
+		}
+		if v, ok := s.desc[k]; ok {
+			if k == "keywords" {
 				if a, isList := v.([]any); isList && len(a) == 1 {
 					v = a[0]
 				}
 				if kw := lcKeywords(v); kw != "" {
 					return kw
 				}
+				return nil
 			}
-		}
-		for _, call := range s.after {
-			ca := lcArr(call)
-			if lcStr(ca[0]) == k || k == "keywords" && lcStr(ca[0]) == "set_keywords" {
-				if lcStr(ca[0]) == "set_keywords" {
-					var ks []string
-					for _, x := range lcArr(ca[1]) {
-						if t := strings.TrimSpace(lcStr(x)); t != "" {
-							ks = append(ks, t)
-						}
-					}
-					if len(ks) == 0 {
-						return nil
-					}
-					return strings.Join(ks, ", ")
-				}
-				return lcStr(ca[1])
-			}
-		}
-		if v, ok := s.desc[k]; ok {
 			return v
 		}
 		return nil
@@ -377,7 +385,7 @@ func lcModel(s *lcDocSpec) map[string]any {
 	widows, orphans = optNum("widows", widows), optNum("orphans", orphans)
 	maxPages := 100000
 	if v, ok := s.desc["max_pages"]; ok {
-		maxPages = lcInt(v)
+		maxPages = lcInt(lcUnwrap(v))
 	}
 	maxPages = optNum("max_pages", maxPages)
 	mode := "Greedy"
@@ -386,10 +394,10 @@ func lcModel(s *lcDocSpec) map[string]any {
 	}
 	tagged := true
 	if v, ok := s.desc["tagged"]; ok {
-		tagged = lcBool(v)
+		tagged = lcBool(lcUnwrap(v))
 	}
 	if v, ok := opts["tagged"]; ok {
-		tagged = lcBool(v)
+		tagged = lcBool(lcUnwrap(v))
 	}
 	var toc any
 	if v, ok := opts["table_of_contents"]; ok {
@@ -399,8 +407,9 @@ func lcModel(s *lcDocSpec) map[string]any {
 	for _, p := range lcArr(s.desc["pages"]) {
 		pm := lcObj(p)
 		w, h := layout.A4.W, layout.A4.H
-		if sz := lcArr(pm["size"]); len(sz) == 2 {
-			w, h = lcLen(sz[0]), lcLen(sz[1])
+		if sz, has := pm["size"]; has {
+			ps := lcPageSize(sz)
+			w, h = ps.W, ps.H
 		}
 		orient := "Portrait"
 		if lcBool(pm["landscape"]) {
@@ -414,7 +423,7 @@ func lcModel(s *lcDocSpec) map[string]any {
 		if h < w && !lcBool(pm["landscape"]) {
 			orient = "Portrait"
 		}
-		margin := []any{0.0, 0.0, 0.0, 0.0}
+		margin := []any{36.0, 36.0, 36.0, 36.0}
 		if mv, has := pm["margin"]; has {
 			ma, ok := mv.([]any)
 			if !ok {
@@ -425,13 +434,17 @@ func lcModel(s *lcDocSpec) map[string]any {
 		}
 		var sn any
 		if v, ok := pm["start_number"]; ok {
-			sn = lcInt(v)
+			sn = max(lcInt(v), 1)
+		}
+		var prefix any
+		if v, ok := pm["label_prefix"]; ok {
+			prefix = lcStr(v)
 		}
 		ns := map[string]string{"": "Arabic", "arabic": "Arabic", "lower_letters": "LowerLetters", "upper_letters": "UpperLetters",
 			"lower_roman": "LowerRoman", "upper_roman": "UpperRoman"}[lcStr(pm["number_style"])]
 		has := func(k string) bool { return lcHas(pm, k) }
 		pages = append(pages, map[string]any{"width": w, "height": h, "orientation": orient, "margin": margin, "direction": dir(pm["direction"]),
-			"start_number": sn, "number_style": ns, "label_prefix": lcStr(pm["label_prefix"]),
+			"start_number": sn, "number_style": ns, "label_prefix": prefix,
 			"header": has("header"), "footer": has("footer"), "first_header": has("first_page_header"), "first_footer": has("first_page_footer"),
 			"even_header": has("even_page_header"), "even_footer": has("even_page_footer"), "background": has("background"),
 			"foreground": has("foreground"), "content": has("content"), "print": has("print")})
@@ -441,7 +454,7 @@ func lcModel(s *lcDocSpec) map[string]any {
 		"document": map[string]any{"title": set("title"), "author": set("author"), "subject": set("subject"), "keywords": set("keywords"),
 			"language": set("language"), "direction": docDir, "print": lcHas(s.desc, "print"), "viewer_preferences": lcHas(s.desc, "viewer_preferences")},
 		"options": map[string]any{"tagged": tagged, "max_pages": maxPages, "widows": widows, "orphans": orphans, "line_break_mode": mode,
-			"debug": lcBool(s.desc["debug"]) || lcBool(opts["debug"]), "table_of_contents": toc},
+			"debug": lcBool(lcUnwrap(s.desc["debug"])) || lcBool(opts["debug"]), "table_of_contents": toc},
 		"pages": pages,
 	}
 }

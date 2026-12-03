@@ -108,6 +108,8 @@ func (o *lcDoc) options(b *lcBuilder, d *layout.Document, m map[string]any) {
 			b.kp = &kp
 		case "table_of_contents":
 			d.ResolveContents = lcBool(v)
+		case "color_palette":
+			d.Options.ColorPalette = lcPalette(v)
 		case "fonts":
 			lcFail("a separate font registry in the options")
 		default:
@@ -138,8 +140,7 @@ func (b *lcBuilder) section(p map[string]any) *layout.Section {
 		v := p[k]
 		switch k {
 		case "size":
-			a := lcArr(v)
-			s.Size = layout.Size{W: lcLen(a[0]), H: lcLen(a[1])}
+			s.Size = lcPageSize(v)
 		case "margin":
 			a, ok := v.([]any)
 			if !ok {
@@ -155,7 +156,8 @@ func (b *lcBuilder) section(p map[string]any) *layout.Section {
 		case "number_style":
 			s.NumberStyle = lcNumberStyleOf(lcStr(v))
 		case "start_number":
-			s.StartNumber = lcInt(v)
+			// A number below one counts as one; the engine's 0 means "continue".
+			s.StartNumber = max(lcInt(v), 1)
 		case "label_prefix":
 			s.LabelPrefix = lcStr(v)
 		case "default_text_style":
@@ -167,6 +169,9 @@ func (b *lcBuilder) section(p map[string]any) *layout.Section {
 	}
 	if s.Size == (layout.Size{}) {
 		s.Size = layout.A4
+	}
+	if _, ok := p["margin"]; !ok {
+		s.Margin = layout.Insets{Top: 36, Right: 36, Bottom: 36, Left: 36}
 	}
 	if landscape && s.Size.W < s.Size.H || portrait && s.Size.W > s.Size.H {
 		s.Size = layout.Size{W: s.Size.H, H: s.Size.W}
@@ -221,4 +226,44 @@ func lcKeywords(v any) string {
 		return strings.Join(ks, ", ")
 	}
 	return lcStr(v)
+}
+
+// lcPageSize reads a size: a name of the documented set or a width and height in points.
+func lcPageSize(v any) layout.Size {
+	if n, ok := v.(string); ok {
+		sizes := map[string]layout.Size{"a0": layout.A0, "a1": layout.A1, "a2": layout.A2, "a3": layout.A3, "a4": layout.A4, "a5": layout.A5,
+			"a6": layout.A6, "b4": layout.B4, "b5": layout.B5, "letter": layout.Letter, "legal": layout.Legal, "tabloid": layout.Tabloid,
+			"executive": layout.Executive}
+		if sz, ok := sizes[n]; ok {
+			return sz
+		}
+		lcFail("page size %s", n)
+	}
+	a := lcArr(v)
+	return layout.Size{W: lcLen(a[0]), H: lcLen(a[1])}
+}
+
+// lcUnwrap turns a one-element argument list into its element.
+func lcUnwrap(v any) any {
+	if a, ok := v.([]any); ok && len(a) == 1 {
+		return a[0]
+	}
+	return v
+}
+
+// lcPalette reads a palette: default, light, dark or {"index": n}.
+func lcPalette(v any) layout.ColorPalette {
+	if m := lcObj(v); m != nil {
+		return layout.PaletteIndex(lcInt(m["index"]))
+	}
+	switch lcStr(v) {
+	case "default":
+		return layout.PaletteDefault
+	case "light":
+		return layout.PaletteLight
+	case "dark":
+		return layout.PaletteDark
+	}
+	lcFail("palette %v", v)
+	return layout.PaletteDefault
 }
