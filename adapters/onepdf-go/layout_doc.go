@@ -82,6 +82,9 @@ func lcCompose(desc map[string]any, inputs map[string][]byte) *lcDoc {
 	for _, p := range lcArr(desc["pages"]) {
 		d.Sections = append(d.Sections, b.section(lcObj(p)))
 	}
+	if b.hasTOC {
+		d.ResolveContents = true
+	}
 	return out
 }
 

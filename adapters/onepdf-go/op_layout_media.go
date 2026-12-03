@@ -419,6 +419,7 @@ func (b *lcBuilder) barcode(spec map[string]any, sym layout.Symbology) layout.El
 
 func (b *lcBuilder) toc(spec map[string]any) layout.Element {
 	t := &layout.TableOfContents{}
+	b.hasTOC = true
 	lcCalls(spec, func(name string, a []any) {
 		switch name {
 		case "levels":
@@ -495,8 +496,9 @@ func (b *lcBuilder) pageNumberText(spec map[string]any) layout.Element {
 		switch name {
 		case "align_left", "align_right", "align_center", "align_start", "align_end":
 			h, _, _ := lcHAlign(name)
+			// The zero Alignment of a page number means the end edge, so an explicit start is the left edge here.
 			p.Align = map[layout.HAlign]layout.Alignment{layout.HLeft: layout.AlignLeft, layout.HRight: layout.AlignRight,
-				layout.HCenter: layout.AlignCenter, layout.HStart: layout.AlignStart, layout.HEnd: layout.AlignEnd}[h]
+				layout.HCenter: layout.AlignCenter, layout.HStart: layout.AlignLeft, layout.HEnd: layout.AlignEnd}[h]
 		case "reserved_digits":
 			p.ReservedDigits = lcInt(a[0])
 		default:
@@ -518,6 +520,9 @@ func (b *lcBuilder) dynamicText(spec map[string]any) layout.Element {
 		}
 	}
 	d := layout.DynamicText{}
+	if n := len(b.hasAlign); n > 0 && b.hasAlign[n-1] {
+		d.Align = b.slotAlign[n-1]
+	}
 	d.Make = func(pi layout.PageInfo) string {
 		var sb strings.Builder
 		for _, p := range parts {
