@@ -1,0 +1,57 @@
+{
+ "id": "own:tagging/result/tagging-a-signed-document-warns-that-the-signature-is-invalidated",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "PdfTaggingResult.Warnings: signatures that the change invalidates (ISO 32000-2 12.8.1: the signature covers the byte ranges of the signed revision)"
+ ],
+ "tags": [
+  "feature:tagging.happy"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in",
+  "note": "the signed document is the signature suite's rsa-sha256 fixture, made by openssl with the suite's test key"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "tag",
+     "roles": {
+      "default": "P"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "warnings_mention": [
+     "signature"
+    ]
+   }
+  ],
+  "output": {
+   "text_same_as_input": true,
+   "signature_verifies": false
+  }
+ }
+}

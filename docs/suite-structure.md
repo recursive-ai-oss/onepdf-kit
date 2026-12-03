@@ -23,10 +23,17 @@ edit that needs it and untouched when the tree was only read. Damaged trees are 
 the answer must carry diagnostics and the element count the documentation states (each element read once). Removal cases check the
 catalog, pages, `/StructParents`, the sequences left in the streams, and the counts the library reports.
 
+## Also judged
+
+Removal from tiling patterns, Type 3 glyph procedures, soft-mask groups and annotation appearances (the saved file holds no `/MCID` at all),
+signed documents (openssl verifies the first signature: invalid after a full save, valid after an incremental one; the input is made by
+`tools/gen/structure_signed.py`), and a tree cut at the nesting limit with a diagnostic.
+
 ## Not covered
 
-- Form XObjects, patterns, Type 3 glyph procedures, soft masks and annotation appearances carrying marked content, beyond one shared form.
-- Signed documents (a full save invalidates signatures; an incremental save keeps the signed revision).
-- `PdfStructureNode.GetText` spacing, which is inferred from glyph positions: only single-line and exact-text elements are asserted.
-- Limits (`MaxNestingDepth` and the object limit while reading), cancellation tokens, and `PdfStructureAttributes` helpers used by the writer.
-- `PdfMarkedContentReference.Stream` for forms (judged only through the `Stm` marker).
+- Reading marked content in patterns, Type 3 glyph procedures, soft masks and annotation appearances: a reference in the tree names a page or a form
+  stream (`structure.md`), so only removal reaches them.
+- `PdfStructureNode.GetText` spacing, which is inferred from glyph positions with no stated rule: only single-line and exact-text elements are asserted.
+- The object limit while reading: it is checked when the file is opened, before any tree is read, so a tree cannot reach it alone.
+- Cancellation tokens: the documentation names no behaviour for them on the structure calls. `PdfStructureAttributes` helpers are used by the writer
+  and are exercised through the `create` and `write` suites.

@@ -48,7 +48,7 @@ internal sealed partial class TaggingScript
             password = open.Has("password") ? open.GetProperty("password").GetString() : null;
         }
 
-        using PdfDocument main = PdfDocument.Open(_req.Input, new PdfOpenOptions { AllowEditing = editing, Password = password });
+        using PdfDocument main = PdfDocument.Open(_req.Input, InspectOpen.Build(_args) with { AllowEditing = editing, Password = password });
         _doc = main;
         var owned = new List<PdfDocument>();
         try
@@ -212,8 +212,29 @@ internal sealed partial class TaggingScript
             };
         }
 
+        PdfEncryptionOptions? ne = null;
+        if (o.Has("new_encryption"))
+        {
+            JsonElement n = o.GetProperty("new_encryption");
+            PdfPermissions perms = PdfPermissions.None;
+            foreach (JsonElement x in n.GetProperty("permissions").EnumerateArray())
+            {
+                perms |= Enum.Parse<PdfPermissions>(x.GetString()!, true);
+            }
+
+            ne = new PdfEncryptionOptions
+            {
+                Cipher = n.Str("cipher", "aes256") switch { "rc4" => PdfCipher.Rc4, "aes128" => PdfCipher.Aes128, _ => PdfCipher.Aes256 },
+                UserPassword = n.Str("user", ""),
+                OwnerPassword = n.Str("owner", "owner"),
+                Permissions = perms,
+            };
+        }
+
         return new PdfSaveOptions
         {
+            Encryption = ne is null ? PdfEncryptionAction.Keep : PdfEncryptionAction.Set,
+            NewEncryption = ne,
             PdfUA = o.Has("pdfua") ? UaOptions(o.GetProperty("pdfua")) : null,
             PdfA = a,
             DocumentId = o.Has("document_id") ? Convert.FromHexString(o.GetProperty("document_id").GetString()!) : null,
@@ -252,7 +273,7 @@ internal sealed partial class TaggingScript
                 Extract(s, w);
                 break;
             case "plan_new":
-                _plan = _doc.CreateTaggingPlan();
+                _plan = (s.Has("on") ? DocOf(s.GetProperty("on").GetString()!) : _doc).CreateTaggingPlan();
                 _elements.Clear();
                 if (s.Has("title"))
                 {
@@ -265,6 +286,19 @@ internal sealed partial class TaggingScript
                 }
 
                 break;
+            case "plan_repeat":
+            {
+                PdfTagRole role = Enum.Parse<PdfTagRole>(s.GetProperty("role").GetString()!, true);
+                bool nested = s.Flag("nested");
+                PdfTagElement? last = null;
+                for (int i = 0; i < s.GetProperty("count").GetInt32(); i++)
+                {
+                    last = nested && last is not null ? last.Add(role) : _plan!.Add(role);
+                }
+
+                break;
+            }
+
             case "plan_add":
                 PlanAdd(s, w);
                 break;
@@ -296,8 +330,16 @@ internal sealed partial class TaggingScript
                 WriteStrings(w, "warnings", _plan.Warnings);
                 break;
             case "apply":
-                Result(w, _doc.ApplyTagging(_plan!));
+            {
+                using var cts = new CancellationTokenSource();
+                if (s.Flag("cancel"))
+                {
+                    cts.Cancel();
+                }
+
+                Result(w, _doc.ApplyTagging(_plan!, cts.Token));
                 break;
+            }
             case "tag":
             {
                 var roles = RoleFn(s, out var asked);

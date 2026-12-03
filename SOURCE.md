@@ -128,3 +128,8 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
   (CC0) with the document writer `tagging_pdf.py` (a monospaced CC0 TrueType font from `extract_ttf.py`). Every input byte is chosen by the generator; each
   broken input breaks one named clause of ISO 14289-1 or -2, witnessed on the input by veraPDF 1.28.2 where it has a rule. Expected trees are read from the
   saved bytes with qpdf 12.4.2 and compared by the content each marked-content reference shows; the unchanged-page check uses the kit's own display-list recorder.
+  Encrypted inputs of `pdfua` are the same generated documents encrypted by `tools/gen/tag_encrypt.py` (RC4-128 and AES-256, the standard security handler
+  written from ISO 32000-2 7.6; qpdf reads each back). `tools/gen/data/structure/signed-marked-content.pdf` (CC0, SHA-256
+  `c00b7203ab84b02ba56a11fd36e1a523395b84fd7c7ec52c28b85fced8c28fe1`) is a one-page document signed once with the `sign` suite's test key by
+  `tools/gen/structure_signed.py` (openssl 3.6.2; a recipe, not part of `build.py --check`); the `tagging` suite also reads the `sign` suite's
+  `rsa-sha256` fixture.

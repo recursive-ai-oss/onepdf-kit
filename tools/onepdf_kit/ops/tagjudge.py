@@ -20,15 +20,15 @@ from __future__ import annotations
 import base64
 import re
 
-from .. import editread, tagread, verapdf as pdfua_verapdf
+from .. import editread, sigjudge, tagread, verapdf as pdfua_verapdf
 from ..cases import CaseError, b64, read_ref
 from .editjudge import norm, partial, show
 
 OUTPUT_KEYS = {"tree", "consistency", "catalog", "xmp", "vera", "sequences", "pages", "annots", "fonts", "text", "text_same_as_input",
                "visible", "prefix_of_input", "deterministic", "clean", "qpdf", "no_structure", "struct_parents", "objects_absent",
-               "version", "form_streams", "parent_tree"}
+               "version", "form_streams", "parent_tree", "elements_written_step", "contains", "signature_verifies"}
 EXPECT_KEYS = {"status", "category", "steps", "save_error", "output", "input_vera", "tree_steps"}
-STEP_KEYS = {"clauses", "clauses_include", "clauses_exclude", "empty", "error", "shape", "shape_contains", "count_at_least", "text_of"}
+STEP_KEYS = {"clauses", "clauses_include", "clauses_exclude", "empty", "error", "shape", "shape_contains", "count_at_least", "text_of", "at", "clause_max", "tree_count_max", "tree_diagnostics_min", "warnings_mention"}
 
 
 def request(case):
@@ -140,6 +140,8 @@ def _has(clauses, c) -> bool:
 
 def judge_step(i: int, exp, got: dict) -> str | None:
     where = f"step {i} ({got.get('do')})"
+    if exp == {"any": True}:
+        return None
     if exp is None:
         if "error" in got:
             return f"{where}: the library refused: {got['error'].get('type')}: {got['error'].get('message', '')[:200]}"
@@ -166,6 +168,21 @@ def judge_step(i: int, exp, got: dict) -> str | None:
     for c in exp.get("clauses_exclude", []):
         if c in clauses:
             return f"{where}: unexpected violation of clause {c}: {show([x['message'][:80] for x in v if x['clause'] == c][:2])}"
+    for a in exp.get("at", []):
+        hits = [x for x in v or [] if x["clause"] == a["clause"] or x["clause"].startswith(a["clause"] + ".")]
+        if not any(all(x.get(k) == a[k] for k in ("object_number", "page_index") if k in a) for x in hits):
+            return f"{where}: expected a violation of clause {a['clause']} at {show({k: a[k] for k in a if k != 'clause'})}, got {show([(x['clause'], x['object_number'], x['page_index']) for x in hits])}"
+    if "tree_count_max" in exp and got.get("tree", {}).get("element_count", 10**9) > exp["tree_count_max"]:
+        return f"{where}: the tree reports {got['tree']['element_count']} elements, more than the {exp['tree_count_max']} the depth limit allows"
+    if "tree_diagnostics_min" in exp and len(got.get("tree", {}).get("diagnostics", [])) < exp["tree_diagnostics_min"]:
+        return f"{where}: expected at least {exp['tree_diagnostics_min']} diagnostics, got {len(got.get('tree', {}).get('diagnostics', []))}"
+    for word in exp.get("warnings_mention", []):
+        if not any(word.lower() in w.lower() for w in got.get("warnings", [])):
+            return f"{where}: no warning mentions {word!r}: {show(got.get('warnings', []))}"
+    for c, n in exp.get("clause_max", {}).items():
+        listed = sum(1 for x in v or [] if x["clause"] == c or x["clause"].startswith(c + "."))
+        if listed > n:
+            return f"{where}: {listed} findings of clause {c} are listed, the documentation says at most {n} of one kind"
     rest = {k: x for k, x in exp.items() if k not in STEP_KEYS}
     if rest:
         d = partial(rest, got, where)
@@ -312,6 +329,26 @@ def judge_output(case, o: dict, out: bytes, original: bytes, resp: dict) -> str 
             before = ti.r.dict_of(ti.root.get("/ParentTree")) or {}
             if sorted(ti.parent_tree()) != sorted(t.parent_tree()) or sorted(before) != sorted(pt or {}):
                 return "parent_tree: the saved parent tree differs from the original's"
+    if "signature_verifies" in o:
+        ranges = sigjudge.byte_ranges(out)
+        ok = bool(ranges) and sigjudge.cms_verifies(out, ranges[0])
+        if ok != o["signature_verifies"]:
+            return f"the first signature {'verifies' if ok else 'does not verify'} (openssl cms -verify over its byte range)"
+    for s in o.get("contains", []):
+        if s.encode() not in out:
+            return f"the saved file does not contain {s!r}"
+    if "elements_written_step" in o:
+        built = t.build()
+        count = 0
+        work = list((built or {}).get("k", []))
+        while work:
+            n = work.pop()
+            if isinstance(n, dict) and "t" in n:
+                count += 1
+                work.extend(n.get("k", []))
+        said = resp.get("steps", [])[o["elements_written_step"]].get("elements_written")
+        if said != count:
+            return f"elements_written: the library reports {said}, qpdf reads {count} structure elements in the saved file"
     if "tree" in o:
         got = pdf_shape(t.build()) if not o.get("tree_with_ns") else t.build()
         if got != o["tree"]:
@@ -453,6 +490,7 @@ def section_sequences(t, want, out) -> str | None:
 def section_pages(t, want, out) -> str | None:
     """`pages`: per page counts over the page stream's sequences: `mcids` (sequences with /MCID, which must be 0..n-1 each once),
     `artifacts`, `plain` (BMC/BDC without MCID that are not artifacts), `struct_parents` (page has /StructParents), `tabs`."""
+    conts = [repr(p["dict"].get("/Contents")) for p in t.pages]
     for i, exp in enumerate(want):
         if exp is None:
             continue
@@ -460,6 +498,7 @@ def section_pages(t, want, out) -> str | None:
         ids = sorted(s["mcid"] for s in seqs if s["mcid"] is not None)
         got = {"mcids": len(ids), "artifacts": sum(1 for s in seqs if s["tag"] == "Artifact"),
                "plain": sum(1 for s in seqs if s["mcid"] is None and s["tag"] != "Artifact"),
+               "own_content": conts.count(conts[i]) == 1,
                "struct_parents": "/StructParents" in t.pages[i]["dict"], "tabs": _nm(t.pages[i]["dict"].get("/Tabs"))}
         if ids != list(range(len(ids))) and "mcids" in exp:
             return f"page {i}: MCIDs are {ids}, not 0..{len(ids) - 1} once each"

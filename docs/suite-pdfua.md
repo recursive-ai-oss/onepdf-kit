@@ -24,11 +24,21 @@ the kit's own recorder computes for the unchanged page (`visible`).
 
 Clauses compare by prefix: a check that names 7.4.2 names 7.4. Steps judge `empty`, `clauses` (exact set), `clauses_include`.
 
+## Also judged
+
+Encrypted inputs (`tag_encrypt.py` encrypts a generated file with RC4-128 or AES-256; qpdf reads it back) with and without the accessibility
+permission, kept or newly set on save (ISO 14289-1 7.16, veraPDF `7.16`); widgets with and without `/TU` and outside a `Form` element; Type 0
+fonts and a `/Differences` encoding without `/ToUnicode` (7.21.7); PDF/UA-2 structure destinations in GoTo actions, link destinations and
+outline items (8.8), the `TOCI` `/Ref` and its repair (8.2.5.8); MathML below a `Formula` and the associated-file rule (8.2.5.29, no veraPDF
+rule, so the witness is the clause text); the object number and page index of a finding (`at`), and the cut of more than twenty findings of one
+kind (`clause_max`).
+
 ## Not covered
 
-- Encrypted documents without the accessibility-extraction permission (ISO 14289-1 7.16) and widgets without `/TU`.
-- Fonts without a `/ToUnicode` or with a symbolic encoding, and fonts used only in invisible text.
-- PDF/UA-2 structure destinations (8.8) and the `TOCI` `/Ref` repair; the associated-file MathML rule, which veraPDF does not check.
-- The `PdfUAViolation.ObjectNumber` and `PageIndex` values, and the 2000-entry and twenty-per-kind limits on listed violations.
-- Layout documents saved as PDF/UA (`layoutaccess.*`) and PDF/A conversion (`pdfa`, `convert`).
-- A clean check is not proof of conformance: reading order, contrast and meaningful alternate text need a person.
+- Fonts with a symbolic encoding and fonts used only in invisible text: the library documents both as not checked.
+- The 2000-entry limit on listed violations: the documentation does not say what makes two findings one kind, so a file with more than a hundred kinds
+  cannot be built from it. The twenty-per-kind cut is judged.
+- The page index of a finding about a structure element: the documentation says "the page the problem was found on" and does not say whether the
+  `/Pg` of an element counts, so only findings about annotations are asserted (the library answers -1 for a figure without alternate text).
+- Layout documents saved as PDF/UA are judged in suite `layoutaccess`; PDF/A conversion in `pdfa` and `convert`.
+- A clean check is not proof of conformance (reading order, contrast and meaningful alternate text need a person): a statement, not a behaviour.
