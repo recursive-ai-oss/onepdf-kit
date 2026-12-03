@@ -15,6 +15,8 @@ def handlers() -> dict:
     from . import extract
     from . import inspect
     from . import interpret
+    from . import layout
+    from . import layout_paragraph
     from . import model
     from . import open_read
     from . import open_summary
@@ -31,6 +33,8 @@ def handlers() -> dict:
         "extract": extract,
         "inspect": inspect,
         "interpret": interpret,
+        "layout": layout,
+        "layout_paragraph": layout_paragraph,
         "model": model,
         "open_read": open_read,
         "open_summary": open_summary,

@@ -36,6 +36,11 @@
   Independent witnesses for 37 cases: pdftotext 26.01.0 (poppler) and pdfium via pypdfium2 5.9.0, run as black boxes by
   `python3 tools/gen/build.py --suite extract --witness` with `$KIT_CACHE/venv/bin/python`.
 
+- `suites/layout/own/`: written by `tools/gen/layout_*.py`; expectations by construction from the test fonts' metrics and the documented box
+  arithmetic. `suites/layout/fonts/kit-*.ttf|ttc|png`: written by `tools/record/layout_fonts.py` (fontTools 4.55.3 writes the tables; `--check`
+  reports 0 differ), CC0. `suites/layout/fonts/noto/`: Noto Sans Arabic, Devanagari, Hebrew, Thai and CJK subsets copied byte for byte from the source
+  project's `testdata/fonts` (upstream https://github.com/notofonts, SIL OFL 1.1, `OFL.txt` beside them; SHA-256 in that project's `fonts/README.md`).
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |

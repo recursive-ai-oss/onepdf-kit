@@ -33,6 +33,7 @@ SUITES = [
     "repair",
     "decrypt",
     "safety",
+    "layout",
 ]
 
 
@@ -70,6 +71,9 @@ def all_specs(suites: list[str]) -> list:
     if "extract" in suites:
         from gen import extract_cases
         out += extract_cases.cases()
+    if "layout" in suites:
+        from gen import layout_all
+        out += layout_all.cases()
     return out
 
 
