@@ -1,0 +1,148 @@
+{
+ "id": "own:create/text/standard-aliases-arial",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Fonts (standard 14)",
+  "ISO 32000-2 9.6.2.2 (standard Type 1 fonts) (Arial is metric-compatible with Helvetica)",
+  "Adobe Core 14 AFM"
+ ],
+ "tags": [
+  "feature:create.font.standard"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Arial",
+     "as": "f0",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "ArialMT",
+     "as": "f1",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Arial-BoldMT",
+     "as": "f2",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Arial,Bold",
+     "as": "f3",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Arial-ItalicMT",
+     "as": "f4",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Arial-BoldItalicMT",
+     "as": "f5",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "base_font": "Helvetica",
+    "measured": [
+     667
+    ]
+   },
+   "2": {
+    "base_font": "Helvetica",
+    "measured": [
+     667
+    ]
+   },
+   "3": {
+    "base_font": "Helvetica-Bold",
+    "measured": [
+     722
+    ]
+   },
+   "4": {
+    "base_font": "Helvetica-Bold",
+    "measured": [
+     722
+    ]
+   },
+   "5": {
+    "base_font": "Helvetica-Oblique",
+    "measured": [
+     667
+    ]
+   },
+   "6": {
+    "base_font": "Helvetica-BoldOblique",
+    "measured": [
+     722
+    ]
+   }
+  }
+ }
+}

@@ -55,7 +55,7 @@ matching cases and a row marked `unmapped` has none.
 | write | 33 | 32 | 0 | 0 | 1 |
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
-| create | 55 | 48 | 7 | 0 | 0 |
+| create | 55 | 55 | 0 | 0 | 0 |
 | fonts | 35 | 34 | 0 | 0 | 1 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 50 | 48 | 0 | 0 | 2 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 509 | 19 | 176 | 13 |
+| **total** | 717 | 516 | 12 | 176 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -89,7 +89,7 @@ matching cases and a row marked `unmapped` has none.
 | interpret | 70 | 61 | 8 | 1 | 0 |
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
-| create | 54 | 47 | 7 | 0 | 0 |
+| create | 54 | 54 | 0 | 0 | 0 |
 | fonts | 34 | 34 | 0 | 0 | 0 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 48 | 48 | 0 | 0 | 0 |
@@ -101,7 +101,7 @@ matching cases and a row marked `unmapped` has none.
 | layout | 132 | 42 | 3 | 87 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 509 | 19 | 176 | 13 |
+| **total** | 717 | 516 | 12 | 176 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -508,11 +508,11 @@ matching cases and a row marked `unmapped` has none.
 | create.content.textstate | Character and word spacing, render mode | `PdfContentBuilder.SetCharacterSpacing`, `PdfContentBuilder.SetWordSpacing`, `PdfContentBuilder.SetTextRenderMode`, `PdfTextRenderMode.*` | create | recorder | covered | own:create/content/textstate/* |
 | create.content.glyphs | Shaped glyph runs drawn by glyph id with clusters mapped to `/ToUnicode` and `/ActualText` | `PdfContentBuilder.DrawGlyphRun`, `PdfShapedGlyph.*` | create | readback+pdftotext | covered | own:create/glyphs/* |
 | create.content.markers | Marked content with a tag and an MCID, artifacts by type and subtype with a bounding box, spans with actual text, alternate text, language and expansion; depth tracked | `PdfContentBuilder.BeginMarkedContent`, `PdfContentBuilder.EndMarkedContent`, `PdfContentBuilder.BeginArtifact`, `PdfContentBuilder.BeginSpan`, `PdfContentBuilder.MarkedContentDepth`, `PdfArtifactType.*`, `PdfArtifactSubtype.*` | create | readback+qpdf | covered | own:create/content/markers/*, own:create/markers/* |
-| create.content.forms | Form XObjects drawn by object or stream; building one in a builder with a bounding box, a transparency group and committing it | `PdfContentBuilder.DrawForm`, `PdfDocument.BeginForm`, `PdfFormContentBuilder.*`, `PdfFormXObject.*` | create | readback+recorder | partial | own:create/content/form/*, own:create/form/draw-existing-stream |
-| create.content.images | Draw created and extracted images into a rectangle | `PdfContentBuilder.DrawImage` | create | recorder+pdfium | partial | own:create/content/image/* |
+| create.content.forms | Form XObjects drawn by object or stream; building one in a builder with a bounding box, a transparency group and committing it | `PdfContentBuilder.DrawForm`, `PdfDocument.BeginForm`, `PdfFormContentBuilder.*`, `PdfFormXObject.*` | create | readback+recorder | covered | own:create/content/form/draw-twice, own:create/content/form/transparency-group, own:create/form/bounding-box-and-reference, own:create/form/draw-existing-stream, own:create/form/group-isolated, own:create/form/group-isolated-knockout, own:create/form/group-knockout, own:create/form/group-not-isolated-not-knockout, own:create/form/nested, own:create/form/no-group-by-default, own:create/form/of-another-document-refused, own:create/form/one-form-on-two-pages |
+| create.content.images | Draw created and extracted images into a rectangle | `PdfContentBuilder.DrawImage` | create | recorder+pdfium | covered | own:create/content/image/draw-in-rectangle, own:create/content/image/draw-under-transform, own:create/image/extracted-inline-image-refused, own:create/image/extracted-jpeg-same-document, own:create/image/extracted-other-document-refused, own:create/image/extracted-same-document |
 | create.content.gradient | Draw a gradient into a rectangle or over the clip | `PdfContentBuilder.FillRectangle`, `PdfContentBuilder.PaintGradient` | create | recorder+pdfium | covered | own:create/content/gradient/fill-rectangle, own:create/content/gradient/paint-over-clip |
 | create.content.errors | Using a closed builder, a builder of another document, or an unbalanced save fails clearly | `PdfContentBuilder.IsClosed` | create | construction | covered | own:create/errors/closed-builder, own:create/errors/closed-flag-after-commit, own:create/errors/font-of-another-document, own:create/errors/non-finite-number, own:create/errors/unbalanced-restore |
-| create.font.standard | Standard-14 fonts by name (WinAnsi); measuring text; ascent and descent | `PdfDocument.AddStandardFont`, `PdfCreatedFont.*` | create | readback+invariant | partial | own:create/text/standard-font-metrics |
+| create.font.standard | Standard-14 fonts by name (WinAnsi); measuring text; ascent and descent | `PdfDocument.AddStandardFont`, `PdfCreatedFont.*` | create | readback+invariant | covered | own:create/text/encodable-text-leaves-no-diagnostic, own:create/text/outside-encoding-is-question-mark, own:create/text/standard-aliases-arial, own:create/text/standard-aliases-courier, own:create/text/standard-aliases-times, own:create/text/standard-font-metrics, own:create/text/standard-name-unknown-refused, own:create/text/standard-names-all-fourteen, own:create/text/symbol-built-in-encoding, own:create/text/symbol-outside-encoding, own:create/text/winansi-bullet, own:create/text/winansi-codes, own:create/text/zapfdingbats-built-in-encoding |
 | create.font.embed | Embed a TrueType or OpenType-CFF font at save time, with `/W`, `/ToUnicode`, Type 0 and Identity-H; `fsType` honoured | `PdfDocument.AddFont`, `PdfFontSource.Load` | create | readback+qpdf+pdftotext | covered | own:create/font/embed-damaged-refused, own:create/font/embed-measure-and-ascent, own:create/font/embed-opentype-cff, own:create/font/embed-subset-type0 |
 | create.font.embed.subset | `Subset` embeds only the glyphs used, with a subset tag in the name | `PdfEmbedFontOptions.Subset` | create | readback+qpdf | covered | own:create/font/embed-subset-type0, own:create/font/embed-whole-font |
 | create.font.embed.name | `BaseFontName` of the embedded font | `PdfEmbedFontOptions.BaseFontName` | create | readback | covered | own:create/font/embed-name-option |
@@ -530,13 +530,13 @@ matching cases and a row marked `unmapped` has none.
 | create.stamp.center | `CenterX` and `CenterY`, default the page centre | `PdfStampOptions.CenterX`, `PdfStampOptions.CenterY` | create | readback+pdfium | covered | own:create/stamp/image-centre-explicit, own:create/stamp/text-center |
 | create.stamp.color | `Color` | `PdfStampOptions.Color` | create | readback+pdfium | covered | own:create/stamp/text-color |
 | create.stamp.blend | `BlendMode` | `PdfStampOptions.BlendMode`, `PdfBlendMode.*` | create | readback+pdfium | covered | own:create/stamp/text-blend |
-| create.stamp.placement | `Placement` over or under the page content | `PdfStampOptions.Placement` | create | readback+pdfium | partial | own:create/stamp/image-placement-over, own:create/stamp/image-placement-under |
+| create.stamp.placement | `Placement` over or under the page content | `PdfStampOptions.Placement` | create | readback+pdfium | covered | own:create/stamp/image-placement-over, own:create/stamp/image-placement-under, own:create/stamp/text-placement-default-is-overlay, own:create/stamp/text-placement-overlay, own:create/stamp/text-placement-underlay |
 | create.stamp.image | An image stamp on chosen pages, compensating for page rotation | `PdfDocument.AddImageStamp` | create | readback+pdfium | covered | own:create/stamp/image-centre, own:create/stamp/image-centre-explicit, own:create/stamp/image-compensates-page-rotation, own:create/stamp/image-rotation |
-| create.output.deterministic | Content creation is byte-identical for identical input and a fixed document id | `PdfDocument.Save` | create | invariant | partial | own:create/writer/document-id-fixes-bytes |
-| create.writer.stream | The streaming writer writes each page as it is made and finishes with xref and trailer; bytes written, page count, finish once | `PdfDocumentWriter.BeginPage`, `PdfDocumentWriter.Finish`, `PdfDocumentWriter.BytesWritten`, `PdfDocumentWriter.PageCount`, `PdfDocumentWriter.Dispose`, `PdfStreamPageBuilder.Commit`, `PdfStreamPageBuilder.Width`, `PdfStreamPageBuilder.Height`, `PdfStreamPageBuilder.PageIndex`, `PdfStreamPageBuilder.Reference`, `PdfStreamPageBuilder.IsCommitted` | create | readback+qpdf+mutool | partial | own:create/writer/finish-once, own:create/writer/leave-open-false-closes-stream, own:create/writer/leave-open-true-keeps-stream, own:create/writer/stream-defaults |
+| create.output.deterministic | Content creation is byte-identical for identical input and a fixed document id | `PdfDocument.Save` | create | invariant | covered | own:create/writer/document-id-fixes-bytes, own:create/writer/save-keeps-existing-id, own:create/writer/save-new-document-gets-an-id, own:create/writer/save-reproducible-again-in-the-process, own:create/writer/save-reproducible-fresh-process-object-streams, own:create/writer/save-reproducible-fresh-process-table |
+| create.writer.stream | The streaming writer writes each page as it is made and finishes with xref and trailer; bytes written, page count, finish once | `PdfDocumentWriter.BeginPage`, `PdfDocumentWriter.Finish`, `PdfDocumentWriter.BytesWritten`, `PdfDocumentWriter.PageCount`, `PdfDocumentWriter.Dispose`, `PdfStreamPageBuilder.Commit`, `PdfStreamPageBuilder.Width`, `PdfStreamPageBuilder.Height`, `PdfStreamPageBuilder.PageIndex`, `PdfStreamPageBuilder.Reference`, `PdfStreamPageBuilder.IsCommitted` | create | readback+qpdf+mutool | covered | own:create/writer/finish-once, own:create/writer/leave-open-false-closes-stream, own:create/writer/leave-open-true-keeps-stream, own:create/writer/page-and-bytes-state, own:create/writer/page-reference-after-commit, own:create/writer/stream-defaults |
 | create.writer.xref | `XrefFormat` table, stream or automatic | `PdfDocumentWriterOptions.XrefFormat` | create | readback+qpdf | covered | own:create/writer/xref-stream, own:create/writer/xref-table |
 | create.writer.compress | `CompressStreams` | `PdfDocumentWriterOptions.CompressStreams` | create | readback+qpdf | covered | own:create/writer/compress-off |
-| create.writer.id | `DocumentId` fixes `/ID` and the output bytes | `PdfDocumentWriterOptions.DocumentId` | create | readback+invariant | covered | own:create/writer/document-id-fixes-bytes |
+| create.writer.id | `DocumentId` fixes `/ID` and the output bytes | `PdfDocumentWriterOptions.DocumentId` | create | readback+invariant | covered | own:create/writer/document-id-fixes-bytes, own:create/writer/save-reproducible-again-in-the-process, own:create/writer/save-reproducible-fresh-process-object-streams, own:create/writer/save-reproducible-fresh-process-table |
 | create.writer.version | `Version` header version | `PdfDocumentWriterOptions.Version` | create | qpdf | covered | own:create/writer/version |
 | create.writer.language | `Language` written to the catalog | `PdfDocumentWriterOptions.Language` | create | readback | covered | own:create/writer/language |
 | create.writer.title | `DisplayDocumentTitle` sets the viewer preference | `PdfDocumentWriterOptions.DisplayDocumentTitle` | create | readback | covered | own:create/writer/display-title |
@@ -551,7 +551,7 @@ matching cases and a row marked `unmapped` has none.
 | create.writer.links | Link annotations to a URI or to a named destination, with a structure element and a description | `PdfStreamPageBuilder.AddLink`, `PdfStreamPageBuilder.AddLinkToDestination` | create | readback+qpdf+mutool | covered | own:create/writer/link-uri |
 | create.writer.outline | Bookmarks by level, page and top; named destinations; page-label ranges | `PdfDocumentWriter.AddBookmark`, `PdfDocumentWriter.BookmarkCount`, `PdfDocumentWriter.AddNamedDestination`, `PdfDocumentWriter.AddPageLabelRange` | create | readback+qpdf+mutool | covered | own:create/writer/bookmarks-and-destinations, own:create/writer/outline-level-skipping-is-refused, own:create/writer/outline-levels-and-destinations, own:create/writer/outline-page-out-of-range-is-refused |
 | create.writer.structure | A structure tree while writing: elements and nesting, options, role map, tagged content on a page, the current element, bookmark and destination elements | `PdfDocumentWriter.BeginStructureElement`, `PdfDocumentWriter.EndStructureElement`, `PdfDocumentWriter.CurrentStructureElement`, `PdfDocumentWriter.MapRole`, `PdfDocumentWriter.SetBookmarkElement`, `PdfDocumentWriter.SetDestinationElement`, `PdfStreamPageBuilder.BeginTaggedContent`, `PdfStructureElement.*`, `PdfStructureElementOptions.*`, `PdfStructureAttributes.*` | create | readback+qpdf+verapdf | covered | own:create/writer/structure-attributes-and-explicit-end, own:create/writer/structure-bookmark-and-destination-elements, own:create/writer/structure-elements-nest-and-carry-options, own:create/writer/structure-end-without-begin-is-refused, own:create/writer/structure-role-map |
-| create.writer.diagnostics | Diagnostics gathered while writing | `PdfDocumentWriter.Diagnostics` | create | readback | partial | own:create/writer/diagnostics-start-empty |
+| create.writer.diagnostics | Diagnostics gathered while writing | `PdfDocumentWriter.Diagnostics` | create | readback | covered | own:create/writer/diagnostics-character-outside-the-encoding, own:create/writer/diagnostics-clean-document-has-none, own:create/writer/diagnostics-damaged-png-chunk-is-dropped, own:create/writer/diagnostics-glyph-missing-from-embedded-font, own:create/writer/diagnostics-several-notes-keep-their-order, own:create/writer/diagnostics-start-empty |
 
 ## fonts: font programs, embedding, ToUnicode, substitution and the Fonts package
 

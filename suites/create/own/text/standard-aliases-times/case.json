@@ -1,0 +1,131 @@
+{
+ "id": "own:create/text/standard-aliases-times",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Fonts (standard 14)",
+  "ISO 32000-2 9.6.2.2 (standard Type 1 fonts) (Times New Roman is metric-compatible with Times)",
+  "Adobe Core 14 AFM"
+ ],
+ "tags": [
+  "feature:create.font.standard"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "TimesNewRoman",
+     "as": "f0",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "TimesNewRomanPSMT",
+     "as": "f1",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "TimesNewRomanPS-BoldMT",
+     "as": "f2",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "TimesNewRoman,Italic",
+     "as": "f3",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "TimesNewRomanPS-BoldItalicMT",
+     "as": "f4",
+     "measure": [
+      {
+       "text": "A",
+       "size": 1000
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "base_font": "Times-Roman",
+    "measured": [
+     722
+    ]
+   },
+   "2": {
+    "base_font": "Times-Roman",
+    "measured": [
+     722
+    ]
+   },
+   "3": {
+    "base_font": "Times-Bold",
+    "measured": [
+     722
+    ]
+   },
+   "4": {
+    "base_font": "Times-Italic",
+    "measured": [
+     611
+    ]
+   },
+   "5": {
+    "base_font": "Times-BoldItalic",
+    "measured": [
+     667
+    ]
+   }
+  }
+ }
+}

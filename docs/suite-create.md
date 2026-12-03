@@ -18,6 +18,8 @@ are the calls, each `{do, ...}`:
 | `jpeg`, `png`, `raw_image`, `gradient` | created images and gradients, stored under `as` |
 | `draw` | a builder on `target` (`page` with `placement`, `form` with `group`, `writer_page`, `writer_form`) and a list of `calls` (`op` and numbers in `a`); the report has one result per call (text boxes, wraps, measurements, queries) |
 | `text_stamp`, `image_stamp` | stamps with `options` and `pages` |
+| `open_doc`, `capture_image` | a second document from `inputs`; an image taken from a page through a device (`doc`, `page`, `index`, stored under `as`), which a later `draw_image` call draws again |
+| `diagnostics`, `page_state` | the document's diagnostics; width, height, index, reference and commit state of the writer's open (or last) page |
 | writer steps | `begin_page`, `begin_print_page`, `page_box`, `page_link`, `bookmark`, `named_dest`, `label_range`, `begin_struct`, `end_struct`, `reserve_form`, `finish`, `writer_state`, `left_open`, `set_info` |
 
 A number JSON cannot spell is written as the string `"Infinity"` or `"NaN"`. The answer is as for `save`: a report per step, the
@@ -39,16 +41,21 @@ Everything of docs/suite-write.md (qpdf `--check`, the library reading its own o
   counts, tables present, and `advances_match_widths` (ISO 14289-1 7.21.5, computed by the kit from the program's `hmtx` and the font's
   encoding or `/CIDToGIDMap`).
 - `records`: graphics-state fragments and text direction of the first record of a kind (stamp opacity, colour, blend, rotation).
-- `ptext`, `words`: page text and word boxes by `pdftotext`. `program_is`, `form_xobjects`, `report`, `failure_codes`.
+- `order`: the first record of each listed kind (`fill`, `text`, `image`) appears in the page's display list in that order (over or under).
+- `objects`: an object number the library reported (`form`, `reference`) is the saved file's page or Form XObject (with its `/BBox`).
+- `compare` (case level): the library's own figures agree (`4/bytes_written` `<` `8/bytes_written`; after `Finish` the bytes written equal the stream's length).
+- `ptext`, `words`: page text and word boxes by `pdftotext`. `shown` (codes shown by each text operator). `program_is`, `form_xobjects`, `report`, `failure_codes`.
+- `save.times` saves the same document again; with `repeat` (`process` or `fresh`) and `outputs_equal` it judges reproducible output.
 
 Text is judged with Courier (advance 600, Adobe Core 14 AFM) so glyph positions are known by construction; Helvetica and Times
 metrics are checked by `measure` against AFM values.
 
-## Not covered
+## Judged loosely
 
-- `create.content.images` (an extracted `PdfImage` drawn again; needs an adapter step that captures an image through a device), `create.content.forms`
-  (`BeginForm` over a document and transparency groups; the writer's reserved and built forms are covered), `create.font.standard` (aliases, Symbol and
-  ZapfDingbats encodings, the `?` fallback diagnostic), `create.stamp.placement` for text stamps, `create.output.deterministic` for `PdfDocument.Save`,
-  `create.writer.stream` (bytes written, page index and reference) and `create.writer.diagnostics` (only the empty list is judged).
-- Text stamps are judged by their text, centring in x, colour, opacity, blend and rotation, not by an exact vertical origin.
+- Text stamps are judged by their text, centring in x, colour, opacity, blend, rotation and order over or under the content, and the vertical
+  position only to within 9 points of the centre (the exact origin is the library's choice of ascent and descent).
+- WinAnsi codes are judged by `shown`, except the bullet: the table gives it code 225 (octal) and note 4 lets every unused code stand for it, so
+  it is judged by the text a reader extracts.
+- Drawing an extracted image again is defined for an image XObject of the builder's own document only; other documents and inline images are
+  refused (`argument`), which the cases judge.
 - `PdfDocument.Save(path)` and `CancellationToken` parameters (api-shape-only).

@@ -1,0 +1,111 @@
+{
+ "id": "own:create/stamp/text-placement-overlay",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Builders (Stamps)",
+  "docs/content-creation.md: over or under the page's content",
+  "ISO 32000-2 8.2 (graphics objects are painted in the order of the content)"
+ ],
+ "tags": [
+  "feature:create.stamp.placement"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "fill_rgb",
+       "a": [
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        200,
+        100
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "f"
+    },
+    {
+     "do": "text_stamp",
+     "text": "DRAFT",
+     "font": "f",
+     "size": 20,
+     "options": {
+      "placement": "overlay"
+     }
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "order": {
+     "page": 0,
+     "kinds": [
+      "fill",
+      "text"
+     ]
+    },
+    "ptext": [
+     {
+      "page": 0,
+      "contains": "DRAFT"
+     }
+    ],
+    "words": [
+     {
+      "page": 0,
+      "text": "DRAFT",
+      "x_min": 70,
+      "x_max": 130,
+      "y_min": 42,
+      "y_max": 58,
+      "tol": 9
+     }
+    ]
+   }
+  ]
+ }
+}
