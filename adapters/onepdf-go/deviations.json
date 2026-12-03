@@ -1,17 +1,5 @@
 {"format": "onepdf-kit-deviations/1", "entries": [
- {"case": "own:decrypt/crypt-filters/per-stream-crypt-filter-aes-128", "suite": "decrypt", "category": "library-bug", "reason": "The Crypt filter is not built yet, so the stream cannot be decoded"}
-,{"case": "own:decrypt/crypt-filters/per-stream-crypt-filter-aes-256-r6", "suite": "decrypt", "category": "library-bug", "reason": "The Crypt filter is not built yet, so the stream cannot be decoded"}
-,{"case": "own:decrypt/crypt-filters/per-stream-crypt-filter-v4-rc4", "suite": "decrypt", "category": "library-bug", "reason": "The Crypt filter is not built yet, so the stream cannot be decoded"}
-,{"case": "own:decrypt/metadata/clear-with-explicit-identity-filter", "suite": "decrypt", "category": "library-bug", "reason": "The Crypt filter is not built yet, so the stream cannot be decoded"}
-,{"case": "own:repair/filters/ascii85-brace", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:repair/filters/ascii85-character-above-u", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:repair/filters/ascii85-control-character", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:repair/filters/ascii85-group-overflows-32-bits", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:repair/filters/ascii85-no-end-marker", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:repair/filters/runlength-literal-run-cut-short", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:repair/filters/runlength-no-end-marker", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:repair/filters/runlength-repeat-run-without-its-byte", "suite": "repair", "category": "library-bug", "reason": "The ASCII85 and RunLength filters are not built yet, so the bytes before the damage cannot be decoded"}
-,{"case": "own:safety/bombs/ascii85-groups-past-2-32", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
+ {"case": "own:safety/bombs/ascii85-groups-past-2-32", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
 ,{"case": "own:safety/bombs/ascii85-z-shorthand-1-6-mb", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
 ,{"case": "own:safety/bombs/asciihex-with-non-digits-and-early-end", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
 ,{"case": "own:safety/bombs/filter-array-of-20000-asciihex-with-parameters", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: text extraction and interpretation are not built yet; the open-level walk ran"}
@@ -633,10 +621,6 @@
 ,{"case": "own:safety/limits/appearance/quads-past-the-limit-are-left-out-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ,{"case": "own:safety/limits/appearance/text-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ,{"case": "own:safety/limits/appearance/text-past-the-limit-is-cut-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/decoded/lzw-1000-bytes-with-limit-1000", "suite": "safety", "category": "library-bug", "reason": "The LZW and RunLength filters are not built yet, so the decoded size bound cannot be judged"}
-,{"case": "own:safety/limits/decoded/lzw-1001-bytes-with-limit-1000", "suite": "safety", "category": "library-bug", "reason": "The LZW and RunLength filters are not built yet, so the decoded size bound cannot be judged"}
-,{"case": "own:safety/limits/decoded/runlength-1000-bytes-with-limit-1000", "suite": "safety", "category": "library-bug", "reason": "The LZW and RunLength filters are not built yet, so the decoded size bound cannot be judged"}
-,{"case": "own:safety/limits/decoded/runlength-1001-bytes-with-limit-1000", "suite": "safety", "category": "library-bug", "reason": "The LZW and RunLength filters are not built yet, so the decoded size bound cannot be judged"}
 ,{"case": "own:safety/limits/metadata/xmp-past-the-limit-is-ignored-with-a-warning", "suite": "safety", "category": "library-bug", "reason": "The XMP size bound (MaxMetadata) is applied by the document model, which is not built yet"}
 ,{"case": "own:safety/limits/operators/100-operators-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ,{"case": "own:safety/limits/operators/102-operators-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}

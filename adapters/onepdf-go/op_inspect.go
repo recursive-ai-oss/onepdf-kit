@@ -207,13 +207,16 @@ func opInspect(c *call) result {
 	}
 	want = false
 	if json.Unmarshal(c.req.Args["pages"], &want); want {
-		pages, err := doc.PageInfos()
-		if r := fail(err); r != nil {
-			return r
-		}
 		list := []any{}
-		for _, p := range pages {
-			list = append(list, map[string]any{"media_box": p.MediaBox[:], "crop_box": p.CropBox[:], "rotate": p.Rotate})
+		for p := range doc.Pages() {
+			m, c := p.MediaBox(), p.CropBox()
+			list = append(list, map[string]any{"media_box": []float64{m.Left, m.Bottom, m.Right, m.Top}, "crop_box": []float64{c.Left, c.Bottom, c.Right, c.Top}, "rotate": p.Rotate()})
+		}
+		pages := list
+		if strict {
+			if err := doc.StrictErr(); err != nil {
+				return fromError(err)
+			}
 		}
 		lost := []any{}
 		for _, l := range doc.LostPages() {

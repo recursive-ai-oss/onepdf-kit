@@ -26,12 +26,13 @@ func opSurvive(c *call) result {
 	defer doc.Close()
 	deadline := time.Now().Add(20 * time.Second)
 	maxPages := int(argInt(c.req.Args, "max_pages", 100))
-	pages, _ := doc.PageInfos()
-	for i, p := range pages {
+	i := 0
+	for p := range doc.Pages() {
 		if i >= maxPages {
 			break
 		}
-		_ = p.MediaBox
+		_ = p.MediaBox()
+		i++
 	}
 	n := doc.ObjectCount()
 	if n > 1<<22 {
