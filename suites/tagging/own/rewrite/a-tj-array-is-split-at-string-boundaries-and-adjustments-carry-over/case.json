@@ -1,0 +1,105 @@
+{
+ "id": "own:tagging/rewrite/a-tj-array-is-split-at-string-boundaries-and-adjustments-carry-over",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "ISO 32000-2 14.6 (marked content), 14.7.4.2; ISO 32000-2 9.4.3 (TJ)"
+ ],
+ "tags": [
+  "feature:tagging.rewrite"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_add",
+     "role": "Span",
+     "content": [
+      {
+       "kind": "words",
+       "page": 0,
+       "block": 0,
+       "line": 0,
+       "first": 0,
+       "count": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "Span",
+     "content": [
+      {
+       "kind": "words",
+       "page": 0,
+       "block": 0,
+       "line": 0,
+       "first": 1,
+       "count": 1
+      }
+     ]
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "Span",
+        "k": [
+         "0|Alpha"
+        ]
+       },
+       {
+        "t": "Span",
+        "k": [
+         "0|Beta"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

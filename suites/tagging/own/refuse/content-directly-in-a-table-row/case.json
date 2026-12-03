@@ -1,0 +1,78 @@
+{
+ "id": "own:tagging/refuse/content-directly-in-a-table-row",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "tagging doc: refusals (PdfTaggingException, PdfTaggingFailure); the document is left as it was",
+  "tagging doc: content cannot sit directly in an L, LI, Table or TR"
+ ],
+ "tags": [
+  "feature:tagging.refuse"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_add",
+     "role": "Table",
+     "as": "t"
+    },
+    {
+     "do": "plan_add",
+     "role": "TR",
+     "parent": "t",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 0
+      }
+     ]
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null,
+   null,
+   {
+    "error": {
+     "type": "PdfTaggingException",
+     "reason": "InvalidNesting"
+    }
+   }
+  ],
+  "output": {
+   "no_structure": true,
+   "text_same_as_input": true,
+   "visible": true
+  }
+ }
+}

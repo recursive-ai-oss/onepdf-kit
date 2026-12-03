@@ -1,0 +1,204 @@
+{
+ "id": "own:tagging/happy/headings-paragraph-list-table",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "ISO 14289-1 7.4, 7.5, 7.6"
+ ],
+ "tags": [
+  "feature:tagging.happy"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "tag",
+     "roles": {
+      "default": "P",
+      "blocks": {
+       "0:0": "H1",
+       "0:2": "LI",
+       "0:3": "TABLE"
+      }
+     },
+     "options": {
+      "title": "Harbor tide tables",
+      "language": "en"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {
+     "pdfua": {
+      "language": "en"
+     }
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "asked": [
+     "0:0",
+     "0:1",
+     "0:2",
+     "0:3"
+    ],
+    "content_sequences": 13,
+    "artifact_sequences": 1
+   }
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "H1",
+        "k": [
+         "0|Heading one"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|A paragraph of text",
+         "0|second line here"
+        ]
+       },
+       {
+        "t": "L",
+        "k": [
+         {
+          "t": "LI",
+          "k": [
+           {
+            "t": "Lbl",
+            "k": [
+             "0|1."
+            ]
+           },
+           {
+            "t": "LBody",
+            "k": [
+             "0|first item"
+            ]
+           }
+          ]
+         },
+         {
+          "t": "LI",
+          "k": [
+           {
+            "t": "Lbl",
+            "k": [
+             "0|2."
+            ]
+           },
+           {
+            "t": "LBody",
+            "k": [
+             "0|second item"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "t": "Table",
+        "k": [
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TH",
+            "scope": "Column",
+            "k": [
+             "0|Name"
+            ]
+           },
+           {
+            "t": "TH",
+            "scope": "Column",
+            "k": [
+             "0|Age"
+            ]
+           }
+          ]
+         },
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TD",
+            "k": [
+             "0|Bob"
+            ]
+           },
+           {
+            "t": "TD",
+            "k": [
+             "0|42"
+            ]
+           }
+          ]
+         },
+         {
+          "t": "TR",
+          "k": [
+           {
+            "t": "TD",
+            "k": [
+             "0|Ann"
+            ]
+           },
+           {
+            "t": "TD",
+            "k": [
+             "0|37"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "vera": {
+    "ua1": true
+   },
+   "pages": [
+    {
+     "mcids": 13,
+     "artifacts": 1
+    }
+   ]
+  }
+ }
+}

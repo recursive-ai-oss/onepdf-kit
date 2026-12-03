@@ -61,9 +61,9 @@ matching cases and a row marked `unmapped` has none.
 | sign | 50 | 48 | 0 | 0 | 2 |
 | pdfa | 12 | 12 | 0 | 0 | 0 |
 | convert | 12 | 11 | 0 | 0 | 1 |
-| pdfua | 9 | 0 | 0 | 9 | 0 |
-| tagging | 24 | 0 | 0 | 24 | 0 |
-| structure | 13 | 0 | 0 | 13 | 0 |
+| pdfua | 9 | 9 | 0 | 0 | 0 |
+| tagging | 24 | 24 | 0 | 0 | 0 |
+| structure | 13 | 13 | 0 | 0 | 0 |
 | layoutdoc | 30 | 0 | 0 | 27 | 3 |
 | layoutbox | 32 | 30 | 2 | 0 | 0 |
 | layoutflow | 13 | 12 | 1 | 0 | 0 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 539 | 12 | 153 | 13 |
+| **total** | 717 | 585 | 12 | 107 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -95,13 +95,13 @@ matching cases and a row marked `unmapped` has none.
 | sign | 48 | 48 | 0 | 0 | 0 |
 | pdfa | 12 | 12 | 0 | 0 | 0 |
 | convert | 11 | 11 | 0 | 0 | 0 |
-| pdfua | 9 | 0 | 0 | 9 | 0 |
-| tagging | 24 | 0 | 0 | 24 | 0 |
-| structure | 13 | 0 | 0 | 13 | 0 |
+| pdfua | 9 | 9 | 0 | 0 | 0 |
+| tagging | 24 | 24 | 0 | 0 | 0 |
+| structure | 13 | 13 | 0 | 0 | 0 |
 | layout | 132 | 42 | 3 | 87 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 539 | 12 | 153 | 13 |
+| **total** | 717 | 585 | 12 | 107 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -720,62 +720,62 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| pdfua.check | Check ISO 14289-1 and list each violation with object, page, part, checkpoint, clause and message | `PdfDocument.CheckPdfUA`, `PdfUAViolation.*`, `PdfUAPart.Part1` | pdfua | verapdf | unmapped | |
-| pdfua.check.part2 | Check ISO 14289-2 (PDF 2.0, structure namespaces, structure destinations) | `PdfUAPart.*` | pdfua | verapdf | unmapped | |
-| pdfua.prepare | Repair what needs no judgement: language, display of the title, XMP identification | `PdfDocument.PreparePdfUA`, `PdfUAOptions.Language`, `PdfUAOptions.Part` | pdfua | verapdf | unmapped | |
-| pdfua.save | A save with PDF/UA writes a conforming file or refuses with the violations: title, alt text, untagged content, tables without header cells, skipped heading levels | `PdfSaveOptions.PdfUA`, `PdfUAException.*` | pdfua | verapdf | unmapped | |
-| pdfua.fonts.library | `EmbedLibraryFonts` under PDF/UA | `PdfUAOptions.EmbedLibraryFonts` | pdfua | verapdf | unmapped |  |
-| pdfua.fonts.substitute | `EmbedSubstituteFonts` under PDF/UA, widths kept | `PdfUAOptions.EmbedSubstituteFonts` | pdfua | verapdf | unmapped |  |
-| pdfua.notdef | Invisible `.notdef` text removed on request; visible `.notdef` text is a violation | `PdfUAOptions.RemoveInvisibleNotdefText` | pdfua | verapdf | unmapped | |
-| pdfua.headers | Header cells and scope in tables (checkpoint 7.5) | `PdfDocument.CheckPdfUA` | pdfua | verapdf | unmapped | |
-| pdfua.xmp | XMP `pdfuaid` part and revision | `XmpMetadata.PdfUAPart`, `XmpMetadata.PdfUARevision` | pdfua | verapdf+readback | unmapped | |
+| pdfua.check | Check ISO 14289-1 and list each violation with object, page, part, checkpoint, clause and message | `PdfDocument.CheckPdfUA`, `PdfUAViolation.*`, `PdfUAPart.Part1` | pdfua | verapdf | covered | own:pdfua/check/* |
+| pdfua.check.part2 | Check ISO 14289-2 (PDF 2.0, structure namespaces, structure destinations) | `PdfUAPart.*` | pdfua | verapdf | covered | own:pdfua/check2/*, own:pdfua/prepare/part-2-adds-namespaces-and-the-identification, own:pdfua/save/part-2-writes-a-pdf-2-0-file |
+| pdfua.prepare | Repair what needs no judgement: language, display of the title, XMP identification | `PdfDocument.PreparePdfUA`, `PdfUAOptions.Language`, `PdfUAOptions.Part` | pdfua | verapdf | covered | own:pdfua/prepare/*, own:pdfua/headers/prepare-scopes-a-row-of-header-cells-as-columns, own:pdfua/headers/prepare-scopes-the-first-cell-of-a-data-row-as-a-row-header, own:pdfua/save/repairs-are-made-and-the-language-comes-from-the-options |
+| pdfua.save | A save with PDF/UA writes a conforming file or refuses with the violations: title, alt text, untagged content, tables without header cells, skipped heading levels | `PdfSaveOptions.PdfUA`, `PdfUAException.*` | pdfua | verapdf | covered | own:pdfua/save/* |
+| pdfua.fonts.library | `EmbedLibraryFonts` under PDF/UA | `PdfUAOptions.EmbedLibraryFonts` | pdfua | verapdf | covered | own:pdfua/fonts-library/* |
+| pdfua.fonts.substitute | `EmbedSubstituteFonts` under PDF/UA, widths kept | `PdfUAOptions.EmbedSubstituteFonts` | pdfua | verapdf | covered | own:pdfua/fonts-substitute/* |
+| pdfua.notdef | Invisible `.notdef` text removed on request; visible `.notdef` text is a violation | `PdfUAOptions.RemoveInvisibleNotdefText` | pdfua | verapdf | covered | own:pdfua/notdef/* |
+| pdfua.headers | Header cells and scope in tables (checkpoint 7.5) | `PdfDocument.CheckPdfUA` | pdfua | verapdf | covered | own:pdfua/headers/*, own:pdfua/check/table-without-header-cells |
+| pdfua.xmp | XMP `pdfuaid` part and revision | `XmpMetadata.PdfUAPart`, `XmpMetadata.PdfUARevision` | pdfua | verapdf+readback | covered | own:pdfua/xmp/*, own:pdfua/check/title-missing, own:pdfua/check/xmp-identification-missing, own:pdfua/check2/a-part-1-document-fails-the-part-2-check, own:pdfua/check2/title-missing, own:pdfua/save/a-conforming-document-is-written, own:pdfua/save/part-2-writes-a-pdf-2-0-file |
 
 ## tagging: adding structure to an untagged file
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| tagging.happy | Tag a document from extraction text with a role per block: headings, paragraphs, list items, tables, figures with alt text, artifacts | `PdfDocument.Tag`, `PdfTaggingResult.*`, `PdfBlockRole.*`, `PdfBlockKind.*`, `PdfTagBlock.*` | tagging | readback+verapdf+qpdf | unmapped | |
-| tagging.plan | Build a plan from the happy-path rules and apply it later; or start from an empty plan | `PdfDocument.PlanTagging`, `PdfDocument.CreateTaggingPlan`, `PdfDocument.ApplyTagging`, `PdfTaggingPlan.Warnings` | tagging | readback+verapdf | unmapped | |
-| tagging.plan.elements | A tree of elements in reading order: role, children, actual text, alt, language, scope, spans, parent | `PdfTaggingPlan.Add`, `PdfTagElement.*`, `PdfTagRole.*`, `PdfTagScope.*` | tagging | readback+qpdf | unmapped | |
-| tagging.plan.document | The plan's document title and language | `PdfTaggingPlan.Title`, `PdfTaggingPlan.Language` | tagging | readback | unmapped | |
-| tagging.content | Content references: a block, a range of lines, words, a table cell, graphics in a rectangle, an annotation | `PdfTagContent.*` | tagging | readback+qpdf | unmapped | |
-| tagging.artifacts | Anything not referenced becomes an artifact; headers and footers as pagination artifacts; explicit artifacts with a kind | `PdfTaggingPlan.Artifact`, `PdfTaggingPlan.ArtifactHeadersAndFooters`, `PdfArtifactKind.*` | tagging | readback+verapdf | unmapped | |
-| tagging.options.splitblocks | `SplitListBlocks` splits a list block at each item | `PdfTagOptions.SplitListBlocks` | tagging | readback+qpdf | unmapped |  |
-| tagging.options.splitlabels | `SplitListLabels` makes the leading bullet or number a label | `PdfTagOptions.SplitListLabels` | tagging | readback+qpdf | unmapped |  |
-| tagging.options.islistlabel | `IsListLabel` recognises labels | `PdfTagOptions.IsListLabel` | tagging | readback | unmapped |  |
-| tagging.options.headerrows | `TableHeaderRows` | `PdfTagOptions.TableHeaderRows` | tagging | readback+verapdf | unmapped |  |
-| tagging.options.headercolumns | `TableHeaderColumns` | `PdfTagOptions.TableHeaderColumns` | tagging | readback+verapdf | unmapped |  |
-| tagging.options.rowscope | `HeaderRowScope` | `PdfTagOptions.HeaderRowScope` | tagging | readback | unmapped |  |
-| tagging.options.columnscope | `HeaderColumnScope` | `PdfTagOptions.HeaderColumnScope` | tagging | readback | unmapped |  |
-| tagging.options.furniture | Keep headers and footers instead of making them artifacts | `PdfTagOptions.KeepHeadersAndFooters` | tagging | readback | unmapped | |
-| tagging.options.taglinks | `TagLinks` makes `Link` elements with an object reference | `PdfTagOptions.TagLinks` | tagging | readback+verapdf | unmapped |  |
-| tagging.options.tagannotations | `TagAnnotations` for annotations other than links | `PdfTagOptions.TagAnnotations` | tagging | readback+verapdf | unmapped |  |
-| tagging.options.figures | Figures by page, rectangle and alt text | `PdfTagOptions.Figures`, `PdfTagFigure.*` | tagging | readback | unmapped | |
-| tagging.options.title | `Title` of the result | `PdfTagOptions.Title` | tagging | readback | unmapped |  |
-| tagging.options.language | `Language` of the result | `PdfTagOptions.Language` | tagging | readback | unmapped |  |
-| tagging.options.customize | `Customize` edits each element | `PdfTagOptions.Customize` | tagging | readback | unmapped |  |
-| tagging.rewrite | Visible output is unchanged: only marked-content operators are inserted, text operators split at glyph boundaries without moving glyphs; sequences close at `q`, `Q`, `BT`, `ET` and existing marked content; forms wrapped or copied | `PdfDocument.ApplyTagging` | tagging | readback+recorder+mutool | unmapped | |
-| tagging.links | A link annotation without `/Contents` gets one from the element's alt or its words | `PdfTagElement.Alt` | tagging | readback+verapdf | unmapped | |
-| tagging.refuse | Refusals with a reason: already tagged, foreign content, duplicate content, impossible nesting, changed or unreadable content | `PdfTaggingException.*`, `PdfTaggingFailure.*` | tagging | construction | unmapped | |
-| tagging.artifacts.graphics | Mark untagged graphics as artifacts and report what was wrapped | `PdfDocument.ArtifactUntaggedGraphics`, `PdfArtifactResult.*`, `PdfArtifactPageResult.*` | tagging | readback+verapdf | unmapped | |
+| tagging.happy | Tag a document from extraction text with a role per block: headings, paragraphs, list items, tables, figures with alt text, artifacts | `PdfDocument.Tag`, `PdfTaggingResult.*`, `PdfBlockRole.*`, `PdfBlockKind.*`, `PdfTagBlock.*` | tagging | readback+verapdf+qpdf | covered | own:tagging/happy/* |
+| tagging.plan | Build a plan from the happy-path rules and apply it later; or start from an empty plan | `PdfDocument.PlanTagging`, `PdfDocument.CreateTaggingPlan`, `PdfDocument.ApplyTagging`, `PdfTaggingPlan.Warnings` | tagging | readback+verapdf | covered | own:tagging/plan/an-empty-plan-writes-only-artifacts-and-no-elements, own:tagging/plan/planned-from-roles-then-extended-and-applied |
+| tagging.plan.elements | A tree of elements in reading order: role, children, actual text, alt, language, scope, spans, parent | `PdfTaggingPlan.Add`, `PdfTagElement.*`, `PdfTagRole.*`, `PdfTagScope.*` | tagging | readback+qpdf | covered | own:tagging/plan/alt-actual-text-and-language-are-written, own:tagging/plan/an-element-over-two-pages, own:tagging/plan/every-grouping-and-block-role, own:tagging/plan/nested-elements-and-content-added-later, own:tagging/plan/table-of-contents-holds-items, own:tagging/plan/table-sections-rows-and-cells |
+| tagging.plan.document | The plan's document title and language | `PdfTaggingPlan.Title`, `PdfTaggingPlan.Language` | tagging | readback | covered | own:tagging/plan/document-title-and-language, own:tagging/plan/language-not-set-leaves-the-catalog-alone |
+| tagging.content | Content references: a block, a range of lines, words, a table cell, graphics in a rectangle, an annotation | `PdfTagContent.*` | tagging | readback+qpdf | covered | own:tagging/content/*, own:tagging/plan/table-sections-rows-and-cells |
+| tagging.artifacts | Anything not referenced becomes an artifact; headers and footers as pagination artifacts; explicit artifacts with a kind | `PdfTaggingPlan.Artifact`, `PdfTaggingPlan.ArtifactHeadersAndFooters`, `PdfArtifactKind.*` | tagging | readback+verapdf | covered | own:tagging/artifacts/* |
+| tagging.options.splitblocks | `SplitListBlocks` splits a list block at each item | `PdfTagOptions.SplitListBlocks` | tagging | readback+qpdf | covered | own:tagging/options/splitblocks-false-keeps-the-block-as-one-item |
+| tagging.options.splitlabels | `SplitListLabels` makes the leading bullet or number a label | `PdfTagOptions.SplitListLabels` | tagging | readback+qpdf | covered | own:tagging/options/splitlabels-false-leaves-the-label-in-the-body |
+| tagging.options.islistlabel | `IsListLabel` recognises labels | `PdfTagOptions.IsListLabel` | tagging | readback | covered | own:tagging/options/default-labels-do-not-know-a-letter-and-dash-so-the-block-is-one-item, own:tagging/options/islistlabel-names-the-labels |
+| tagging.options.headerrows | `TableHeaderRows` | `PdfTagOptions.TableHeaderRows` | tagging | readback+verapdf | covered | own:tagging/options/headerrows-two, own:tagging/options/headerrows-zero-has-no-header-cells |
+| tagging.options.headercolumns | `TableHeaderColumns` | `PdfTagOptions.TableHeaderColumns` | tagging | readback+verapdf | covered | own:tagging/options/headercolumns-one-and-the-two-scopes |
+| tagging.options.rowscope | `HeaderRowScope` | `PdfTagOptions.HeaderRowScope` | tagging | readback | covered | own:tagging/options/header-scopes-are-configurable, own:tagging/options/headercolumns-one-and-the-two-scopes |
+| tagging.options.columnscope | `HeaderColumnScope` | `PdfTagOptions.HeaderColumnScope` | tagging | readback | covered | own:tagging/options/header-scopes-are-configurable, own:tagging/options/headercolumns-one-and-the-two-scopes |
+| tagging.options.furniture | Keep headers and footers instead of making them artifacts | `PdfTagOptions.KeepHeadersAndFooters` | tagging | readback | covered | own:tagging/options/furniture-default-makes-headers-and-footers-artifacts, own:tagging/options/keep-headers-and-footers-asks-for-them |
+| tagging.options.taglinks | `TagLinks` makes `Link` elements with an object reference | `PdfTagOptions.TagLinks` | tagging | readback+verapdf | covered | own:tagging/options/taglinks-false-leaves-the-link-alone, own:tagging/options/taglinks-makes-a-link-element-with-an-object-reference-and-contents |
+| tagging.options.tagannotations | `TagAnnotations` for annotations other than links | `PdfTagOptions.TagAnnotations` | tagging | readback+verapdf | covered | own:tagging/options/tagannotations-adds-an-annot-element, own:tagging/options/tagannotations-false-leaves-other-annotations-out |
+| tagging.options.figures | Figures by page, rectangle and alt text | `PdfTagOptions.Figures`, `PdfTagFigure.*` | tagging | readback | covered | own:tagging/options/figures-by-rectangle-and-alt |
+| tagging.options.title | `Title` of the result | `PdfTagOptions.Title` | tagging | readback | covered | own:tagging/options/title-and-language-reach-the-file |
+| tagging.options.language | `Language` of the result | `PdfTagOptions.Language` | tagging | readback | covered | own:tagging/options/title-and-language-reach-the-file |
+| tagging.options.customize | `Customize` edits each element | `PdfTagOptions.Customize` | tagging | readback | covered | own:tagging/options/customize-edits-each-element |
+| tagging.rewrite | Visible output is unchanged: only marked-content operators are inserted, text operators split at glyph boundaries without moving glyphs; sequences close at `q`, `Q`, `BT`, `ET` and existing marked content; forms wrapped or copied | `PdfDocument.ApplyTagging` | tagging | readback+recorder+mutool | covered | own:tagging/rewrite/*, own:tagging/artifacts/other-marked-content-is-kept, own:tagging/content/words-split-one-text-operator |
+| tagging.links | A link annotation without `/Contents` gets one from the element's alt or its words | `PdfTagElement.Alt` | tagging | readback+verapdf | covered | own:tagging/links/*, own:tagging/content/annotation-by-object-reference, own:tagging/options/taglinks-makes-a-link-element-with-an-object-reference-and-contents |
+| tagging.refuse | Refusals with a reason: already tagged, foreign content, duplicate content, impossible nesting, changed or unreadable content | `PdfTaggingException.*`, `PdfTaggingFailure.*` | tagging | construction | covered | own:tagging/refuse/* |
+| tagging.artifacts.graphics | Mark untagged graphics as artifacts and report what was wrapped | `PdfDocument.ArtifactUntaggedGraphics`, `PdfArtifactResult.*`, `PdfArtifactPageResult.*` | tagging | readback+verapdf | covered | own:tagging/artifacts-graphics/* |
 
 ## structure: reading and editing the structure tree
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| structure.read | The typed tree: children, element count, elements in order, role map, diagnostics, staleness | `PdfDocument.StructureTree`, `PdfStructureTree.Document`, `PdfStructureTree.Children`, `PdfStructureTree.ElementCount`, `PdfStructureTree.Elements`, `PdfStructureTree.RoleMap`, `PdfStructureTree.Diagnostics`, `PdfStructureTree.IsStale` | structure | qpdf+mutool | unmapped | |
-| structure.node | A node: type, standard type through the role map, id, title, language, alt, actual text, expansion, scope, spans, list numbering, headers, attributes, page, dictionary | `PdfStructureNode.Dictionary`, `PdfStructureNode.Type`, `PdfStructureNode.StandardType`, `PdfStructureNode.Id`, `PdfStructureNode.Title`, `PdfStructureNode.Language`, `PdfStructureNode.Alt`, `PdfStructureNode.ActualText`, `PdfStructureNode.Expansion`, `PdfStructureNode.Scope`, `PdfStructureNode.ColSpan`, `PdfStructureNode.RowSpan`, `PdfStructureNode.ListNumbering`, `PdfStructureNode.Headers`, `PdfStructureNode.Attributes`, `PdfStructureNode.PageIndex`, `PdfStructureNode.Children`, `PdfStructureNode.GetAttribute`, `PdfStructureNode.GetText` | structure | qpdf+mutool | unmapped | |
-| structure.items | Items of the tree: parent, tree, index, page, removed; marked-content and object references | `PdfStructureItem.Parent`, `PdfStructureItem.Tree`, `PdfStructureItem.Index`, `PdfStructureItem.PageIndex`, `PdfStructureItem.IsRemoved`, `PdfMarkedContentReference.*`, `PdfObjectReference.*` | structure | qpdf | unmapped | |
-| structure.edit.type | Set an element's type by role or by name; add role-map entries | `PdfStructureNode.SetType`, `PdfStructureTree.MapRole` | structure | readback+qpdf | unmapped | |
-| structure.edit.properties | Set alt, language, title, actual text, expansion, scope, spans, list numbering and any attribute | `PdfStructureNode.SetAttribute` | structure | readback+qpdf | unmapped | |
-| structure.edit.move | Move an item to another parent and index; remove it by unwrapping its children or turning its content into artifacts | `PdfStructureItem.MoveTo`, `PdfStructureItem.Remove`, `PdfStructureRemoval.*` | structure | readback+qpdf | unmapped | |
-| structure.edit.wrap | Insert a child; wrap a run of children in a new element | `PdfStructureNode.InsertChild`, `PdfStructureNode.WrapChildren`, `PdfStructureTree.WrapChildren` | structure | readback+qpdf | unmapped | |
-| structure.edit.parenttree | The ParentTree is flattened to one leaf on the first edit and left alone when the tree is only read | `PdfDocument.RefreshStructureTree` | structure | qpdf | unmapped | |
-| structure.damaged | Cycles, a wrong `/P`, missing or duplicate MCIDs read with diagnostics | `PdfStructureTree.Diagnostics` | structure | construction | unmapped | |
-| structure.missing | Marked content in the pages that no element refers to | `PdfStructureTree.FindMissingContent` | structure | construction | unmapped | |
-| structure.remove | Remove all tags: marked-content sequences dropped or turned into plain `BMC`; sequences with actual text keep it; artifacts kept or removed; dry run; shared forms edited once | `PdfDocument.RemoveTags`, `PdfRemoveTagsOptions.*`, `PdfMarkedContentRemoval.*` | structure | readback+qpdf+mutool | unmapped | |
-| structure.remove.result | What the removal did: streams changed, sequences, artifact sequences, actual text kept, struct parents, mark info and tree removed, warnings | `PdfRemoveTagsResult.*` | structure | readback | unmapped | |
-| structure.istagged | Whether a file is tagged in any way: mark info, structure tree, marked content | `PdfDocument.IsTagged` | structure | qpdf | unmapped | |
+| structure.read | The typed tree: children, element count, elements in order, role map, diagnostics, staleness | `PdfDocument.StructureTree`, `PdfStructureTree.Document`, `PdfStructureTree.Children`, `PdfStructureTree.ElementCount`, `PdfStructureTree.Elements`, `PdfStructureTree.RoleMap`, `PdfStructureTree.Diagnostics`, `PdfStructureTree.IsStale` | structure | qpdf+mutool | covered | own:structure/read/*, own:structure/parenttree/refresh-makes-the-old-tree-stale, own:structure/parenttree/removing-tags-makes-a-read-tree-stale |
+| structure.node | A node: type, standard type through the role map, id, title, language, alt, actual text, expansion, scope, spans, list numbering, headers, attributes, page, dictionary | `PdfStructureNode.Dictionary`, `PdfStructureNode.Type`, `PdfStructureNode.StandardType`, `PdfStructureNode.Id`, `PdfStructureNode.Title`, `PdfStructureNode.Language`, `PdfStructureNode.Alt`, `PdfStructureNode.ActualText`, `PdfStructureNode.Expansion`, `PdfStructureNode.Scope`, `PdfStructureNode.ColSpan`, `PdfStructureNode.RowSpan`, `PdfStructureNode.ListNumbering`, `PdfStructureNode.Headers`, `PdfStructureNode.Attributes`, `PdfStructureNode.PageIndex`, `PdfStructureNode.Children`, `PdfStructureNode.GetAttribute`, `PdfStructureNode.GetText` | structure | qpdf+mutool | covered | own:structure/node/* |
+| structure.items | Items of the tree: parent, tree, index, page, removed; marked-content and object references | `PdfStructureItem.Parent`, `PdfStructureItem.Tree`, `PdfStructureItem.Index`, `PdfStructureItem.PageIndex`, `PdfStructureItem.IsRemoved`, `PdfMarkedContentReference.*`, `PdfObjectReference.*` | structure | qpdf | covered | own:structure/items/* |
+| structure.edit.type | Set an element's type by role or by name; add role-map entries | `PdfStructureNode.SetType`, `PdfStructureTree.MapRole` | structure | readback+qpdf | covered | own:structure/edit/map-role-then-use-the-custom-type, own:structure/edit/set-type-by-name-and-by-role |
+| structure.edit.properties | Set alt, language, title, actual text, expansion, scope, spans, list numbering and any attribute | `PdfStructureNode.SetAttribute` | structure | readback+qpdf | covered | own:structure/edit/alt-set-changed-and-cleared, own:structure/edit/any-attribute-by-owner-and-key, own:structure/edit/language-title-actual-text-and-expansion, own:structure/edit/list-numbering, own:structure/edit/scope-and-spans-on-cells |
+| structure.edit.move | Move an item to another parent and index; remove it by unwrapping its children or turning its content into artifacts | `PdfStructureItem.MoveTo`, `PdfStructureItem.Remove`, `PdfStructureRemoval.*` | structure | readback+qpdf | covered | own:structure/edit/move-a-content-item-to-another-element, own:structure/edit/move-a-label-body-into-another-item-after-the-label, own:structure/edit/move-appends-with-minus-one, own:structure/edit/move-to-an-index-of-another-parent, own:structure/edit/remove-an-element-with-an-annotation-drops-its-struct-parent, own:structure/edit/remove-by-unwrapping-keeps-the-children, own:structure/edit/remove-to-artifacts-turns-content-into-artifacts |
+| structure.edit.wrap | Insert a child; wrap a run of children in a new element | `PdfStructureNode.InsertChild`, `PdfStructureNode.WrapChildren`, `PdfStructureTree.WrapChildren` | structure | readback+qpdf | covered | own:structure/edit/insert-an-empty-element, own:structure/edit/insert-appends-with-minus-one, own:structure/edit/wrap-children-in-a-new-element, own:structure/edit/wrap-the-roots-children |
+| structure.edit.parenttree | The ParentTree is flattened to one leaf on the first edit and left alone when the tree is only read | `PdfDocument.RefreshStructureTree` | structure | qpdf | covered | own:structure/parenttree/* |
+| structure.damaged | Cycles, a wrong `/P`, missing or duplicate MCIDs read with diagnostics | `PdfStructureTree.Diagnostics` | structure | construction | covered | own:structure/damaged/* |
+| structure.missing | Marked content in the pages that no element refers to | `PdfStructureTree.FindMissingContent` | structure | construction | covered | own:structure/missing/* |
+| structure.remove | Remove all tags: marked-content sequences dropped or turned into plain `BMC`; sequences with actual text keep it; artifacts kept or removed; dry run; shared forms edited once | `PdfDocument.RemoveTags`, `PdfRemoveTagsOptions.*`, `PdfMarkedContentRemoval.*` | structure | readback+qpdf+mutool | covered | own:structure/remove/*, own:structure/istagged/marked-content-alone-is-not-seen-by-istagged |
+| structure.remove.result | What the removal did: streams changed, sequences, artifact sequences, actual text kept, struct parents, mark info and tree removed, warnings | `PdfRemoveTagsResult.*` | structure | readback | covered | own:structure/remove/a-dry-run-reads-everything-and-changes-nothing, own:structure/remove/a-mark-info-alone, own:structure/remove/a-sequence-with-actual-text-keeps-it, own:structure/remove/a-shared-form-is-edited-once, own:structure/remove/a-tree-without-mark-info, own:structure/remove/an-untagged-file-changes-nothing, own:structure/remove/artifact-marks-go-on-request, own:structure/remove/artifact-marks-stay-by-default, own:structure/remove/everything-goes-and-the-page-reads-the-same, own:structure/remove/marked-content-with-identifiers-and-no-tree, own:structure/remove/the-parent-key-of-an-annotation-goes |
+| structure.istagged | Whether a file is tagged in any way: mark info, structure tree, marked content | `PdfDocument.IsTagged` | structure | qpdf | covered | own:structure/istagged/*, own:structure/read/tree-roles-rolemap-and-counts |
 
 ## layoutdoc: composing documents, pages, options and output (Layout and Layout.Core)
 

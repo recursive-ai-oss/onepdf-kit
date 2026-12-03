@@ -1,0 +1,125 @@
+{
+ "id": "own:tagging/plan/alt-actual-text-and-language-are-written",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "ISO 32000-2 14.9.3 (alternate descriptions), 14.9.4 (replacement text), 14.9.2.2 (language)"
+ ],
+ "tags": [
+  "feature:tagging.plan.elements"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_add",
+     "role": "Formula",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 0
+      }
+     ],
+     "actual_text": "x squared",
+     "alt": "x to the power two"
+    },
+    {
+     "do": "plan_add",
+     "role": "Figure",
+     "alt": "A photo of the harbor",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "lang": "fr-FR",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 2
+      }
+     ]
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "Formula",
+        "actual": "x squared",
+        "alt": "x to the power two",
+        "k": [
+         "0|Formula text"
+        ]
+       },
+       {
+        "t": "Figure",
+        "alt": "A photo of the harbor",
+        "k": [
+         "0|Photo"
+        ]
+       },
+       {
+        "t": "P",
+        "lang": "fr-FR",
+        "k": [
+         "0|French words"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
