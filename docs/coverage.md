@@ -59,8 +59,8 @@ matching cases and a row marked `unmapped` has none.
 | fonts | 35 | 34 | 0 | 0 | 1 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 50 | 48 | 0 | 0 | 2 |
-| pdfa | 12 | 0 | 0 | 12 | 0 |
-| convert | 12 | 0 | 0 | 11 | 1 |
+| pdfa | 12 | 12 | 0 | 0 | 0 |
+| convert | 12 | 11 | 0 | 0 | 1 |
 | pdfua | 9 | 0 | 0 | 9 | 0 |
 | tagging | 24 | 0 | 0 | 24 | 0 |
 | structure | 13 | 0 | 0 | 13 | 0 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 16 | 0 | 0 | 16 | 0 |
 | layoutaccess | 6 | 0 | 0 | 6 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 516 | 12 | 176 | 13 |
+| **total** | 717 | 539 | 12 | 153 | 13 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -93,15 +93,15 @@ matching cases and a row marked `unmapped` has none.
 | fonts | 34 | 34 | 0 | 0 | 0 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 48 | 48 | 0 | 0 | 0 |
-| pdfa | 12 | 0 | 0 | 12 | 0 |
-| convert | 11 | 0 | 0 | 11 | 0 |
+| pdfa | 12 | 12 | 0 | 0 | 0 |
+| convert | 11 | 11 | 0 | 0 | 0 |
 | pdfua | 9 | 0 | 0 | 9 | 0 |
 | tagging | 24 | 0 | 0 | 24 | 0 |
 | structure | 13 | 0 | 0 | 13 | 0 |
 | layout | 132 | 42 | 3 | 87 | 0 |
 | barcode | 7 | 0 | 0 | 7 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 717 | 516 | 12 | 176 | 13 |
+| **total** | 717 | 539 | 12 | 153 | 13 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -686,34 +686,34 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| pdfa.check | Check a document against the profile and list each violation with object, page, clause and message | `PdfDocument.CheckPdfA`, `PdfAViolation.*` | pdfa | verapdf | unmapped | |
-| pdfa.options.part | `Part` 2 or 3 | `PdfAOptions.Part`, `PdfAPart.*` | pdfa | verapdf | unmapped |  |
-| pdfa.options.conformance | `Conformance` B, U or A | `PdfAOptions.Conformance`, `PdfAConformance.*` | pdfa | verapdf | unmapped |  |
-| pdfa.options.libraryfonts | `EmbedLibraryFonts` embeds Liberation for the standard fonts the writer added | `PdfAOptions.EmbedLibraryFonts` | pdfa | verapdf | unmapped |  |
-| pdfa.options.substitutefonts | `EmbedSubstituteFonts` embeds stand-ins for non-embedded fonts | `PdfAOptions.EmbedSubstituteFonts` | pdfa | verapdf | unmapped |  |
-| pdfa.options.language | `Language` for files that have none | `PdfAOptions.Language` | pdfa | verapdf | unmapped |  |
-| pdfa.prepare | Repair what needs no judgement (sRGB intent profile, XMP from Info, print flag, appearances, Liberation for standard fonts) and report what remains | `PdfDocument.PreparePdfA` | pdfa | verapdf | unmapped | |
-| pdfa.save | A full save with a PDF/A profile writes a conforming file or refuses with every violation | `PdfSaveOptions.PdfA`, `PdfAException.*` | pdfa | verapdf | unmapped | |
-| pdfa.level-a | Level A saves need tags, language and Unicode for every font; combined with PDF/UA-1 in one file | `PdfAOptions.Conformance`, `PdfAConformance.A` | pdfa | verapdf | unmapped | |
-| pdfa.xmp | The identification written to XMP: part and conformance | `XmpMetadata.PdfAPart`, `XmpMetadata.PdfAConformance` | pdfa | verapdf+readback | unmapped | |
-| pdfa.nodrop | A conformance save never drops content: an unreadable stream or missing object is a violation naming it | `PdfDocument.CheckPdfA`, `PdfAViolation.ObjectNumber` | pdfa | verapdf | unmapped | |
-| pdfa.metadata | The profile name | `PdfAOptions.Name` | pdfa | spec | unmapped | |
+| pdfa.check | Check a document against the profile and list each violation with object, page, clause and message | `PdfDocument.CheckPdfA`, `PdfAViolation.*` | pdfa | verapdf | covered | own:pdfa/check/clean/*, own:pdfa/check/defect/*, own:pdfa/check/part3/*, seed:pdfa/verapdf/*, own:pdfa/check/level-b/missing-unicode-mapping-is-fine, own:pdfa/check/level-u/missing-unicode-mapping, own:pdfa/check/notdef/glyph-zero-is-shown, own:pdfa/nodrop/font-program-is-cut-short, own:pdfa/nodrop/font-program-object-is-missing, own:pdfa/nodrop/form-content-stream-cannot-be-decoded, own:pdfa/nodrop/icc-profile-object-is-missing, own:pdfa/nodrop/image-cannot-be-decoded, own:pdfa/nodrop/resource-entry-is-missing, own:pdfa/nodrop/xmp-packet-cannot-be-read, own:pdfa/prepare/idempotent/remaining-violations-are-stable, own:pdfa/prepare/repairs/annotation-appearance, own:pdfa/prepare/repairs/need-appearances-flag, own:pdfa/prepare/repairs/print-flag, own:pdfa/prepare/repairs/xmp-and-output-intent, own:pdfa/save/repairs/file-identifier |
+| pdfa.options.part | `Part` 2 or 3 | `PdfAOptions.Part`, `PdfAPart.*` | pdfa | verapdf | covered | own:pdfa/check/part3/*, own:pdfa/metadata/name/*, own:pdfa/save/levels/*, seed:pdfa/verapdf/*, own:pdfa/check/clean/part2-u, own:pdfa/check/clean/part3-b, own:pdfa/check/clean/part3-u, own:pdfa/save/level-a/part2-tagged, own:pdfa/save/level-a/part3-tagged, own:pdfa/save/repair/intent-and-xmp, own:pdfa/xmp/identification/part2-u, own:pdfa/xmp/identification/part3-b, own:pdfa/xmp/identification/part3-u |
+| pdfa.options.conformance | `Conformance` B, U or A | `PdfAOptions.Conformance`, `PdfAConformance.*` | pdfa | verapdf | covered | own:pdfa/metadata/name/*, own:pdfa/save/level-u/*, own:pdfa/save/levels/*, seed:pdfa/verapdf/*, own:pdfa/check/clean/part2-u, own:pdfa/check/clean/part3-b, own:pdfa/check/clean/part3-u, own:pdfa/check/level-b/missing-unicode-mapping-is-fine, own:pdfa/check/level-u/missing-unicode-mapping, own:pdfa/save/level-a/part2-tagged, own:pdfa/save/level-a/part3-tagged, own:pdfa/save/level-b/composite-font-without-tounicode-passes, own:pdfa/save/repair/intent-and-xmp, own:pdfa/xmp/identification/part2-u, own:pdfa/xmp/identification/part3-b, own:pdfa/xmp/identification/part3-u |
+| pdfa.options.libraryfonts | `EmbedLibraryFonts` embeds Liberation for the standard fonts the writer added | `PdfAOptions.EmbedLibraryFonts` | pdfa | verapdf | covered | own:pdfa/save/levels/*, own:pdfa/save/fonts/fonts-of-the-file-are-never-replaced, own:pdfa/save/fonts/library-fonts-off-is-refused, own:pdfa/save/fonts/no-face-to-embed-is-refused |
+| pdfa.options.substitutefonts | `EmbedSubstituteFonts` embeds stand-ins for non-embedded fonts | `PdfAOptions.EmbedSubstituteFonts` | pdfa | verapdf | covered | own:pdfa/save/fonts/fonts-of-the-file-are-never-replaced, own:pdfa/save/fonts/substitute-off-leaves-the-font-out, own:pdfa/save/fonts/substitute-on-embeds-with-the-same-name, own:pdfa/save/fonts/substitute-without-a-face-is-an-error |
+| pdfa.options.language | `Language` for files that have none | `PdfAOptions.Language` | pdfa | verapdf | covered | own:pdfa/save/level-a/language-option-does-not-replace-the-files, own:pdfa/save/level-a/language-option-fills-a-missing-lang, own:pdfa/save/level-a/no-language-anywhere-is-refused |
+| pdfa.prepare | Repair what needs no judgement (sRGB intent profile, XMP from Info, print flag, appearances, Liberation for standard fonts) and report what remains | `PdfDocument.PreparePdfA` | pdfa | verapdf | covered | own:pdfa/prepare/idempotent/*, own:pdfa/prepare/repairs/*, own:pdfa/save/levels/*, own:pdfa/save/repair/intent-and-xmp, own:pdfa/xmp/identification/from-info |
+| pdfa.save | A full save with a PDF/A profile writes a conforming file or refuses with every violation | `PdfSaveOptions.PdfA`, `PdfAException.*` | pdfa | verapdf | covered | own:pdfa/check/defect/*, own:pdfa/save/encrypted/*, own:pdfa/save/level-u/*, own:pdfa/save/levels/*, own:pdfa/xmp/existing/*, own:pdfa/nodrop/font-program-is-cut-short, own:pdfa/nodrop/font-program-object-is-missing, own:pdfa/nodrop/form-content-stream-cannot-be-decoded, own:pdfa/nodrop/icc-profile-object-is-missing, own:pdfa/nodrop/image-cannot-be-decoded, own:pdfa/nodrop/resource-entry-is-missing, own:pdfa/nodrop/xmp-packet-cannot-be-read, own:pdfa/prepare/idempotent/second-call-changes-nothing, own:pdfa/prepare/repairs/annotation-appearance, own:pdfa/prepare/repairs/need-appearances-flag, own:pdfa/prepare/repairs/print-flag, own:pdfa/prepare/repairs/xmp-and-output-intent, own:pdfa/save/already-conforming/kept, own:pdfa/save/fonts/fonts-of-the-file-are-never-replaced, own:pdfa/save/fonts/library-fonts-off-is-refused, own:pdfa/save/fonts/no-face-to-embed-is-refused, own:pdfa/save/fonts/substitute-off-leaves-the-font-out, own:pdfa/save/fonts/substitute-on-embeds-with-the-same-name, own:pdfa/save/header/seven-whatever-the-source, own:pdfa/save/level-a/part2-tagged, own:pdfa/save/level-a/part3-tagged, own:pdfa/save/level-a/with-pdfua-in-one-file, own:pdfa/save/level-b/composite-font-without-tounicode-passes, own:pdfa/save/repair/intent-and-xmp, own:pdfa/save/repairs/file-identifier, own:pdfa/xmp/identification/from-info |
+| pdfa.level-a | Level A saves need tags, language and Unicode for every font; combined with PDF/UA-1 in one file | `PdfAOptions.Conformance`, `PdfAConformance.A` | pdfa | verapdf | covered | own:pdfa/save/level-a/language-option-fills-a-missing-lang, own:pdfa/save/level-a/no-language-anywhere-is-refused, own:pdfa/save/level-a/part2-tagged, own:pdfa/save/level-a/part3-tagged, own:pdfa/save/level-a/untagged-is-refused, own:pdfa/save/level-a/with-pdfua-in-one-file |
+| pdfa.xmp | The identification written to XMP: part and conformance | `XmpMetadata.PdfAPart`, `XmpMetadata.PdfAConformance` | pdfa | verapdf+readback | covered | own:pdfa/xmp/existing/*, own:pdfa/xmp/identification/*, own:pdfa/prepare/repairs/xmp-and-output-intent, own:pdfa/save/already-conforming/kept, own:pdfa/save/repair/intent-and-xmp |
+| pdfa.nodrop | A conformance save never drops content: an unreadable stream or missing object is a violation naming it | `PdfDocument.CheckPdfA`, `PdfAViolation.ObjectNumber` | pdfa | verapdf | covered | own:pdfa/nodrop/* |
+| pdfa.metadata | The profile name | `PdfAOptions.Name` | pdfa | spec | covered | own:pdfa/metadata/name/* |
 
 ## convert: converting existing files to PDF/A
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| convert.document | Convert an arbitrary file to PDF/A-2 or 3, B or U, with fonts embedded, intent, XMP, forbidden features removed or flattened and device colour brought under the intent; output passes veraPDF | `PdfDocument.ConvertToPdfA`, `PdfAConverter.Convert`, `PdfAConversionResult.*` | convert | verapdf | unmapped | |
-| convert.options.conformance | `Conformance` B or U (A refused) and `Part` 2 or 3 | `PdfAConversionOptions.Conformance`, `PdfAConversionOptions.Part`, `PdfAConformance.*`, `PdfAPart.*` | convert | verapdf | unmapped |  |
-| convert.options.substitute | `EmbedSubstituteFonts` embeds stand-ins for non-embedded fonts | `PdfAConversionOptions.EmbedSubstituteFonts` | convert | verapdf | unmapped |  |
-| convert.options.unknownfonts | `SubstituteUnknownFonts` gives unknown fonts a sans, serif or mono stand-in | `PdfAConversionOptions.SubstituteUnknownFonts` | convert | verapdf | unmapped |  |
-| convert.options.fontprovider | `FontProvider` supplies the faces | `PdfAConversionOptions.FontProvider` | convert | verapdf | unmapped |  |
-| convert.options.forbidden | `RemoveForbiddenFeatures` removes or flattens what PDF/A forbids; off refuses instead | `PdfAConversionOptions.RemoveForbiddenFeatures` | convert | verapdf | unmapped |  |
-| convert.options.id | `DocumentId` makes the output reproducible | `PdfAConversionOptions.DocumentId` | convert | invariant | unmapped |  |
-| convert.options.language | `Language` for files that have none | `PdfAConversionOptions.Language` | convert | verapdf | unmapped |  |
-| convert.options.password | `Password` for an encrypted input | `PdfAConversionOptions.Password` | convert | verapdf | unmapped |  |
-| convert.changes | The change list says what was done, with kind and count | `PdfAChange.*`, `PdfAChangeKind.*`, `PdfAConversionResult.Changes`, `PdfAConversionResult.Warnings`, `PdfAConversionResult.Profile` | convert | readback | unmapped | |
-| convert.refuse | Files that cannot be converted are refused with every reason and nothing is written | `PdfAException.Violations` | convert | verapdf+construction | unmapped | |
+| convert.document | Convert an arbitrary file to PDF/A-2 or 3, B or U, with fonts embedded, intent, XMP, forbidden features removed or flattened and device colour brought under the intent; output passes veraPDF | `PdfDocument.ConvertToPdfA`, `PdfAConverter.Convert`, `PdfAConversionResult.*` | convert | verapdf | covered | own:convert/colour/*, own:convert/document/*, own:convert/fonts/widths/*, own:convert/forbidden/*, seed:convert/verapdf/*, own:convert/jpx/gray-image-converts, own:convert/metadata/xmp-is-rebuilt-and-its-own-properties-move-to-info, own:convert/options/conformance/level-u-unnameable-code-maps-to-private-use, own:convert/options/conformance/part2-b, own:convert/options/conformance/part2-u, own:convert/options/conformance/part3-b, own:convert/options/conformance/part3-u, own:convert/options/forbidden/off-still-adds-and-fixes, own:convert/options/password/document-already-open, own:convert/options/password/right-password-removes-encryption, own:convert/options/substitute/alias-is-embedded-with-the-files-widths, own:convert/options/substitute/standard-font-is-embedded, own:convert/options/substitute/symbol-gets-a-math-face, own:convert/options/unknownfonts/default-gives-a-stand-in, own:convert/refuse/nothing-replaces-an-existing-output-file |
+| convert.options.conformance | `Conformance` B or U (A refused) and `Part` 2 or 3 | `PdfAConversionOptions.Conformance`, `PdfAConversionOptions.Part`, `PdfAConformance.*`, `PdfAPart.*` | convert | verapdf | covered | own:convert/options/conformance/*, seed:convert/verapdf/*, own:convert/forbidden/embedded-file-is-completed-in-part-3, own:convert/forbidden/embedded-file-is-removed-in-part-2 |
+| convert.options.substitute | `EmbedSubstituteFonts` embeds stand-ins for non-embedded fonts | `PdfAConversionOptions.EmbedSubstituteFonts` | convert | verapdf | covered | own:convert/options/substitute/* |
+| convert.options.unknownfonts | `SubstituteUnknownFonts` gives unknown fonts a sans, serif or mono stand-in | `PdfAConversionOptions.SubstituteUnknownFonts` | convert | verapdf | covered | own:convert/options/unknownfonts/* |
+| convert.options.fontprovider | `FontProvider` supplies the faces | `PdfAConversionOptions.FontProvider` | convert | verapdf | covered | own:convert/options/fontprovider/*, own:convert/options/substitute/standard-font-is-embedded |
+| convert.options.forbidden | `RemoveForbiddenFeatures` removes or flattens what PDF/A forbids; off refuses instead | `PdfAConversionOptions.RemoveForbiddenFeatures` | convert | verapdf | covered | own:convert/options/forbidden/* |
+| convert.options.id | `DocumentId` makes the output reproducible | `PdfAConversionOptions.DocumentId` | convert | invariant | covered | own:convert/options/id/* |
+| convert.options.language | `Language` for files that have none | `PdfAConversionOptions.Language` | convert | verapdf | covered | own:convert/options/language/* |
+| convert.options.password | `Password` for an encrypted input | `PdfAConversionOptions.Password` | convert | verapdf | covered | own:convert/options/password/* |
+| convert.changes | The change list says what was done, with kind and count | `PdfAChange.*`, `PdfAChangeKind.*`, `PdfAConversionResult.Changes`, `PdfAConversionResult.Warnings`, `PdfAConversionResult.Profile` | convert | readback | covered | own:convert/colour/*, own:convert/forbidden/*, own:convert/changes/metadata-written-when-the-file-had-no-packet, own:convert/document/already-conforming-file-has-no-repairs, own:convert/document/plain-file, own:convert/fonts/widths/differ-by-12-are-corrected, own:convert/fonts/widths/differ-by-8-are-corrected, own:convert/metadata/xmp-is-rebuilt-and-its-own-properties-move-to-info, own:convert/options/conformance/level-u-unnameable-code-maps-to-private-use, own:convert/options/password/right-password-removes-encryption, own:convert/options/substitute/standard-font-is-embedded, own:convert/options/unknownfonts/default-gives-a-stand-in |
+| convert.refuse | Files that cannot be converted are refused with every reason and nothing is written | `PdfAException.Violations` | convert | verapdf+construction | covered | own:convert/refuse/*, own:convert/refuse/content/*, seed:convert/verapdf/*, own:convert/fonts/widths/differ-by-13-are-refused, own:convert/jpx/ciejab-is-refused, own:convert/jpx/two-approx-1-colour-boxes-are-refused, own:convert/options/conformance/level-u-tounicode-with-a-forbidden-value-is-refused, own:convert/options/fontprovider/none-available-refuses-the-file, own:convert/options/forbidden/off-refuses-embedded-file, own:convert/options/forbidden/off-refuses-hidden-annotation, own:convert/options/forbidden/off-refuses-javascript, own:convert/options/password/missing-password, own:convert/options/password/wrong-password, own:convert/options/substitute/off-refuses-the-file, own:convert/options/unknownfonts/off-refuses-the-file, own:convert/options/unknownfonts/symbolic-fonts-are-never-replaced |
 | convert.path | Conversion between paths equals conversion between streams | `PdfAConverter.Convert`, `PdfDocument.ConvertToPdfA` | - | - | api-shape-only | Path overloads of the stream forms; the same bytes, judged by the stream rows. |
 
 ## pdfua: PDF/UA check and save

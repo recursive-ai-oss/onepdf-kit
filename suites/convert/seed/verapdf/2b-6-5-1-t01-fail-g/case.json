@@ -1,0 +1,42 @@
+{
+ "id": "seed:convert/verapdf/2b-6-5-1-t01-fail-g",
+ "suite": "convert",
+ "origin": "collection",
+ "refs": [
+  "ISO 19005-2:2011 and ISO 19005-3:2012: a converted file satisfies every clause; a file that cannot be converted is refused with reasons"
+ ],
+ "tags": [
+  "feature:convert.document",
+  "feature:convert.refuse",
+  "feature:convert.options.conformance"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_A-2b/6.5 Action/6.5.1 General/veraPDF test suite 6-5-1-t01-fail-g.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "00c0af36ce967cf07eda385d7b9a221fb11e407b5e5921375115f446df180ca8",
+  "expectation": "veraPDF 1.28.2 --flavour 2b on the converted file; no library under test was consulted"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "part": 2,
+    "conformance": "B",
+    "provider": "package"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "either": true,
+  "output": {
+   "verapdf": "2b",
+   "header_version": "1.7"
+  }
+ }
+}

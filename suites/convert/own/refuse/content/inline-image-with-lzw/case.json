@@ -1,0 +1,54 @@
+{
+ "id": "own:convert/refuse/content/inline-image-with-lzw",
+ "suite": "convert",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.1.10"
+ ],
+ "tags": [
+  "feature:convert.refuse"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "generator": "tools/gen/convert_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every converted file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every converted file; what was removed is read from the file as qpdf writes it",
+  "note": "an inline image cannot be recoded without a rewrite of the content stream"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {}
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "failures": [
+   {
+    "step": 0,
+    "kind": "pdfa"
+   }
+  ],
+  "outputs": [],
+  "bytes_written": 0,
+  "reports": {
+   "0": {
+    "violations": {
+     "clauses": [
+      "6.1.10"
+     ]
+    }
+   }
+  },
+  "input_verapdf": {
+   "flavour": "2b",
+   "fails": [
+    "6.1.10"
+   ]
+  }
+ }
+}
