@@ -42,7 +42,7 @@ matching cases and a row marked `unmapped` has none.
 <!-- totals:begin -->
 | Area | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
-| open | 20 | 16 | 1 | 0 | 3 |
+| open | 20 | 17 | 0 | 0 | 3 |
 | cos | 16 | 16 | 0 | 0 | 0 |
 | xref | 11 | 11 | 0 | 0 | 0 |
 | filters | 16 | 16 | 0 | 0 | 0 |
@@ -73,11 +73,11 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 17 | 16 | 0 | 0 | 1 |
 | layoutaccess | 6 | 6 | 0 | 0 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 718 | 687 | 9 | 7 | 15 |
+| **total** | 718 | 688 | 8 | 7 | 15 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
-| syntax | 32 | 31 | 1 | 0 | 0 |
+| syntax | 32 | 32 | 0 | 0 | 0 |
 | decrypt | 19 | 19 | 0 | 0 | 0 |
 | repair | 21 | 21 | 0 | 0 | 0 |
 | safety | 16 | 16 | 0 | 0 | 0 |
@@ -100,16 +100,16 @@ matching cases and a row marked `unmapped` has none.
 | structure | 13 | 13 | 0 | 0 | 0 |
 | layout | 143 | 143 | 0 | 0 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 718 | 687 | 9 | 7 | 15 |
+| **total** | 718 | 688 | 8 | 7 | 15 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| open.path | Open a file by path; page count, version, object count, trailer and catalog match the file | `PdfDocument.Open`, `PdfDocument.PageCount`, `PdfDocument.Version`, `PdfDocument.ObjectCount`, `PdfDocument.Trailer`, `PdfDocument.Catalog` | syntax | qpdf+construction | partial | own:syntax/open/*, seed:syntax/verapdf/*, seed:syntax/generated/*, seed:syntax/pdf20examples/*, own:syntax/header/version-1.0, own:syntax/header/version-1.1, own:syntax/header/version-1.2, own:syntax/header/version-1.3, own:syntax/header/version-1.4, own:syntax/header/version-1.5, own:syntax/header/version-1.6, own:syntax/header/version-1.7, own:syntax/header/version-2.0, own:syntax/linearized/summary-bytes, own:syntax/linearized/summary-path, own:syntax/xref-table/basic |
-| open.bytes | Open from an in-memory buffer; same results as the file | `PdfDocument.Open` | syntax | qpdf+construction | covered | own:syntax/open/* |
-| open.stream | Open from a seekable or non-seekable stream; same results as the file | `PdfDocument.Open` | syntax | construction | covered | own:syntax/open/* |
+| open.path | Open a file by path; page count, version, object count, trailer and catalog match the file | `PdfDocument.Open`, `PdfDocument.PageCount`, `PdfDocument.Version`, `PdfDocument.ObjectCount`, `PdfDocument.Trailer`, `PdfDocument.Catalog` | syntax | qpdf+construction | covered | own:syntax/open/*, seed:syntax/verapdf/*, seed:syntax/generated/*, seed:syntax/pdf20examples/*, own:syntax/header/version-1.0, own:syntax/header/version-1.1, own:syntax/header/version-1.2, own:syntax/header/version-1.3, own:syntax/header/version-1.4, own:syntax/header/version-1.5, own:syntax/header/version-1.6, own:syntax/header/version-1.7, own:syntax/header/version-2.0, own:syntax/linearized/summary-bytes, own:syntax/linearized/summary-path, own:syntax/xref-table/basic |
+| open.bytes | Open from an in-memory buffer; same results as the file | `PdfDocument.Open` | syntax | qpdf+construction | covered | own:syntax/open/bytes-*, own:syntax/open/nonseekable-*, own:syntax/open/path-*, own:syntax/open/stream-* |
+| open.stream | Open from a seekable or non-seekable stream; same results as the file | `PdfDocument.Open` | syntax | construction | covered | own:syntax/open/bytes-*, own:syntax/open/nonseekable-*, own:syntax/open/path-*, own:syntax/open/stream-* |
 | open.tryopen | `TryOpen` returns false with the error for a file that cannot be opened (no catalog, bad password, limit) and true only for a file with a catalog | `PdfDocument.TryOpen`, `PdfException.*` | syntax | construction | covered | own:decrypt/try-open/*, own:syntax/try-open/* |
 | open.getobject | Read an object by number through `GetObject`, resolve references through `Resolve`; missing, free and null objects read as null | `PdfDocument.GetObject`, `PdfDocument.Resolve` | syntax | qpdf | covered | own:syntax/indirect/*, own:syntax/reference/resolve-missing-free-null, own:syntax/xref-table/basic, own:syntax/xref-table/free-entries, own:syntax/xref-table/reference-to-free-object, own:syntax/xref-table/subsections-with-gaps, own:syntax/xref-table/three-hundred-objects |
 | open.openread | `OpenRead` yields the original source bytes unchanged, whatever edits were made | `PdfDocument.OpenRead` | syntax | construction | covered | own:syntax/open-read/* |
