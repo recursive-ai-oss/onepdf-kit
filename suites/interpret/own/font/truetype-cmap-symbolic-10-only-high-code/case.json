@@ -1,0 +1,102 @@
+{
+ "id": "own:interpret/font/truetype-cmap-symbolic-10-only-high-code",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.6.6.4 (encodings for TrueType fonts)",
+  "ISO 32000-2 9.6.6.4 (encodings for TrueType fonts): no Encoding entry, or the Symbolic flag set: a (3,0) subtable, with the high byte of its range prepended to each code, else a (1,0) subtable used directly"
+ ],
+ "tags": [
+  "feature:interpret.font.truetype"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "outlines": [
+   {
+    "code": 65,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 2
+   },
+   {
+    "code": 165,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.3,
+       0.1
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.1,
+       0.3
+      ]
+     ]
+    ],
+    "gid": 6
+   },
+   {
+    "code": 66,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.6,
+       0.0
+      ],
+      [
+       0.35,
+       0.8
+      ]
+     ]
+    ],
+    "gid": 3
+   }
+  ]
+ }
+}

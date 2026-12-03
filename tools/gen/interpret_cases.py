@@ -295,4 +295,14 @@ def cases() -> list[Spec]:
     interpret_cases8.build(sys.modules[__name__])
     from gen import interpret_cases9
     interpret_cases9.build(sys.modules[__name__])
+    from gen import interpret_cases10
+    interpret_cases10.build(sys.modules[__name__])
+    from gen import interpret_colours
+    interpret_colours.build(sys.modules[__name__])
+    from gen import interpret_images
+    interpret_images.build(sys.modules[__name__])
+    from gen import interpret_paint
+    interpret_paint.build(sys.modules[__name__])
+    from gen import interpret_fonts3
+    interpret_fonts3.build(sys.modules[__name__])
     return list(SPECS)

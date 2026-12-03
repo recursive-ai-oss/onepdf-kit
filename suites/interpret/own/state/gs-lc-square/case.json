@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/state/gs-lc-square",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.4.5 (graphics state parameter dictionaries), Table 57",
+  "ISO 32000-2 8.4.3.3 (line cap style)"
+ ],
+ "tags": [
+  "feature:interpret.state.extgstate"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

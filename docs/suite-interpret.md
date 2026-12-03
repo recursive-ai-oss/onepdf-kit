@@ -47,6 +47,14 @@ the same for every adapter:
 - `name=` of `begin-glyph` is written as a PDF name (`/sq`); `rect=` of a bracket for a generated appearance is the grown rectangle.
 - A mesh cut at the 2^20-triangle cap says `truncated` and keeps 1048576 triangles; how many vertices stay is not judged.
 - A `.notdef` outline is not judged.
+- A graphics state dictionary's `/Font [font size]` has no resource name: the `text` record's `font=` is masked (`font_name`) in its case.
+- A colour space named by `/DefaultGray`, `/DefaultRGB` or `/DefaultCMYK` replaces the device space it is named for when that space is
+  selected (8.6.5.6), so `0.5 0.5 0.5 rg` is written as the default space's colour (`calrgb(...)`).
+- An ICCBased space whose profile is unusable is read as its `/Alternate` when that has the same number of components (Table 66), else
+  as the device space of that many components.
+- An image with a soft mask that has `/Matte` is finished by undoing the preblending, `c = m + (c' - m) / a` on the 8-bit samples, clipped
+  (11.6.5.3); the cases use alpha values for which that division is exact.
+- Sixteen-bit samples are written in cases as 257 times a byte, so reading the high byte and scaling all 16 bits give one 8-bit sample.
 
 ## Judged by invariants
 
@@ -56,6 +64,12 @@ the same for every adapter:
 - The operation budget of a Type 4 function (100,000), its operand stack (100) and the operator count of a page (2^24) are limits
   the standard leaves open; a case at the limit is judged exactly and a case over it by what must not appear (the value of the
   full computation, a painted path after the cut) and, for the page limit, either a `limit` error or a lenient skip.
+- Real files (`seed:interpret/`): the standard does not say what the display list of a real page is, so a case lists what any correct
+  list satisfies: a complete page, every bracket closed, no `nan`, `inf` or `huge` number, at least three records, and (with the `items`
+  answer) finite, ordered bounds on every item that has any. Bounds are not held to the page or to the drawn geometry: real pages
+  draw outside the page and under clips, and a library may clip bounds. 22 files from the C# project's `testdata/realworld` (two from
+  each of eleven categories, each at its first and a later page, `tools/record/interpret_seeds.py`) and the files vendored for the
+  syntax suite.
 - A pattern or Type 3 glyph that uses itself: the page must finish with a balanced, bounded list.
 - Mesh tessellation: the divisions per patch side are one of 8, 4 or 2, never more as the patch count grows, and the tessellation stays
   within the 2^20-triangle cap (truncated past it). Where the counts change is left to each library: no case asserts a boundary, and the
@@ -63,12 +77,13 @@ the same for every adapter:
 
 ## Not covered
 
-- Rows whose options each have one page only, not yet one item per option: every ExtGState key by itself (`TK`, `OPM`, `AIS`, `Font`,
-  `SMask` None), the colour-space edge forms (ICC `/N` with `/Alternate` fallback, DeviceN `/Process` and `/Colorants`, Separation
-  `/All` and `/None`), image depths 1 to 16 with `/Decode` arrays beyond the existing page, shading `/Extend` combinations and
-  `/Background`, uncoloured tiling patterns in several tints, nested group isolation and knockout combinations, soft masks with `/BC`
-  and `/TR` by type, optional-content membership dictionaries with visibility expressions, text render modes 4 to 7 with clip, and
-  seeds from real files judged by structural invariants.
-- Symbolic and non-symbolic TrueType cmap selection beyond the three existing pages ((3,0) and (3,1) and (1,0) with the documented
-  fallbacks), and the two points raised about missing glyph outlines and the (1,0) fallback (see the report).
-- Glyph outlines of non-embedded fonts: they come from the library's substitute fonts.
+- Glyph outlines of non-embedded fonts: they come from the library's substitute fonts, which differ by design (the standard leaves the
+  shapes of a missing font to the reader).
+- The `.notdef` outline and the glyph a font gives a code its cmap does not map: the standard lets a reader choose (9.6.6.4, last
+  sentence), so no case asserts them.
+- Whether `/TR /Identity` of a soft mask prints as that name or as `null` in `tr=`: the format says `<object>`, and both forms mean an
+  identity table (`trtable=none`). A case for the name would judge the spelling, not the behaviour.
+- The text record of an empty string shown in a clipping mode: the format does not say whether a record is written when no glyph is shown.
+- The name written for the font of a graphics state dictionary's `/Font` entry (`font=`): it has no resource name; the case masks it (`font_name`).
+- Alpha constants outside 0 to 1 (the standard says they lie in that range) and a profile whose size field disagrees with its data
+  (the ICC specification states the field; a reader may still use the data).

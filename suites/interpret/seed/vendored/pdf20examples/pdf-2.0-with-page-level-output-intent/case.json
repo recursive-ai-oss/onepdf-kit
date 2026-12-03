@@ -1,0 +1,40 @@
+{
+ "id": "seed:interpret/vendored/pdf20examples/pdf-2.0-with-page-level-output-intent",
+ "suite": "interpret",
+ "origin": "collection",
+ "refs": [
+  "docs/display-list-format.md (brackets, numbers, boxes)",
+  "ISO 32000-2 8.4.2 (q and Q nest), 8.5.4 (clipping), 11.4 (groups), 14.6 (marked content)"
+ ],
+ "tags": [
+  "feature:interpret.page",
+  "feature:interpret.displaylist.record"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/pdf20examples/pdf-2.0-with-page-level-output-intent/input.pdf (SOURCE.md)",
+  "sha256": "7c13afe3078a4c202184edce3169f7bc842c8fd3db9da7140af6bc0b3b2fa44a",
+  "expectation": "invariants only: no expected display list exists for a real file (docs/suite-interpret.md, Judged by invariants)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "path": "suites/syntax/seed/pdf20examples/pdf-2.0-with-page-level-output-intent/input.pdf"
+  },
+  "args": {
+   "page": 0,
+   "items": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "invariants_only": true,
+  "invariants": {
+   "finite": true,
+   "items_sane": true,
+   "min_records": 3
+  }
+ }
+}

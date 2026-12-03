@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/transparency/group-nested-plain-in-knockout",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 11.4 (transparency groups), 11.6.6 (group XObjects), Table 147",
+  "ISO 32000-2 11.4.7 (isolated and knockout groups), 11.6.6 (I and K)"
+ ],
+ "tags": [
+  "feature:interpret.transparency.group"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

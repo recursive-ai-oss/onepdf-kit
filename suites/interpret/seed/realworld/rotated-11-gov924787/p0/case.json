@@ -1,0 +1,40 @@
+{
+ "id": "seed:interpret/realworld/rotated-11-gov924787/p0",
+ "suite": "interpret",
+ "origin": "collection",
+ "refs": [
+  "docs/display-list-format.md (brackets, numbers, boxes)",
+  "ISO 32000-2 8.4.2 (q and Q nest), 8.5.4 (clipping), 11.4 (groups), 14.6 (marked content)"
+ ],
+ "tags": [
+  "feature:interpret.page",
+  "feature:interpret.displaylist.record"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "source": "testdata/realworld/pdf/rotated-11-gov924787.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "fc144830a2df1004411055fd170904eb547c7ab2c34885ddec51bd259bd490ff",
+  "expectation": "invariants only: no expected display list exists for a real file (docs/suite-interpret.md, Judged by invariants)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "path": "suites/interpret/seed/realworld/rotated-11-gov924787/input.pdf"
+  },
+  "args": {
+   "page": 0,
+   "items": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "invariants_only": true,
+  "invariants": {
+   "finite": true,
+   "items_sane": true,
+   "min_records": 3
+  }
+ }
+}

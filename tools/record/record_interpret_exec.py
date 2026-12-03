@@ -298,6 +298,8 @@ def set_extgstate(self: Rec, g: GState, res: dict, name: str, ctx: Ctx) -> None:
             g.phase = num(r(v[1]))
         elif k == "RI":
             g.ri = str(v)
+        elif k == "FL":
+            g.flat = num(v)
         elif k == "CA":
             g.sa = num(v)
         elif k == "ca":
@@ -321,7 +323,17 @@ def set_extgstate(self: Rec, g: GState, res: dict, name: str, ctx: Ctx) -> None:
         elif k == "TK":
             g.tk = bool(v)
         elif k == "Font" and isinstance(v, list) and len(v) == 2:
-            pass
+            # 9.3.1 / Table 57: [font size] stands in for Tf; the font is a dictionary, not a resource name.
+            raw = d["Font"][0] if isinstance(d["Font"], list) else None
+            fd = pdf.res(raw)
+            if isinstance(fd, dict) and isinstance(num(r(v[1])), float):
+                import record_interpret_font as fm
+                key = raw.n if isinstance(raw, Ref) else f"gs@{id(fd)}"
+                if key not in self.fonts:
+                    self.fonts[key] = fm.Font(pdf, fd, "")
+                g.font = self.fonts[key]
+                g.fontname = ""
+                g.size = num(r(v[1]))
         elif k == "SMask":
             if isinstance(v, dict):
                 g.sm_desc = {"id": None, "dict": v, "ctm": list(g.ctm), "state": g.copy()}

@@ -1,0 +1,40 @@
+{
+ "id": "seed:interpret/vendored/generated/raw-base-objstm",
+ "suite": "interpret",
+ "origin": "collection",
+ "refs": [
+  "docs/display-list-format.md (brackets, numbers, boxes)",
+  "ISO 32000-2 8.4.2 (q and Q nest), 8.5.4 (clipping), 11.4 (groups), 14.6 (marked content)"
+ ],
+ "tags": [
+  "feature:interpret.page",
+  "feature:interpret.displaylist.record"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-base-objstm/input.pdf (SOURCE.md)",
+  "sha256": "452b18a94dcb5ff735c552733760bc7927c47e7671020b11c4af637f57dbfff4",
+  "expectation": "invariants only: no expected display list exists for a real file (docs/suite-interpret.md, Judged by invariants)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-base-objstm/input.pdf"
+  },
+  "args": {
+   "page": 0,
+   "items": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "invariants_only": true,
+  "invariants": {
+   "finite": true,
+   "items_sane": true,
+   "min_records": 3
+  }
+ }
+}
