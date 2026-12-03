@@ -1,0 +1,134 @@
+{
+ "id": "own:layout/doc/print/crop-marks-need-less-slug",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: PrintSetup: the page size is the trim size; the trim box is the page size, the bleed box is the trim box grown by Bleed and the media box is the bleed box grown by Slug; content is laid out exactly as without print geometry (ISO 32000-2 14.11.2)",
+  "package XML documentation of OnePdf.Layout: a mark kind that is switched off needs no room: crop marks alone need the gap, the crop mark length and half the line width, 17.125 pt"
+ ],
+ "tags": [
+  "feature:layoutdoc.page.print"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       100,
+       80
+      ],
+      "margin": 10,
+      "content": {
+       "text": {
+        "content": "ab",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      },
+      "print": {
+       "bleed": 9,
+       "slug": 17.125,
+       "marks": {
+        "crop_marks": true,
+        "registration_marks": false
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "invariants": false,
+  "checks": [],
+  "doc": {
+   "marks": {
+    "trim": [
+     26.125,
+     26.125,
+     126.125,
+     106.125
+    ],
+    "bleed": [
+     17.125,
+     17.125,
+     135.125,
+     115.125
+    ],
+    "media": [
+     0,
+     0,
+     152.25,
+     132.25
+    ],
+    "offset": 3,
+    "length": 14,
+    "cross": 15,
+    "circle": 10,
+    "crop": true,
+    "registration": false
+   }
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "id": "own:layout/doc/print/background-bleeds-by-default",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: PrintSetup: the page size is the trim size; the trim box is the page size, the bleed box is the trim box grown by Bleed and the media box is the bleed box grown by Slug; content is laid out exactly as without print geometry (ISO 32000-2 14.11.2)"
+ ],
+ "tags": [
+  "feature:layoutdoc.page.print"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       100,
+       80
+      ],
+      "margin": 10,
+      "content": {
+       "text": {
+        "content": "ab",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      },
+      "background": {
+       "layers": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "align_bottom"
+           ],
+           [
+            "align_right"
+           ],
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {},
+          "primary": true
+         },
+         {
+          "decorate": [
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {}
+         }
+        ]
+       }
+      },
+      "print": {
+       "bleed": 9,
+       "slug": 18
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "fill": {
+     "bbox": [
+      18,
+      18,
+      28,
+      28
+     ],
+     "color": "#808080",
+     "artifact": true
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      126,
+      106,
+      136,
+      116
+     ],
+     "color": "#808080",
+     "artifact": true
+    }
+   }
+  ],
+  "overlap_ok": true
+ }
+}

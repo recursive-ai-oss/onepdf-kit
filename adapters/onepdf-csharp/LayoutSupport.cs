@@ -240,8 +240,22 @@ internal static class LayoutConvert
         }
     }
 
+    /// <summary>Converters other layout files register for types and shapes this file does not know; each returns true
+    /// and the value when it converts. They run before the built-in rules.</summary>
+    public delegate bool ExtraConverter(JsonElement e, Type t, out object? value);
+
+    public static readonly List<ExtraConverter> Extra = new();
+
     public static object? To(JsonElement e, Type t)
     {
+        foreach (ExtraConverter x in Extra)
+        {
+            if (x(e, t, out object? v))
+            {
+                return v;
+            }
+        }
+
         Type? under = Nullable.GetUnderlyingType(t);
         if (under is not null)
         {

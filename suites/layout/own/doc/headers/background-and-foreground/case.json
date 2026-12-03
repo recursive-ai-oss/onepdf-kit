@@ -1,0 +1,290 @@
+{
+ "id": "own:layout/doc/headers/background-and-foreground",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: Header and Footer are laid out inside the margins on every page and their height comes off the content area; the first page's variants replace them on a section's first page, the even ones on pages whose displayed number is even (but not the first); Background and Foreground fill the whole page, margins ignored, as artifacts"
+ ],
+ "tags": [
+  "feature:layoutdoc.page.headers"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       100,
+       100
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "body",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "text": {
+           "content": "more",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "background": {
+       "layers": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "align_bottom"
+           ],
+           [
+            "align_right"
+           ],
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {},
+          "primary": true
+         },
+         {
+          "decorate": [
+           [
+            "width",
+            10
+           ],
+           [
+            "height",
+            10
+           ],
+           [
+            "background",
+            "#808080"
+           ]
+          ],
+          "box": {}
+         }
+        ]
+       }
+      },
+      "foreground": {
+       "decorate": [
+        [
+         "width",
+         10
+        ],
+        [
+         "height",
+         10
+        ],
+        [
+         "background",
+         "#ff0000"
+        ]
+       ],
+       "box": {}
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 2,
+  "checks": [
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "color": "#808080",
+     "artifact": true,
+     "page": 0
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      90,
+      90,
+      100,
+      100
+     ],
+     "color": "#808080",
+     "artifact": true,
+     "page": 0
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "color": "#808080",
+     "artifact": true,
+     "page": 1
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      90,
+      90,
+      100,
+      100
+     ],
+     "color": "#808080",
+     "artifact": true,
+     "page": 1
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "color": "#ff0000",
+     "artifact": true,
+     "page": 0
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "color": "#ff0000",
+     "artifact": true,
+     "page": 1
+    }
+   },
+   {
+    "sequence": {
+     "page": 0,
+     "items": [
+      {
+       "op": "fill",
+       "color": "#808080"
+      },
+      {
+       "text": "body"
+      },
+      {
+       "op": "fill",
+       "color": "#ff0000"
+      }
+     ]
+    }
+   }
+  ],
+  "model": {
+   "pages": [
+    {
+     "background": true,
+     "foreground": true
+    }
+   ]
+  },
+  "overlap_ok": true
+ }
+}

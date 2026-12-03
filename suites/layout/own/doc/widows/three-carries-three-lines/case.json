@@ -1,0 +1,170 @@
+{
+ "id": "own:layout/doc/widows/three-carries-three-lines",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Pagination core: a paragraph starts on a page only with at least orphans lines there and leaves at least widows for the next (default 2 and 2); a paragraph shorter than both together is not split"
+ ],
+ "tags": [
+  "feature:layoutdoc.widows"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "widows_and_orphans": [
+     3,
+     2
+    ],
+    "pages": [
+     {
+      "size": [
+       100,
+       60
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "width",
+         12
+        ]
+       ],
+       "text": {
+        "content": "w1 w2 w3 w4 w5 w6 w7",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 2,
+  "checks": [
+   {
+    "text": {
+     "text": "w1",
+     "x0": 0,
+     "baseline": 8,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "w2",
+     "x0": 0,
+     "baseline": 18,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "w3",
+     "x0": 0,
+     "baseline": 28,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "w4",
+     "x0": 0,
+     "baseline": 38,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "w5",
+     "x0": 0,
+     "baseline": 8,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "w6",
+     "x0": 0,
+     "baseline": 18,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "w7",
+     "x0": 0,
+     "baseline": 28,
+     "page": 1,
+     "run": true
+    }
+   }
+  ]
+ }
+}

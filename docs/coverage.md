@@ -64,23 +64,23 @@ matching cases and a row marked `unmapped` has none.
 | pdfua | 9 | 9 | 0 | 0 | 0 |
 | tagging | 24 | 24 | 0 | 0 | 0 |
 | structure | 13 | 13 | 0 | 0 | 0 |
-| layoutdoc | 30 | 0 | 0 | 27 | 3 |
+| layoutdoc | 30 | 27 | 0 | 0 | 3 |
 | layoutbox | 32 | 32 | 0 | 0 | 0 |
 | layoutflow | 13 | 13 | 0 | 0 | 0 |
 | layouttext | 30 | 29 | 0 | 0 | 1 |
 | layouttable | 11 | 11 | 0 | 0 | 0 |
 | layoutdyn | 10 | 10 | 0 | 0 | 0 |
 | layoutmedia | 17 | 16 | 0 | 0 | 1 |
-| layoutaccess | 6 | 0 | 0 | 6 | 0 |
+| layoutaccess | 6 | 6 | 0 | 0 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 718 | 654 | 9 | 40 | 15 |
+| **total** | 718 | 687 | 9 | 7 | 15 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
 | syntax | 32 | 31 | 1 | 0 | 0 |
 | decrypt | 19 | 19 | 0 | 0 | 0 |
 | repair | 21 | 21 | 0 | 0 | 0 |
-| safety | 16 | 15 | 0 | 1 | 0 |
+| safety | 16 | 16 | 0 | 0 | 0 |
 | write | 33 | 33 | 0 | 0 | 0 |
 | model | 36 | 36 | 0 | 0 | 0 |
 | - | 15 | 0 | 0 | 0 | 15 |
@@ -98,9 +98,9 @@ matching cases and a row marked `unmapped` has none.
 | pdfua | 9 | 9 | 0 | 0 | 0 |
 | tagging | 24 | 24 | 0 | 0 | 0 |
 | structure | 13 | 13 | 0 | 0 | 0 |
-| layout | 143 | 111 | 0 | 32 | 0 |
+| layout | 143 | 143 | 0 | 0 | 0 |
 | hyphenation | 6 | 0 | 0 | 6 | 0 |
-| **total** | 718 | 654 | 9 | 40 | 15 |
+| **total** | 718 | 687 | 9 | 7 | 15 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -780,35 +780,35 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| layoutdoc.compose | Compose a document from a description: pages with header, content and footer; the output reads back with its pages, sizes and text | `LayoutDocument.Compose`, `LayoutDocument.Pages`, `DocumentComposer.Page`, `PageComposer.Content`, `PageComposer.Header`, `PageComposer.Footer`, `LayoutPage.Content`, `LayoutPage.Header`, `LayoutPage.Footer` | layout | readback+pdftotext+mutool | unmapped | |
+| layoutdoc.compose | Compose a document from a description: pages with header, content and footer; the output reads back with its pages, sizes and text | `LayoutDocument.Compose`, `LayoutDocument.Pages`, `DocumentComposer.Page`, `PageComposer.Content`, `PageComposer.Header`, `PageComposer.Footer`, `LayoutPage.Content`, `LayoutPage.Header`, `LayoutPage.Footer` | layout | readback+pdftotext+mutool | covered | own:layout/doc/compose/* |
 | layoutdoc.compose.extension | Compose is also offered as a static on the PDF document type | `PdfDocumentLayoutExtensions.Compose` | - | - | api-shape-only | Extension spelling of `LayoutDocument.Compose`; the same result, judged by layoutdoc.compose. |
-| layoutdoc.output.bytes | Render to bytes, to a stream and to a path; to a new PDF document in memory; into an existing document or writer, returning the page count | `LayoutDocument.ToBytes`, `LayoutDocument.ToPdfDocument`, `LayoutDocument.Save`, `LayoutDocument.Render` | layout | readback+qpdf+mutool | unmapped | |
-| layoutdoc.output.save | Save with the core save options (PDF/A, PDF/UA, encryption, object streams) and writer options (compression, document id, xref format, version) | `LayoutDocument.Save`, `LayoutDocument.ToBytes` | layout | readback+qpdf+verapdf | unmapped | |
-| layoutdoc.output.deterministic | Identical input and a fixed document id give identical bytes; no system fonts and no clock | `LayoutDocument.ToBytes` | layout | invariant | unmapped | |
-| layoutdoc.output.streaming | Pages are written as they are laid out; memory is independent of the page count beyond bookkeeping | `LayoutDocument.Render` | safety | invariant | unmapped | |
-| layoutdoc.metadata | Title, author, subject and keywords (a list or one string) on the composer and on the document, written to Info and XMP | `DocumentComposer.Title`, `DocumentComposer.Author`, `DocumentComposer.Subject`, `DocumentComposer.Keywords`, `LayoutDocument.Title`, `LayoutDocument.Author`, `LayoutDocument.Subject`, `LayoutDocument.Keywords`, `LayoutDocument.SetKeywords` | layout | readback+qpdf | unmapped | |
-| layoutdoc.language | Document language and its inheritance to pages and elements | `DocumentComposer.Language`, `LayoutDocument.Language` | layout | readback | unmapped | |
-| layoutdoc.direction | Document and page direction: left to right and right to left mirror rows, columns, table columns, start and end alignment and padding | `DocumentComposer.Direction`, `DocumentComposer.RightToLeft`, `PageComposer.Direction`, `PageComposer.RightToLeft`, `LayoutDocument.Direction`, `LayoutPage.Direction`, `LayoutDirection.*` | layout | readback+pdftotext | unmapped | |
-| layoutdoc.viewerprefs | Viewer preferences on the document | `DocumentComposer.ViewerPreferences`, `LayoutDocument.ViewerPreferences` | layout | readback+qpdf | unmapped | |
-| layoutdoc.debug | Debug mode draws element boxes and names | `DocumentComposer.Debug`, `LayoutOptions.Debug` | layout | recorder | unmapped | |
-| layoutdoc.options | Layout options as a whole: tagging, max pages, widows and orphans, line breaking, Knuth–Plass, fonts, palette, table of contents | `LayoutDocument.Options`, `LayoutOptions.Tagged`, `LayoutOptions.MaxPages`, `LayoutOptions.Widows`, `LayoutOptions.Orphans`, `LayoutOptions.LineBreakMode`, `LayoutOptions.KnuthPlass`, `LayoutOptions.Fonts`, `LayoutOptions.ColorPalette`, `LayoutOptions.TableOfContents` | layout | readback | unmapped | |
-| layoutdoc.tagged | `Tagged` false writes no structure; on by default | `DocumentComposer.Tagged` | layout | readback+qpdf | unmapped | |
-| layoutdoc.maxpages | The page limit raises a layout error naming the limit | `DocumentComposer.MaxPages` | layout | construction | unmapped | |
-| layoutdoc.widows | Widows and orphans default 2 and 2; other values move whole paragraphs | `DocumentComposer.WidowsAndOrphans` | layout | recorder+pdftotext | unmapped | |
-| layoutdoc.linebreaking | Greedy line breaking or Knuth–Plass for the document | `DocumentComposer.LineBreaking`, `LineBreakMode.*` | layout | recorder | unmapped | |
-| layoutdoc.defaulttextstyle | The document's default text style: families, italic, strike, underline, kerning, ligatures, letter spacing, line height, font features | `DocumentComposer.DefaultTextStyle`, `PageComposer.DefaultTextStyle`, `DefaultTextStyleDescriptor.*` | layout | recorder+pdftotext | unmapped | |
-| layoutdoc.fonts | Fonts the document uses | `DocumentComposer.Fonts` | layout | readback | unmapped | |
-| layoutdoc.diagnostics | Notes the layout made (keep-together overflow, unsettled table of contents), with the element path | `LayoutDocument.Diagnostics`, `LayoutDiagnostic.*` | layout | construction | unmapped | |
-| layoutdoc.error.layout | An element that cannot fit raises a layout error with its path, the space available and the space requested | `PdfLayoutException.*` | layout | construction | unmapped | |
-| layoutdoc.error.fontnotregistered | Layout.Core without a registered font raises a specific error naming the requested families and the default | `PdfFontNotRegisteredException.*` | layout | construction | unmapped | |
-| layoutdoc.page.size | Page sizes A0 to A6, B4, B5, Letter, Legal, Tabloid, Executive and custom sizes; orientation | `PageComposer.Size`, `PageComposer.Portrait`, `PageComposer.Landscape`, `PageSize.*`, `LayoutPage.Size`, `LayoutPage.Orientation`, `PageOrientation.*` | layout | readback+mutool | unmapped | |
-| layoutdoc.page.margin | Page margins as one, two or four values | `PageComposer.Margin`, `LayoutPage.Margin`, `Insets.*` | layout | readback+recorder | unmapped | |
-| layoutdoc.page.headers | Header and footer for every page, the first page and even pages; background and foreground layers | `PageComposer.FirstPageHeader`, `PageComposer.FirstPageFooter`, `PageComposer.EvenPageHeader`, `PageComposer.EvenPageFooter`, `PageComposer.Background`, `PageComposer.Foreground`, `LayoutPage.FirstHeader`, `LayoutPage.FirstFooter`, `LayoutPage.EvenHeader`, `LayoutPage.EvenFooter`, `LayoutPage.Background`, `LayoutPage.Foreground` | layout | readback+recorder | unmapped | |
-| layoutdoc.page.sections | Sections: page size, orientation, headers and numbering per section; page labels written only where numbering does not continue | `PageComposer.StartNumber`, `PageComposer.NumberStyle`, `PageComposer.LabelPrefix`, `LayoutPage.StartNumber`, `LayoutPage.NumberStyle`, `LayoutPage.LabelPrefix`, `NumberingStyle.*` | layout | readback+qpdf | unmapped | |
-| layoutdoc.page.print | Print setup: bleed, slug, per-side margins, marks, box colours, art and crop boxes, bleed background | `DocumentComposer.Print`, `PageComposer.Print`, `LayoutDocument.Print`, `LayoutPage.Print`, `PrintSetup.*` | layout | readback+invariant | unmapped | |
-| layoutdoc.units | Points with millimetre, centimetre and inch helpers | `Units.Cm`, `Units.Inch`, `Units.Mm` | layout | spec | unmapped | |
+| layoutdoc.output.bytes | Render to bytes, to a stream and to a path; to a new PDF document in memory; into an existing document or writer, returning the page count | `LayoutDocument.ToBytes`, `LayoutDocument.ToPdfDocument`, `LayoutDocument.Save`, `LayoutDocument.Render` | layout | readback+qpdf+mutool | covered | own:layout/doc/output/* |
+| layoutdoc.output.save | Save with the core save options (PDF/A, PDF/UA, encryption, object streams) and writer options (compression, document id, xref format, version) | `LayoutDocument.Save`, `LayoutDocument.ToBytes` | layout | readback+qpdf+verapdf | covered | own:layout/doc/save/* |
+| layoutdoc.output.deterministic | Identical input and a fixed document id give identical bytes; no system fonts and no clock | `LayoutDocument.ToBytes` | layout | invariant | covered | own:layout/doc/deterministic/* |
+| layoutdoc.output.streaming | Pages are written as they are laid out; memory is independent of the page count beyond bookkeeping | `LayoutDocument.Render` | safety | invariant | covered | own:layout/doc/streaming/* |
+| layoutdoc.metadata | Title, author, subject and keywords (a list or one string) on the composer and on the document, written to Info and XMP | `DocumentComposer.Title`, `DocumentComposer.Author`, `DocumentComposer.Subject`, `DocumentComposer.Keywords`, `LayoutDocument.Title`, `LayoutDocument.Author`, `LayoutDocument.Subject`, `LayoutDocument.Keywords`, `LayoutDocument.SetKeywords` | layout | readback+qpdf | covered | own:layout/doc/metadata/* |
+| layoutdoc.language | Document language and its inheritance to pages and elements | `DocumentComposer.Language`, `LayoutDocument.Language` | layout | readback | covered | own:layout/doc/language/* |
+| layoutdoc.direction | Document and page direction: left to right and right to left mirror rows, columns, table columns, start and end alignment and padding | `DocumentComposer.Direction`, `DocumentComposer.RightToLeft`, `PageComposer.Direction`, `PageComposer.RightToLeft`, `LayoutDocument.Direction`, `LayoutPage.Direction`, `LayoutDirection.*` | layout | readback+pdftotext | covered | own:layout/doc/direction/* |
+| layoutdoc.viewerprefs | Viewer preferences on the document | `DocumentComposer.ViewerPreferences`, `LayoutDocument.ViewerPreferences` | layout | readback+qpdf | covered | own:layout/doc/viewerprefs/* |
+| layoutdoc.debug | Debug mode draws element boxes and names | `DocumentComposer.Debug`, `LayoutOptions.Debug` | layout | recorder | covered | own:layout/doc/debug/* |
+| layoutdoc.options | Layout options as a whole: tagging, max pages, widows and orphans, line breaking, Knuth–Plass, fonts, palette, table of contents | `LayoutDocument.Options`, `LayoutOptions.Tagged`, `LayoutOptions.MaxPages`, `LayoutOptions.Widows`, `LayoutOptions.Orphans`, `LayoutOptions.LineBreakMode`, `LayoutOptions.KnuthPlass`, `LayoutOptions.Fonts`, `LayoutOptions.ColorPalette`, `LayoutOptions.TableOfContents` | layout | readback | covered | own:layout/doc/options/*, own:layout/doc/toc/* |
+| layoutdoc.tagged | `Tagged` false writes no structure; on by default | `DocumentComposer.Tagged` | layout | readback+qpdf | covered | own:layout/doc/options/tagged-false, own:layout/doc/tagged/* |
+| layoutdoc.maxpages | The page limit raises a layout error naming the limit | `DocumentComposer.MaxPages` | layout | construction | covered | own:layout/doc/maxpages/*, own:layout/doc/options/max-pages |
+| layoutdoc.widows | Widows and orphans default 2 and 2; other values move whole paragraphs | `DocumentComposer.WidowsAndOrphans` | layout | recorder+pdftotext | covered | own:layout/doc/widows/* |
+| layoutdoc.linebreaking | Greedy line breaking or Knuth–Plass for the document | `DocumentComposer.LineBreaking`, `LineBreakMode.*` | layout | recorder | covered | own:layout/doc/linebreaking/*, own:layout/doc/options/line-break-mode-greedy, own:layout/doc/options/line-break-mode-knuth-plass |
+| layoutdoc.defaulttextstyle | The document's default text style: families, italic, strike, underline, kerning, ligatures, letter spacing, line height, font features | `DocumentComposer.DefaultTextStyle`, `PageComposer.DefaultTextStyle`, `DefaultTextStyleDescriptor.*` | layout | recorder+pdftotext | covered | own:layout/doc/style/* |
+| layoutdoc.fonts | Fonts the document uses | `DocumentComposer.Fonts` | layout | readback | covered | own:layout/doc/fonts/* |
+| layoutdoc.diagnostics | Notes the layout made (keep-together overflow, unsettled table of contents), with the element path | `LayoutDocument.Diagnostics`, `LayoutDiagnostic.*` | layout | construction | covered | own:layout/doc/diagnostics/* |
+| layoutdoc.error.layout | An element that cannot fit raises a layout error with its path, the space available and the space requested | `PdfLayoutException.*` | layout | construction | covered | own:layout/doc/errors/element-taller-than-an-empty-page, own:layout/doc/errors/first-element-on-the-first-page, own:layout/doc/errors/in-a-header, own:layout/doc/errors/in-a-table-cell, own:layout/doc/errors/rotate-cannot-contain-a-page-break, own:layout/doc/errors/scale-cannot-contain-a-page-break, own:layout/doc/errors/the-error-carries-no-partial-output |
+| layoutdoc.error.fontnotregistered | Layout.Core without a registered font raises a specific error naming the requested families and the default | `PdfFontNotRegisteredException.*` | layout | construction | covered | own:layout/doc/errors/font-not-registered, own:layout/doc/errors/font-not-registered-same-name, own:layout/doc/errors/registered-default-resolves-an-unknown-family |
+| layoutdoc.page.size | Page sizes A0 to A6, B4, B5, Letter, Legal, Tabloid, Executive and custom sizes; orientation | `PageComposer.Size`, `PageComposer.Portrait`, `PageComposer.Landscape`, `PageSize.*`, `LayoutPage.Size`, `LayoutPage.Orientation`, `PageOrientation.*` | layout | readback+mutool | covered | own:layout/doc/size/* |
+| layoutdoc.page.margin | Page margins as one, two or four values | `PageComposer.Margin`, `LayoutPage.Margin`, `Insets.*` | layout | readback+recorder | covered | own:layout/doc/margin/* |
+| layoutdoc.page.headers | Header and footer for every page, the first page and even pages; background and foreground layers | `PageComposer.FirstPageHeader`, `PageComposer.FirstPageFooter`, `PageComposer.EvenPageHeader`, `PageComposer.EvenPageFooter`, `PageComposer.Background`, `PageComposer.Foreground`, `LayoutPage.FirstHeader`, `LayoutPage.FirstFooter`, `LayoutPage.EvenHeader`, `LayoutPage.EvenFooter`, `LayoutPage.Background`, `LayoutPage.Foreground` | layout | readback+recorder | covered | own:layout/doc/headers/* |
+| layoutdoc.page.sections | Sections: page size, orientation, headers and numbering per section; page labels written only where numbering does not continue | `PageComposer.StartNumber`, `PageComposer.NumberStyle`, `PageComposer.LabelPrefix`, `LayoutPage.StartNumber`, `LayoutPage.NumberStyle`, `LayoutPage.LabelPrefix`, `NumberingStyle.*` | layout | readback+qpdf | covered | own:layout/doc/sections/* |
+| layoutdoc.page.print | Print setup: bleed, slug, per-side margins, marks, box colours, art and crop boxes, bleed background | `DocumentComposer.Print`, `PageComposer.Print`, `LayoutDocument.Print`, `LayoutPage.Print`, `PrintSetup.*` | layout | readback+invariant | covered | own:layout/doc/print/* |
+| layoutdoc.units | Points with millimetre, centimetre and inch helpers | `Units.Cm`, `Units.Inch`, `Units.Mm` | layout | spec | covered | own:layout/doc/units/* |
 | layoutdoc.units.extension | The same helpers as extensions on numbers | `UnitExtensions.Cm`, `UnitExtensions.Inch`, `UnitExtensions.Mm` | - | - | api-shape-only | Extension spelling of the `Units` helpers; same values, judged by layoutdoc.units. |
-| layoutdoc.colors | Colours from RGB, bytes, hex and grey levels; named colours; palettes | `LayoutColor.*`, `Colors.*`, `ColorPalette.*` | layout | spec+recorder | unmapped | |
+| layoutdoc.colors | Colours from RGB, bytes, hex and grey levels; named colours; palettes | `LayoutColor.*`, `Colors.*`, `ColorPalette.*` | layout | spec+recorder | covered | own:layout/doc/colors/* |
 | layoutdoc.components | Reusable components built from slots, composed into pages | `IComponent.Compose`, `Component.Compose`, `Slot.Component`, `Slot.Element`, `Slot.Content` | - | - | api-shape-only | A user code hook for building a tree; the tree it builds is judged by the element rows, so no case distinguishes the hook. |
 
 ## layoutbox: the box model, sizing and transforms
@@ -958,12 +958,12 @@ matching cases and a row marked `unmapped` has none.
 
 | id | feature | API | suite | witness | status | cases |
 |---|---|---|---|---|---|---|
-| layoutaccess.structure | Tagging by default: paragraphs `P`, tables `Table`/`TR`/`TH`/`TD`, lists `L`/`LI`/`Lbl`/`LBody`, images `Figure`, links `Link` with an object reference, headers, footers, borders and backgrounds as artifacts | `Element.Artifact`, `Element.AltText` | layout | readback+qpdf+verapdf | unmapped | |
-| layoutaccess.headings | Heading levels 1 to 6, keep with next, not in the contents | `Slot.Heading`, `Slot.Title` | layout | readback+verapdf | unmapped | |
-| layoutaccess.alt | Alt text, artifact and language set on any element | `Slot.AltText`, `Slot.Artifact`, `Slot.Language`, `Element.Language`, `Element.AltText` | layout | readback+verapdf | unmapped | |
-| layoutaccess.group | A structure group of a given type around a slot | `Slot.Group`, `StructureGroup.*` | layout | readback+qpdf | unmapped | |
-| layoutaccess.pdfua | A saved laid-out document passes PDF/UA-1 and PDF/A-2a and 3a | `LayoutDocument.Save` | layout | verapdf | unmapped | |
-| layoutaccess.roundtrip | Extraction returns the text in logical order; the structure tree matches the element tree; links and outlines resolve | `LayoutDocument.ToBytes` | layout | readback+pdftotext | unmapped | |
+| layoutaccess.structure | Tagging by default: paragraphs `P`, tables `Table`/`TR`/`TH`/`TD`, lists `L`/`LI`/`Lbl`/`LBody`, images `Figure`, links `Link` with an object reference, headers, footers, borders and backgrounds as artifacts | `Element.Artifact`, `Element.AltText` | layout | readback+qpdf+verapdf | covered | own:layout/doc/access/structure/* |
+| layoutaccess.headings | Heading levels 1 to 6, keep with next, not in the contents | `Slot.Heading`, `Slot.Title` | layout | readback+verapdf | covered | own:layout/doc/access/headings/* |
+| layoutaccess.alt | Alt text, artifact and language set on any element | `Slot.AltText`, `Slot.Artifact`, `Slot.Language`, `Element.Language`, `Element.AltText` | layout | readback+verapdf | covered | own:layout/doc/access/alt/* |
+| layoutaccess.group | A structure group of a given type around a slot | `Slot.Group`, `StructureGroup.*` | layout | readback+qpdf | covered | own:layout/doc/access/group/* |
+| layoutaccess.pdfua | A saved laid-out document passes PDF/UA-1 and PDF/A-2a and 3a | `LayoutDocument.Save` | layout | verapdf | covered | own:layout/doc/access/pdfua/* |
+| layoutaccess.roundtrip | Extraction returns the text in logical order; the structure tree matches the element tree; links and outlines resolve | `LayoutDocument.ToBytes` | layout | readback+pdftotext | covered | own:layout/doc/access/roundtrip/* |
 
 ## hyphenation: pattern hyphenation
 
