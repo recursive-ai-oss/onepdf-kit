@@ -1,0 +1,145 @@
+{
+ "id": "own:layout/shaping/indic/ta-word",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Pipeline: Indic shaping covers the Indic scripts (reordering, conjuncts, split vowels)",
+  "HarfBuzz 15.0.0 (hb-shape equivalent through uharfbuzz 0.57.0): glyph advances and offsets for the sample, recorded in tools/gen/data/layout_shape.json",
+  "Tamil: a vowel sign and a virama (pulli)"
+ ],
+ "tags": [
+  "feature:layouttext.shaping"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "tamil": {
+    "path": "suites/layout/fonts/noto/NotoSansTamil-Subset-Regular.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      },
+      {
+       "input": "tamil",
+       "family": "Noto Sans Tamil"
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "தமிழ்",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "font_family",
+          "Noto Sans Tamil"
+         ],
+         [
+          "align_left"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "glyph_origins": {
+     "font_contains": "",
+     "origins": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       8.25,
+       0.0
+      ],
+      [
+       16.83,
+       0.0
+      ],
+      [
+       19.45,
+       0.0
+      ]
+     ]
+    }
+   },
+   {
+    "pdftotext": {
+     "tokens": [
+      "தமிழ்"
+     ]
+    }
+   }
+  ],
+  "pages": 1,
+  "overlap_ok": true
+ }
+}

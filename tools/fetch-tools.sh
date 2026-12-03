@@ -12,6 +12,8 @@ PILLOW_VERSION=11.3.0
 ZXING_CPP_VERSION=3.2.1
 # the linux x86-64 wheel; other platforms install the same version without the hash check
 ZXING_CPP_WHEEL_SHA256=5ce08166ac0ef921e2815ebe0b72bb6ecfb29c7ee1d8f8d31add9e05ec347027
+
+UHARFBUZZ_VERSION=0.57.0   # HarfBuzz 15.0.0: the shaping witness of the layout suite (tools/record/layout_shape.py)
 VERAPDF_VERSION=1.28.2
 VERAPDF_SHA256=d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89
 QPDF_SHA256=db367d897829f22c4198ce1094143c9d467bd6ee7dfabc44ba6f02056b24f8b1
@@ -75,6 +77,8 @@ fi
 }
 "$cache/venv/bin/python" -c "import fontTools" 2>/dev/null || \
   uv pip install --python "$cache/venv/bin/python" "fonttools==4.55.3"
+"$cache/venv/bin/python" -c "import uharfbuzz" 2>/dev/null || \
+  uv pip install --python "$cache/venv/bin/python" "uharfbuzz==$UHARFBUZZ_VERSION"
 "$cache/venv/bin/python" -c "import pypdfium2; print('pypdfium2', pypdfium2.version.PYPDFIUM_INFO)"
 "$cache/tools/verapdf/verapdf" --version | head -1
 "$cache/venv/bin/python" -c "import importlib.metadata as m; print('zxing-cpp', m.version('zxing-cpp'))"

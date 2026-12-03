@@ -161,7 +161,7 @@ def gradient_cases():
                     doc([page10(gbox({"gradient": "horizontal", "stops": two}, extra=[("margin", 5), ("height", 30)], post=[("border", 2, "#000000")]))]),
                     [{"shading": {"shading_type": 2, "coords": axis(15, 15, 90, 30, 90), "clip": [15, 15, 105, 45]}}], pages=1))
     out.append(case("box/gradient/page-background", "layoutbox.gradient", GREF,
-                    doc([page(T("AB"), 200, 100, 10, background=N(background_gradient=None) if False else {"decorate": [["background", {"gradient": "vertical", "stops": two}]], "spacer": {"height": 1}})]),
+                    doc([page(T("AB"), 200, 100, 10, background={"decorate": [["background", {"gradient": "vertical", "stops": two}]], "spacer": {"height": 1}})]),
                     [{"shading": {"shading_type": 2}}], pages=1))
     out.append(case("box/gradient/replaces-colour-when-both-set", "layoutbox.gradient", GREF,
                     doc([page10(T("AB", 10, decorate=[("width", 100), ("height", 40), ("background", GREY), ("background", {"gradient": "horizontal", "stops": two})]))]),
@@ -317,7 +317,7 @@ def more2():
                    A(("name", "Hero"), W100), [{"once": {"tokens": ["Hero"]}}], docprops={"debug": True}, extra_expect={"overlap_ok": True}))
     out.append(one("box/single/wrappers-share-their-childs-measure", "layoutbox.single", ["onepdf-csharp docs/layout.md, Decorators: wrappers around one child"],
                    A(("margin", 2), ("opacity", 1), ("name", "a"), ("shrink",), ("scale_to_fit",), ("unconstrained", "offered"), ("padding", 3), ("background", GREY)),
-                   [fill((2, 2, 197, 20), GREY) if False else {"once": {"tokens": ["AB"]}}]))
+                   [{"once": {"tokens": ["AB"]}}]))
     # -- show if / once -----------------------------------------------------------------------------------------
     sref = ["onepdf-csharp docs/layout.md, Showing content once, or conditionally: omitted content takes no space"]
     out.append(one("box/showif/false-takes-no-space", "layoutbox.showif", sref,
@@ -335,7 +335,7 @@ def more2():
                    pages3(header=T("HO", decorate=[("show_if", {"page": "odd"})])),
                    [text("HO", 0, 8, page=0), text("HO", 0, 8, page=2), text("P1", 0, 18, page=0), text("P2", 0, 8, page=1), text("P3", 0, 18, page=2)], pages=3))
     out.append(case("box/showif/page-index-predicate", "layoutbox.showif", sref,
-                   pages3(header=T("HI", decorate=[("show_if", {"index_at_least": 1})])), [{"page_of": {"tokens": {"HI": 1}}} if False else {"count": {"n": 0, "color": RED}}], pages=3))
+                   pages3(header=T("HI", decorate=[("show_if", {"index_at_least": 1})])), [{"count": {"n": 0, "color": RED}}], pages=3))
     out.append(case("box/showonce/header-first-page-only", "layoutbox.showonce", sref,
                    pages3(header=T("H1", decorate=[("show_once",)])), [{"page_of": {"tokens": {"H1": 0}}}, text("P1", 0, 18, page=0), text("P2", 0, 8, page=1)], pages=3))
     out.append(case("box/showonce/skip-once-footer-repeats-only", "layoutbox.showonce", sref,

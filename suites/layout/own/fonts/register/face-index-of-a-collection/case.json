@@ -1,0 +1,125 @@
+{
+ "id": "own:layout/fonts/register/face-index-of-a-collection",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: a registry holds faces by family, weight, width class and italic; a style asks for families in order",
+  "OpenType: a TrueType Collection holds several fonts; faceIndex picks one"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.register"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "ttc": {
+    "path": "suites/layout/fonts/kit-collection.ttc"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "ttc",
+       "family": "Face Zero",
+       "face_index": 0
+      },
+      {
+       "input": "ttc",
+       "family": "Face One",
+       "face_index": 1
+      }
+     ],
+     "default_family": "Face Zero"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Face One"
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Face Zero"
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "baseline": 8,
+     "x1": 14,
+     "font_contains": "Bold",
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "baseline": 18,
+     "x1": 12,
+     "font_contains": "Regular",
+     "run": true
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

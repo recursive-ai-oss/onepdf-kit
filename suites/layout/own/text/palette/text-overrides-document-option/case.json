@@ -1,0 +1,142 @@
+{
+ "id": "own:layout/text/palette/text-overrides-document-option",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Colour glyphs: Palette picks CPAL palette 0, the light or dark one, or an index; LayoutOptions.ColorPalette is the default"
+ ],
+ "tags": [
+  "feature:layouttext.text"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "color": {
+    "path": "suites/layout/fonts/kit-color.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      },
+      {
+       "input": "color",
+       "family": "Kit Color"
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "options": {
+     "color_palette": "dark"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "A",
+        "format": [
+         [
+          "font_size",
+          20
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "font_family",
+          "Kit Color"
+         ],
+         [
+          "palette",
+          "default"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "A",
+     "x0": 0,
+     "baseline": 16,
+     "run": true,
+     "color": "#ff0000"
+    }
+   },
+   {
+    "text": {
+     "text": "",
+     "x0": 0,
+     "baseline": 16,
+     "run": true,
+     "color": "#00ff00"
+    }
+   },
+   {
+    "once": {
+     "tokens": [
+      "A"
+     ]
+    }
+   }
+  ],
+  "pages": 1,
+  "overlap_ok": true
+ }
+}

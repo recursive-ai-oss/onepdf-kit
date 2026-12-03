@@ -91,7 +91,7 @@ internal static class LayoutBuild
     public delegate bool KindFill(Slot slot, JsonElement node, Dictionary<string, byte[]> inputs);
 
     /// <summary>Extra element kinds registered by other layout files (one file per kind family).</summary>
-    public static readonly List<KindFill> Kinds = new();
+    public static readonly List<KindFill> Kinds = new() { LayoutLowLevel.Fill };
 
     public static void Fonts(TextFontRegistry reg, JsonElement spec, Dictionary<string, byte[]> inputs)
     {
@@ -114,6 +114,18 @@ internal static class LayoutBuild
             {
                 reg.AddAlias(p.Name, p.Value.GetString()!);
             }
+        }
+
+        if (spec.TryGetProperty("use_system_fonts", out JsonElement usf))
+        {
+            // {"Family name": "input"}: a provider that answers a lookup of that family with the font program of that input.
+            var table = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+            foreach (JsonProperty p in usf.EnumerateObject())
+            {
+                table[p.Name] = inputs[p.Value.GetString()!];
+            }
+
+            reg.UseSystemFonts(new TableFontProvider(table));
         }
 
         if (spec.TryGetProperty("default_family", out JsonElement df))

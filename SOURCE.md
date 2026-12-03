@@ -40,6 +40,14 @@
   arithmetic. `suites/layout/fonts/kit-*.ttf|ttc|png`: written by `tools/record/layout_fonts.py` (fontTools 4.55.3 writes the tables; `--check`
   reports 0 differ), CC0. `suites/layout/fonts/noto/`: Noto Sans Arabic, Devanagari, Hebrew, Thai and CJK subsets copied byte for byte from the source
   project's `testdata/fonts` (upstream https://github.com/notofonts, SIL OFL 1.1, `OFL.txt` beside them; SHA-256 in that project's `fonts/README.md`).
+  `NotoSansBengali-Subset-Regular.ttf` and `NotoSansTamil-Subset-Regular.ttf` (same directory) are subsets made here with fontTools `pyftsubset`
+  4.55.3 (`--layout-features='*' --no-hinting`, the Bengali and Tamil blocks, digits, ZWJ/ZWNJ and the dotted circle) of the upstream
+  `NotoSansBengali-Regular.ttf` (SHA-256 `67e3584988627749e701ef833e9cb1964cd17343867294cb833d3ffe2e23279f`) and `NotoSansTamil-Regular.ttf`
+  (SHA-256 `0afbc221964b6048c6d771c525be474d21b288a621dce0fafedd695cc5c98e4e`) from
+  https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansBengali/full/ttf/ and `.../NotoSansTamil/full/ttf/`
+  (SIL OFL 1.1, `OFL.txt` beside them; Noto declares no reserved font name, so a modified subset keeps its name).
+- `tools/gen/data/layout_shape.json`: written by `tools/record/layout_shape.py` (`--check` reports 0 differ): HarfBuzz 15.0.0 through uharfbuzz 0.57.0
+  shapes each sample of the layout suite's fonts; the glyph advances and offsets are the witness for the shaping cases.
 
 - `suites/safety/own/` (except `limits/`): written by `tools/gen/safety_*.py` (CC0). The files are hostile on purpose and carry
   no expected content: each case judges survival (`docs/suite-safety.md`). Every byte is chosen by the generator or is a
