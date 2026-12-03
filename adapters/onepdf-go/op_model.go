@@ -266,8 +266,8 @@ func itoa(n int) string { b, _ := json.Marshal(n); return string(b) }
 
 func modelCatalog(doc *onepdf.Document) result {
 	res := result{"tagged": doc.IsTagged(), "structure_tree_root": doc.StructTreeRoot() != nil,
-		// The library has no redaction yet, so no document it reads has been redacted by it.
-		"redacted": false, "page_count": doc.PageCount(), "catalog": dictBody(doc.Catalog())}
+		// A document is redacted only by a Redact call on this instance, so one just opened never is.
+		"redacted": doc.IsRedacted(), "page_count": doc.PageCount(), "catalog": dictBody(doc.Catalog())}
 	if l := doc.Language(); l != "" {
 		res["language"] = l
 	}
