@@ -2,13 +2,11 @@ package main
 
 import (
 	"encoding/json"
-	"sort"
 	"strings"
 
 	"recursiveai.org/go/onepdf"
 )
 
-func sortStrings(s []string) { sort.Strings(s) }
 
 // pageList is the `pages` argument, or every page.
 func pageList(args map[string]json.RawMessage, count int) []int {
