@@ -1,0 +1,55 @@
+{
+ "id": "own:syntax/open/object-count-highest-in-object-stream",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5.4 and 7.5.8.3: the cross-reference data names every object number the file holds"
+ ],
+ "tags": [
+  "feature:open.path"
+ ],
+ "requires": [
+  "open_summary",
+  "open_summary:path"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "open_summary",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "source": "path"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.5",
+  "object_count": 26,
+  "page_count": 1,
+  "revisions": 1,
+  "catalog": {
+   "Type": {
+    "name": "Catalog"
+   },
+   "Pages": {
+    "ref": [
+     2,
+     0
+    ]
+   }
+  },
+  "trailer": {
+   "Size": 26,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  }
+ }
+}

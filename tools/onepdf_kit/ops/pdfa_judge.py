@@ -67,6 +67,9 @@ def _either(case, exp, resp, input_pdf):
     (each with a clause and a message), name no output and write nothing."""
     if resp.get("status") != "ok":
         return f"unexpected status {resp.get('status')!r}"
+    d = _input(exp, input_pdf)
+    if d:
+        return d
     fails = resp.get("failures", [])
     step = (resp.get("steps") or [{}])[0]
     if fails:
@@ -163,8 +166,8 @@ def _violations(e, got, i):
             return f"step {i}: clause {c} not listed; the library listed {sorted(set(clauses))}"
     if e.get("exact") and set(clauses) != set(e["clauses"]):
         return f"step {i}: expected exactly {sorted(e['clauses'])}, got {sorted(set(clauses))}"
-    if e.get("named_object") and not any(v["object"] > 0 for v in got if _clause_in(e["clauses"][0], [v["clause"]])):
-        return f"step {i}: no violation of {e['clauses'][0]} names an object: {_show(got)}"
+    if e.get("named_object") and not any(v["object"] > 0 for v in got if not e.get("clauses") or _clause_in(e["clauses"][0], [v["clause"]])):
+        return f"step {i}: no violation {'of ' + e['clauses'][0] + ' ' if e.get('clauses') else ''}names an object: {_show(got)}"
     for n in e.get("objects", []):
         if not any(v["object"] == n for v in got):
             return f"step {i}: no violation names object {n}: {_show(got)}"

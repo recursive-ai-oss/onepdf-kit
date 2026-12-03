@@ -324,7 +324,17 @@ def content_tokens(data: bytes):
     """Yield (operator, operands) from a content stream; inline images come as ("BI", [dict, bytes])."""
     lx = Lexer(data)
     ops: list = []
+    n_run = re.compile(rb"(?:n[\x00\t\n\x0c\r ])+")
     while True:
+        # A long run of `n` (end the path without painting) is read in one step: it changes nothing, and the operator-count
+        # limit cases hold millions of them.
+        if not ops:
+            lx.skip()
+            m = n_run.match(data, lx.i)
+            if m and m.end() - m.start() >= 16:
+                yield "nrun", [(m.end() - m.start()) // 2]
+                lx.i = m.end()
+                continue
         t = lx.value()
         if t is None and lx.i >= len(data):
             break

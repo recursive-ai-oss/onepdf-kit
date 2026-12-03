@@ -1,0 +1,44 @@
+{
+ "id": "own:hyphenation/languages/resolve-german-and-portuguese",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Resolve maps a tag to one of them (`en` is American unless the region is GB, AU, NZ, IE, ZA, IN, SG or HK; `de` is the 1996 spelling, `de-1901` the traditional one, `de-CH` the Swiss traditional patterns; `pt-BR` is `pt`)"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "resolve",
+   "tags": [
+    "de",
+    "de-DE",
+    "de-AT",
+    "de-1901",
+    "de-CH",
+    "pt",
+    "pt-BR"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "de": "de-1996",
+   "de-DE": "de-1996",
+   "de-AT": "de-1996",
+   "de-1901": "de-1901",
+   "de-CH": "de-ch-1901",
+   "pt": "pt",
+   "pt-BR": "pt"
+  }
+ }
+}

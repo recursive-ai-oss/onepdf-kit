@@ -1,0 +1,48 @@
+{
+ "id": "own:structure/remove/a-full-save-invalidates-a-signature",
+ "suite": "structure",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content), 14.7.5 (parent tree), 14.7.6 (attributes)",
+  "structure doc: a full save invalidates signatures; an incremental save keeps the signed revision (ISO 32000-2 12.8.1: the signature covers the byte ranges of the signed revision)"
+ ],
+ "tags": [
+  "feature:structure.remove"
+ ],
+ "requires": [
+  "struct_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in",
+  "note": "the signature is made by openssl with the suite's test key (tools/gen/structure_signed.py)"
+ },
+ "operation": {
+  "type": "struct_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "remove_tags"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "sequences_removed": 1
+   }
+  ],
+  "output": {
+   "signature_verifies": false,
+   "no_structure": true
+  }
+ }
+}

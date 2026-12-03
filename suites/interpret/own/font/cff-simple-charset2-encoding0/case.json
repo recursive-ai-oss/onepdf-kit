@@ -1,0 +1,309 @@
+{
+ "id": "own:interpret/font/cff-simple-charset2-encoding0",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "Adobe Technical Note 5176 (CFF), Technical Note 5177 (Type 2 charstrings): charset formats 0, 1 and 2, encoding formats 0 and 1 with supplements (the program's built-in encoding is used when the font has no /Encoding), Type 2 path operators, hintmask, flex and hflex, local and global subroutines with bias, the four-argument endchar",
+  "ISO 32000-2 9.6.5, 9.9"
+ ],
+ "tags": [
+  "feature:interpret.font.cff"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids",
+   "unicode"
+  ],
+  "outlines": [
+   {
+    "code": 1,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 1
+   },
+   {
+    "code": 2,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ],
+     [
+      [
+       0.25,
+       0.6
+      ],
+      [
+       0.35,
+       0.6
+      ],
+      [
+       0.35,
+       0.7
+      ],
+      [
+       0.25,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 3
+   },
+   {
+    "code": 3,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.4,
+       0.3
+      ],
+      [
+       0.5,
+       0.35
+      ]
+     ]
+    ],
+    "gid": 4
+   },
+   {
+    "code": 4,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.3,
+       0.18
+      ],
+      [
+       0.37,
+       0.21
+      ],
+      [
+       0.56,
+       0.28
+      ],
+      [
+       0.16,
+       0.28
+      ]
+     ]
+    ],
+    "gid": 5
+   },
+   {
+    "code": 5,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.15,
+       0.31
+      ],
+      [
+       0.55,
+       0.31
+      ]
+     ]
+    ],
+    "gid": 6
+   },
+   {
+    "code": 6,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.3,
+       0.2
+      ],
+      [
+       0.1,
+       0.45
+      ]
+     ]
+    ],
+    "gid": 7
+   },
+   {
+    "code": 7,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.4,
+       0.0
+      ],
+      [
+       0.5,
+       0.05
+      ],
+      [
+       0.65,
+       0.23
+      ]
+     ]
+    ],
+    "gid": 8
+   },
+   {
+    "code": 8,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.205,
+       0.72
+      ],
+      [
+       0.325,
+       0.87
+      ],
+      [
+       0.375,
+       0.87
+      ]
+     ]
+    ],
+    "gid": 9
+   },
+   {
+    "code": 9,
+    "contours": [
+     [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.26,
+       0.16
+      ],
+      [
+       0.53,
+       0.1
+      ],
+      [
+       0.53,
+       0.2
+      ]
+     ]
+    ],
+    "gid": 10
+   },
+   {
+    "code": 10,
+    "contours": [
+     [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.2,
+       0.0
+      ],
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.3,
+       0.3
+      ]
+     ]
+    ],
+    "gid": 11
+   },
+   {
+    "code": 11,
+    "contours": [
+     [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.3,
+       0.0
+      ],
+      [
+       0.3,
+       0.4
+      ]
+     ]
+    ],
+    "gid": 12
+   }
+  ],
+  "outlines_unordered": true
+ }
+}

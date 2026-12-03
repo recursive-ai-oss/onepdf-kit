@@ -1,0 +1,75 @@
+{
+ "id": "own:hyphenation/pattern/uk",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "uk",
+   "words": [
+    "міжнародний",
+    "програмування",
+    "бібліотека",
+    "розвиток",
+    "університет",
+    "співпраця"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "uk",
+   "left_min": 2,
+   "right_min": 2,
+   "breaks": {
+    "міжнародний": [
+     3,
+     5,
+     7
+    ],
+    "програмування": [
+     3,
+     6,
+     8,
+     10,
+     11
+    ],
+    "бібліотека": [
+     2,
+     6,
+     8
+    ],
+    "розвиток": [
+     3,
+     5
+    ],
+    "університет": [
+     3,
+     6,
+     8
+    ],
+    "співпраця": [
+     4,
+     7
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}

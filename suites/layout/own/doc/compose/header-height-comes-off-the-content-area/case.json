@@ -1,0 +1,295 @@
+{
+ "id": "own:layout/doc/compose/header-height-comes-off-the-content-area",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, The fluent API: LayoutDocument.Compose describes pages with a header, content and footer; package XML documentation of OnePdf.Layout: header at the top, footer at the bottom, inside the margins, their height comes off the content area"
+ ],
+ "tags": [
+  "feature:layoutdoc.compose"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       100,
+       80
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "L1",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "L2",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "L3",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "L4",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "L5",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "L6",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "L7",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "header": {
+       "text": {
+        "content": "H",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      },
+      "footer": {
+       "text": {
+        "content": "F",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 2,
+  "checks": [
+   {
+    "text": {
+     "text": "H",
+     "x0": 10,
+     "baseline": 18,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "L1",
+     "x0": 10,
+     "baseline": 28,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "L4",
+     "x0": 10,
+     "baseline": 58,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "F",
+     "x0": 10,
+     "baseline": 68,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "H",
+     "x0": 10,
+     "baseline": 18,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "L5",
+     "x0": 10,
+     "baseline": 28,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "L7",
+     "x0": 10,
+     "baseline": 48,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "F",
+     "x0": 10,
+     "baseline": 68,
+     "page": 1,
+     "run": true
+    }
+   }
+  ]
+ }
+}

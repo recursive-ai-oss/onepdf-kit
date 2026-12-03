@@ -1,0 +1,51 @@
+{
+ "id": "own:pdfua/check2/mathml-below-a-formula",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-2 (PDF/UA-2)",
+  "ISO 14289-2 8.2.5.29: MathML elements occur only below a Formula; an associated file of a Formula has /AFRelationship and embeds its data (ISO 32000-2 14.13)",
+  "Matterhorn Protocol 1.1"
+ ],
+ "tags": [
+  "feature:pdfua.check.part2"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "check_ua",
+     "part": 2
+    }
+   ],
+   "open": {
+    "editing": false
+   },
+   "save": {
+    "mode": "none"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "empty": true
+   }
+  ],
+  "input_vera": {
+   "ua2": true
+  }
+ }
+}

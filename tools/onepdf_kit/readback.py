@@ -135,6 +135,22 @@ def _name(s: str) -> str:
     return re.sub(r"#([0-9A-Fa-f]{2})", lambda m: chr(int(m.group(1), 16)), s)
 
 
+def _name_bytes(s: str) -> bytes:
+    """The bytes of a name as qpdf's JSON shows it: an escape `#XX` is one byte (qpdf escapes the bytes that are not UTF-8), any other
+    character is its UTF-8 encoding (qpdf shows a name that is valid UTF-8 as text)."""
+    out = bytearray()
+    i = 0
+    while i < len(s):
+        m = re.compile(r"#([0-9A-Fa-f]{2})").match(s, i)
+        if m:
+            out.append(int(m.group(1), 16))
+            i = m.end()
+        else:
+            out += s[i].encode("utf-8")
+            i += 1
+    return bytes(out)
+
+
 class Reading:
     """One reading of a file by qpdf: objects by (number, generation), the trailer, and walks over the page tree."""
 
@@ -510,13 +526,13 @@ def to_canon(v):
     if isinstance(v, dict):
         if "__stream__" in v:
             return {"stream": {"dict": to_canon(v["__stream__"]["dict"])["dict"]}}
-        return {"dict": {canon.name_text(_name(k[1:]).encode("latin-1")): to_canon(x) for k, x in v.items() if x is not None}}
+        return {"dict": {canon.name_text(_name_bytes(k[1:])): to_canon(x) for k, x in v.items() if x is not None}}
     if isinstance(v, str):
         m = REF.fullmatch(v)
         if m:
             return {"ref": [int(m.group(1)), int(m.group(2))]}
         if v.startswith("/"):
-            return {"name": canon.name_text(_name(v[1:]).encode("latin-1"))}
+            return {"name": canon.name_text(_name_bytes(v[1:]))}
         if v.startswith("b:"):
             return {"string": v[2:].lower()}
         if v.startswith("u:"):
@@ -652,6 +668,9 @@ def judge(case, resp, input_pdf: bytes | None = None) -> str | None:
 def _judge_ok(case, exp, resp, input_pdf) -> str | None:
     got_fail = [(f["step"], f["kind"]) for f in resp.get("failures", [])]
     want_fail = [(f["step"], f["kind"]) for f in exp.get("failures", [])]
+    # a wanted kind of "*" accepts any kind of refusal at that step (for a documented refusal whose exception type the documentation leaves open)
+    if len(got_fail) == len(want_fail):
+        got_fail = [(s, "*" if w == "*" else k) for (s, k), (_s, w) in zip(got_fail, want_fail)]
     if got_fail != want_fail:
         msgs = "; ".join(f"step {f['step']} {f['kind']}: {f['message'][:120]}" for f in resp.get("failures", []))
         return f"refused calls: expected {want_fail}, got {got_fail}" + (f" ({msgs})" if msgs else "")

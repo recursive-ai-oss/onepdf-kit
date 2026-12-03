@@ -1,0 +1,56 @@
+{
+ "id": "own:hyphenation/languages/not-bundled-are-unsupported",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): not bundled for licence reasons: Swedish, Finnish, Icelandic, Catalan, Croatian, Russian, Turkish, Esperanto, Czech, Hungarian, Latvian and Romanian"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "supported",
+   "tags": [
+    "xx",
+    "sv",
+    "fi",
+    "is",
+    "ca",
+    "hr",
+    "ru",
+    "tr",
+    "eo",
+    "cs",
+    "hu",
+    "lv",
+    "ro"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "xx": false,
+   "sv": false,
+   "fi": false,
+   "is": false,
+   "ca": false,
+   "hr": false,
+   "ru": false,
+   "tr": false,
+   "eo": false,
+   "cs": false,
+   "hu": false,
+   "lv": false,
+   "ro": false
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "id": "own:interpret/annotation/generated-widget-buttons",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.7.4.2; docs/appearance-generation.md: check boxes and radio buttons are drawn when on; the mark of /MK /CA is a vector for the ZapfDingbats check (4), cross (8), circle (l), diamond (u) and square (n) and text for other characters; radio buttons use circles; a push button's caption is centred"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(0 0 1)",
+      "within": [
+       20,
+       20,
+       40,
+       40
+      ]
+     }
+    ],
+    "count": {
+     "text": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(0 0 1)",
+      "within": [
+       50,
+       20,
+       70,
+       40
+      ]
+     }
+    ],
+    "count": {
+     "text": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(0 0 1)",
+      "within": [
+       80,
+       20,
+       100,
+       40
+      ]
+     }
+    ],
+    "count": {
+     "text": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(0 0 1)",
+      "within": [
+       110,
+       20,
+       130,
+       40
+      ]
+     }
+    ],
+    "count": {
+     "text": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "paint",
+      "fill": "rgb(0 0 1)",
+      "within": [
+       140,
+       20,
+       160,
+       40
+      ]
+     }
+    ],
+    "count": {
+     "text": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "count": {
+     "*": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": [
+       "rgb(0 0 0)",
+       "gray(0)"
+      ],
+      "within": [
+       80,
+       60,
+       100,
+       80
+      ],
+      "min": 1
+     },
+     {
+      "kind": "paint",
+      "fill": [
+       "rgb(0 0 0)",
+       "gray(0)"
+      ],
+      "within": [
+       82,
+       62,
+       98,
+       78
+      ]
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "paint",
+      "stroke": [
+       "rgb(0 0 0)",
+       "gray(0)"
+      ],
+      "min": 1
+     }
+    ],
+    "count": {
+     "fill": 0,
+     "text": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "Go",
+      "size": 12,
+      "size_tol": 12,
+      "align": {
+       "q": 1,
+       "span": [
+        20,
+        120
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

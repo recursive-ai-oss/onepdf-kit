@@ -1,0 +1,13 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  begin-annot /Highlight rect=20 170 120 190 flags=4 generated=1
+  end-annot
+  begin-annot /Highlight rect=20 140 120 165 flags=4 generated=1
+  end-annot
+  begin-annot /Underline rect=130 170 190 190 flags=4 generated=1
+  end-annot
+  begin-annot /StrikeOut rect=130 140 190 160 flags=4 generated=1
+  end-annot
+  begin-annot /Squiggly rect=20 110 120 130 flags=4 generated=1
+  end-annot
+end-page

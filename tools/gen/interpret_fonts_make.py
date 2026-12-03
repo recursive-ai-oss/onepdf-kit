@@ -130,6 +130,63 @@ def type1(path: Path) -> None:
     (path.with_suffix(".lengths")).write_text(f"{len(head)} {len(enc)} {len(tail)}\n")
 
 
+def tricky(path: Path, family: str, ps_name: str | None = None, full: str | None = None, typographic: str | None = None, program: bytes | None = None, font_programs: bool = True) -> None:
+    """A TrueType font with a composite glyph whose second component is placed by the composite's own instructions.
+
+    Glyph 1 `A` and glyph 2 `B` are rectangles; glyph 3 `C` is `A` plus `B`, and `B`'s offset in the glyph record is (0, 0).
+    The program moves points 4 to 7 (the points of `B`) up by 400 font units: SVTCA[y], SLOOP 4, the four point numbers, the amount
+    in 26.6 pixels (400 * 64) at one pixel per font unit, SHPIX. (OpenType, TrueType instruction set.)
+    """
+    import os
+    os.environ["SOURCE_DATE_EPOCH"] = "1700000000"       # the head table's timestamps, so the file is reproducible
+    from fontTools.ttLib.tables import ttProgram
+    from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent
+    order = [".notdef", "A", "B", "C"]
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(order)
+    fb.setupCharacterMap({0x41: "A", 0x42: "B", 0x43: "C"})
+    glyphs = {}
+    for n, pts in ((".notdef", [(50, 0), (450, 0), (450, 700), (50, 700)]), ("A", [(50, 0), (550, 0), (550, 700), (50, 700)]),
+                   ("B", [(100, 0), (300, 0), (300, 200), (100, 200)])):
+        pen = TTGlyphPen(None)
+        contour(pen, pts)
+        glyphs[n] = pen.glyph()
+    g = Glyph()
+    g.numberOfContours = -1
+    g.components = []
+    for name in ("A", "B"):
+        c = GlyphComponent()
+        c.glyphName, c.x, c.y, c.flags = name, 0, 0, 0x0002 | 0x0001
+        g.components.append(c)
+    prog = ttProgram.Program()
+    prog.fromBytecode(program if program is not None else bytes([0x00, 0xB0, 4, 0x17, 0xB3, 7, 6, 5, 4, 0xB8, 0x64, 0x00, 0x38]))
+    g.program = prog
+    glyphs["C"] = g
+    fb.setupGlyf(glyphs)
+    fb.setupHorizontalMetrics({n: (600, 0) for n in order})
+    fb.setupHorizontalHeader(ascent=800, descent=-200)
+    fb.setupNameTable({"familyName": family, "styleName": "Regular"})
+    nm = fb.font["name"]
+    for nid, val in ((4, full), (6, ps_name), (16, typographic)):
+        if val:
+            nm.setName(val, nid, 3, 1, 0x409)
+    # the font and control value programs real fonts carry: an empty function definition, a no-op prep and a small cvt
+    from fontTools.ttLib import newTable
+    fp, pp, cv = newTable("fpgm"), newTable("prep"), newTable("cvt ")
+    fp.program, pp.program = ttProgram.Program(), ttProgram.Program()
+    fp.program.fromBytecode(bytes([0xB0, 0, 0x2C, 0x2D]))        # PUSHB 0, FDEF, ENDF
+    pp.program.fromBytecode(bytes([0xB0, 1, 0x21]))              # PUSHB 1, POP
+    import array
+    cv.values = array.array("h", [0, 100, 200])
+    if font_programs:
+        fb.font["fpgm"], fb.font["prep"], fb.font["cvt "] = fp, pp, cv
+    mp = fb.font["maxp"]
+    mp.maxStackElements, mp.maxSizeOfInstructions, mp.maxStorage, mp.maxTwilightPoints, mp.maxFunctionDefs = 32, 32, 8, 8, 4
+    fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200, fsType=0)
+    fb.setupPost()
+    fb.save(path)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     win = {UNI[n]: n for n in UNI}
@@ -139,4 +196,11 @@ if __name__ == "__main__":
     ttf(OUT / "kit-tt-mac.ttf", {(1, 0): mac})
     otf(OUT / "kit-cff.otf")
     type1(OUT / "kit-type1.pfa")
+    tricky(OUT / "kit-tricky-mingliu.ttf", "MingLiU")
+    tricky(OUT / "kit-tricky-pmingliu-fullname.ttf", "Kit Serif", full="PMingLiU Regular")
+    tricky(OUT / "kit-tricky-dfkai-psname.ttf", "Kit Serif", ps_name="DFKaiShu-SB-Estd-BF")
+    tricky(OUT / "kit-tricky-dfkai-typographic.ttf", "Kit Serif", typographic="DFKai-SB")
+    tricky(OUT / "kit-tricky-control.ttf", "KitSans")
+    tricky(OUT / "kit-tricky-no-font-programs.ttf", "MingLiU", font_programs=False)
+    tricky(OUT / "kit-tricky-failing-program.ttf", "MingLiU", program=bytes([0x38]))
     print("fonts written")

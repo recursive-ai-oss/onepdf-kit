@@ -1,0 +1,143 @@
+{
+ "id": "own:interpret/tricky/not-recognised",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs (pdf-fonts, Tricky TrueType fonts): fonts whose composite glyphs are placed by their own instructions are recognised by the name table (family, full or PostScript name starting with mingliu, pmingliu, dfkaisb or dfkaishu, case and punctuation ignored) and run at one pixel per font unit; every other font is read without running font code; a failing program falls back to the plain outline (the same program in a font named KitSans is never run)",
+  "TrueType instruction set (OpenType specification): SVTCA, SLOOP, SHPIX; composite glyph records (glyf table)"
+ ],
+ "tags": [
+  "feature:interpret.font.tricky"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "outlines": [
+   {
+    "code": 67,
+    "gid": 3,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ],
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.3,
+       0.0
+      ],
+      [
+       0.3,
+       0.2
+      ],
+      [
+       0.1,
+       0.2
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 65,
+    "gid": 1,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 67,
+    "gid": 3,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ],
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.3,
+       0.0
+      ],
+      [
+       0.3,
+       0.2
+      ],
+      [
+       0.1,
+       0.2
+      ]
+     ]
+    ]
+   }
+  ],
+  "outlines_unordered": true
+ }
+}

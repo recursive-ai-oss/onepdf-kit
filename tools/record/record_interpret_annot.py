@@ -35,6 +35,8 @@ def run(rec, pg) -> None:
         generated = not isinstance(n, Stream) or need_regen(rec, a, sub)
         if generated:
             # Art the library builds itself is not judged (docs/suite-interpret.md): only that a bracket for it exists.
+            if sub == "Widget" and str(pdf.res(a.get("FT"))) == "Sig":
+                continue          # signature fields get no generated appearance (docs/appearance-generation.md)
             if rec.opts.get("generate_appearances", True) and sub in GENERATED:
                 rec.emit(f"begin-annot {name_text(sub)} rect={box_text(rect)} flags={flags} generated=1")
                 rec.emit("end-annot")

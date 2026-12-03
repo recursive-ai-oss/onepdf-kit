@@ -176,6 +176,13 @@ from record_interpret_cs import CS  # noqa: E402
 DEFAULT_GS_KEYS = None
 
 
+OP_LIMIT = 1 << 24      # the most content operators one page runs (docs/suite-interpret.md, Limits)
+
+
+class OpLimit(Exception):
+    pass
+
+
 class Stop(Exception):
     pass
 
@@ -297,7 +304,11 @@ class Rec:
             c = pdf.res(c)
             if isinstance(c, Stream):
                 parts.append(decode_stream(pdf, c)[0])
-        self.exec(b"\n".join(parts), res, g, Ctx())
+        self.ops = 0
+        try:
+            self.exec(b"\n".join(parts), res, g, Ctx())
+        except OpLimit:
+            self.depth = 1
         self.annotations(pg, g0=None)
         self.lines.append("end-page")
         return "\n".join(self.lines) + "\n"

@@ -1,0 +1,32 @@
+{
+ "id": "own:interpret/font/standard14-afm-helvetica",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.6.2.2 (the standard 14 fonts), 9.7.4.3 (widths): a standard-14 font with no /Widths takes the advances of the Adobe Core 14 AFM file of its face",
+  "Adobe Core 14 AFM files (Core14_AFMs.zip), APAFML licence"
+ ],
+ "tags": [
+  "feature:interpret.font.standard14"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ]
+ }
+}

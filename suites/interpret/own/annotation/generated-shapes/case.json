@@ -1,0 +1,165 @@
+{
+ "id": "own:interpret/annotation/generated-shapes",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.5.6.9, 12.5.6.11; docs/appearance-generation.md: Polygon is closed and filled, PolyLine open; Ink strokes use round caps and joins; Caret is a filled wedge inside /Rect shrunk by /RD, black by default"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Polygon",
+    "shapes": [
+     {
+      "kind": "paint",
+      "points": [
+       [
+        20,
+        100
+       ],
+       [
+        110,
+        100
+       ],
+       [
+        65,
+        10
+       ]
+      ],
+      "closed": true,
+      "fill": "rgb(1 1 0)",
+      "stroke": "rgb(1 0 0)"
+     }
+    ]
+   },
+   {
+    "subtype": "PolyLine",
+    "shapes": [
+     {
+      "kind": "paint",
+      "points": [
+       [
+        120,
+        100
+       ],
+       [
+        150,
+        10
+       ],
+       [
+        190,
+        100
+       ]
+      ],
+      "stroke": "rgb(0 0 1)"
+     }
+    ],
+    "count": {
+     "fill": 0
+    }
+   },
+   {
+    "subtype": "Ink",
+    "shapes": [
+     {
+      "kind": "stroke",
+      "points": [
+       [
+        22,
+        178
+       ],
+       [
+        60,
+        112
+       ],
+       [
+        108,
+        178
+       ]
+      ],
+      "cap": 1,
+      "join": 1,
+      "lw": 3,
+      "stroke": [
+       "gray(0)",
+       "rgb(0 0 0)"
+      ]
+     },
+     {
+      "kind": "stroke",
+      "points": [
+       [
+        30,
+        140
+       ],
+       [
+        100,
+        140
+       ]
+      ],
+      "cap": 1,
+      "join": 1
+     }
+    ],
+    "count": {
+     "stroke": 2
+    }
+   },
+   {
+    "subtype": "Caret",
+    "shapes": [
+     {
+      "kind": "fill",
+      "fill": "rgb(1 0 0)",
+      "within": [
+       125,
+       125,
+       155,
+       175
+      ]
+     }
+    ]
+   },
+   {
+    "subtype": "Caret",
+    "shapes": [
+     {
+      "kind": "fill",
+      "fill": [
+       "gray(0)",
+       "rgb(0 0 0)"
+      ],
+      "within": [
+       165,
+       120,
+       195,
+       180
+      ]
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

@@ -83,8 +83,8 @@ def cases() -> list:
              save={"mode": "none"}))
     add(case(S, OP, "items/an-object-reference-names-its-annotation", rd(), [step("node", path=[0, 5, 1])], ["structure.items"], [R + "; OBJR"],
              steps_expect=[{"node": [{"type": "Link", "children": [{"kind": "objr", "is_annotation": True, "page_index": 0}]}]}], save={"mode": "none"}))
-    from . import structure_cases3
-    return o + cases2() + structure_cases3.cases()
+    from . import structure_cases3, structure_cases4
+    return o + cases2() + structure_cases3.cases() + structure_cases4.cases()
 
 
 # -- the expected tree of rich() ---------------------------------------------------------------------------------------

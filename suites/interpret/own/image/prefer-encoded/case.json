@@ -1,0 +1,206 @@
+{
+ "id": "own:interpret/image/prefer-encoded",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "library docs: PreferEncoded leaves DCTDecode and JPXDecode images undecoded and carries the original bytes in EncodedData, the codec in EncodedFilter and the PDF semantics (Interpolate, Intent, masks that are not themselves DCT or JPX) as data; other images are unaffected",
+  "ISO 32000-2 7.4.1, 8.9.5.1 (image dictionary), 11.6.5.3 (soft-mask images)"
+ ],
+ "tags": [
+  "feature:interpret.image.encoded",
+  "feature:interpret.image.decoders"
+ ],
+ "requires": [
+  "interpret",
+  "interpret:decoders",
+  "interpret:registry"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "decoders": [
+    {
+     "id": "D",
+     "width": 2,
+     "height": 2,
+     "components": 3,
+     "bits": 8,
+     "samples": "ff000000ff000000ff112233",
+     "filter": "DCTDecode"
+    },
+    {
+     "id": "J",
+     "width": 2,
+     "height": 2,
+     "components": 3,
+     "bits": 8,
+     "samples": "0a0b0c0d0e0f101112131415",
+     "filter": "JPXDecode"
+    }
+   ],
+   "registry_ops": [
+    {
+     "op": "probe",
+     "target": "default",
+     "prefer_encoded": false
+    },
+    {
+     "op": "probe",
+     "target": "default",
+     "prefer_encoded": true
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "registry_results": [
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "add135621f0fa0fa",
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7",
+      "interpolate": true,
+      "intent": "Saturation"
+     },
+     {
+      "name": "B",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "f78360815d32c97d",
+      "encoded_filter": "JPXDecode",
+      "encoded_length": 22,
+      "encoded_fnv": "ce102b553c2bc3f5"
+     },
+     {
+      "name": "C",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "add135621f0fa0fa",
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7"
+     },
+     {
+      "name": "D",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "cac3de61355225d2",
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7"
+     },
+     {
+      "name": "E",
+      "decoded": true,
+      "stencil": false,
+      "width": 2,
+      "height": 2,
+      "components": 3,
+      "samples_fnv": "add135621f0fa0fa",
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7",
+      "alpha": true
+     },
+     {
+      "name": "F",
+      "decoded": true,
+      "encoded_filter": "",
+      "encoded_length": 12,
+      "encoded_fnv": "2d7d4819416d7fb9",
+      "samples_fnv": "2d7d4819416d7fb9",
+      "components": 3
+     }
+    ]
+   },
+   {
+    "op": "probe",
+    "images": [
+     {
+      "name": "A",
+      "decoded": false,
+      "width": 2,
+      "height": 2,
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7",
+      "interpolate": true,
+      "intent": "Saturation"
+     },
+     {
+      "name": "B",
+      "decoded": false,
+      "encoded_filter": "JPXDecode",
+      "encoded_length": 22,
+      "encoded_fnv": "ce102b553c2bc3f5"
+     },
+     {
+      "name": "C",
+      "decoded": false,
+      "width": 2,
+      "height": 2,
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7"
+     },
+     {
+      "name": "D",
+      "decoded": false,
+      "width": 2,
+      "height": 2,
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7"
+     },
+     {
+      "name": "E",
+      "decoded": false,
+      "width": 2,
+      "height": 2,
+      "encoded_filter": "DCTDecode",
+      "encoded_length": 27,
+      "encoded_fnv": "2bd15ff5e2f77bc7",
+      "alpha": true
+     },
+     {
+      "name": "F",
+      "decoded": true,
+      "encoded_filter": "",
+      "encoded_length": 12,
+      "encoded_fnv": "2d7d4819416d7fb9",
+      "samples_fnv": "2d7d4819416d7fb9",
+      "components": 3
+     }
+    ]
+   }
+  ]
+ },
+ "isolate": true
+}

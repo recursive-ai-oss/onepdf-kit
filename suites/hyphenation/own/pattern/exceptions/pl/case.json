@@ -1,0 +1,124 @@
+{
+ "id": "own:hyphenation/pattern/exceptions/pl",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own",
+  "the language's \\hyphenation list: the entry replaces the patterns"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "pl",
+   "words": [
+    "bezach",
+    "bezami",
+    "bynajmniej",
+    "gdzieniegdzie",
+    "inaczej",
+    "nadal",
+    "nigdy",
+    "nigdzie",
+    "niechże",
+    "niechby",
+    "owszem",
+    "półach",
+    "półami",
+    "półek",
+    "podówczas",
+    "przynajmniej",
+    "skądinąd",
+    "trójach",
+    "trójami",
+    "trójek"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "pl",
+   "left_min": 2,
+   "right_min": 2,
+   "breaks": {
+    "bezach": [
+     2
+    ],
+    "bezami": [
+     2
+    ],
+    "bynajmniej": [
+     2,
+     5
+    ],
+    "gdzieniegdzie": [
+     5,
+     8
+    ],
+    "inaczej": [
+     3
+    ],
+    "nadal": [
+     2
+    ],
+    "nigdy": [
+     2
+    ],
+    "nigdzie": [
+     2
+    ],
+    "niechże": [
+     5
+    ],
+    "niechby": [
+     5
+    ],
+    "owszem": [
+     2
+    ],
+    "półach": [
+     2
+    ],
+    "półami": [
+     2
+    ],
+    "półek": [
+     2
+    ],
+    "podówczas": [
+     3,
+     5
+    ],
+    "przynajmniej": [
+     4,
+     7
+    ],
+    "skądinąd": [
+     4
+    ],
+    "trójach": [
+     3
+    ],
+    "trójami": [
+     3
+    ],
+    "trójek": [
+     3
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}

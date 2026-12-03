@@ -1,0 +1,177 @@
+{
+ "id": "own:interpret/annotation/generated-widget-text",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (appearance streams), 12.5.6 (markup annotations), 12.7.4 (field appearance) 12.7.4.3; docs/appearance-generation.md: Widgets: /MK /BG fills, /MK /BC strokes with the /BS width; text from /V in the /DA colour, aligned by /Q; auto size is three quarters of the inner height, reduced to fit the width, at least 4; multi-line wraps at CR/LF; a password shows * per character; text is wrapped in /Tx BMC"
+ ],
+ "tags": [
+  "feature:interpret.appearance.generated"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "annot_content"
+  ],
+  "art": [
+   {
+    "subtype": "Widget",
+    "rect": [
+     20,
+     160,
+     120,
+     180
+    ],
+    "count": {
+     "begin-mc": 1
+    },
+    "shapes": [
+     {
+      "kind": "fill",
+      "fill": "rgb(0.9 0.9 0.9)",
+      "box": [
+       20,
+       20,
+       120,
+       40
+      ],
+      "tol": 0.2
+     },
+     {
+      "kind": "paint",
+      "stroke": "rgb(0 0 1)",
+      "lw": 2,
+      "within": [
+       20,
+       20,
+       120,
+       40
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "Hello",
+      "fill": "rgb(1 0 0)",
+      "size": 12,
+      "align": {
+       "q": 0,
+       "span": [
+        20,
+        120
+       ],
+       "tol": 6
+      }
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "Hello",
+      "align": {
+       "q": 1,
+       "span": [
+        20,
+        120
+       ]
+      }
+     }
+    ],
+    "count": {
+     "fill": 0,
+     "stroke": 0
+    }
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "Hello",
+      "align": {
+       "q": 2,
+       "span": [
+        20,
+        120
+       ],
+       "tol": 6
+      }
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "Hello",
+      "size": 15,
+      "size_tol": 2
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "WWW",
+      "x_within": [
+       20,
+       60
+      ],
+      "size": 5.3,
+      "size_tol": 1.5
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "line one",
+      "min": 1
+     },
+     {
+      "kind": "text",
+      "text": "line two",
+      "min": 1
+     }
+    ]
+   },
+   {
+    "subtype": "Widget",
+    "shapes": [
+     {
+      "kind": "text",
+      "text": "*****",
+      "min": 1
+     },
+     {
+      "kind": "text",
+      "text": "H",
+      "max": 0
+     }
+    ]
+   }
+  ],
+  "diagnostics_min": 1
+ }
+}

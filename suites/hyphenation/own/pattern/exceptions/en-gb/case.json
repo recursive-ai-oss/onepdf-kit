@@ -1,0 +1,79 @@
+{
+ "id": "own:hyphenation/pattern/exceptions/en-gb",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own",
+  "the language's \\hyphenation list: the entry replaces the patterns"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "en-gb",
+   "words": [
+    "university",
+    "universities",
+    "however",
+    "manuscript",
+    "manuscripts",
+    "reciprocity",
+    "throughout",
+    "something"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "en-gb",
+   "left_min": 2,
+   "right_min": 3,
+   "breaks": {
+    "university": [
+     3,
+     6
+    ],
+    "universities": [
+     3,
+     6,
+     9
+    ],
+    "however": [
+     3
+    ],
+    "manuscript": [
+     2,
+     4
+    ],
+    "manuscripts": [
+     2,
+     4
+    ],
+    "reciprocity": [
+     2,
+     4,
+     7
+    ],
+    "throughout": [
+     7
+    ],
+    "something": [
+     4
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}

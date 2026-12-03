@@ -85,6 +85,8 @@ def describe(rec, d: dict, stream: Stream, res: dict, raw: bytes) -> str:
         if out is None:
             return f"encoded:{w}x{h}"
         samples, ncomp, bpc2, adobe = out
+        # a decoder reports the real size of what it decoded (the dictionary's /Width and /Height are hints)
+        w, h = rec.decoder_dims(codec)
         if rec.decoder_alpha(codec):
             # the codestream's last channel is opacity: it counts only with SMaskInData 1 or 2 (ISO 32000-2 8.9.5.1)
             n0 = ncomp - 1
@@ -202,6 +204,13 @@ def decoder_alpha(self, codec):
     return any(x["filter"] == codec and x.get("has_alpha") for x in (self.args.get("decoders") or []))
 
 
+def decoder_dims(self, codec):
+    for x in self.args.get("decoders") or []:
+        if x["filter"] == codec:
+            return x["width"], x["height"]
+    return 0, 0
+
+
 def decoder_output(self, codec, d, data, w, h, res):
     """Samples from the case's fixed test decoder (docs/suite-interpret.md), or None when none is registered for the codec."""
     dec = self.args.get("decoders") or []
@@ -211,6 +220,9 @@ def decoder_output(self, codec, d, data, w, h, res):
             bits = x.get("bits", 8)
             raw = bytes.fromhex(x["samples"])
             samples = bits_to_samples(raw, x["width"], x["height"], ncomp, bits)
+            if codec == "JBIG2Decode" and bits == 1:
+                # a JBIG2 decoder answers in JBIG2's convention, 1 is black; the filter inverts it (ISO 32000-2 7.4.7)
+                samples = [1 - v for v in samples]
             return samples, ncomp, bits, x.get("adobe_transform")
     return None
 
@@ -219,3 +231,4 @@ from record_interpret_core import Rec  # noqa: E402
 
 Rec.decoder_output = decoder_output
 Rec.decoder_alpha = decoder_alpha
+Rec.decoder_dims = decoder_dims

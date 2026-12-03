@@ -1,0 +1,148 @@
+{
+ "id": "own:layout/doc/direction/table-columns-mirror",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Tagging and direction: LayoutDocument.Direction (or a section's) mirrors everything that has a start and an end: rows run right to left, table columns, Start/End alignment, PaddingStart/End; Left and Right stay physical, and so do page margins"
+ ],
+ "tags": [
+  "feature:layoutdoc.direction"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "direction": "rtl",
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 0,
+      "content": {
+       "table": {
+        "columns": [
+         {
+          "constant": 100
+         },
+         {
+          "constant": 100
+         }
+        ],
+        "cell_padding": 0,
+        "rows": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "A",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "text": {
+             "content": "B",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "text": {
+     "text": "A",
+     "x0": 194,
+     "baseline": 8,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "B",
+     "x0": 94,
+     "baseline": 8,
+     "run": true
+    }
+   }
+  ]
+ }
+}

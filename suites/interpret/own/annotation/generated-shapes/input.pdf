@@ -1,0 +1,33 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources <<  >> /Annots 5 0 R >>
+endobj
+4 0 obj
+<< /Length 0 >>
+stream
+
+endstream
+endobj
+5 0 obj
+[<< /Type /Annot /Subtype /Polygon /Rect [20 100 110 190] /F 4 /Vertices [20 100 110 100 65 190] /C [1 0 0] /IC [1 1 0] /BS << /W 2 >> >> << /Type /Annot /Subtype /PolyLine /Rect [120 100 190 190] /F 4 /Vertices [120 100 150 190 190 100] /C [0 0 1] /LE [/None /None] >> << /Type /Annot /Subtype /Ink /Rect [20 20 110 90] /F 4 /InkList [[22 22 60 88 108 22] [30 60 100 60]] /C [0 0 0] /BS << /W 3 >> >> << /Type /Annot /Subtype /Caret /Rect [120 20 160 80] /F 4 /C [1 0 0] /RD [5 5 5 5] >> << /Type /Annot /Subtype /Caret /Rect [165 20 195 80] /F 4  >>]
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000241 00000 n 
+0000000290 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+858
+%%EOF

@@ -20,8 +20,10 @@ PROV = {"generator": "tools/gen/convert_cases.py (every byte of the input is cho
 R = "ISO 19005-2:2011 6 (requirements)"
 
 
-def mk(cid, pdf, options, expect, rows, refs, *, via=None, doc_provider=None, note=""):
+def mk(cid, pdf, options, expect, rows, refs, *, via=None, doc_provider=None, note="", editing=None):
     args = {"options": options}
+    if editing is not None:
+        args["editing"] = editing
     if via:
         args["via"] = via
     if doc_provider:

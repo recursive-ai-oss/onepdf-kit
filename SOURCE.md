@@ -22,9 +22,24 @@
   written by `tools/gen/interpret_*.py`; the expected display list of each is recorded by `tools/record/record_interpret.py`
   from the operator semantics of the standard (`record_interpret.py --check` reports 0 differ) and never from a library's
   output. CC0.
-- `suites/interpret/fonts/`: five fonts made by `tools/gen/interpret_fonts_make.py` (fontTools 4.55.3 builds the TrueType and
+- `suites/interpret/fonts/`: the test fonts made by `tools/gen/interpret_fonts_make.py` (fontTools 4.55.3 builds the TrueType and
   OpenType files, the Type 1 program is written by the script itself). Every glyph is a rectangle or triangle listed in
-  `tools/gen/interpret_font_data.py`, so each outline is known by construction. CC0.
+  `tools/gen/interpret_font_data.py`, so each outline is known by construction; the `kit-tricky-*` fonts hold one composite
+  glyph whose second component is moved by the composite's own instructions (names chosen to trigger or not trigger the
+  library's recognition of such fonts). CC0.
+- The Type 1 and CFF font programs of the interpretation suite are not files: `tools/gen/interpret_fonts2.py` writes them byte by
+  byte (Adobe Type 1 Font Format, Technical Notes 5176 and 5177) inside each case's PDF, with a reference charstring interpreter
+  that computes the expected outlines from the same token lists. CC0.
+- `suites/interpret/fonts/core14-widths.json`: the advance widths of the 14 standard fonts, reduced by `tools/gen/interpret_core14.py`
+  from the Adobe Core 14 AFM files (Core14_AFMs.zip as mirrored at https://github.com/tecnickcom/tc-font-core14-afms, a data mirror
+  of Adobe's download; the AFM files themselves are not copied here). Derived data under Adobe's notice: "This file and the 14
+  PostScript(R) AFM files it accompanies may be used, copied, and distributed for any purpose and without charge, with or without
+  modification, provided that all copyright notices are retained; that the AFM files are not distributed without this file; that
+  all modifications to this file or any of the AFM files are prominently noted in the modified file(s); and that this paragraph is
+  not modified. Adobe Systems has no responsibility or obligation to support the use of the AFM files." The widths are a
+  modification (converted to JSON, widths only). Copyright (c) 1985 to 1997 Adobe Systems
+  Incorporated, All Rights Reserved (each AFM header lists its years); Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries; Times is a trademark of
+  Linotype-Hell AG; ITC Zapf Dingbats is a registered trademark of International Typeface Corporation.
 
 - `suites/extract/own/`: written by `tools/gen/extract_*.py` (CC0). Truth is the construction: a recorder follows each text
   operator through ISO 32000-2 9.3 and 9.4. Data the generator reads, all checked in:
@@ -137,6 +152,11 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
   (CC0) with the document writer `tagging_pdf.py` (a monospaced CC0 TrueType font from `extract_ttf.py`). Every input byte is chosen by the generator; each
   broken input breaks one named clause of ISO 14289-1 or -2, witnessed on the input by veraPDF 1.28.2 where it has a rule. Expected trees are read from the
   saved bytes with qpdf 12.4.2 and compared by the content each marked-content reference shows; the unchanged-page check uses the kit's own display-list recorder.
+  Encrypted inputs of `pdfua` are the same generated documents encrypted by `tools/gen/tag_encrypt.py` (RC4-128 and AES-256, the standard security handler
+  written from ISO 32000-2 7.6; qpdf reads each back). `tools/gen/data/structure/signed-marked-content.pdf` (CC0, SHA-256
+  `c00b7203ab84b02ba56a11fd36e1a523395b84fd7c7ec52c28b85fced8c28fe1`) is a one-page document signed once with the `sign` suite's test key by
+  `tools/gen/structure_signed.py` (openssl 3.6.2; a recipe, not part of `build.py --check`); the `tagging` suite also reads the `sign` suite's
+  `rsa-sha256` fixture.
 
 
 ## layout suite: dynamic content, images, SVG and barcodes
@@ -157,3 +177,22 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
   Each drawn symbol is also decoded by ZXing-C++ 3.2.1 from a pdfium render, and the decoded text must equal the generator's value.
 - The SVG limit cases are generated documents sized just under and just over each bound; the bounds are the ones the library's public
   documentation names (`docs/layout-svg.md`, Limits), and the `SvgLimits` XML documentation for the root-tag window.
+
+
+## hyphenation suite
+
+- `tools/gen/data/hyphenation/`: the pattern files (`hyph-<language>.pat.txt`) and exception files (`hyph-<language>.hyp.txt`) of the hyph-utf8
+  collection, https://github.com/hyphenation/tex-hyphen at commit `5684c0f51c0b81133db2efbe60a408b4155a3ff5`, copied unmodified for the 26
+  languages the library bundles (nb and nn share the patterns of the Norwegian file, which is why there is one pattern file for the three;
+  `hyph-no.hyp.txt` is the word list of the `\hyphenation` block of `hyph-no.tex`). SHA-256 of every file in `SHA256SUMS`; `fetch.sh` recreates
+  them from the pinned commit and checks the sums. Each file is under its own permissive licence, recorded in `NOTICES.txt` (the leading comment
+  of each source file, verbatim; some offer MIT beside LPPL or GPL alternatives we do not rely on): MIT for British English, German (1996, 1901, Swiss 1901), French, Spanish, Italian, Dutch, Polish, Danish,
+  Slovak, Slovenian, Lithuanian, Estonian, Ukrainian, Greek (monotonic), Latin, Welsh and Irish; "copying and distribution permitted in any
+  medium provided the notice is preserved" for American English and the Norwegian files; BSD 3-clause for Portuguese; the author's BSD-style terms
+  for Bulgarian; the Unlicense for Galician. The licence of a language is read from its file's header, never from the library under test.
+  The Swedish, Finnish, Icelandic, Catalan, Croatian, Russian, Turkish, Esperanto, Czech, Hungarian, Latvian and Romanian files are not used: their
+  terms are not permissive enough.
+- `suites/hyphenation/own/`: written by `tools/gen/hyph_cases.py` and `tools/gen/hyph_layout.py` (CC0). Expected break points are computed by
+  `tools/gen/hyph_ref.py`, a small implementation of Liang's algorithm (F. M. Liang, "Word Hy-phen-a-tion by Com-put-er", Stanford 1983, and the
+  pattern rules of The TeXbook, appendix H), applied to the files above; the default minimums are those the files' headers state. No library's
+  answer is used. The words of each language are ordinary vocabulary chosen in the generator plus the exception words of the pattern files.

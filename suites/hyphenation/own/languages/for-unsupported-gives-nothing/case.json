@@ -1,0 +1,31 @@
+{
+ "id": "own:hyphenation/languages/for-unsupported-gives-nothing",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Hyphenators.For gives null when none is bundled"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "xx",
+   "words": [
+    "hyphenation"
+   ]
+  }
+ },
+ "expect": {
+  "value": null
+ }
+}

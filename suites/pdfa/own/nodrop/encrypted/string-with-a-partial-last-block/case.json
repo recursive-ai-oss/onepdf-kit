@@ -1,0 +1,64 @@
+{
+ "id": "own:pdfa/nodrop/encrypted/string-with-a-partial-last-block",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.6.3",
+  "ISO 19005-2:2011 6.1.7"
+ ],
+ "tags": [
+  "feature:pdfa.check",
+  "feature:pdfa.nodrop",
+  "feature:pdfa.save"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "the Info title's ciphertext is cut to 21 bytes (an IV and a partial block): a string the save would write from half its text"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "check",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    },
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     },
+     "encryption": "remove"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "reports": {
+   "0": {
+    "violations": {
+     "named_object": true
+    }
+   }
+  },
+  "failures": [
+   {
+    "step": 1,
+    "kind": "pdfa"
+   }
+  ],
+  "outputs": []
+ }
+}

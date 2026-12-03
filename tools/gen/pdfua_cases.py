@@ -154,5 +154,5 @@ def cases() -> list:
 
 
 def _more() -> list:
-    from . import pdfua_cases2
-    return pdfua_cases2.cases()
+    from . import pdfua_cases2, pdfua_cases3
+    return pdfua_cases2.cases() + pdfua_cases3.cases()
