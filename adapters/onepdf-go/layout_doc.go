@@ -1,0 +1,196 @@
+package main
+
+import (
+	"bytes"
+	"errors"
+
+	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/layout"
+)
+
+// lcDocumentID is the fixed document ID of every layout output, so two layouts of one description are the same bytes.
+var lcDocumentID = []byte{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}
+
+var lcPageSlots = []string{"header", "footer", "first_page_header", "first_page_footer", "even_page_header", "even_page_footer",
+	"background", "foreground", "content"}
+
+// lcDoc is a composed document with the PDF options its description sets.
+type lcDoc struct {
+	doc  *layout.Document
+	opts []layout.PDFOption
+	w    []onepdf.WriterOption
+}
+
+// lcCompose builds the library's document from a description.
+func lcCompose(desc map[string]any, inputs map[string][]byte) *lcDoc {
+	b := &lcBuilder{inputs: inputs}
+	reg, err := lcFonts(lcObj(desc["fonts"]), inputs, false)
+	if err != nil {
+		panic(lcError{err})
+	}
+	d := &layout.Document{Fonts: reg}
+	out := &lcDoc{doc: d}
+	for _, k := range sortedKeys(desc) {
+		v := desc[k]
+		switch k {
+		case "fonts", "pages":
+		case "direction":
+			d.Direction = lcDirection(lcStr(v))
+		case "default_text_style":
+			d.DefaultStyle = b.styleList(v)
+		case "tagged":
+			if !lcBool(v) {
+				d.Options.Untagged = true
+			}
+		case "title":
+			out.opts = append(out.opts, layout.WithTitle(lcStr(v)))
+		case "author":
+			out.opts = append(out.opts, layout.WithAuthor(lcStr(v)))
+		case "subject":
+			out.opts = append(out.opts, layout.WithSubject(lcStr(v)))
+		case "keywords":
+			out.opts = append(out.opts, layout.WithKeywords(lcStr(v)))
+		case "language":
+			out.opts = append(out.opts, layout.WithLanguage(lcStr(v)))
+		case "widows_and_orphans":
+			a := lcArr(v)
+			d.Options.Widows, d.Options.Orphans = lcInt(a[0]), lcInt(a[1])
+		case "max_pages":
+			d.Options.MaxPages = lcInt(v)
+		case "debug":
+			d.Options.Debug = lcBool(v)
+		case "line_breaking":
+			if lcStr(v) == "knuth_plass" {
+				b.breaking = layout.BreakKnuthPlass
+			}
+		case "options":
+			out.options(b, d, lcObj(v))
+		default:
+			lcFail("document setting %s", k)
+		}
+	}
+	for _, p := range lcArr(desc["pages"]) {
+		d.Sections = append(d.Sections, b.section(lcObj(p)))
+	}
+	return out
+}
+
+func (o *lcDoc) options(b *lcBuilder, d *layout.Document, m map[string]any) {
+	for _, k := range sortedKeys(m) {
+		v := m[k]
+		switch k {
+		case "tagged":
+			d.Options.Untagged = !lcBool(v)
+		case "debug":
+			d.Options.Debug = lcBool(v)
+		case "max_pages":
+			d.Options.MaxPages = lcInt(v)
+		case "widows":
+			d.Options.Widows = lcInt(v)
+		case "orphans":
+			d.Options.Orphans = lcInt(v)
+		case "line_break_mode":
+			if lcStr(v) == "knuth_plass" {
+				b.breaking = layout.BreakKnuthPlass
+			}
+		case "knuth_plass":
+			kp := lcKnuthPlass(lcObj(v))
+			b.kp = &kp
+		default:
+			lcFail("document option %s", k)
+		}
+	}
+}
+
+func (b *lcBuilder) styleList(v any) layout.TextStyle {
+	var st layout.TextStyle
+	for _, call := range lcArr(v) {
+		ca := lcArr(call)
+		if len(ca) == 0 {
+			ca = []any{call}
+		}
+		b.styleCall(&st, lcStr(ca[0]), ca[1:])
+	}
+	return st
+}
+
+func lcNumberStyleOf(s string) layout.NumberStyle { return lcNumberStyle(s) }
+
+func (b *lcBuilder) section(p map[string]any) *layout.Section {
+	s := &layout.Section{}
+	var style *layout.TextStyle
+	landscape, portrait := false, false
+	for _, k := range sortedKeys(p) {
+		v := p[k]
+		switch k {
+		case "size":
+			a := lcArr(v)
+			s.Size = layout.Size{W: lcLen(a[0]), H: lcLen(a[1])}
+		case "margin":
+			a, ok := v.([]any)
+			if !ok {
+				a = []any{v}
+			}
+			s.Margin = lcInsets(a)
+		case "direction":
+			s.Direction = lcDirection(lcStr(v))
+		case "landscape":
+			landscape = lcBool(v)
+		case "portrait":
+			portrait = lcBool(v)
+		case "number_style":
+			s.NumberStyle = lcNumberStyleOf(lcStr(v))
+		case "start_number":
+			s.StartNumber = lcInt(v)
+		case "label_prefix":
+			s.LabelPrefix = lcStr(v)
+		case "default_text_style":
+			st := b.styleList(v)
+			style = &st
+		case "print":
+			lcFail("print geometry")
+		}
+	}
+	if s.Size == (layout.Size{}) {
+		s.Size = layout.A4
+	}
+	if landscape && s.Size.W < s.Size.H || portrait && s.Size.W > s.Size.H {
+		s.Size = layout.Size{W: s.Size.H, H: s.Size.W}
+	}
+	slot := func(name string) layout.Element {
+		m := lcObj(p[name])
+		if m == nil {
+			return nil
+		}
+		e := b.node(m)
+		if style != nil {
+			e = layout.WithStyle{Style: *style, Child: e}
+		}
+		return e
+	}
+	s.Header, s.Footer = slot("header"), slot("footer")
+	s.FirstHeader, s.FirstFooter = slot("first_page_header"), slot("first_page_footer")
+	s.EvenHeader, s.EvenFooter = slot("even_page_header"), slot("even_page_footer")
+	s.Background, s.Foreground, s.Content = slot("background"), slot("foreground"), slot("content")
+	return s
+}
+
+// lcError carries an error out of lcCompose.
+type lcError struct{ err error }
+
+// lcWrite lays the document out and returns the PDF bytes.
+func (d *lcDoc) write() ([]byte, []layout.Diagnostic, error) {
+	var buf bytes.Buffer
+	opts := append([]layout.PDFOption{layout.WithWriterOptions(onepdf.WithWriterDocumentID(lcDocumentID))}, d.opts...)
+	diags, err := d.doc.WritePDF(&buf, opts...)
+	return buf.Bytes(), diags, err
+}
+
+func lcErrorResult(err error) result {
+	msg := err.Error()
+	switch {
+	case errors.Is(err, layout.ErrOverflow):
+		msg = "PdfLayoutException: " + msg
+	}
+	return errorResult("other", msg)
+}

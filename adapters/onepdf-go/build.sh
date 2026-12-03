@@ -8,7 +8,10 @@ dir=$(cd "$(dirname "$0")" && pwd)
 out=${KIT_OUT:-$dir/../../out}/adapters/onepdf-go
 mkdir -p "$out"
 lib=$(cd "$ONEPDF_GO" && pwd)
-printf "go 1.24\n\nuse (\n\t%s\n\t%s\n\t%s\n)\n" "$dir" "$lib" "$lib/fonts" > "$out/go.work"
+# ONEFONT_GO names an onefont-go checkout when the library is built against one instead of the published module.
+extra=""
+if [ -n "${ONEFONT_GO:-}" ]; then extra=$(printf "\t%s\n" "$(cd "$ONEFONT_GO" && pwd)"); fi
+printf "go 1.24\n\nuse (\n\t%s\n\t%s\n\t%s\n%s\n)\n" "$dir" "$lib" "$lib/fonts" "$extra" > "$out/go.work"
 export GOWORK="$out/go.work" GOTOOLCHAIN=${GOTOOLCHAIN:-local}
 cd "$dir"
 exec go build -o "$out/adapter" .
