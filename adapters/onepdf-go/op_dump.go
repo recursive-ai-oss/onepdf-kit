@@ -53,6 +53,12 @@ func opDump(c *call) result {
 	if pw := argString(c.req.Args, "open.password"); pw != "" {
 		open["password"], _ = json.Marshal(pw)
 	}
+	clear(dataFor)
+	var wanted []int
+	json.Unmarshal(c.req.Args["data_for"], &wanted)
+	for _, n := range wanted {
+		dataFor[n] = true
+	}
 	doc, closeFn, err := openFrom(c.input, open)
 	if err != nil {
 		return fromError(err)
