@@ -1,0 +1,46 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  begin-softmask id=1 type=luminosity bbox=0 0 100 100 bc=null tr=null trtable=none
+    gs ctm=[1 0 0 -1 0 200] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 200] fill=gray(1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 50 0 L 50 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 200] fill=gray(0.5) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 50 0 L 100 0 L 100 100 L 50 100 Z
+    pop-clip
+  end-softmask
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=1 ais=0 op=000
+  fill nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+  begin-softmask id=2 type=alpha bbox=10 0 110 100 bc=null tr=null trtable=none
+    gs ctm=[1 0 0 -1 110 200] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+      fill nonzero M 0 0 L 100 0 L 100 50 L 0 50 Z
+    pop-clip
+  end-softmask
+  gs ctm=[1 0 0 -1 100 200] fill=rgb(0 0 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=2 ais=0 op=000
+  fill nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+  begin-softmask id=3 type=luminosity bbox=0 0 100 100 bc=[0.25] tr=<</C0 [1] /C1 [0] /Domain [0 1] /FunctionType 2 /N 1>> trtable=fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100
+    gs ctm=[1 0 0 -1 0 100] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 100] fill=gray(1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 50 0 L 50 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 0 100] fill=gray(0.5) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 50 0 L 100 0 L 100 100 L 50 100 Z
+    pop-clip
+  end-softmask
+  gs ctm=[1 0 0 -1 0 100] fill=rgb(0 0.5 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=3 ais=0 op=000
+  fill nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+  begin-softmask id=4 type=luminosity bbox=0 0 100 100 bc=null tr=stream<</Domain [0 1] /FunctionType 4 /Length 11 /Range [0 1]>> trtable=00000000000000000000000001010101010101010202020202020303030304040404050505050606060707070808080909090a0a0b0b0b0c0c0d0d0e0e0f0f1010111112121313141415151617171818191a1a1b1c1c1d1e1e1f202021222323242526262728292a2a2b2c2d2e2f2f30313233343536373838393a3b3c3d3e3f4041424344454647494a4b4c4d4e4f5051525455565758595b5c5d5e5f61626364666768696b6c6d6f70717374757778797b7c7e7f808283858688898b8c8e8f9192949597989a9b9d9ea0a2a3a5a6a8aaabadafb0b2b4b5b7b9babcbec0c1c3c5c7c8cacccecfd1d3d5d7d9dadcdee0e2e4e6e8e9ebedeff1f3f5f7f9fbfdff
+    gs ctm=[1 0 0 -1 100 100] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    clip nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 100 100] fill=gray(1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 0 0 L 50 0 L 50 100 L 0 100 Z
+      gs ctm=[1 0 0 -1 100 100] fill=gray(0.5) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+      fill nonzero M 50 0 L 100 0 L 100 100 L 50 100 Z
+    pop-clip
+  end-softmask
+  gs ctm=[1 0 0 -1 100 100] fill=rgb(0.5 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=4 ais=0 op=000
+  fill nonzero M 0 0 L 100 0 L 100 100 L 0 100 Z
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 0 90 L 10 90 L 10 100 L 0 100 Z
+end-page

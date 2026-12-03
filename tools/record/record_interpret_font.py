@@ -23,6 +23,7 @@ AGL = {"space": 0x20, "exclam": 0x21, "quotedbl": 0x22, "numbersign": 0x23, "dol
 for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz":
     AGL[c] = ord(c)
 
+MAC_HI = {0x8E: 0xE9, 0xA5: 0x2022, 0xCA: 0xA0, 0x80: 0xC4, 0x87: 0xE1}
 CP1252_HI = {0x80: 0x20AC, 0x82: 0x201A, 0x83: 0x192, 0x84: 0x201E, 0x85: 0x2026, 0x86: 0x2020, 0x87: 0x2021, 0x88: 0x2C6,
              0x89: 0x2030, 0x8A: 0x160, 0x8B: 0x2039, 0x8C: 0x152, 0x8E: 0x17D, 0x91: 0x2018, 0x92: 0x2019, 0x93: 0x201C,
              0x94: 0x201D, 0x95: 0x2022, 0x96: 0x2013, 0x97: 0x2014, 0x98: 0x2DC, 0x99: 0x2122, 0x9A: 0x161, 0x9B: 0x203A,
@@ -232,6 +233,8 @@ class Font:
                     return chr(CP1252_HI[code])
                 if 160 <= code <= 255:
                     return chr(code)
+            if (self.encname == "MacRomanEncoding" or (self.sfnt is not None and (1, 0) in self.sfnt.cmaps and (3, 1) not in self.sfnt.cmaps)) and code in MAC_HI:
+                return chr(MAC_HI[code])
         return None
 
     def _gid_simple(self, code: int):
@@ -241,7 +244,8 @@ class Font:
         symbolic = bool(self.flags & 4) and not (self.flags & 32)
         if not symbolic and (3, 1) in cm:
             n = self.names.get(code)
-            u = glyph_name_unicode(n) if n else (code if 32 <= code < 127 else None)
+            ch = self._uni_simple(code) if n is None else None
+            u = glyph_name_unicode(n) if n else (ord(ch) if ch else None)
             if u is not None:
                 return cm[(3, 1)].get(u, 0)
         if (3, 0) in cm:
@@ -314,7 +318,7 @@ class Font:
                 i += 5
         desc = r(df.get("FontDescriptor")) or {}
         key, prog = self._program(desc)
-        if prog and key == "FontFile2":
+        if prog and (key == "FontFile2" or prog[:4] == b"OTTO"):
             self.sfnt = Sfnt(prog)
         c2g = r(df.get("CIDToGIDMap"))
         self.c2g = decode_stream(pdf, c2g)[0] if isinstance(c2g, Stream) else None
@@ -335,6 +339,12 @@ class Font:
                 gid = None
             w = self.w.get(cid, self.dw) / 1000.0
             uni = self.tounicode.get(code) if self.tounicode else None
+            if uni is None and self.sfnt is not None and gid:
+                # no ToUnicode entry: the embedded font's own Unicode cmap, read backwards (the family's Unicode chain)
+                cm = self.sfnt.cmaps.get((3, 1)) or self.sfnt.cmaps.get((3, 10)) or {}
+                back = {g_: c_ for c_, g_ in sorted(cm.items(), reverse=True)}
+                if gid in back:
+                    uni = chr(back[gid])
             v = None
             if self.vertical:
                 w1v = self.w2.get(cid)
@@ -368,10 +378,11 @@ class Font:
         ctx.pbase = gm
         u = self._uni_simple(gl.code)
         adv = gl.w
-        head = f"begin-glyph font={fmt_name(g.fontname)} code={gl.code} name={name if name else 'none'} adv={fmt(adv)}"
+        head = f"begin-glyph font={fmt_name(g.fontname)} code={gl.code} name={fmt_name(name) if name else 'none'} adv={fmt(adv)}"
         if u:
             head += " u=" + u.encode("utf-8").hex()
-        rec.put_gs(g) if False else None
+        rec.last_gs = None
+        rec.put_gs(fg)
         rec.open(head)
         saved = rec.last_gs
         rec.last_gs = None

@@ -1,0 +1,31 @@
+{
+ "id": "own:interpret/font/opentype-cid",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.7.4.2 (CIDFontType0 with an OpenType CFF program: the CID is the glyph index), 9.9 (embedded fonts)"
+ ],
+ "tags": [
+  "feature:interpret.font.opentype"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids"
+  ]
+ }
+}

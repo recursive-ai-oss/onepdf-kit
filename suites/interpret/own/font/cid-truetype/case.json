@@ -1,0 +1,29 @@
+{
+ "id": "own:interpret/font/cid-truetype",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.7 (composite fonts), 9.7.4.3 (glyph metrics in CIDFonts), 9.7.4.2 (CIDToGIDMap)"
+ ],
+ "tags": [
+  "feature:interpret.font.cid",
+  "feature:interpret.font.truetype"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

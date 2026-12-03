@@ -1,0 +1,8 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F1 size=10 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 180] vert=0 adv=84 0 codes=436f757269657220697320363030 glyphs=[67@0,0,0.6:u43 111@6,0,0.6:u6f 117@12,0,0.6:u75 114@18,0,0.6:u72 105@24,0,0.6:u69 101@30,0,0.6:u65 114@36,0,0.6:u72 32@42,0,0.6:u20 105@48,0,0.6:u69 115@54,0,0.6:u73 32@60,0,0.6:u20 54@66,0,0.6:u36 48@72,0,0.6:u30 48@78,0,0.6:u30]
+  text font=/F2 size=10 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 166] vert=0 adv=24 0 codes=41422043 glyphs=[65@0,0,0.7:u41 66@7,0,0.8:u42 32@15,0,0:u20 67@15,0,0.9:u43]
+  text font=/F3 size=10 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 152] vert=0 adv=11.5 0 codes=78797a glyphs=[120@0,0,0.5:u78 121@5,0,0.4:u79 122@9,0,0.25:u7a]
+  text font=/F4 size=10 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 138] vert=0 adv=14.55 0 codes=41424344 glyphs=[65@0,0,0.333:u41 66@3.33,0,0.444:u42 67@7.77,0,0.555:u43 68@13.32,0,0.123:u44]
+end-page

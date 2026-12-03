@@ -1,0 +1,66 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F1 size=20 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 150] vert=0 adv=34 0 codes=414243 glyphs=[65@0,0,0.6 66@12,0,0.7 67@26,0,0.4]
+  gs ctm=[0.02 0 0 -0.02 10 50] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F1 code=65 name=/sq adv=0.6
+    gs ctm=[0.02 0 0 -0.02 10 50] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 500 0 L 500 700 L 0 700 Z
+  end-glyph
+  gs ctm=[0.02 0 0 -0.02 22 50] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F1 code=66 name=/tri adv=0.7
+    gs ctm=[0.02 0 0 -0.02 22 50] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 600 0 L 600 600 L 0 600 Z
+    gs ctm=[0.02 0 0 -0.02 22 50] fill=rgb(0 0 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 100 100 L 500 100 L 300 500
+  end-glyph
+  gs ctm=[0.02 0 0 -0.02 36 50] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F1 code=67 name=/cc adv=0.4
+    gs ctm=[0.02 0 0 -0.02 36 50] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 300 0 L 150 300
+    gs ctm=[0.02 0 0 -0.02 36 50] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=20 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    stroke M 0 0 L 300 300
+  end-glyph
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F1 size=20 mode=0 tc=2 tw=0 th=0.5 rise=0 tm=[1 0 0 1 10 110] vert=0 adv=15 0 codes=4142 glyphs=[65@0,0,0.6 66@7,0,0.7]
+  gs ctm=[0.01 0 0 -0.02 10 90] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F1 code=65 name=/sq adv=0.6
+    gs ctm=[0.01 0 0 -0.02 10 90] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 500 0 L 500 700 L 0 700 Z
+  end-glyph
+  gs ctm=[0.01 0 0 -0.02 17 90] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F1 code=66 name=/tri adv=0.7
+    gs ctm=[0.01 0 0 -0.02 17 90] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 600 0 L 600 600 L 0 600 Z
+    gs ctm=[0.01 0 0 -0.02 17 90] fill=rgb(0 0 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 100 100 L 500 100 L 300 500
+  end-glyph
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(0.2 0.6 0.2) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F1 size=20 mode=3 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 25 110] vert=0 adv=12 0 codes=41 glyphs=[65@0,0,0.6]
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F1 size=20 mode=0 tc=0 tw=0 th=1 rise=5 tm=[1 0 0 1 10 70] vert=0 adv=20 0 codes=4341 glyphs=[67@0,0,0.4 65@8,0,0.6]
+  gs ctm=[0.02 0 0 -0.02 10 125] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F1 code=67 name=/cc adv=0.4
+    gs ctm=[0.02 0 0 -0.02 10 125] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 300 0 L 150 300
+    gs ctm=[0.02 0 0 -0.02 10 125] fill=rgb(1 0 0) stroke=gray(0) lw=20 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    stroke M 0 0 L 300 300
+  end-glyph
+  gs ctm=[0.02 0 0 -0.02 18 125] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F1 code=65 name=/sq adv=0.6
+    gs ctm=[0.02 0 0 -0.02 18 125] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 500 0 L 500 700 L 0 700 Z
+  end-glyph
+  gs ctm=[1 0 0 -1 0 200] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F2 size=2 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 100 40] vert=0 adv=2 0 codes=4141 glyphs=[65@0,0,0.5 65@1,0,0.5]
+  gs ctm=[0.1 0 0 -0.1 100 160] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F2 code=65 name=/sq adv=0.5
+    gs ctm=[0.1 0 0 -0.1 100 160] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 500 0 L 500 700 L 0 700 Z
+  end-glyph
+  gs ctm=[0.1 0 0 -0.1 101 160] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  begin-glyph font=/F2 code=65 name=/sq adv=0.5
+    gs ctm=[0.1 0 0 -0.1 101 160] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 0 0 L 500 0 L 500 700 L 0 700 Z
+  end-glyph
+end-page

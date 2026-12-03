@@ -263,7 +263,8 @@ class Rec:
         if not o.get("apply_rotation", True):
             rot = 0
         unit = num(pdf.res(pg.get("UserUnit", 1)), 1.0) if o.get("apply_user_unit", True) else 1.0
-        scale = unit * o.get("scale", 1.0) * (o.get("dpi", 72.0) / 72.0)
+        dpi = o.get("dpi", 0.0)
+        scale = unit * (dpi / 72.0 if dpi > 0 else o.get("scale", 1.0))
         x0, y0, x1, y1 = box
         s = scale
         w, h = (x1 - x0) * s, (y1 - y0) * s

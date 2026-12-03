@@ -318,7 +318,7 @@ def set_extgstate(self: Rec, g: GState, res: dict, name: str, ctx: Ctx) -> None:
             pass
         elif k == "SMask":
             if isinstance(v, dict):
-                g.sm_desc = {"id": None, "dict": v, "ctm": list(g.ctm)}
+                g.sm_desc = {"id": None, "dict": v, "ctm": list(g.ctm), "state": g.copy()}
                 g.sm = -1   # replaced by the id at definition
             else:
                 g.sm_desc = None
@@ -423,14 +423,14 @@ def define_softmask(self: Rec, g: GState) -> None:
     trs = "null"
     table = "none"
     if tr is not None and not (isinstance(tr, Name) and tr == "Identity"):
-        trs = obj_text(pdf, d.get("TR")) if not isinstance(tr, Stream) else obj_text(pdf, d.get("TR"))
+        trs = obj_text(pdf, tr)
         f = Function(pdf, d.get("TR"))
         table = "".join("%02x" % int(clip(math.floor(clip(f([i / 255.0])[0], 0.0, 1.0) * 255.0 + 0.5), 0, 255)) for i in range(256))
     elif isinstance(tr, Name):
         trs = "/Identity"
-    bcs = obj_text(pdf, d.get("BC")) if bc is not None else "null"
+    bcs = obj_text(pdf, bc) if bc is not None else "null"
     self.emit_raw_open(f"begin-softmask id={sd['id']} type={t} bbox={box_text(bbox_of(fm, bbox))} bc={bcs} tr={trs} trtable={table}")
-    mg = g.copy()
+    mg = sd["state"].copy()
     mg.fa = mg.sa = 1.0
     mg.bm = "Normal"
     mg.sm = 0
@@ -488,6 +488,9 @@ def do_xobject(self: Rec, g: GState, res: dict, name: str, ctx: Ctx) -> None:
     sub = Ctx(uncolored=ctx.uncolored, kind="form")
     sub.pbase = fg.ctm
     is_group = isinstance(grp, dict) and pdf.res(grp.get("S")) == "Transparency"
+    # A group that cannot change the result (not isolated, not knockout, opaque, normal blend, no soft mask) is not reported.
+    if is_group and not (pdf.res(grp.get("I", False)) or pdf.res(grp.get("K", False)) or g.fa < 1 or g.bm != "Normal" or g.sm):
+        is_group = False
     if is_group:
         iso = 1 if pdf.res(grp.get("I", False)) else 0
         ko = 1 if pdf.res(grp.get("K", False)) else 0
@@ -592,7 +595,7 @@ def show_string(self: Rec, g: GState, res: dict, s: bytes, tm: list, ctx: Ctx):
             oy += adv[1]
         else:
             positions.append((ox, g.rise))
-            parts.append(gl.text(ox, g.rise))
+            parts.append(gl.text(ox, 0.0))
             ox += (float(gl.w * fs) + g.tc + wsp) * th
     advx, advy = (ox, oy)
     if g.mode != 3 or True:
