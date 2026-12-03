@@ -1,0 +1,64 @@
+{
+ "id": "own:pdfa/nodrop/encrypted/stream-with-a-invalid-padding",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.6.3 (AES: IV and PKCS#7 padding)",
+  "ISO 19005-2:2011 6.1.7 and 6.2 (nothing is silently dropped)"
+ ],
+ "tags": [
+  "feature:pdfa.check",
+  "feature:pdfa.nodrop",
+  "feature:pdfa.save"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "the last block of the content stream decrypts to a padding length above 16: the check and the save name the object and the save writes nothing"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "check",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    },
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     },
+     "encryption": "remove"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "reports": {
+   "0": {
+    "violations": {
+     "named_object": true
+    }
+   }
+  },
+  "failures": [
+   {
+    "step": 1,
+    "kind": "pdfa"
+   }
+  ],
+  "outputs": []
+ }
+}

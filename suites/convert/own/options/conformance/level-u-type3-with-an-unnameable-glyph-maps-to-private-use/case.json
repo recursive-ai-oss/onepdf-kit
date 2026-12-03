@@ -1,0 +1,64 @@
+{
+ "id": "own:convert/options/conformance/level-u-type3-with-an-unnameable-glyph-maps-to-private-use",
+ "suite": "convert",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.2.11.7.2",
+  "Unicode 15 section 23.5 (private-use area)"
+ ],
+ "tags": [
+  "feature:convert.changes",
+  "feature:convert.document",
+  "feature:convert.options.conformance"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "generator": "tools/gen/convert_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every converted file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every converted file; what was removed is read from the file as qpdf writes it",
+  "note": "the glyph is named kitglyph: no character follows from the name, so a private-use code point is written and a warning says so"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "conformance": "U"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "verapdf": "2u",
+    "xmp": {
+     "part": "2",
+     "conformance": "U"
+    },
+    "header_version": "1.7",
+    "grep": {
+     "present": [
+      "/ToUnicode"
+     ]
+    }
+   }
+  ],
+  "warnings": {
+   "match": [
+    "private.use"
+   ]
+  },
+  "changes": {
+   "has": [
+    {
+     "kind": "FontsRepaired",
+     "min": 1
+    }
+   ]
+  }
+ }
+}

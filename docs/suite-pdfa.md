@@ -16,10 +16,11 @@ provider), `steps`:
 | `prepare` | `options` | `PreparePdfA`; the answer lists what is still wrong |
 | `name` | `options` | `PdfAOptions.Name` |
 | `xmp` | | the document's `Xmp`: `present`, `well_formed`, `part`, `conformance`, `title` |
-| `save` | `options`, `pdfa: false` (a save without a profile), `pdfua: true`, `encryption` (`keep`, `remove`, `set`), `document_id` as hex | `Save` with `PdfSaveOptions.PdfA`; the answer names the `output` |
+| `save` | `options`, `pdfa: false` (a save without a profile), `pdfua: true`, `encryption` (`keep`, `remove`, `set`), `document_id` as hex, `incremental: true` | `Save` (or `SaveIncremental`) with `PdfSaveOptions.PdfA`; the answer names the `output` |
 
 A violation is `{clause, message, object, page}` (`-1` when it concerns the file or no page). A refused save is a failure of kind
-`pdfa` and its step carries `violations`; the document stays in memory with the repairs made.
+`pdfa` and its step carries `violations`; the document stays in memory with the repairs made. A case may expect the kind `*` for a refusal whose
+exception type the library's documentation leaves open.
 
 ## Judging
 
@@ -37,6 +38,9 @@ refused calls) and then judged by `tools/onepdf_kit/ops/pdfa_judge.py`:
   parent), with `named_object`, `objects`, `object_any`, `page`; `reports_equal` (two steps list the same); the other keys compared
   to the step report (`name`, `present`, `part`, ...). Every violation must carry a message.
 - Every refusal expects `outputs: []`: nothing is written.
+- `either: true` (a case with one `save` step): the library may refuse the save with reasons (each with a clause and a message, nothing written) or write a
+  file that veraPDF accepts for `output.verapdf`; `input_verapdf` proves the input breaks the clause the case names. These are the cases for the
+  clauses the library documents as not checked: the standard allows either outcome, the library writes the file, so each is a recorded deviation.
 
 Expectations are the clauses of ISO 19005-2 and -3 (named in `refs`); the library's answer is never an expectation. The 30 seed cases
 (`suites/pdfa/seed/verapdf`) are veraPDF corpus files for PDF/A-2a, 2b, 2u and 3b recorded by `tools/record/pdfa_seeds.py`: a file
@@ -50,15 +54,12 @@ documentation lists as checked.
 
 ## Not covered
 
-- Clauses the library's documentation lists as not checked (6.1.6, 6.1.8, 6.1.12 signature references, 6.2.4.4, 6.2.8.3, 6.2.11.4.1-2
-  glyph presence in foreign font programs, 6.2.11.5, 6.2.11.6, 6.4.3, 6.6.2.3 extension schemas, 6.9 `/Order`), except where the
-  generated inputs hit them by accident. The seed cases leave those clauses out of the library's expectation.
-- 6.1.13 limits other than graphics-state depth and 32-bit integers; page-box sizes; names and strings over their limits.
-- A level A file's structure beyond "a tree exists, a language exists" (the tagging and structure suites own that), and PDF/UA-1
-  conformance of a level A save beyond what veraPDF `ua1` reports on one small document.
-- A full PDF/A save of documents made with `AddFont` subsets from the layout package, blend modes with transparency groups, filled forms and
-  attachments of part 3 (the convert suite covers part 3 attachments; the create and forms suites own those documents).
-- `CancellationToken` parameters; `SaveIncremental` with a profile (the library refuses it; the kit does not state that).
-- A refusal for an undecryptable stream (the nodrop cases use corrupt Flate, a cut-off font program and missing objects, not damaged
-  AES padding).
-- veraPDF's verdict is the witness for its own flavours only; PDF/A-1, -4 and level A of part 3 beyond one case are not exercised.
+- Object counts above 8,388,607 (6.1.13): veraPDF 1.28.2 accepts a file whose highest object number is 8,388,608 and the clause needs that many real
+  objects (a file over 100 MB), which the kit does not ship or generate. Array and dictionary capacities are not judged: veraPDF 1.28.2 has no rule for them.
+- 6.1.8 beyond font names: veraPDF 1.28.2 reports invalid UTF-8 only in font names, so that is the only place the case can prove the input broken.
+- A level A file's structure beyond "a tree exists, a language exists" and PDF/UA-1 conformance of a level A save beyond one small document: the
+  structure and PDF/UA suites own those.
+- A full PDF/A save of documents made with `AddFont` subsets from the layout package: the layout and create suites make those documents; this suite saves
+  fonts through `AddFont` (`font_text`) and through the standard fonts.
+- `CancellationToken` parameters: the protocol has no way to cancel a call.
+- PDF/A-1 and PDF/A-4: the library writes and checks parts 2 and 3 only.

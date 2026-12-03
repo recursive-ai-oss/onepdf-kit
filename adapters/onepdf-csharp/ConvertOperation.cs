@@ -62,7 +62,7 @@ internal sealed class ConvertOperation : IOperation
                     }
                 case "document":
                     {
-                        PdfOpenOptions oo = new() { Password = opts.Password, AllowEditing = true };
+                        PdfOpenOptions oo = new() { Password = opts.Password, AllowEditing = !(args.TryGetProperty("editing", out JsonElement ed) && ed.ValueKind == JsonValueKind.False) };
                         using PdfDocument doc = PdfDocument.Open(req.Input, oo);
                         SetDocumentProvider(doc, args);
                         using var ms = new MemoryStream();

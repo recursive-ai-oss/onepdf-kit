@@ -7,7 +7,7 @@ result says it did. One operation, `pdfa_convert`. veraPDF is the witness for ev
 
 `input` is the file. `args`: `via` (`stream` default: `PdfAConverter.Convert(Stream, Stream)`; `document`:
 `PdfDocument.ConvertToPdfA(Stream)` on an open editable document; `path` and `document_path`: the path forms, with an output file that
-already exists), `document_provider` (`package`: the open document's `FontProvider`), `options`: `part` (2 or 3), `conformance`
+already exists), `document_provider` (`package`: the open document's `FontProvider`), `editing` (`false`: the document is opened read-only for the `document` forms), `options`: `part` (2 or 3), `conformance`
 (`B`, `U`, `A`), `substitute_fonts`, `unknown_fonts`, `remove_forbidden` (all default true), `document_id` (hex), `language`,
 `password`, `provider` (`package`: `PdfAConversionOptions.FontProvider`).
 
@@ -22,8 +22,8 @@ As for `pdfa` (docs/suite-pdfa.md): read-back (`qpdf --check`), `outputs[0].vera
 
 - `changes`: `has` (`kind` with a minimum `min` count), `lacks` (kinds that must not be listed), `empty`. Every listed change must carry a
   description. `warnings`: `empty` or `match` (regular expressions, one warning each). `profile`, `bytes_written` (0 for a refusal).
-- `either: true` (the seed cases): the file may convert or be refused. A converted file must satisfy veraPDF for the flavour and `qpdf`; a refusal
-  must list reasons that each have a clause and a message, and write nothing.
+- `either: true` (the seed cases and the inputs whose damage a conversion may repair or refuse): `input_verapdf` proves the input breaks the clause the case names. The file
+  may convert or be refused. A converted file must satisfy veraPDF for the flavour and `qpdf`; a refusal must list reasons that each have a clause and a message, and write nothing.
 
 A refusal case also proves its input: veraPDF must fail the named clause on the input. Where the library is stricter than veraPDF (two
 colour boxes with APPROX 1 in a JPEG 2000 file), the expectation follows the clause and the case records that veraPDF accepts the input.
@@ -39,14 +39,7 @@ rows).
 
 ## Not covered
 
-- Every repair the library documents is exercised once or twice; not covered: form-field entries dropped with their annotations, remote
-  go-to actions turned into plain file names, `/Order` completion and duplicate optional-content names, `/TR2`, non-standard rendering
-  intents in graphics states, `OPI`, the 12-unit width cap for CFF and Type 3 fonts and for `/W` arrays (only a simple TrueType font's
-  `/Widths`), CIDSet, CharSet and CIDToGIDMap repairs, TrueType symbolic flag repairs.
-- Refusals not exercised: Separation names with `DeviceN` and no `/Colorants`, a damaged ICC profile, malformed hexadecimal strings, numbers and
-  names beyond ISO 19005-2 6.1.13 limits other than a 32-bit integer, Type 3 width mismatches, a symbolic TrueType program with several
-  cmap subtables, CMaps with another `WMode` or ids over 65535, and the JPEG 2000 header inconsistency.
-- Level U for Type 3 fonts and CID fonts with predefined CJK collections.
-- Encrypted input with an owner-only password or AES-256 (the decrypt suite covers opening); the conversion cases use AES-128 with a user password.
-- Conversion of files opened without editing (the library requires editing and the kit always opens with editing).
+- JPEG 2000 header inconsistencies other than a missing JP2 Header or Signature box and a Bits Per Component depth of 255 with no `bpcc` box: veraPDF 1.28.2
+  accepts every other mismatch tried (colour box against component count, bit depth against the codestream, image size against the dictionary), so no
+  independent witness separates a consistent header from an inconsistent one.
 - The real-world sweep (govdocs, web-crawl samples) is a gate run, not a case; the veraPDF corpus seeds are the committed stand-in.

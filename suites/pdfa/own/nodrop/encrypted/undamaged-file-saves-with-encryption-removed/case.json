@@ -1,0 +1,72 @@
+{
+ "id": "own:pdfa/nodrop/encrypted/undamaged-file-saves-with-encryption-removed",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.1.3 (no Encrypt)"
+ ],
+ "tags": [
+  "feature:pdfa.nodrop",
+  "feature:pdfa.save"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "the control: the same document with intact ciphertext is saved"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "check",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    },
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     },
+     "encryption": "remove"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "reports": {
+   "0": {
+    "violations": {
+     "clauses": [
+      "6.1.3"
+     ]
+    }
+   }
+  },
+  "outputs": [
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B"
+    },
+    "header_version": "1.7",
+    "grep": {
+     "absent": [
+      "/Encrypt"
+     ]
+    }
+   }
+  ]
+ }
+}

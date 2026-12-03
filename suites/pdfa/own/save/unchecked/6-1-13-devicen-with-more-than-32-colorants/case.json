@@ -1,0 +1,50 @@
+{
+ "id": "own:pdfa/save/unchecked/6-1-13-devicen-with-more-than-32-colorants",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-2:2011 6.1.13 (implementation limits)"
+ ],
+ "tags": [
+  "feature:pdfa.save"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file",
+  "note": "33 colorants described in /Colorants: 6.1.13 allows 32; documented: the clause is not among those CheckPdfA verifies (docs/pdfa.md, 'Not checked')"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "save",
+     "options": {
+      "part": 2,
+      "conformance": "B"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "either": true,
+  "input_verapdf": {
+   "flavour": "2b",
+   "fails": [
+    "6.1.13"
+   ]
+  },
+  "output": {
+   "verapdf": "2b",
+   "header_version": "1.7"
+  }
+ }
+}
