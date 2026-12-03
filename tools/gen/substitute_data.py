@@ -112,6 +112,10 @@ def main() -> int:
     for kind, table, chain in (("symbol", doc["symbol"], SYMBOL_CHAIN), ("zapf", doc["zapf"], ZAPF_CHAIN)):
         for v in table.values():
             v["boxes"] = {f: norm(f, v["unicode"]) for f in chain}
+            if v["unicode"] == 0xB5:
+                # Symbol's mu is the Greek letter (its glyph name mu is U+00B5 and U+03BC in the Adobe Glyph List): a face may draw either
+                for f in chain:
+                    v["boxes"][f + "@U+03BC"] = norm(f, 0x3BC)
     # which faces cover which codes, over every face, in the package's order (the library embeds one face per font)
     order = FACE_ORDER
     doc["order"] = order
