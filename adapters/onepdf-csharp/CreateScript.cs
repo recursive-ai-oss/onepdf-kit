@@ -24,6 +24,7 @@ internal sealed partial class CreateScript
     private PdfDocumentWriter? _writer;
     private MemoryStream? _writerOut;
     private PdfStreamPageBuilder? _page;
+    private PdfStreamPageBuilder? _lastPage;
     private bool _finished;
     private readonly List<byte[]> _extraOutputs = new();
 
@@ -360,7 +361,7 @@ internal sealed partial class CreateScript
                 if (_writer != null) { _writer.SetInfo(Str(s, "key"), Str(s, "value")); }
                 break;
             default:
-                if (!WriterStep(op, s, w) && !FontStep(op, s, w))
+                if (!WriterStep(op, s, w) && !FontStep(op, s, w) && !MoreStep(op, s, w))
                 {
                     throw new ArgumentException("unknown step " + op);
                 }
@@ -462,15 +463,20 @@ internal sealed partial class CreateScript
                 MinimumVersion = Has(o, "minimum_version") ? Str(o, "minimum_version") : null,
                 DocumentId = Has(o, "document_id") ? Convert.FromHexString(Str(o, "document_id")) : null,
             };
-            try
+            int times = Has(save, "times") ? Int(save, "times") : 1;
+            for (int k = 0; k < times; k++)
             {
-                using var ms = new MemoryStream();
-                Main.Save(ms, options);
-                w.WriteStringValue(Convert.ToBase64String(ms.ToArray()));
-            }
-            catch (Exception e) when (Classify(e) is { } kind)
-            {
-                _failures.Add((stepCount, kind, e.Message.Length > 300 ? e.Message[..300] : e.Message, ""));
+                try
+                {
+                    using var ms = new MemoryStream();
+                    Main.Save(ms, options);
+                    w.WriteStringValue(Convert.ToBase64String(ms.ToArray()));
+                }
+                catch (Exception e) when (Classify(e) is { } kind)
+                {
+                    _failures.Add((stepCount, kind, e.Message.Length > 300 ? e.Message[..300] : e.Message, ""));
+                    break;
+                }
             }
         }
 

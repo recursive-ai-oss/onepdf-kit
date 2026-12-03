@@ -1,0 +1,103 @@
+{
+ "id": "own:create/form/group-knockout",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.10 (form XObjects)",
+  "ISO 32000-2 11.6.6 (transparency group XObjects), Table 147: /I and /K default to false"
+ ],
+ "tags": [
+  "feature:create.content.forms"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "form": [
+       0,
+       0,
+       50,
+       50
+      ],
+      "group": {
+       "isolated": false,
+       "knockout": true
+      }
+     },
+     "as": "f",
+     "calls": [
+      {
+       "op": "fill_rgb",
+       "a": [
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        25,
+        25
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "draw_form",
+       "var": "f"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt",
+      "mask": [
+       "group_cs"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

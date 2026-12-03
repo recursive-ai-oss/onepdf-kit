@@ -460,6 +460,66 @@ def judge_records(e: dict, pdf: bytes) -> str | None:
     return None
 
 
+def judge_order(e: dict, pdf: bytes) -> str | None:
+    """`order`: `{page, kinds}`: the first record of each kind appears in the page's display list in the order given
+    (`fill` before `text` means the text is painted over the fill)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "record"))
+    import record_interpret_core as core  # noqa: E402
+    item = e["order"]
+    lines = [ln.strip() for ln in core.record(qdf(pdf), {"page": item.get("page", 0)}).split("\n")]
+    at = []
+    for kind in item["kinds"]:
+        idx = next((i for i, ln in enumerate(lines) if ln.startswith(kind + " ")), None)
+        if idx is None:
+            return f"order: no `{kind}` record on page {item.get('page', 0)}"
+        at.append(idx)
+    if at != sorted(at):
+        return f"order: the first records of {item['kinds']} are at lines {at}, not in that order"
+    return None
+
+
+def judge_objects(e: dict, steps: list, r: readback.Reading) -> str | None:
+    """`objects`: `[{step, key, is: "page" | "form", page?, bbox?}]`: the object number the library reported in `steps[step][key]`
+    is the page (index `page`) or the Form XObject (with `/BBox`) of the saved file."""
+    for item in e["objects"]:
+        if item["step"] >= len(steps) or item["key"] not in steps[item["step"]]:
+            return f"objects: step {item['step']} reported no {item['key']}"
+        ref = f"{int(steps[item['step']][item['key']])} 0 R"
+        if item["is"] == "page":
+            idx = r.page_index_of(ref)
+            if idx is None or idx - 1 != item["page"]:
+                return f"objects: {ref} (step {item['step']} {item['key']}) is page {None if idx is None else idx - 1}, expected page {item['page']}"
+        else:
+            d = r.dict_of(ref)
+            if not isinstance(d, dict) or d.get("/Subtype") != "/Form":
+                return f"objects: {ref} (step {item['step']} {item['key']}) is not a Form XObject: {d!r}"
+            if "bbox" in item:
+                got = [float(x) for x in d.get("/BBox", [])]
+                if got != [float(x) for x in item["bbox"]]:
+                    return f"objects: {ref} has /BBox {got}, expected {item['bbox']}"
+    return None
+
+
+def judge_compare(items: list, steps: list) -> str | None:
+    """`compare`: `[{a, op, b}]` over the step reports (`"3/bytes_written"`, or a number): the library's own figures agree with each other."""
+    import operator
+    ops = {"==": operator.eq, "<": operator.lt, "<=": operator.le, ">": operator.gt}
+    def val(x):
+        if isinstance(x, (int, float)):
+            return x
+        i, k = x.split("/")
+        if int(i) >= len(steps) or k not in steps[int(i)]:
+            return None
+        return steps[int(i)][k]
+    for it in items:
+        a, b = val(it["a"]), val(it["b"])
+        if a is None or b is None:
+            return f"compare {it['a']} {it['op']} {it['b']}: a figure is missing ({a!r}, {b!r})"
+        if not ops[it["op"]](a, b):
+            return f"compare: {it['a']} = {a}, {it['b']} = {b}; expected {it['op']}"
+    return None
+
+
 # ---- words ---------------------------------------------------------------------------------------------------
 
 def judge_words(e: dict, pdf: bytes) -> str | None:
@@ -590,6 +650,9 @@ def judge(case, resp, input_pdf=None) -> str | None:
         d = match(e, got[int(key)], f"step {key}")
         if d:
             return d
+    d = judge_compare(exp.get("compare", []), resp.get("steps", []))
+    if d:
+        return d
     outs = resp.get("_outputs", [])
     if "input_verapdf" in exp and input_pdf is not None:
         try:
@@ -607,6 +670,14 @@ def judge(case, resp, input_pdf=None) -> str | None:
         eo = exp.get("outputs", [{}] * len(outs))[i] if exp.get("outputs") else {}
         pre = f"output {i}: " if len(outs) > 1 else ""
         try:
+            if "objects" in eo:
+                d = judge_objects(eo, resp.get("steps", []), readback.Reading(pdf, eo.get("password")))
+                if d:
+                    return pre + d
+            if "order" in eo:
+                d = judge_order(eo, pdf)
+                if d:
+                    return pre + d
             if "drawn" in eo:
                 d = judge_drawn(case, eo, pdf)
                 if d:

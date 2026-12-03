@@ -71,10 +71,18 @@ internal sealed partial class CreateScript
                     PdfFormXObject f = fb.Commit();
                     Store(s, f);
                     w.WriteString("form", $"{f.Reference.Number}");
+                    w.WriteStartArray("bbox");
+                    w.WriteNumberValue(f.BoundingBox.Left);
+                    w.WriteNumberValue(f.BoundingBox.Bottom);
+                    w.WriteNumberValue(f.BoundingBox.Right);
+                    w.WriteNumberValue(f.BoundingBox.Top);
+                    w.WriteEndArray();
+                    w.WriteBoolean("form_document_is_main", _docs.TryGetValue("main", out PdfDocument? md) && ReferenceEquals(f.Document, md));
                 }
                 else if (b is PdfStreamPageBuilder sp)
                 {
                     sp.Commit();
+                    _lastPage = sp;
                     _page = null;
                 }
             }
@@ -189,7 +197,11 @@ internal sealed partial class CreateScript
                 }
 
                 break;
-            case "draw_image": b.DrawImage(VarOf<PdfCreatedImage>(c, "var"), a[0], a[1], a[2], a[3]); break;
+            case "draw_image":
+                if (_vars.TryGetValue(Str(c, "var"), out object? iv) && iv is PdfImage ex) { b.DrawImage(ex, a[0], a[1], a[2], a[3]); }
+                else { b.DrawImage(VarOf<PdfCreatedImage>(c, "var"), a[0], a[1], a[2], a[3]); }
+
+                break;
             case "fill_rectangle": b.FillRectangle(a[0], a[1], a[2], a[3], VarOf<PdfGradient>(c, "var")); break;
             case "paint_gradient": b.PaintGradient(VarOf<PdfGradient>(c, "var")); break;
             case "query":

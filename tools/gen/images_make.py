@@ -112,6 +112,9 @@ def images() -> dict[str, bytes]:
     bad = bytearray(d["rgb8.png"])
     bad[29] ^= 0xFF                       # the IHDR CRC
     d["bad-ihdr-crc.png"] = bytes(bad)
+    t = bytearray(d["rgb8-trns.png"])
+    t[t.index(b"tRNS") + 4 + 6] ^= 0xFF   # the CRC of the tRNS chunk: an ancillary chunk, so the image is still readable
+    d["bad-trns-crc.png"] = bytes(t)
     return d
 
 
