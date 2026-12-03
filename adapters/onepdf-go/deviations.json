@@ -1,0 +1,5 @@
+{"format": "onepdf-kit-deviations/1", "entries": [
+ {"case": "own:syntax/open-read/remove-object", "suite": "syntax", "category": "library-bug", "reason": "OpenRead after an edit is not available: the library has no editing view yet, so the case is declined"}
+,{"case": "own:syntax/open-read/set-info", "suite": "syntax", "category": "library-bug", "reason": "OpenRead after an edit is not available: the library has no editing view yet, so the case is declined"}
+,{"case": "own:syntax/open-read/set-object", "suite": "syntax", "category": "library-bug", "reason": "OpenRead after an edit is not available: the library has no editing view yet, so the case is declined"}
+]}

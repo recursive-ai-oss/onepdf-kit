@@ -1,0 +1,10 @@
+{
+  "format": "onepdf-kit-adapter/1",
+  "name": "onepdf-go",
+  "language": "go",
+  "build": ["./build.sh"],
+  "command": ["./run.sh"],
+  "requires_env": ["ONEPDF_GO"],
+  "timeout_seconds": 60,
+  "deviations": "deviations.json"
+}
