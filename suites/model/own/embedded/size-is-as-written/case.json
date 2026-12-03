@@ -1,0 +1,46 @@
+{
+ "id": "own:model/embedded/size-is-as-written",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11 (file specifications) and 7.11.4 (embedded file streams, Tables 43 and 46)",
+  "onepdf-csharp XML docs, PdfEmbeddedFile.Size: the size from /Params /Size as written, not checked against the data"
+ ],
+ "tags": [
+  "feature:model.embedded"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "embedded"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "files": [
+    {
+     "name": "w.txt",
+     "has_content": true,
+     "content": {
+      "length": 19,
+      "sha256": "53e2182375c92394f5b6f79b0fe2b5b266093f622261892cdcda2d61eb414fc3"
+     },
+     "page": -1,
+     "size": 999,
+     "checksum": "c1ad77ff88ebae74442ec1bb28923ece"
+    }
+   ]
+  }
+ }
+}

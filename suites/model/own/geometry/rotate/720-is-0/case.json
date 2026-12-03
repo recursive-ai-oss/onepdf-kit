@@ -1,0 +1,38 @@
+{
+ "id": "own:model/geometry/rotate/720-is-0",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3.3 (Table 31): /Rotate is a multiple of 90, clockwise on display",
+  "onepdf-csharp docs/page-geometry.md: negative values and values over 360 are normalised to 0, 90, 180 or 270"
+ ],
+ "tags": [
+  "feature:model.geometry.rotate"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "rotate": 0
+    }
+   ]
+  }
+ }
+}

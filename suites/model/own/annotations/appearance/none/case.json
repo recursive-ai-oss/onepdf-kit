@@ -1,0 +1,48 @@
+{
+ "id": "own:model/annotations/appearance/none",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.2 (annotation dictionaries, Table 168)",
+  "ISO 32000-2 12.5.5 (appearance streams): /AP holds /N, /R and /D; each is a stream or a dictionary of states selected by /AS"
+ ],
+ "tags": [
+  "feature:model.annotations.appearance"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "annotations"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "index": 0,
+     "annotations": [
+      {
+       "has_appearance": false,
+       "appearance": {
+        "normal": null,
+        "rollover": null,
+        "down": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

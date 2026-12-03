@@ -1,0 +1,39 @@
+{
+ "id": "own:model/xmp/date-fractional-seconds",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)",
+  "ISO 16684-1 (Date): fractional seconds are allowed; the instant read to the whole second"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "create_date": "2020-03-17T09:30:45Z",
+   "present": true,
+   "raw": {
+    "length": 530,
+    "sha256": "bec81c0e6cd9951ece07993e1ebfd2fd1e2d2ab1392ce7540af6f64fcf4d9eef"
+   }
+  }
+ }
+}

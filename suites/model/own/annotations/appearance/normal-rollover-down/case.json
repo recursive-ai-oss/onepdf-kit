@@ -1,0 +1,57 @@
+{
+ "id": "own:model/annotations/appearance/normal-rollover-down",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.2 (annotation dictionaries, Table 168)",
+  "ISO 32000-2 12.5.5 (appearance streams): /AP holds /N, /R and /D; each is a stream or a dictionary of states selected by /AS"
+ ],
+ "tags": [
+  "feature:model.annotations.appearance"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "annotations"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "index": 0,
+     "annotations": [
+      {
+       "has_appearance": true,
+       "appearance": {
+        "normal": {
+         "length": 23,
+         "sha256": "34a6824554063ecd971a4d1efedbe51dbc7d4a4674d9466895ca496f9cac74e0"
+        },
+        "rollover": {
+         "length": 23,
+         "sha256": "bb20d8862b6f3be4ad50ca7937e0a7c096a3d395f9205dbaf3ad5371ef03c285"
+        },
+        "down": {
+         "length": 23,
+         "sha256": "49e836246622f59096b7ed95d017c5915b0e0a56b85ea6286d1528d57236f607"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

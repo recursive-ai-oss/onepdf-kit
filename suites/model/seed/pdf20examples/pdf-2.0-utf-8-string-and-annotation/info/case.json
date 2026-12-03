@@ -1,0 +1,40 @@
+{
+ "id": "seed:model/pdf20examples/pdf-2.0-utf-8-string-and-annotation/info",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 14.3.3 (document information dictionary), read by pdfium",
+  "suites/syntax/seed/pdf20examples/pdf-2.0-utf-8-string-and-annotation"
+ ],
+ "tags": [
+  "feature:model.info"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/pdf20examples/pdf-2.0-utf-8-string-and-annotation/input.pdf (SOURCE.md)",
+  "sha256": "f3a018213564a420db81062a0e584fbcc5f705e353ed477da43bab6222f137b6",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/pdf20examples/pdf-2.0-utf-8-string-and-annotation/input.pdf"
+  },
+  "args": {
+   "view": "info"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "title": null,
+   "author": null,
+   "subject": null,
+   "keywords": null,
+   "creator": null,
+   "producer": null
+  }
+ }
+}

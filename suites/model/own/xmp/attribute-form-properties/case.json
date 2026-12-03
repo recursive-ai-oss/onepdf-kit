@@ -1,0 +1,41 @@
+{
+ "id": "own:model/xmp/attribute-form-properties",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)",
+  "ISO 16684-1: a simple property may be written as an attribute of rdf:Description"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "creator_tool": "AttrTool",
+   "producer": "AttrProducer",
+   "keywords": "a b",
+   "present": true,
+   "raw": {
+    "length": 528,
+    "sha256": "13bfe032eda4074f49bb9d0f8fc4c45ae0785d6cff9dec9fe34b59386b78fbef"
+   }
+  }
+ }
+}

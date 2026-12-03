@@ -1,0 +1,47 @@
+{
+ "id": "seed:model/generated/raw-embedded-files/embedded",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.11.4 (embedded file streams), read by qpdf --json",
+  "suites/syntax/seed/generated/raw-embedded-files"
+ ],
+ "tags": [
+  "feature:model.embedded"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-embedded-files/input.pdf (SOURCE.md)",
+  "sha256": "d757dcb64455c518b391a2710fc574411301b7444e5839d7333fdcab215d3370",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-embedded-files/input.pdf"
+  },
+  "args": {
+   "view": "embedded"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "files": [
+    {
+     "name": "data.csv",
+     "has_content": true,
+     "mime_type": "text/csv"
+    },
+    {
+     "name": "notes.txt",
+     "has_content": true,
+     "description": "Plain notes",
+     "mime_type": "text/plain"
+    }
+   ]
+  }
+ }
+}

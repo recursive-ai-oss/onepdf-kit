@@ -1,0 +1,130 @@
+{
+ "id": "seed:model/generated/raw-rotated-pages/pages",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree, inherited attributes) and 14.11.2 (page boundaries), read from the raw objects",
+  "suites/syntax/seed/generated/raw-rotated-pages"
+ ],
+ "tags": [
+  "feature:model.pages.collection",
+  "feature:model.pages.inherit",
+  "feature:model.geometry.boxes",
+  "feature:model.geometry.rotate"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-rotated-pages/input.pdf (SOURCE.md)",
+  "sha256": "55d2326da7d7601917d2fd9580584e25620d7024e81f0eedbb93a74de1307974",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-rotated-pages/input.pdf"
+  },
+  "args": {
+   "view": "pages"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "count": 5,
+   "pages": [
+    {
+     "index": 0,
+     "object": 5,
+     "index_of": 0,
+     "media": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "crop": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "rotate": 0
+    },
+    {
+     "index": 1,
+     "object": 7,
+     "index_of": 1,
+     "media": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "crop": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "rotate": 90
+    },
+    {
+     "index": 2,
+     "object": 9,
+     "index_of": 2,
+     "media": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "crop": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "rotate": 180
+    },
+    {
+     "index": 3,
+     "object": 11,
+     "index_of": 3,
+     "media": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "crop": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "rotate": 270
+    },
+    {
+     "index": 4,
+     "object": 13,
+     "index_of": 4,
+     "media": [
+      0,
+      0,
+      612,
+      792
+     ],
+     "crop": [
+      100,
+      100,
+      500,
+      700
+     ],
+     "rotate": 0
+    }
+   ]
+  }
+ }
+}

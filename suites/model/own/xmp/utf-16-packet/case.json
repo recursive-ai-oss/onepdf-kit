@@ -1,0 +1,39 @@
+{
+ "id": "own:model/xmp/utf-16-packet",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)",
+  "ISO 16684-1 (serialisation): a packet may be UTF-16; the byte-order mark in the packet header says which"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "title": "Wide",
+   "present": true,
+   "raw": {
+    "length": 1108,
+    "sha256": "e54bb3ef57bd8260b178a0b89527c313320cdc7fee12cce6d2e8a395977cd9a3"
+   }
+  }
+ }
+}

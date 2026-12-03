@@ -1,0 +1,47 @@
+{
+ "id": "own:model/embedded/flate-compressed-content",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11 (file specifications) and 7.11.4 (embedded file streams, Tables 43 and 46)",
+  "the embedded stream is read through its filters; /Params /Size is the decoded size"
+ ],
+ "tags": [
+  "feature:model.embedded"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "embedded"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "files": [
+    {
+     "name": "z.txt",
+     "has_content": true,
+     "content": {
+      "length": 950,
+      "sha256": "1ba96266660665f2e4467bb255d553f7bccf1447dc866ef4f6d46187d6f7fb31"
+     },
+     "page": -1,
+     "mime_type": "text/plain",
+     "size": 950,
+     "checksum": "f25e502db0278592a1909c113b201d4f"
+    }
+   ]
+  }
+ }
+}
