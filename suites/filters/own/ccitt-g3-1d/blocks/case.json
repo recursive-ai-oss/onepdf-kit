@@ -1,0 +1,76 @@
+{
+ "id": "own:filters/ccitt-g3-1d/blocks",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.6 (CCITTFaxDecode filter); ITU-T T.4 (Group 3) and T.6 (Group 4)",
+  "ITU-T T.4 clause 4 (one-dimensional coding), 4.2 (two-dimensional coding)"
+ ],
+ "tags": [
+  "feature:filters.ccitt.group3"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "CCITTFaxDecode"
+       },
+       "DecodeParms": {
+        "dict": {
+         "Columns": 120
+        }
+       },
+       "Length": 354
+      },
+      "raw": {
+       "length": 354,
+       "sha256": "d70af4eba9a2d98fd79d692daa3c93513201b9a54a7d67d3db2630af6c61b8e9"
+      },
+      "decoded": {
+       "length": 450,
+       "sha256": "595ae3ed5d04138916deb2e491713a4cbfc1cd36376c53d7679901c138c3d270"
+      },
+      "filters": [
+       "CCITTFaxDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

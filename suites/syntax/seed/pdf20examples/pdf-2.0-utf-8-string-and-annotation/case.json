@@ -1,0 +1,215 @@
+{
+ "id": "seed:syntax/pdf20examples/pdf-2.0-utf-8-string-and-annotation",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/pdf20examples/PDF 2.0 UTF-8 string and annotation.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "f3a018213564a420db81062a0e584fbcc5f705e353ed477da43bab6222f137b6",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    7
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Metadata": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Pages": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "AP": {
+       "dict": {
+        "N": {
+         "ref": [
+          3,
+          0
+         ]
+        }
+       }
+      },
+      "Contents": {
+       "string_text": "ไฮไลต์ข้อความ"
+      },
+      "QuadPoints": [
+       100,
+       200,
+       400,
+       200,
+       400,
+       236,
+       100,
+       236
+      ],
+      "Rect": [
+       100,
+       200,
+       400,
+       236
+      ],
+      "Subtype": {
+       "name": "Highlight"
+      },
+      "Type": {
+       "name": "Annot"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        100,
+        200,
+        400,
+        236
+       ],
+       "Resources": {
+        "dict": {}
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 80,
+       "sha256": "54b02bf6b107f54283ad4467faa069545bb17d4bc0c912fbf235df0d2b11c303"
+      },
+      "decoded": {
+       "length": 80,
+       "sha256": "54b02bf6b107f54283ad4467faa069545bb17d4bc0c912fbf235df0d2b11c303"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Annots": [
+       {
+        "ref": [
+         2,
+         0
+        ]
+       }
+      ],
+      "MediaBox": [
+       0,
+       0,
+       612,
+       396
+      ],
+      "Parent": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {}
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 2429,
+       "sha256": "0e04d953428b1b7556108bba18234bb8ba87e956e3e779e408d28e17f0c6cdfa"
+      },
+      "decoded": {
+       "length": 2429,
+       "sha256": "0e04d953428b1b7556108bba18234bb8ba87e956e3e779e408d28e17f0c6cdfa"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

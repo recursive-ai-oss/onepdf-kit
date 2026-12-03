@@ -1,0 +1,46 @@
+{
+ "id": "own:syntax/linearized/summary-path",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 Annex F (linearized PDF): a linearized file is a valid PDF file"
+ ],
+ "tags": [
+  "feature:xref.linearized",
+  "feature:open.path"
+ ],
+ "requires": [
+  "open_summary",
+  "open_summary:path"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "open_summary",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "source": "path"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "object_count": 11,
+  "page_count": 1,
+  "catalog": {
+   "Type": {
+    "name": "Catalog"
+   },
+   "Pages": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  }
+ }
+}

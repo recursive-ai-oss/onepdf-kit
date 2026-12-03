@@ -1,0 +1,425 @@
+{
+ "id": "seed:syntax/generated/raw-shading-mesh",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-shading-mesh.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "f79a76a1ba7d551b0707df38cbf5228acb9066540f85b439e6ee02893ae4f8d4",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    12
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Kids": [
+       {
+        "ref": [
+         9,
+         0
+        ]
+       },
+       {
+        "ref": [
+         11,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "BitsPerCoordinate": 16,
+       "BitsPerFlag": 8,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Decode": [
+        0,
+        612,
+        0,
+        792,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "ShadingType": 4
+      },
+      "raw": {
+       "length": 56,
+       "sha256": "83a22cb865af104410fefd674a21d54890bc33cb05c108627899d9175a024ce0"
+      },
+      "decoded": {
+       "length": 56,
+       "sha256": "83a22cb865af104410fefd674a21d54890bc33cb05c108627899d9175a024ce0"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "BitsPerCoordinate": 16,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Decode": [
+        0,
+        612,
+        0,
+        792,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "ShadingType": 5,
+       "VerticesPerRow": 3
+      },
+      "raw": {
+       "length": 63,
+       "sha256": "63d2b50b63a3aea7145f88e88021eec137b9a4ba28ca28d4a99b989a6630dbff"
+      },
+      "decoded": {
+       "length": 63,
+       "sha256": "63d2b50b63a3aea7145f88e88021eec137b9a4ba28ca28d4a99b989a6630dbff"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "BitsPerCoordinate": 16,
+       "BitsPerFlag": 8,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Decode": [
+        0,
+        612,
+        0,
+        792,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "ShadingType": 6
+      },
+      "raw": {
+       "length": 61,
+       "sha256": "8aaaf83c9124aeafcb1142b85fa9ed8029ba256f93347b56df841bfd6e5a5c1c"
+      },
+      "decoded": {
+       "length": 61,
+       "sha256": "8aaaf83c9124aeafcb1142b85fa9ed8029ba256f93347b56df841bfd6e5a5c1c"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "BitsPerCoordinate": 16,
+       "BitsPerFlag": 8,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Decode": [
+        0,
+        612,
+        0,
+        792,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       "ShadingType": 7
+      },
+      "raw": {
+       "length": 77,
+       "sha256": "bdabd67c3c4d9c0e566017c771969b2ec0c7af66205dcfef67eaf583f8c2dc18"
+      },
+      "decoded": {
+       "length": 77,
+       "sha256": "bdabd67c3c4d9c0e566017c771969b2ec0c7af66205dcfef67eaf583f8c2dc18"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 74,
+       "sha256": "0b28aac9e118788d8de4f8f9958285bd2ee1633b261c56b2eede7d27c74b5b58"
+      },
+      "decoded": {
+       "length": 74,
+       "sha256": "0b28aac9e118788d8de4f8f9958285bd2ee1633b261c56b2eede7d27c74b5b58"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        },
+        "Shading": {
+         "dict": {
+          "M4": {
+           "ref": [
+            4,
+            0
+           ]
+          },
+          "M5": {
+           "ref": [
+            5,
+            0
+           ]
+          },
+          "M6": {
+           "ref": [
+            6,
+            0
+           ]
+          },
+          "M7": {
+           "ref": [
+            7,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 70,
+       "sha256": "a25a2fc344d9356a360e87d156a1e3ff12afb0f7e39d7742c6d0834bdad68f40"
+      },
+      "decoded": {
+       "length": 70,
+       "sha256": "a25a2fc344d9356a360e87d156a1e3ff12afb0f7e39d7742c6d0834bdad68f40"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        },
+        "Shading": {
+         "dict": {
+          "M4": {
+           "ref": [
+            4,
+            0
+           ]
+          },
+          "M5": {
+           "ref": [
+            5,
+            0
+           ]
+          },
+          "M6": {
+           "ref": [
+            6,
+            0
+           ]
+          },
+          "M7": {
+           "ref": [
+            7,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

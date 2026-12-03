@@ -1,0 +1,28 @@
+{
+ "id": "own:syntax/text-string/decode-utf8-bom",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.2.2 (text string type) and Annex D.2 (PDFDocEncoding) (PDF 2.0: UTF-8 with a byte-order mark)"
+ ],
+ "tags": [
+  "feature:cos.string.text"
+ ],
+ "requires": [
+  "text_string"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "text_string",
+  "args": {
+   "decode_hex": "efbbbf636166c3a920e282ac"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "text": "café €"
+ }
+}
