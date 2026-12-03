@@ -1,0 +1,38 @@
+{
+ "id": "own:model/xmp/title-with-entities",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "title": "A & B <c> é",
+   "present": true,
+   "raw": {
+    "length": 577,
+    "sha256": "4114ebe3ae5dd68edaf956864dba08c52626daf6d704a6c18846c15e0785ae0a"
+   }
+  }
+ }
+}

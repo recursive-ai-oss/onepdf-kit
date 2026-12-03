@@ -1,0 +1,359 @@
+{
+ "id": "own:syntax/access/array",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.6 (array objects): elements keep their positions, a null element included",
+  "ISO 32000-2 7.3.10 (indirect objects): a reference is replaced by the object it names, null when there is none",
+  "the object model's contract: a typed getter follows references and answers its default for an absent value or a value of another type; a real is truncated toward zero when an integer is asked for; raw access leaves references alone"
+ ],
+ "tags": [
+  "feature:cos.array.read",
+  "feature:cos.null"
+ ],
+ "requires": [
+  "access"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      10
+     ],
+     "call": "count"
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "get",
+     "index": 4
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "item",
+     "index": 4
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "raw",
+     "index": 4
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "get",
+     "index": 5
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "raw",
+     "index": 5
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "item",
+     "index": 0
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "raw",
+     "index": 2
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "int",
+     "index": 0,
+     "default": -1
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "int",
+     "index": 1,
+     "default": -1
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "int",
+     "index": 6,
+     "default": -1
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "int",
+     "index": 2,
+     "default": 9
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "int",
+     "index": 3,
+     "default": 9
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "int",
+     "index": 4,
+     "default": 9
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "int",
+     "index": 5,
+     "default": -1
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "real",
+     "index": 0,
+     "default": -1.0
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "real",
+     "index": 1,
+     "default": -1.0
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "real",
+     "index": 6,
+     "default": 0.0
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "real",
+     "index": 2,
+     "default": 0.5
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "real",
+     "index": 4,
+     "default": 0.5
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "real",
+     "index": 5,
+     "default": 0.0
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "name",
+     "index": 2
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "name",
+     "index": 7
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "name",
+     "index": 0
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "name",
+     "index": 1
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "name",
+     "index": 3
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "name",
+     "index": 4
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "name",
+     "index": 5
+    },
+    {
+     "at": [
+      10
+     ],
+     "call": "items"
+    },
+    {
+     "at": [
+      5,
+      "Arr"
+     ],
+     "call": "count"
+    },
+    {
+     "at": [
+      5,
+      "Arr"
+     ],
+     "call": "get",
+     "index": 5
+    },
+    {
+     "at": [
+      5,
+      "Arr"
+     ],
+     "call": "items"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   8,
+   null,
+   null,
+   null,
+   12,
+   {
+    "ref": [
+     7,
+     0
+    ]
+   },
+   1,
+   {
+    "name": "N"
+   },
+   1,
+   2,
+   -3,
+   9,
+   9,
+   9,
+   12,
+   {
+    "real": 1.0
+   },
+   {
+    "real": 2.5
+   },
+   {
+    "real": -3.9
+   },
+   {
+    "real": 0.5
+   },
+   {
+    "real": 0.5
+   },
+   {
+    "real": 12.0
+   },
+   {
+    "name": "N"
+   },
+   {
+    "name": "Name2"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    1,
+    {
+     "real": 2.5
+    },
+    {
+     "name": "N"
+    },
+    {
+     "string": "73"
+    },
+    null,
+    12,
+    {
+     "real": -3.9
+    },
+    {
+     "name": "Name2"
+    }
+   ],
+   6,
+   12,
+   [
+    1,
+    {
+     "real": 2.5
+    },
+    {
+     "name": "N"
+    },
+    {
+     "string": "73"
+    },
+    null,
+    12
+   ]
+  ]
+ }
+}

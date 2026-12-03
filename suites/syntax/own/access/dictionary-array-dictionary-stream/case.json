@@ -1,0 +1,241 @@
+{
+ "id": "own:syntax/access/dictionary-array-dictionary-stream",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "the object model's contract: a typed getter follows references and answers its default for an absent value or a value of another type; a real is truncated toward zero when an integer is asked for; raw access leaves references alone",
+  "ISO 32000-2 7.3.10 (indirect objects): a reference is replaced by the object it names, null when there is none"
+ ],
+ "tags": [
+  "feature:cos.dict.read",
+  "feature:cos.array.read",
+  "feature:cos.stream.read"
+ ],
+ "requires": [
+  "access"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      5
+     ],
+     "call": "array",
+     "key": "Arr"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "array",
+     "key": "ArrRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "array",
+     "key": "Int"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "array",
+     "key": "Dic"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "array",
+     "key": "Missing"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "array",
+     "key": "NullVal"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "dict",
+     "key": "Dic"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "dict",
+     "key": "DictRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "dict",
+     "key": "Strm"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "dict",
+     "key": "Arr"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "dict",
+     "key": "NullVal"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "dict",
+     "key": "Int"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "stream",
+     "key": "Strm"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "stream",
+     "key": "Dic"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "stream",
+     "key": "DictRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "stream",
+     "key": "Missing"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "stream",
+     "key": "Int"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   [
+    1,
+    {
+     "real": 2.5
+    },
+    {
+     "name": "N"
+    },
+    {
+     "string": "73"
+    },
+    null,
+    {
+     "ref": [
+      7,
+      0
+     ]
+    }
+   ],
+   [
+    1,
+    {
+     "real": 2.5
+    },
+    {
+     "name": "N"
+    },
+    {
+     "string": "73"
+    },
+    null,
+    {
+     "ref": [
+      7,
+      0
+     ]
+    },
+    {
+     "real": -3.9
+    },
+    {
+     "name": "Name2"
+    }
+   ],
+   null,
+   null,
+   null,
+   null,
+   {
+    "dict": {
+     "In": 1
+    }
+   },
+   {
+    "dict": {
+     "K": 1
+    }
+   },
+   {
+    "dict": {
+     "Length": 12
+    }
+   },
+   null,
+   null,
+   null,
+   {
+    "stream": {
+     "dict": {
+      "Length": 12
+     },
+     "raw": {
+      "length": 12,
+      "sha256": "3ab96e3d67d784078a3aecc853b108905cb8c0e1fbf44cc02ea4de08ca8bd7d1"
+     },
+     "decoded": {
+      "length": 12,
+      "sha256": "3ab96e3d67d784078a3aecc853b108905cb8c0e1fbf44cc02ea4de08ca8bd7d1"
+     },
+     "filters": []
+    }
+   },
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "own:model/date/second-sixty-is-fifty-nine",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.4 (dates): D:YYYYMMDDHHmmSSOHH'mm, every part after the year optional",
+  "onepdf-csharp XML docs, PdfDate.TryParse: a second of 60 becomes 59"
+ ],
+ "tags": [
+  "feature:cos.date"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_pages.py (rectangles chosen by the generator; the answer is the arithmetic of ISO 32000-2 7.9.5)",
+  "witness": "none (arithmetic on the values given)"
+ },
+ "operation": {
+  "type": "model",
+  "args": {
+   "view": "date",
+   "values": [
+    "D:20161231235960Z"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "results": [
+    "2016-12-31T23:59:59Z"
+   ]
+  }
+ }
+}

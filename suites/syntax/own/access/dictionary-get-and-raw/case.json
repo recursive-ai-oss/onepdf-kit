@@ -1,0 +1,423 @@
+{
+ "id": "own:syntax/access/dictionary-get-and-raw",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 (indirect objects): a reference is replaced by the object it names, null when there is none",
+  "the object model's contract: a typed getter follows references and answers its default for an absent value or a value of another type; a real is truncated toward zero when an integer is asked for; raw access leaves references alone"
+ ],
+ "tags": [
+  "feature:cos.dict.read",
+  "feature:cos.reference",
+  "feature:cos.null"
+ ],
+ "requires": [
+  "access"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Zeta"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "Zeta"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "Zeta"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Ref"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "Ref"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "Ref"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "IntRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "IntRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "IntRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "NameRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "NameRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "NameRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "StrRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "StrRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "StrRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "DictRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "DictRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "DictRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Strm"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "Strm"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "Strm"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "NullRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "NullRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "NullRef"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "NullVal"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "NullVal"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "NullVal"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Missing"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "Missing"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "Missing"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Dic"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "Dic"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "Dic"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "get",
+     "key": "Real"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "item",
+     "key": "Real"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "raw",
+     "key": "Real"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   1,
+   1,
+   1,
+   100,
+   100,
+   {
+    "ref": [
+     6,
+     0
+    ]
+   },
+   12,
+   12,
+   {
+    "ref": [
+     7,
+     0
+    ]
+   },
+   {
+    "name": "RefName"
+   },
+   {
+    "name": "RefName"
+   },
+   {
+    "ref": [
+     8,
+     0
+    ]
+   },
+   {
+    "string": "696e646972656374"
+   },
+   {
+    "string": "696e646972656374"
+   },
+   {
+    "ref": [
+     9,
+     0
+    ]
+   },
+   {
+    "dict": {
+     "K": 1
+    }
+   },
+   {
+    "dict": {
+     "K": 1
+    }
+   },
+   {
+    "ref": [
+     11,
+     0
+    ]
+   },
+   {
+    "stream": {
+     "dict": {
+      "Length": 12
+     },
+     "raw": {
+      "length": 12,
+      "sha256": "3ab96e3d67d784078a3aecc853b108905cb8c0e1fbf44cc02ea4de08ca8bd7d1"
+     },
+     "decoded": {
+      "length": 12,
+      "sha256": "3ab96e3d67d784078a3aecc853b108905cb8c0e1fbf44cc02ea4de08ca8bd7d1"
+     },
+     "filters": []
+    }
+   },
+   {
+    "stream": {
+     "dict": {
+      "Length": 12
+     },
+     "raw": {
+      "length": 12,
+      "sha256": "3ab96e3d67d784078a3aecc853b108905cb8c0e1fbf44cc02ea4de08ca8bd7d1"
+     },
+     "decoded": {
+      "length": 12,
+      "sha256": "3ab96e3d67d784078a3aecc853b108905cb8c0e1fbf44cc02ea4de08ca8bd7d1"
+     },
+     "filters": []
+    }
+   },
+   {
+    "ref": [
+     12,
+     0
+    ]
+   },
+   null,
+   null,
+   {
+    "ref": [
+     13,
+     0
+    ]
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "dict": {
+     "In": 1
+    }
+   },
+   {
+    "dict": {
+     "In": 1
+    }
+   },
+   {
+    "dict": {
+     "In": 1
+    }
+   },
+   {
+    "real": 3.9
+   },
+   {
+    "real": 3.9
+   },
+   {
+    "real": 3.9
+   }
+  ]
+ }
+}

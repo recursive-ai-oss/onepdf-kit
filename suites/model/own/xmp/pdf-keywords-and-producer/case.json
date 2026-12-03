@@ -1,0 +1,39 @@
+{
+ "id": "own:model/xmp/pdf-keywords-and-producer",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.3.2 (metadata streams); ISO 16684-1 (XMP data model, serialisation as RDF/XML)"
+ ],
+ "tags": [
+  "feature:model.xmp"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "xmp"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "keywords": "k1; k2",
+   "producer": "Maker 2.0",
+   "present": true,
+   "raw": {
+    "length": 547,
+    "sha256": "38ea5b89843a06dc4c0e9a310ae57267e3cdee7861613a1bc5af8e6ec05f78fe"
+   }
+  }
+ }
+}

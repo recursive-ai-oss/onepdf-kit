@@ -10,8 +10,10 @@ from __future__ import annotations
 
 def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
+    from . import access
     from . import dump
     from . import inspect
+    from . import model
     from . import open_read
     from . import open_summary
     from . import resolve
@@ -20,8 +22,10 @@ def handlers() -> dict:
     from . import try_open
 
     return {
+        "access": access,
         "dump": dump,
         "inspect": inspect,
+        "model": model,
         "open_read": open_read,
         "open_summary": open_summary,
         "resolve": resolve,

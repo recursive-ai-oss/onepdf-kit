@@ -1,0 +1,78 @@
+{
+ "id": "own:model/destinations/named/name-tree-with-kids",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.3.2.3 (named destinations): the catalog /Dests dictionary (1.1) and the /Names /Dests name tree (1.2)",
+  "ISO 32000-2 7.9.6: a name tree's intermediate nodes carry /Kids and /Limits, leaves carry /Names"
+ ],
+ "tags": [
+  "feature:model.destinations.named"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "named",
+   "resolve": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "missing-name",
+    "missing-name"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "names": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "resolved": {
+    "a": {
+     "fit": "Fit",
+     "page": 0,
+     "remote": false,
+     "structure": false
+    },
+    "b": {
+     "fit": "XYZ",
+     "page": 1,
+     "remote": false,
+     "structure": false,
+     "left": 10,
+     "top": 190,
+     "zoom": 1
+    },
+    "c": {
+     "fit": "FitH",
+     "page": 2,
+     "remote": false,
+     "structure": false,
+     "top": 50
+    },
+    "d": {
+     "fit": "Fit",
+     "page": 0,
+     "remote": false,
+     "structure": false
+    },
+    "missing-name": null
+   }
+  }
+ }
+}
