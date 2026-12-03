@@ -1,0 +1,98 @@
+{
+ "id": "own:create/content/textstate/render-mode-clip",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9 (text) 9.3.6 (Tr)"
+ ],
+ "tags": [
+  "feature:create.content.textstate"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "cr"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "cr",
+       "size": 10
+      },
+      {
+       "op": "fill_rgb",
+       "a": [
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "op": "stroke_rgb",
+       "a": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "op": "render_mode",
+       "mode": "clip"
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        20,
+        100
+       ],
+       "text": "ab"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt",
+      "mask": [
+       "glyph_ids"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

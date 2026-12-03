@@ -1,0 +1,49 @@
+{
+ "id": "own:safety/limits/pixels/image-past-the-limit",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfLimits.MaxImagePixels: most pixels in one image"
+ ],
+ "tags": [
+  "feature:limits.pixels",
+  "feature:open.error.limit"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:interpret",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "interpret": {
+    "page": 0
+   },
+   "open": {
+    "limits": {
+     "max_image_pixels": 5000
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "interpret": {
+   "status": [
+    "ok",
+    "limit"
+   ],
+   "images_status_not": "ok"
+  }
+ }
+}

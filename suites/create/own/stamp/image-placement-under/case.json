@@ -1,0 +1,98 @@
+{
+ "id": "own:create/stamp/image-placement-under",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Builders (Stamps)",
+  "docs/content-creation.md: over or under the page's content"
+ ],
+ "tags": [
+  "feature:create.stamp.placement"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "fill_rgb",
+       "a": [
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        200,
+        200
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "raw_image",
+     "width": 2,
+     "height": 1,
+     "color": "gray",
+     "samples": "2060",
+     "as": "i"
+    },
+    {
+     "do": "image_stamp",
+     "image": "i",
+     "width": 40,
+     "height": 20,
+     "options": {
+      "placement": "underlay"
+     }
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt",
+      "mask": [
+       "image_encoding"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "id": "own:layout/doc/options/color-palette-text-overrides",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: LayoutOptions are the layout switches that apply to a whole document: Tagged (default true), MaxPages (default 100000), Widows and Orphans (default 2), LineBreakMode (default Greedy), KnuthPlass, Fonts, ColorPalette, TableOfContents (null looks for a table)"
+ ],
+ "tags": [
+  "feature:layoutdoc.options"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "color": {
+    "path": "suites/layout/fonts/kit-color.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      },
+      {
+       "input": "color",
+       "family": "Kit Color"
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "options": {
+     "color_palette": "dark"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "A",
+        "format": [
+         [
+          "font_size",
+          20
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "font_family",
+          "Kit Color"
+         ],
+         [
+          "palette",
+          "default"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "text": {
+     "text": "A",
+     "x0": 0,
+     "baseline": 16,
+     "run": true,
+     "color": "#ff0000"
+    }
+   },
+   {
+    "text": {
+     "text": "",
+     "x0": 0,
+     "baseline": 16,
+     "run": true,
+     "color": "#00ff00"
+    }
+   }
+  ],
+  "overlap_ok": true
+ }
+}

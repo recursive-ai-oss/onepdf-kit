@@ -1,0 +1,38 @@
+{
+ "id": "own:hyphenation/languages/resolve-unsupported-is-null",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): For gives null when none is bundled"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "resolve",
+   "tags": [
+    "xx",
+    "sv",
+    "ru",
+    ""
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "xx": null,
+   "sv": null,
+   "ru": null,
+   "": null
+  }
+ }
+}

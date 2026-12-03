@@ -1,0 +1,228 @@
+{
+ "id": "own:layout/flow/keepwithnext/at-a-page-top-the-chain-is-placed-as-it-comes",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Pagination core: an item with keep-with-next is placed only if the chain up to the first item without it fits whole",
+  "onepdf-csharp docs/layout.md: at the top of a page the rule cannot help"
+ ],
+ "tags": [
+  "feature:layoutflow.keepwithnext"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       30
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "keep_with_next"
+           ]
+          ],
+          "text": {
+           "content": "K1",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "keep_with_next"
+           ]
+          ],
+          "text": {
+           "content": "K2",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "keep_with_next"
+           ]
+          ],
+          "text": {
+           "content": "K3",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "keep_with_next"
+           ]
+          ],
+          "text": {
+           "content": "K4",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "keep_with_next"
+           ]
+          ],
+          "text": {
+           "content": "K5",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "LAST",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "once": {
+     "tokens": [
+      "K1",
+      "K2",
+      "K3",
+      "K4",
+      "K5",
+      "LAST"
+     ]
+    }
+   },
+   {
+    "order": {
+     "tokens": [
+      "K1",
+      "K2",
+      "K3",
+      "K4",
+      "K5",
+      "LAST"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "own:annotate/annots/form-field-value-is-cleared",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (form fields whose widget meets an area lose their value)",
+  "ISO 32000-2 14.8 and 12.5.6.23: content removed by redaction is not recoverable from the file"
+ ],
+ "tags": [
+  "feature:annotate.redact.annots"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        25,
+        195,
+        175,
+        225
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "fields_cleared": 1
+    }
+   }
+  ],
+  "output": {
+   "bytes_absent": [
+    "FIELDSECRET"
+   ],
+   "fields": {
+    "keep": {
+     "value": "KEEPFIELD"
+    }
+   }
+  }
+ }
+}

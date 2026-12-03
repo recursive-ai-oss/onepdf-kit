@@ -1,0 +1,105 @@
+{
+ "id": "own:create/image/jpeg-cmyk",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.8 (DCTDecode)",
+  "docs/content-creation.md: the JPEG file is embedded as it is; Adobe CMYK gets the inverting /Decode (ISO 32000-2 8.9.5.2)"
+ ],
+ "tags": [
+  "feature:create.image.jpeg"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "img": {
+    "file": "cmyk.jpg"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "jpeg",
+     "file": "img",
+     "as": "i"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "draw_image",
+       "a": [
+        10,
+        10,
+        50,
+        25
+       ],
+       "var": "i"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "images": {
+     "count": 1,
+     "items": [
+      {
+       "width": 16,
+       "height": 8,
+       "bpc": 8,
+       "cs": "/DeviceCMYK",
+       "filter": "/DCTDecode",
+       "raw_equals": {
+        "kind": "file",
+        "file": "cmyk.jpg"
+       },
+       "decode": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "1": {
+    "width": 16,
+    "height": 8,
+    "has_alpha": false
+   }
+  }
+ }
+}

@@ -1,0 +1,2487 @@
+{
+"latin": {
+"A": {
+"mac": 65,
+"pdf": 65,
+"std": 65,
+"win": 65
+},
+"AE": {
+"mac": 174,
+"pdf": 198,
+"std": 225,
+"win": 198
+},
+"Aacute": {
+"mac": 231,
+"pdf": 193,
+"std": null,
+"win": 193
+},
+"Acircumflex": {
+"mac": 229,
+"pdf": 194,
+"std": null,
+"win": 194
+},
+"Adieresis": {
+"mac": 128,
+"pdf": 196,
+"std": null,
+"win": 196
+},
+"Agrave": {
+"mac": 203,
+"pdf": 192,
+"std": null,
+"win": 192
+},
+"Aring": {
+"mac": 129,
+"pdf": 197,
+"std": null,
+"win": 197
+},
+"Atilde": {
+"mac": 204,
+"pdf": 195,
+"std": null,
+"win": 195
+},
+"B": {
+"mac": 66,
+"pdf": 66,
+"std": 66,
+"win": 66
+},
+"C": {
+"mac": 67,
+"pdf": 67,
+"std": 67,
+"win": 67
+},
+"Ccedilla": {
+"mac": 130,
+"pdf": 199,
+"std": null,
+"win": 199
+},
+"D": {
+"mac": 68,
+"pdf": 68,
+"std": 68,
+"win": 68
+},
+"E": {
+"mac": 69,
+"pdf": 69,
+"std": 69,
+"win": 69
+},
+"Eacute": {
+"mac": 131,
+"pdf": 201,
+"std": null,
+"win": 201
+},
+"Ecircumflex": {
+"mac": 230,
+"pdf": 202,
+"std": null,
+"win": 202
+},
+"Edieresis": {
+"mac": 232,
+"pdf": 203,
+"std": null,
+"win": 203
+},
+"Egrave": {
+"mac": 233,
+"pdf": 200,
+"std": null,
+"win": 200
+},
+"Eth": {
+"mac": null,
+"pdf": 208,
+"std": null,
+"win": 208
+},
+"Euro": {
+"mac": null,
+"pdf": 160,
+"std": null,
+"win": 128
+},
+"F": {
+"mac": 70,
+"pdf": 70,
+"std": 70,
+"win": 70
+},
+"G": {
+"mac": 71,
+"pdf": 71,
+"std": 71,
+"win": 71
+},
+"H": {
+"mac": 72,
+"pdf": 72,
+"std": 72,
+"win": 72
+},
+"I": {
+"mac": 73,
+"pdf": 73,
+"std": 73,
+"win": 73
+},
+"Iacute": {
+"mac": 234,
+"pdf": 205,
+"std": null,
+"win": 205
+},
+"Icircumflex": {
+"mac": 235,
+"pdf": 206,
+"std": null,
+"win": 206
+},
+"Idieresis": {
+"mac": 236,
+"pdf": 207,
+"std": null,
+"win": 207
+},
+"Igrave": {
+"mac": 237,
+"pdf": 204,
+"std": null,
+"win": 204
+},
+"J": {
+"mac": 74,
+"pdf": 74,
+"std": 74,
+"win": 74
+},
+"K": {
+"mac": 75,
+"pdf": 75,
+"std": 75,
+"win": 75
+},
+"L": {
+"mac": 76,
+"pdf": 76,
+"std": 76,
+"win": 76
+},
+"Lslash": {
+"mac": null,
+"pdf": 149,
+"std": 232,
+"win": null
+},
+"M": {
+"mac": 77,
+"pdf": 77,
+"std": 77,
+"win": 77
+},
+"N": {
+"mac": 78,
+"pdf": 78,
+"std": 78,
+"win": 78
+},
+"Ntilde": {
+"mac": 132,
+"pdf": 209,
+"std": null,
+"win": 209
+},
+"O": {
+"mac": 79,
+"pdf": 79,
+"std": 79,
+"win": 79
+},
+"OE": {
+"mac": 206,
+"pdf": 150,
+"std": 234,
+"win": 140
+},
+"Oacute": {
+"mac": 238,
+"pdf": 211,
+"std": null,
+"win": 211
+},
+"Ocircumflex": {
+"mac": 239,
+"pdf": 212,
+"std": null,
+"win": 212
+},
+"Odieresis": {
+"mac": 133,
+"pdf": 214,
+"std": null,
+"win": 214
+},
+"Ograve": {
+"mac": 241,
+"pdf": 210,
+"std": null,
+"win": 210
+},
+"Oslash": {
+"mac": 175,
+"pdf": 216,
+"std": 233,
+"win": 216
+},
+"Otilde": {
+"mac": 205,
+"pdf": 213,
+"std": null,
+"win": 213
+},
+"P": {
+"mac": 80,
+"pdf": 80,
+"std": 80,
+"win": 80
+},
+"Q": {
+"mac": 81,
+"pdf": 81,
+"std": 81,
+"win": 81
+},
+"R": {
+"mac": 82,
+"pdf": 82,
+"std": 82,
+"win": 82
+},
+"S": {
+"mac": 83,
+"pdf": 83,
+"std": 83,
+"win": 83
+},
+"Scaron": {
+"mac": null,
+"pdf": 151,
+"std": null,
+"win": 138
+},
+"T": {
+"mac": 84,
+"pdf": 84,
+"std": 84,
+"win": 84
+},
+"Thorn": {
+"mac": null,
+"pdf": 222,
+"std": null,
+"win": 222
+},
+"U": {
+"mac": 85,
+"pdf": 85,
+"std": 85,
+"win": 85
+},
+"Uacute": {
+"mac": 242,
+"pdf": 218,
+"std": null,
+"win": 218
+},
+"Ucircumflex": {
+"mac": 243,
+"pdf": 219,
+"std": null,
+"win": 219
+},
+"Udieresis": {
+"mac": 134,
+"pdf": 220,
+"std": null,
+"win": 220
+},
+"Ugrave": {
+"mac": 244,
+"pdf": 217,
+"std": null,
+"win": 217
+},
+"V": {
+"mac": 86,
+"pdf": 86,
+"std": 86,
+"win": 86
+},
+"W": {
+"mac": 87,
+"pdf": 87,
+"std": 87,
+"win": 87
+},
+"X": {
+"mac": 88,
+"pdf": 88,
+"std": 88,
+"win": 88
+},
+"Y": {
+"mac": 89,
+"pdf": 89,
+"std": 89,
+"win": 89
+},
+"Yacute": {
+"mac": null,
+"pdf": 221,
+"std": null,
+"win": 221
+},
+"Ydieresis": {
+"mac": 217,
+"pdf": 152,
+"std": null,
+"win": 159
+},
+"Z": {
+"mac": 90,
+"pdf": 90,
+"std": 90,
+"win": 90
+},
+"Zcaron": {
+"mac": null,
+"pdf": 153,
+"std": null,
+"win": 142
+},
+"a": {
+"mac": 97,
+"pdf": 97,
+"std": 97,
+"win": 97
+},
+"aacute": {
+"mac": 135,
+"pdf": 225,
+"std": null,
+"win": 225
+},
+"acircumflex": {
+"mac": 137,
+"pdf": 226,
+"std": null,
+"win": 226
+},
+"acute": {
+"mac": 171,
+"pdf": 180,
+"std": 194,
+"win": 180
+},
+"adieresis": {
+"mac": 138,
+"pdf": 228,
+"std": null,
+"win": 228
+},
+"ae": {
+"mac": 190,
+"pdf": 230,
+"std": 241,
+"win": 230
+},
+"agrave": {
+"mac": 136,
+"pdf": 224,
+"std": null,
+"win": 224
+},
+"ampersand": {
+"mac": 38,
+"pdf": 38,
+"std": 38,
+"win": 38
+},
+"aring": {
+"mac": 140,
+"pdf": 229,
+"std": null,
+"win": 229
+},
+"asciicircum": {
+"mac": 94,
+"pdf": 94,
+"std": 94,
+"win": 94
+},
+"asciitilde": {
+"mac": 126,
+"pdf": 126,
+"std": 126,
+"win": 126
+},
+"asterisk": {
+"mac": 42,
+"pdf": 42,
+"std": 42,
+"win": 42
+},
+"at": {
+"mac": 64,
+"pdf": 64,
+"std": 64,
+"win": 64
+},
+"atilde": {
+"mac": 139,
+"pdf": 227,
+"std": null,
+"win": 227
+},
+"b": {
+"mac": 98,
+"pdf": 98,
+"std": 98,
+"win": 98
+},
+"backslash": {
+"mac": 92,
+"pdf": 92,
+"std": 92,
+"win": 92
+},
+"bar": {
+"mac": 124,
+"pdf": 124,
+"std": 124,
+"win": 124
+},
+"braceleft": {
+"mac": 123,
+"pdf": 123,
+"std": 123,
+"win": 123
+},
+"braceright": {
+"mac": 125,
+"pdf": 125,
+"std": 125,
+"win": 125
+},
+"bracketleft": {
+"mac": 91,
+"pdf": 91,
+"std": 91,
+"win": 91
+},
+"bracketright": {
+"mac": 93,
+"pdf": 93,
+"std": 93,
+"win": 93
+},
+"breve": {
+"mac": 249,
+"pdf": 24,
+"std": 198,
+"win": null
+},
+"brokenbar": {
+"mac": null,
+"pdf": 166,
+"std": null,
+"win": 166
+},
+"bullet": {
+"mac": 165,
+"pdf": 128,
+"std": 183,
+"win": 149
+},
+"c": {
+"mac": 99,
+"pdf": 99,
+"std": 99,
+"win": 99
+},
+"caron": {
+"mac": 255,
+"pdf": 25,
+"std": 207,
+"win": null
+},
+"ccedilla": {
+"mac": 141,
+"pdf": 231,
+"std": null,
+"win": 231
+},
+"cedilla": {
+"mac": 252,
+"pdf": 184,
+"std": 203,
+"win": 184
+},
+"cent": {
+"mac": 162,
+"pdf": 162,
+"std": 162,
+"win": 162
+},
+"circumflex": {
+"mac": 246,
+"pdf": 26,
+"std": 195,
+"win": 136
+},
+"colon": {
+"mac": 58,
+"pdf": 58,
+"std": 58,
+"win": 58
+},
+"comma": {
+"mac": 44,
+"pdf": 44,
+"std": 44,
+"win": 44
+},
+"copyright": {
+"mac": 169,
+"pdf": 169,
+"std": null,
+"win": 169
+},
+"currency": {
+"mac": 219,
+"pdf": 164,
+"std": 168,
+"win": 164
+},
+"d": {
+"mac": 100,
+"pdf": 100,
+"std": 100,
+"win": 100
+},
+"dagger": {
+"mac": 160,
+"pdf": 129,
+"std": 178,
+"win": 134
+},
+"daggerdbl": {
+"mac": 224,
+"pdf": 130,
+"std": 179,
+"win": 135
+},
+"degree": {
+"mac": 161,
+"pdf": 176,
+"std": null,
+"win": 176
+},
+"dieresis": {
+"mac": 172,
+"pdf": 168,
+"std": 200,
+"win": 168
+},
+"divide": {
+"mac": 214,
+"pdf": 247,
+"std": null,
+"win": 247
+},
+"dollar": {
+"mac": 36,
+"pdf": 36,
+"std": 36,
+"win": 36
+},
+"dotaccent": {
+"mac": 250,
+"pdf": 27,
+"std": 199,
+"win": null
+},
+"dotlessi": {
+"mac": 245,
+"pdf": 154,
+"std": 245,
+"win": null
+},
+"e": {
+"mac": 101,
+"pdf": 101,
+"std": 101,
+"win": 101
+},
+"eacute": {
+"mac": 142,
+"pdf": 233,
+"std": null,
+"win": 233
+},
+"ecircumflex": {
+"mac": 144,
+"pdf": 234,
+"std": null,
+"win": 234
+},
+"edieresis": {
+"mac": 145,
+"pdf": 235,
+"std": null,
+"win": 235
+},
+"egrave": {
+"mac": 143,
+"pdf": 232,
+"std": null,
+"win": 232
+},
+"eight": {
+"mac": 56,
+"pdf": 56,
+"std": 56,
+"win": 56
+},
+"ellipsis": {
+"mac": 201,
+"pdf": 131,
+"std": 188,
+"win": 133
+},
+"emdash": {
+"mac": 209,
+"pdf": 132,
+"std": 208,
+"win": 151
+},
+"endash": {
+"mac": 208,
+"pdf": 133,
+"std": 177,
+"win": 150
+},
+"equal": {
+"mac": 61,
+"pdf": 61,
+"std": 61,
+"win": 61
+},
+"eth": {
+"mac": null,
+"pdf": 240,
+"std": null,
+"win": 240
+},
+"exclam": {
+"mac": 33,
+"pdf": 33,
+"std": 33,
+"win": 33
+},
+"exclamdown": {
+"mac": 193,
+"pdf": 161,
+"std": 161,
+"win": 161
+},
+"f": {
+"mac": 102,
+"pdf": 102,
+"std": 102,
+"win": 102
+},
+"fi": {
+"mac": 222,
+"pdf": 147,
+"std": 174,
+"win": null
+},
+"five": {
+"mac": 53,
+"pdf": 53,
+"std": 53,
+"win": 53
+},
+"fl": {
+"mac": 223,
+"pdf": 148,
+"std": 175,
+"win": null
+},
+"florin": {
+"mac": 196,
+"pdf": 134,
+"std": 166,
+"win": 131
+},
+"four": {
+"mac": 52,
+"pdf": 52,
+"std": 52,
+"win": 52
+},
+"fraction": {
+"mac": 218,
+"pdf": 135,
+"std": 164,
+"win": null
+},
+"g": {
+"mac": 103,
+"pdf": 103,
+"std": 103,
+"win": 103
+},
+"germandbls": {
+"mac": 167,
+"pdf": 223,
+"std": 251,
+"win": 223
+},
+"grave": {
+"mac": 96,
+"pdf": 96,
+"std": 193,
+"win": 96
+},
+"greater": {
+"mac": 62,
+"pdf": 62,
+"std": 62,
+"win": 62
+},
+"guillemotleft": {
+"mac": 199,
+"pdf": 171,
+"std": 171,
+"win": 171
+},
+"guillemotright": {
+"mac": 200,
+"pdf": 187,
+"std": 187,
+"win": 187
+},
+"guilsinglleft": {
+"mac": 220,
+"pdf": 136,
+"std": 172,
+"win": 139
+},
+"guilsinglright": {
+"mac": 221,
+"pdf": 137,
+"std": 173,
+"win": 155
+},
+"h": {
+"mac": 104,
+"pdf": 104,
+"std": 104,
+"win": 104
+},
+"hungarumlaut": {
+"mac": 253,
+"pdf": 28,
+"std": 205,
+"win": null
+},
+"hyphen": {
+"mac": 45,
+"pdf": 45,
+"std": 45,
+"win": 45
+},
+"i": {
+"mac": 105,
+"pdf": 105,
+"std": 105,
+"win": 105
+},
+"iacute": {
+"mac": 146,
+"pdf": 237,
+"std": null,
+"win": 237
+},
+"icircumflex": {
+"mac": 148,
+"pdf": 238,
+"std": null,
+"win": 238
+},
+"idieresis": {
+"mac": 149,
+"pdf": 239,
+"std": null,
+"win": 239
+},
+"igrave": {
+"mac": 147,
+"pdf": 236,
+"std": null,
+"win": 236
+},
+"j": {
+"mac": 106,
+"pdf": 106,
+"std": 106,
+"win": 106
+},
+"k": {
+"mac": 107,
+"pdf": 107,
+"std": 107,
+"win": 107
+},
+"l": {
+"mac": 108,
+"pdf": 108,
+"std": 108,
+"win": 108
+},
+"less": {
+"mac": 60,
+"pdf": 60,
+"std": 60,
+"win": 60
+},
+"logicalnot": {
+"mac": 194,
+"pdf": 172,
+"std": null,
+"win": 172
+},
+"lslash": {
+"mac": null,
+"pdf": 155,
+"std": 248,
+"win": null
+},
+"m": {
+"mac": 109,
+"pdf": 109,
+"std": 109,
+"win": 109
+},
+"macron": {
+"mac": 248,
+"pdf": 175,
+"std": 197,
+"win": 175
+},
+"minus": {
+"mac": null,
+"pdf": 138,
+"std": null,
+"win": null
+},
+"mu": {
+"mac": 181,
+"pdf": 181,
+"std": null,
+"win": 181
+},
+"multiply": {
+"mac": null,
+"pdf": 215,
+"std": null,
+"win": 215
+},
+"n": {
+"mac": 110,
+"pdf": 110,
+"std": 110,
+"win": 110
+},
+"nine": {
+"mac": 57,
+"pdf": 57,
+"std": 57,
+"win": 57
+},
+"ntilde": {
+"mac": 150,
+"pdf": 241,
+"std": null,
+"win": 241
+},
+"numbersign": {
+"mac": 35,
+"pdf": 35,
+"std": 35,
+"win": 35
+},
+"o": {
+"mac": 111,
+"pdf": 111,
+"std": 111,
+"win": 111
+},
+"oacute": {
+"mac": 151,
+"pdf": 243,
+"std": null,
+"win": 243
+},
+"ocircumflex": {
+"mac": 153,
+"pdf": 244,
+"std": null,
+"win": 244
+},
+"odieresis": {
+"mac": 154,
+"pdf": 246,
+"std": null,
+"win": 246
+},
+"oe": {
+"mac": 207,
+"pdf": 156,
+"std": 250,
+"win": 156
+},
+"ogonek": {
+"mac": 254,
+"pdf": 29,
+"std": 206,
+"win": null
+},
+"ograve": {
+"mac": 152,
+"pdf": 242,
+"std": null,
+"win": 242
+},
+"one": {
+"mac": 49,
+"pdf": 49,
+"std": 49,
+"win": 49
+},
+"onehalf": {
+"mac": null,
+"pdf": 189,
+"std": null,
+"win": 189
+},
+"onequarter": {
+"mac": null,
+"pdf": 188,
+"std": null,
+"win": 188
+},
+"onesuperior": {
+"mac": null,
+"pdf": 185,
+"std": null,
+"win": 185
+},
+"ordfeminine": {
+"mac": 187,
+"pdf": 170,
+"std": 227,
+"win": 170
+},
+"ordmasculine": {
+"mac": 188,
+"pdf": 186,
+"std": 235,
+"win": 186
+},
+"oslash": {
+"mac": 191,
+"pdf": 248,
+"std": 249,
+"win": 248
+},
+"otilde": {
+"mac": 155,
+"pdf": 245,
+"std": null,
+"win": 245
+},
+"p": {
+"mac": 112,
+"pdf": 112,
+"std": 112,
+"win": 112
+},
+"paragraph": {
+"mac": 166,
+"pdf": 182,
+"std": 182,
+"win": 182
+},
+"parenleft": {
+"mac": 40,
+"pdf": 40,
+"std": 40,
+"win": 40
+},
+"parenright": {
+"mac": 41,
+"pdf": 41,
+"std": 41,
+"win": 41
+},
+"percent": {
+"mac": 37,
+"pdf": 37,
+"std": 37,
+"win": 37
+},
+"period": {
+"mac": 46,
+"pdf": 46,
+"std": 46,
+"win": 46
+},
+"periodcentered": {
+"mac": 225,
+"pdf": 183,
+"std": 180,
+"win": 183
+},
+"perthousand": {
+"mac": 228,
+"pdf": 139,
+"std": 189,
+"win": 137
+},
+"plus": {
+"mac": 43,
+"pdf": 43,
+"std": 43,
+"win": 43
+},
+"plusminus": {
+"mac": 177,
+"pdf": 177,
+"std": null,
+"win": 177
+},
+"q": {
+"mac": 113,
+"pdf": 113,
+"std": 113,
+"win": 113
+},
+"question": {
+"mac": 63,
+"pdf": 63,
+"std": 63,
+"win": 63
+},
+"questiondown": {
+"mac": 192,
+"pdf": 191,
+"std": 191,
+"win": 191
+},
+"quotedbl": {
+"mac": 34,
+"pdf": 34,
+"std": 34,
+"win": 34
+},
+"quotedblbase": {
+"mac": 227,
+"pdf": 140,
+"std": 185,
+"win": 132
+},
+"quotedblleft": {
+"mac": 210,
+"pdf": 141,
+"std": 170,
+"win": 147
+},
+"quotedblright": {
+"mac": 211,
+"pdf": 142,
+"std": 186,
+"win": 148
+},
+"quoteleft": {
+"mac": 212,
+"pdf": 143,
+"std": 96,
+"win": 145
+},
+"quoteright": {
+"mac": 213,
+"pdf": 144,
+"std": 39,
+"win": 146
+},
+"quotesinglbase": {
+"mac": 226,
+"pdf": 145,
+"std": 184,
+"win": 130
+},
+"quotesingle": {
+"mac": 39,
+"pdf": 39,
+"std": 169,
+"win": 39
+},
+"r": {
+"mac": 114,
+"pdf": 114,
+"std": 114,
+"win": 114
+},
+"registered": {
+"mac": 168,
+"pdf": 174,
+"std": null,
+"win": 174
+},
+"ring": {
+"mac": 251,
+"pdf": 30,
+"std": 202,
+"win": null
+},
+"s": {
+"mac": 115,
+"pdf": 115,
+"std": 115,
+"win": 115
+},
+"scaron": {
+"mac": null,
+"pdf": 157,
+"std": null,
+"win": 154
+},
+"section": {
+"mac": 164,
+"pdf": 167,
+"std": 167,
+"win": 167
+},
+"semicolon": {
+"mac": 59,
+"pdf": 59,
+"std": 59,
+"win": 59
+},
+"seven": {
+"mac": 55,
+"pdf": 55,
+"std": 55,
+"win": 55
+},
+"six": {
+"mac": 54,
+"pdf": 54,
+"std": 54,
+"win": 54
+},
+"slash": {
+"mac": 47,
+"pdf": 47,
+"std": 47,
+"win": 47
+},
+"space": {
+"mac": 32,
+"pdf": 32,
+"std": 32,
+"win": 32
+},
+"sterling": {
+"mac": 163,
+"pdf": 163,
+"std": 163,
+"win": 163
+},
+"t": {
+"mac": 116,
+"pdf": 116,
+"std": 116,
+"win": 116
+},
+"thorn": {
+"mac": null,
+"pdf": 254,
+"std": null,
+"win": 254
+},
+"three": {
+"mac": 51,
+"pdf": 51,
+"std": 51,
+"win": 51
+},
+"threequarters": {
+"mac": null,
+"pdf": 190,
+"std": null,
+"win": 190
+},
+"threesuperior": {
+"mac": null,
+"pdf": 179,
+"std": null,
+"win": 179
+},
+"tilde": {
+"mac": 247,
+"pdf": 31,
+"std": 196,
+"win": 152
+},
+"trademark": {
+"mac": 170,
+"pdf": 146,
+"std": null,
+"win": 153
+},
+"two": {
+"mac": 50,
+"pdf": 50,
+"std": 50,
+"win": 50
+},
+"twosuperior": {
+"mac": null,
+"pdf": 178,
+"std": null,
+"win": 178
+},
+"u": {
+"mac": 117,
+"pdf": 117,
+"std": 117,
+"win": 117
+},
+"uacute": {
+"mac": 156,
+"pdf": 250,
+"std": null,
+"win": 250
+},
+"ucircumflex": {
+"mac": 158,
+"pdf": 251,
+"std": null,
+"win": 251
+},
+"udieresis": {
+"mac": 159,
+"pdf": 252,
+"std": null,
+"win": 252
+},
+"ugrave": {
+"mac": 157,
+"pdf": 249,
+"std": null,
+"win": 249
+},
+"underscore": {
+"mac": 95,
+"pdf": 95,
+"std": 95,
+"win": 95
+},
+"v": {
+"mac": 118,
+"pdf": 118,
+"std": 118,
+"win": 118
+},
+"w": {
+"mac": 119,
+"pdf": 119,
+"std": 119,
+"win": 119
+},
+"x": {
+"mac": 120,
+"pdf": 120,
+"std": 120,
+"win": 120
+},
+"y": {
+"mac": 121,
+"pdf": 121,
+"std": 121,
+"win": 121
+},
+"yacute": {
+"mac": null,
+"pdf": 253,
+"std": null,
+"win": 253
+},
+"ydieresis": {
+"mac": 216,
+"pdf": 255,
+"std": null,
+"win": 255
+},
+"yen": {
+"mac": 180,
+"pdf": 165,
+"std": 165,
+"win": 165
+},
+"z": {
+"mac": 122,
+"pdf": 122,
+"std": 122,
+"win": 122
+},
+"zcaron": {
+"mac": null,
+"pdf": 158,
+"std": null,
+"win": 158
+},
+"zero": {
+"mac": 48,
+"pdf": 48,
+"std": 48,
+"win": 48
+}
+},
+"macexpert": {
+"AEsmall": 190,
+"Aacutesmall": 135,
+"Acircumflexsmall": 137,
+"Acutesmall": 39,
+"Adieresissmall": 138,
+"Agravesmall": 136,
+"Aringsmall": 140,
+"Asmall": 97,
+"Atildesmall": 139,
+"Brevesmall": 243,
+"Bsmall": 98,
+"Caronsmall": 174,
+"Ccedillasmall": 141,
+"Cedillasmall": 201,
+"Circumflexsmall": 94,
+"Csmall": 99,
+"Dieresissmall": 172,
+"Dotaccentsmall": 250,
+"Dsmall": 100,
+"Eacutesmall": 142,
+"Ecircumflexsmall": 144,
+"Edieresissmall": 145,
+"Egravesmall": 143,
+"Esmall": 101,
+"Ethsmall": 68,
+"Fsmall": 102,
+"Gravesmall": 96,
+"Gsmall": 103,
+"Hsmall": 104,
+"Hungarumlautsmall": 34,
+"Iacutesmall": 146,
+"Icircumflexsmall": 148,
+"Idieresissmall": 149,
+"Igravesmall": 147,
+"Ismall": 105,
+"Jsmall": 106,
+"Ksmall": 107,
+"Lslashsmall": 194,
+"Lsmall": 108,
+"Macronsmall": 244,
+"Msmall": 109,
+"Nsmall": 110,
+"Ntildesmall": 150,
+"OEsmall": 207,
+"Oacutesmall": 151,
+"Ocircumflexsmall": 153,
+"Odieresissmall": 154,
+"Ogoneksmall": 242,
+"Ogravesmall": 152,
+"Oslashsmall": 191,
+"Osmall": 111,
+"Otildesmall": 155,
+"Psmall": 112,
+"Qsmall": 113,
+"Ringsmall": 251,
+"Rsmall": 114,
+"Scaronsmall": 167,
+"Ssmall": 115,
+"Thornsmall": 185,
+"Tildesmall": 126,
+"Tsmall": 116,
+"Uacutesmall": 156,
+"Ucircumflexsmall": 158,
+"Udieresissmall": 159,
+"Ugravesmall": 157,
+"Usmall": 117,
+"Vsmall": 118,
+"Wsmall": 119,
+"Xsmall": 120,
+"Yacutesmall": 180,
+"Ydieresissmall": 216,
+"Ysmall": 121,
+"Zcaronsmall": 189,
+"Zsmall": 122,
+"ampersandsmall": 38,
+"asuperior": 129,
+"bsuperior": 245,
+"centinferior": 169,
+"centoldstyle": 35,
+"centsuperior": 130,
+"colon": 58,
+"colonmonetary": 123,
+"comma": 44,
+"commainferior": 178,
+"commasuperior": 248,
+"dollarinferior": 182,
+"dollaroldstyle": 36,
+"dollarsuperior": 37,
+"dsuperior": 235,
+"eightinferior": 165,
+"eightoldstyle": 56,
+"eightsuperior": 161,
+"esuperior": 228,
+"exclamdownsmall": 214,
+"exclamsmall": 33,
+"ff": 86,
+"ffi": 89,
+"ffl": 90,
+"fi": 87,
+"figuredash": 208,
+"fiveeighths": 76,
+"fiveinferior": 176,
+"fiveoldstyle": 53,
+"fivesuperior": 222,
+"fl": 88,
+"fourinferior": 162,
+"fouroldstyle": 52,
+"foursuperior": 221,
+"fraction": 47,
+"hyphen": 45,
+"hypheninferior": 95,
+"hyphensuperior": 209,
+"isuperior": 233,
+"lsuperior": 241,
+"msuperior": 247,
+"nineinferior": 187,
+"nineoldstyle": 57,
+"ninesuperior": 225,
+"nsuperior": 246,
+"onedotenleader": 43,
+"oneeighth": 74,
+"onefitted": 124,
+"onehalf": 72,
+"oneinferior": 193,
+"oneoldstyle": 49,
+"onequarter": 71,
+"onesuperior": 218,
+"onethird": 78,
+"osuperior": 175,
+"parenleftinferior": 91,
+"parenleftsuperior": 40,
+"parenrightinferior": 93,
+"parenrightsuperior": 41,
+"period": 46,
+"periodinferior": 179,
+"periodsuperior": 249,
+"questiondownsmall": 192,
+"questionsmall": 63,
+"reserved": 439,
+"rsuperior": 229,
+"rupiah": 125,
+"semicolon": 59,
+"seveneighths": 77,
+"seveninferior": 166,
+"sevenoldstyle": 55,
+"sevensuperior": 224,
+"sixinferior": 164,
+"sixoldstyle": 54,
+"sixsuperior": 223,
+"space": 32,
+"ssuperior": 234,
+"threeeighths": 75,
+"threeinferior": 163,
+"threeoldstyle": 51,
+"threequarters": 73,
+"threequartersemdash": 61,
+"threesuperior": 220,
+"tsuperior": 230,
+"twodotenleader": 42,
+"twoinferior": 170,
+"twooldstyle": 50,
+"twosuperior": 219,
+"twothirds": 79,
+"zeroinferior": 188,
+"zerooldstyle": 48,
+"zerosuperior": 226
+},
+"symbol": {
+"100": "delta",
+"101": "epsilon",
+"102": "phi",
+"103": "gamma",
+"104": "eta",
+"105": "iota",
+"106": "phi1",
+"107": "kappa",
+"108": "lambda",
+"109": "mu",
+"110": "nu",
+"111": "omicron",
+"112": "pi",
+"113": "theta",
+"114": "rho",
+"115": "sigma",
+"116": "tau",
+"117": "upsilon",
+"118": "omega1",
+"119": "omega",
+"120": "xi",
+"121": "psi",
+"122": "zeta",
+"123": "braceleft",
+"124": "bar",
+"125": "braceright",
+"126": "similar",
+"160": "Euro",
+"161": "Upsilon1",
+"162": "minute",
+"163": "lessequal",
+"164": "fraction",
+"165": "infinity",
+"166": "florin",
+"167": "club",
+"168": "diamond",
+"169": "heart",
+"170": "spade",
+"171": "arrowboth",
+"172": "arrowleft",
+"173": "arrowup",
+"174": "arrowright",
+"175": "arrowdown",
+"176": "degree",
+"177": "plusminus",
+"178": "second",
+"179": "greaterequal",
+"180": "multiply",
+"181": "proportional",
+"182": "partialdiff",
+"183": "bullet",
+"184": "divide",
+"185": "notequal",
+"186": "equivalence",
+"187": "approxequal",
+"188": "ellipsis",
+"189": "arrowvertex",
+"190": "arrowhorizex",
+"191": "carriagereturn",
+"192": "aleph",
+"193": "Ifraktur",
+"194": "Rfraktur",
+"195": "weierstrass",
+"196": "circlemultiply",
+"197": "circleplus",
+"198": "emptyset",
+"199": "intersection",
+"200": "union",
+"201": "propersuperset",
+"202": "reflexsuperset",
+"203": "notsubset",
+"204": "propersubset",
+"205": "reflexsubset",
+"206": "element",
+"207": "notelement",
+"208": "angle",
+"209": "gradient",
+"210": "registerserif",
+"211": "copyrightserif",
+"212": "trademarkserif",
+"213": "product",
+"214": "radical",
+"215": "dotmath",
+"216": "logicalnot",
+"217": "logicaland",
+"218": "logicalor",
+"219": "arrowdblboth",
+"220": "arrowdblleft",
+"221": "arrowdblup",
+"222": "arrowdblright",
+"223": "arrowdbldown",
+"224": "lozenge",
+"225": "angleleft",
+"226": "registersans",
+"227": "copyrightsans",
+"228": "trademarksans",
+"229": "summation",
+"230": "parenlefttp",
+"231": "parenleftex",
+"232": "parenleftbt",
+"233": "bracketlefttp",
+"234": "bracketleftex",
+"235": "bracketleftbt",
+"236": "bracelefttp",
+"237": "braceleftmid",
+"238": "braceleftbt",
+"239": "braceex",
+"241": "angleright",
+"242": "integral",
+"243": "integraltp",
+"244": "integralex",
+"245": "integralbt",
+"246": "parenrighttp",
+"247": "parenrightex",
+"248": "parenrightbt",
+"249": "bracketrighttp",
+"250": "bracketrightex",
+"251": "bracketrightbt",
+"252": "bracerighttp",
+"253": "bracerightmid",
+"254": "bracerightbt",
+"32": "space",
+"33": "exclam",
+"34": "universal",
+"35": "numbersign",
+"36": "existential",
+"37": "percent",
+"38": "ampersand",
+"39": "suchthat",
+"40": "parenleft",
+"41": "parenright",
+"42": "asteriskmath",
+"43": "plus",
+"44": "comma",
+"45": "minus",
+"46": "period",
+"47": "slash",
+"48": "zero",
+"49": "one",
+"50": "two",
+"51": "three",
+"52": "four",
+"53": "five",
+"54": "six",
+"55": "seven",
+"56": "eight",
+"57": "nine",
+"58": "colon",
+"59": "semicolon",
+"60": "less",
+"61": "equal",
+"62": "greater",
+"63": "question",
+"64": "congruent",
+"65": "Alpha",
+"66": "Beta",
+"67": "Chi",
+"68": "Delta",
+"69": "Epsilon",
+"70": "Phi",
+"71": "Gamma",
+"72": "Eta",
+"73": "Iota",
+"74": "theta1",
+"75": "Kappa",
+"76": "Lambda",
+"77": "Mu",
+"78": "Nu",
+"79": "Omicron",
+"80": "Pi",
+"81": "Theta",
+"82": "Rho",
+"83": "Sigma",
+"84": "Tau",
+"85": "Upsilon",
+"86": "sigma1",
+"87": "Omega",
+"88": "Xi",
+"89": "Psi",
+"90": "Zeta",
+"91": "bracketleft",
+"92": "therefore",
+"93": "bracketright",
+"94": "perpendicular",
+"95": "underscore",
+"96": "radicalex",
+"97": "alpha",
+"98": "beta",
+"99": "chi"
+},
+"zapf": {
+"100": [
+"a63",
+"\u2744"
+],
+"101": [
+"a64",
+"\u2745"
+],
+"102": [
+"a65",
+"\u2746"
+],
+"103": [
+"a66",
+"\u2747"
+],
+"104": [
+"a67",
+"\u2748"
+],
+"105": [
+"a68",
+"\u2749"
+],
+"106": [
+"a69",
+"\u274a"
+],
+"107": [
+"a70",
+"\u274b"
+],
+"108": [
+"a71",
+"\u25cf"
+],
+"109": [
+"a72",
+"\u274d"
+],
+"110": [
+"a73",
+"\u25a0"
+],
+"111": [
+"a74",
+"\u274f"
+],
+"112": [
+"a203",
+"\u2750"
+],
+"113": [
+"a75",
+"\u2751"
+],
+"114": [
+"a204",
+"\u2752"
+],
+"115": [
+"a76",
+"\u25b2"
+],
+"116": [
+"a77",
+"\u25bc"
+],
+"117": [
+"a78",
+"\u25c6"
+],
+"118": [
+"a79",
+"\u2756"
+],
+"119": [
+"a81",
+"\u25d7"
+],
+"120": [
+"a82",
+"\u2758"
+],
+"121": [
+"a83",
+"\u2759"
+],
+"122": [
+"a84",
+"\u275a"
+],
+"123": [
+"a97",
+"\u275b"
+],
+"124": [
+"a98",
+"\u275c"
+],
+"125": [
+"a99",
+"\u275d"
+],
+"126": [
+"a100",
+"\u275e"
+],
+"161": [
+"a101",
+"\u2761"
+],
+"162": [
+"a102",
+"\u2762"
+],
+"163": [
+"a103",
+"\u2763"
+],
+"164": [
+"a104",
+"\u2764"
+],
+"165": [
+"a106",
+"\u2765"
+],
+"166": [
+"a107",
+"\u2766"
+],
+"167": [
+"a108",
+"\u2767"
+],
+"168": [
+"a112",
+"\u2663"
+],
+"169": [
+"a111",
+"\u2666"
+],
+"170": [
+"a110",
+"\u2665"
+],
+"171": [
+"a109",
+"\u2660"
+],
+"172": [
+"a120",
+"\u2460"
+],
+"173": [
+"a121",
+"\u2461"
+],
+"174": [
+"a122",
+"\u2462"
+],
+"175": [
+"a123",
+"\u2463"
+],
+"176": [
+"a124",
+"\u2464"
+],
+"177": [
+"a125",
+"\u2465"
+],
+"178": [
+"a126",
+"\u2466"
+],
+"179": [
+"a127",
+"\u2467"
+],
+"180": [
+"a128",
+"\u2468"
+],
+"181": [
+"a129",
+"\u2469"
+],
+"182": [
+"a130",
+"\u2776"
+],
+"183": [
+"a131",
+"\u2777"
+],
+"184": [
+"a132",
+"\u2778"
+],
+"185": [
+"a133",
+"\u2779"
+],
+"186": [
+"a134",
+"\u277a"
+],
+"187": [
+"a135",
+"\u277b"
+],
+"188": [
+"a136",
+"\u277c"
+],
+"189": [
+"a137",
+"\u277d"
+],
+"190": [
+"a138",
+"\u277e"
+],
+"191": [
+"a139",
+"\u277f"
+],
+"192": [
+"a140",
+"\u2780"
+],
+"193": [
+"a141",
+"\u2781"
+],
+"194": [
+"a142",
+"\u2782"
+],
+"195": [
+"a143",
+"\u2783"
+],
+"196": [
+"a144",
+"\u2784"
+],
+"197": [
+"a145",
+"\u2785"
+],
+"198": [
+"a146",
+"\u2786"
+],
+"199": [
+"a147",
+"\u2787"
+],
+"200": [
+"a148",
+"\u2788"
+],
+"201": [
+"a149",
+"\u2789"
+],
+"202": [
+"a150",
+"\u278a"
+],
+"203": [
+"a151",
+"\u278b"
+],
+"204": [
+"a152",
+"\u278c"
+],
+"205": [
+"a153",
+"\u278d"
+],
+"206": [
+"a154",
+"\u278e"
+],
+"207": [
+"a155",
+"\u278f"
+],
+"208": [
+"a156",
+"\u2790"
+],
+"209": [
+"a157",
+"\u2791"
+],
+"210": [
+"a158",
+"\u2792"
+],
+"211": [
+"a159",
+"\u2793"
+],
+"212": [
+"a160",
+"\u2794"
+],
+"213": [
+"a161",
+"\u2192"
+],
+"214": [
+"a163",
+"\u2194"
+],
+"215": [
+"a164",
+"\u2195"
+],
+"216": [
+"a196",
+"\u2798"
+],
+"217": [
+"a165",
+"\u2799"
+],
+"218": [
+"a192",
+"\u279a"
+],
+"219": [
+"a166",
+"\u279b"
+],
+"220": [
+"a167",
+"\u279c"
+],
+"221": [
+"a168",
+"\u279d"
+],
+"222": [
+"a169",
+"\u279e"
+],
+"223": [
+"a170",
+"\u279f"
+],
+"224": [
+"a171",
+"\u27a0"
+],
+"225": [
+"a172",
+"\u27a1"
+],
+"226": [
+"a173",
+"\u27a2"
+],
+"227": [
+"a162",
+"\u27a3"
+],
+"228": [
+"a174",
+"\u27a4"
+],
+"229": [
+"a175",
+"\u27a5"
+],
+"230": [
+"a176",
+"\u27a6"
+],
+"231": [
+"a177",
+"\u27a7"
+],
+"232": [
+"a178",
+"\u27a8"
+],
+"233": [
+"a179",
+"\u27a9"
+],
+"234": [
+"a193",
+"\u27aa"
+],
+"235": [
+"a180",
+"\u27ab"
+],
+"236": [
+"a199",
+"\u27ac"
+],
+"237": [
+"a181",
+"\u27ad"
+],
+"238": [
+"a200",
+"\u27ae"
+],
+"239": [
+"a182",
+"\u27af"
+],
+"241": [
+"a201",
+"\u27b1"
+],
+"242": [
+"a183",
+"\u27b2"
+],
+"243": [
+"a184",
+"\u27b3"
+],
+"244": [
+"a197",
+"\u27b4"
+],
+"245": [
+"a185",
+"\u27b5"
+],
+"246": [
+"a194",
+"\u27b6"
+],
+"247": [
+"a198",
+"\u27b7"
+],
+"248": [
+"a186",
+"\u27b8"
+],
+"249": [
+"a195",
+"\u27b9"
+],
+"250": [
+"a187",
+"\u27ba"
+],
+"251": [
+"a188",
+"\u27bb"
+],
+"252": [
+"a189",
+"\u27bc"
+],
+"253": [
+"a190",
+"\u27bd"
+],
+"254": [
+"a191",
+"\u27be"
+],
+"33": [
+"a1",
+"\u2701"
+],
+"34": [
+"a2",
+"\u2702"
+],
+"35": [
+"a202",
+"\u2703"
+],
+"36": [
+"a3",
+"\u2704"
+],
+"37": [
+"a4",
+"\u260e"
+],
+"38": [
+"a5",
+"\u2706"
+],
+"39": [
+"a119",
+"\u2707"
+],
+"40": [
+"a118",
+"\u2708"
+],
+"41": [
+"a117",
+"\u2709"
+],
+"42": [
+"a11",
+"\u261b"
+],
+"43": [
+"a12",
+"\u261e"
+],
+"44": [
+"a13",
+"\u270c"
+],
+"45": [
+"a14",
+"\u270d"
+],
+"46": [
+"a15",
+"\u270e"
+],
+"47": [
+"a16",
+"\u270f"
+],
+"48": [
+"a105",
+"\u2710"
+],
+"49": [
+"a17",
+"\u2711"
+],
+"50": [
+"a18",
+"\u2712"
+],
+"51": [
+"a19",
+"\u2713"
+],
+"52": [
+"a20",
+"\u2714"
+],
+"53": [
+"a21",
+"\u2715"
+],
+"54": [
+"a22",
+"\u2716"
+],
+"55": [
+"a23",
+"\u2717"
+],
+"56": [
+"a24",
+"\u2718"
+],
+"57": [
+"a25",
+"\u2719"
+],
+"58": [
+"a26",
+"\u271a"
+],
+"59": [
+"a27",
+"\u271b"
+],
+"60": [
+"a28",
+"\u271c"
+],
+"61": [
+"a6",
+"\u271d"
+],
+"62": [
+"a7",
+"\u271e"
+],
+"63": [
+"a8",
+"\u271f"
+],
+"64": [
+"a9",
+"\u2720"
+],
+"65": [
+"a10",
+"\u2721"
+],
+"66": [
+"a29",
+"\u2722"
+],
+"67": [
+"a30",
+"\u2723"
+],
+"68": [
+"a31",
+"\u2724"
+],
+"69": [
+"a32",
+"\u2725"
+],
+"70": [
+"a33",
+"\u2726"
+],
+"71": [
+"a34",
+"\u2727"
+],
+"72": [
+"a35",
+"\u2605"
+],
+"73": [
+"a36",
+"\u2729"
+],
+"74": [
+"a37",
+"\u272a"
+],
+"75": [
+"a38",
+"\u272b"
+],
+"76": [
+"a39",
+"\u272c"
+],
+"77": [
+"a40",
+"\u272d"
+],
+"78": [
+"a41",
+"\u272e"
+],
+"79": [
+"a42",
+"\u272f"
+],
+"80": [
+"a43",
+"\u2730"
+],
+"81": [
+"a44",
+"\u2731"
+],
+"82": [
+"a45",
+"\u2732"
+],
+"83": [
+"a46",
+"\u2733"
+],
+"84": [
+"a47",
+"\u2734"
+],
+"85": [
+"a48",
+"\u2735"
+],
+"86": [
+"a49",
+"\u2736"
+],
+"87": [
+"a50",
+"\u2737"
+],
+"88": [
+"a51",
+"\u2738"
+],
+"89": [
+"a52",
+"\u2739"
+],
+"90": [
+"a53",
+"\u273a"
+],
+"91": [
+"a54",
+"\u273b"
+],
+"92": [
+"a55",
+"\u273c"
+],
+"93": [
+"a56",
+"\u273d"
+],
+"94": [
+"a57",
+"\u273e"
+],
+"95": [
+"a58",
+"\u273f"
+],
+"96": [
+"a59",
+"\u2740"
+],
+"97": [
+"a60",
+"\u2741"
+],
+"98": [
+"a61",
+"\u2742"
+],
+"99": [
+"a62",
+"\u2743"
+]
+}
+}

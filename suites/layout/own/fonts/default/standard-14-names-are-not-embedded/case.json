@@ -1,0 +1,111 @@
+{
+ "id": "own:layout/fonts/default/standard-14-names-are-not-embedded",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: standard-14 names select the unshaped path, drawn with the PDF standard font and not embedded (ISO 32000-2 9.6.2.2)"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.default"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {},
+  "args": {
+   "document": {
+    "fonts": {},
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Helvetica"
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "AB",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ],
+            [
+             "font_family",
+             "Times-Roman"
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "font_contains": "Helvetica",
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "AB",
+     "x0": 0,
+     "font_contains": "Times-Roman",
+     "run": true
+    }
+   },
+   {
+    "unembedded_fonts": {
+     "names": [
+      "Helvetica",
+      "Times-Roman"
+     ]
+    }
+   }
+  ],
+  "pages": 1,
+  "overlap_ok": true
+ }
+}

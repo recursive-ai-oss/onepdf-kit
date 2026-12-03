@@ -1,0 +1,99 @@
+{
+ "id": "own:create/markers/depth-tracking",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md: marked-content depth"
+ ],
+ "tags": [
+  "feature:create.content.markers"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "query",
+       "what": "mc_depth"
+      },
+      {
+       "op": "begin_mc",
+       "tag": "P"
+      },
+      {
+       "op": "query",
+       "what": "mc_depth"
+      },
+      {
+       "op": "begin_mc",
+       "tag": "Span"
+      },
+      {
+       "op": "query",
+       "what": "mc_depth"
+      },
+      {
+       "op": "end_mc"
+      },
+      {
+       "op": "query",
+       "what": "mc_depth"
+      },
+      {
+       "op": "end_mc"
+      },
+      {
+       "op": "query",
+       "what": "mc_depth"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "1": {
+    "results": [
+     0,
+     null,
+     1,
+     null,
+     2,
+     null,
+     1,
+     null,
+     0
+    ]
+   }
+  }
+ }
+}

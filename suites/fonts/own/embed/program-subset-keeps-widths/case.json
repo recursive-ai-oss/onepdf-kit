@@ -1,0 +1,103 @@
+{
+ "id": "own:fonts/embed/program-subset-keeps-widths",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents)",
+  "ISO 32000-2 9.6.4, ISO 14289-1 7.21.5 (advance widths in the program match /Widths)"
+ ],
+ "tags": [
+  "feature:fonts.embed.program",
+  "feature:fonts.embed.subset",
+  "feature:fonts.embed.widths"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_program",
+     "font": {
+      "page": 0,
+      "name": "F1"
+     },
+     "file": "f",
+     "options": {
+      "codes": [
+       65,
+       66,
+       67
+      ]
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "has_tag": true,
+        "name_without_tag": "KitText",
+        "subtype": "TrueType",
+        "descriptor": {
+         "file_key": "FontFile2"
+        },
+        "program": {
+         "kind": "truetype",
+         "has_name": false,
+         "advances_match_widths": true,
+         "nonempty_count": 4
+        },
+        "widths": [
+         600,
+         650,
+         700
+        ]
+       }
+      }
+     ]
+    },
+    "ptext": [
+     {
+      "page": 0,
+      "equals": "ABC"
+     }
+    ]
+   }
+  ],
+  "report": {
+   "0": {
+    "embedded_codes": [
+     65,
+     66,
+     67
+    ]
+   }
+  }
+ }
+}

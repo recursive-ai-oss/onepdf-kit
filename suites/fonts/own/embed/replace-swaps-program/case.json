@@ -1,0 +1,119 @@
+{
+ "id": "own:fonts/embed/replace-swaps-program",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (Replace swaps the program of an already embedded font)"
+ ],
+ "tags": [
+  "feature:fonts.embed.replace"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   },
+   "a": {
+    "file": "kit-alt.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_program",
+     "font": {
+      "page": 0,
+      "name": "F1"
+     },
+     "file": "f",
+     "options": {
+      "codes": [
+       65,
+       66,
+       67
+      ]
+     }
+    },
+    {
+     "do": "embed_program",
+     "font": {
+      "page": 0,
+      "name": "F1"
+     },
+     "file": "a",
+     "options": {
+      "codes": [
+       65,
+       66,
+       67
+      ],
+      "replace": true
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "program": {
+         "bounds_of": {
+          "65": [
+           30,
+           0,
+           210,
+           400
+          ],
+          "66": [
+           30,
+           0,
+           270,
+           450
+          ],
+          "67": [
+           30,
+           0,
+           330,
+           500
+          ]
+         },
+         "advances_match_widths": true
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "1": {
+    "embedded_codes": [
+     65,
+     66,
+     67
+    ]
+   }
+  }
+ }
+}

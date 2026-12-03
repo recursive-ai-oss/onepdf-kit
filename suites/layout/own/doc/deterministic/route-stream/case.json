@@ -1,0 +1,210 @@
+{
+ "id": "own:layout/doc/deterministic/route-stream",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md: two runs give the same bytes (use a fixed PdfDocumentWriterOptions.DocumentId); package XML documentation of OnePdf.Layout: system fonts are never used; no clock"
+ ],
+ "tags": [
+  "feature:layoutdoc.output.deterministic"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "title": "Report",
+    "author": "Me",
+    "language": "en",
+    "pages": [
+     {
+      "size": [
+       150,
+       150
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Title",
+           "format": [
+            [
+             "font_size",
+             14
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "width",
+            60
+           ]
+          ],
+          "text": {
+           "content": "alpha beta gamma delta",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "table": {
+           "columns": [
+            {
+             "constant": 40
+            },
+            {
+             "relative": 1
+            }
+           ],
+           "rows": [
+            {
+             "cells": [
+              {
+               "text": {
+                "content": "a",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              },
+              {
+               "text": {
+                "content": "b",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "header": {
+       "text": {
+        "content": "H",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      },
+      "footer": {
+       "text": {
+        "content": "F",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "output": "stream"
+  }
+ },
+ "expect": {
+  "pages": 1
+ }
+}

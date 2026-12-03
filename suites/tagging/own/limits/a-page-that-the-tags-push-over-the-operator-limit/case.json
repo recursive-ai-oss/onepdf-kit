@@ -1,0 +1,160 @@
+{
+ "id": "own:tagging/limits/a-page-that-the-tags-push-over-the-operator-limit",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "tagging doc: refusals (PdfTaggingException, PdfTaggingFailure); the document is left as it was",
+  "tagging doc: PdfLimitException when a tagged page would exceed the operator limit (the page has 40 operators; every sequence adds two)"
+ ],
+ "tags": [
+  "feature:tagging.refuse"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 2
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 3
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 4
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 5
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 6
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 7
+      }
+     ]
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "open": {
+    "editing": true,
+    "limits": {
+     "max_operators_per_page": 48
+    }
+   },
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "error": {
+     "type": "PdfLimitException"
+    }
+   }
+  ],
+  "output": {
+   "no_structure": true,
+   "text_same_as_input": true,
+   "visible": true
+  }
+ }
+}

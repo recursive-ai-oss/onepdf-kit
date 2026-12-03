@@ -1,0 +1,147 @@
+{
+ "id": "own:layout/box/single/name-changes-no-geometry",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Element tree: Name labels an element for the debug overlay and errors"
+ ],
+ "tags": [
+  "feature:layoutbox.single"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "margin",
+         3
+        ],
+        [
+         "name",
+         "Hero"
+        ],
+        [
+         "background",
+         "#cccccc"
+        ],
+        [
+         "border",
+         1,
+         "#ff0000"
+        ],
+        [
+         "padding",
+         2
+        ]
+       ],
+       "text": {
+        "content": "AB",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "fill": {
+     "bbox": [
+      3,
+      3,
+      197,
+      19
+     ],
+     "color": "#cccccc"
+    }
+   },
+   {
+    "text": {
+     "text": "AB",
+     "x0": 6,
+     "baseline": 14,
+     "run": true
+    }
+   },
+   {
+    "absent": {
+     "tokens": [
+      "Hero"
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

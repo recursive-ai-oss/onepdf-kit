@@ -1,0 +1,32 @@
+{
+ "id": "own:safety/fonts/ttf-cmap-format-12-groups-out-of-order-and-overlapping",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "OpenType 1.9 specification, 'otff': table directory, 'loca', 'glyf', 'cmap', 'maxp'; each table's offsets, lengths and counts come from the file",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'): every input is hostile, so no crash or hang, no page over 10 s and peak memory under 1 GiB (the family's security design)"
+ ],
+ "tags": [],
+ "requires": [
+  "survive"
+ ],
+ "provenance": {
+  "generator": "tools/gen/safety_*.py: a file built to stress one path of the read pipeline; it has no expected content",
+  "attack": "format 12 groups that are out of order and end before they start",
+  "witness": "none: the case judges survival (time, memory and the kind of error), never content"
+ },
+ "operation": {
+  "type": "survive",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "survive": {
+   "errors": [
+    "format",
+    "limit"
+   ]
+  }
+ }
+}

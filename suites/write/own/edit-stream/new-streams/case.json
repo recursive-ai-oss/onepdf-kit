@@ -1,0 +1,88 @@
+{
+ "id": "own:write/edit-stream/new-streams",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.8 (stream objects)",
+  "ISO 32000-2 7.4.4 (FlateDecode)"
+ ],
+ "tags": [
+  "feature:write.edit.stream"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "create_stream",
+     "data": "c3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIA==",
+     "compress": false,
+     "as": "plain"
+    },
+    {
+     "do": "create_stream",
+     "data": "c3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIA==",
+     "compress": true,
+     "as": "packed"
+    },
+    {
+     "do": "edit",
+     "target": {
+      "catalog": true
+     },
+     "action": "dict_set",
+     "key": "Plain",
+     "value": {
+      "var": "plain"
+     }
+    },
+    {
+     "do": "edit",
+     "target": {
+      "catalog": true
+     },
+     "action": "dict_set",
+     "key": "Packed",
+     "value": {
+      "var": "packed"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "at": [
+     {
+      "path": "Root/Plain",
+      "stream_filter": [],
+      "stream_decoded": "c3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIA=="
+     },
+     {
+      "path": "Root/Packed",
+      "stream_filter": [
+       "/FlateDecode"
+      ],
+      "stream_decoded": "c3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIHN0cmVhbSBieXRlcyBzdHJlYW0gYnl0ZXMgc3RyZWFtIGJ5dGVzIA=="
+     }
+    ]
+   }
+  ]
+ }
+}

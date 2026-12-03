@@ -1,0 +1,68 @@
+{
+ "id": "own:forms/flatten/hidden-annotations-are-dropped",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.3 Table 167 (Hidden: the annotation is not displayed or printed)",
+  "docs/forms.md (flattening) (hidden annotations are dropped)"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 1,
+     "removed": 2
+    }
+   }
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 0
+    }
+   ],
+   "acroform": "absent",
+   "text": {
+    "contains": [
+     [
+      0,
+      "VisibleText"
+     ]
+    ],
+    "absent": [
+     [
+      0,
+      "HiddenText"
+     ]
+    ]
+   }
+  }
+ }
+}

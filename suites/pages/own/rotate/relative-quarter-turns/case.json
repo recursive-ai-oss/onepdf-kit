@@ -1,0 +1,87 @@
+{
+ "id": "own:pages/rotate/relative-quarter-turns",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3.3 (page objects: boxes, rotation, user unit)",
+  "ISO 32000-2 7.7.3.3 (Table 31: /Rotate is a multiple of 90)"
+ ],
+ "tags": [
+  "feature:pages.rotate"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "rotate_page",
+     "index": 0,
+     "degrees": 90
+    },
+    {
+     "do": "rotate_page",
+     "index": 1,
+     "degrees": 180
+    },
+    {
+     "do": "rotate_page",
+     "index": 2,
+     "degrees": 270
+    },
+    {
+     "do": "rotate_page",
+     "index": 3,
+     "degrees": -90
+    },
+    {
+     "do": "rotate_page",
+     "index": 4,
+     "degrees": 360
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 1",
+      "rotate": 90
+     },
+     {
+      "text": "Page 2",
+      "rotate": 180
+     },
+     {
+      "text": "Page 3",
+      "rotate": 270
+     },
+     {
+      "text": "Page 4",
+      "rotate": 270
+     },
+     {
+      "text": "Page 5",
+      "rotate": 0
+     }
+    ]
+   }
+  ]
+ }
+}

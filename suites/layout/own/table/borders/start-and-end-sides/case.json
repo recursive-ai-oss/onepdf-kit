@@ -1,0 +1,196 @@
+{
+ "id": "own:layout/table/borders/start-and-end-sides",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Tables: Borders are collapsed: two cells that meet share one line centred on the grid line, half its width in each cell's inset; the wider border wins; at equal width solid beats dashed beats dotted; then the cell before wins"
+ ],
+ "tags": [
+  "feature:layouttable.cell"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "table": {
+        "columns": [
+         {
+          "constant": 40
+         }
+        ],
+        "cell_padding": 0,
+        "rows": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "A",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "cell_border_start",
+              2,
+              "#ff0000",
+              "solid"
+             ],
+             [
+              "cell_border_end",
+              2,
+              "#0000ff",
+              "solid"
+             ],
+             [
+              "cell_border_top",
+              2,
+              "#00ff00",
+              "solid"
+             ],
+             [
+              "cell_border_bottom",
+              2,
+              "#ffff00",
+              "solid"
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "ink": {
+     "color": "#ff0000",
+     "rects": [
+      [
+       0,
+       0,
+       2,
+       14
+      ]
+     ],
+     "page": 0
+    }
+   },
+   {
+    "ink": {
+     "color": "#0000ff",
+     "rects": [
+      [
+       38,
+       0,
+       40,
+       14
+      ]
+     ],
+     "page": 0
+    }
+   },
+   {
+    "ink": {
+     "color": "#00ff00",
+     "rects": [
+      [
+       0,
+       0,
+       40,
+       2
+      ]
+     ],
+     "page": 0
+    }
+   },
+   {
+    "ink": {
+     "color": "#ffff00",
+     "rects": [
+      [
+       0,
+       12,
+       40,
+       14
+      ]
+     ],
+     "page": 0
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

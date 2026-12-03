@@ -1,0 +1,176 @@
+{
+ "id": "own:layout/doc/toc/null-finds-the-table",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "package XML documentation of OnePdf.Layout: TableOfContents: null looks for a table in the element tree, true forces the extra runs for a table in a container the search does not know, false never makes them and a table then has no entries; onepdf-csharp docs/layout.md, Table of contents: entries come from Heading elements, the number is the page's label"
+ ],
+ "tags": [
+  "feature:layoutdoc.options"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "text": {
+           "content": "Contents",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "toc_doc": {}
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Intro",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "page_break": {}
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Next",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 3,
+  "invariants": false,
+  "doc": {
+   "tokens": {
+    "Intro": 2,
+    "Next": 2
+   },
+   "toc_lines": [
+    {
+     "page": 0,
+     "starts": "Intro",
+     "ends": "2"
+    },
+    {
+     "page": 0,
+     "starts": "Next",
+     "ends": "3"
+    }
+   ]
+  },
+  "model": {
+   "options": {
+    "table_of_contents": null
+   }
+  }
+ }
+}

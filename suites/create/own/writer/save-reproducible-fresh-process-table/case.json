@@ -1,0 +1,195 @@
+{
+ "id": "own:create/writer/save-reproducible-fresh-process-table",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Reproducible output",
+  "ISO 32000-2 14.4 (file identifiers)"
+ ],
+ "tags": [
+  "feature:create.output.deterministic",
+  "feature:create.writer.id"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "inputs": {
+   "fnt": {
+    "file": "kit-text.ttf"
+   },
+   "png": {
+    "file": "rgb8.png"
+   }
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Helvetica",
+     "as": "h"
+    },
+    {
+     "do": "font",
+     "file": "fnt",
+     "as": "e",
+     "subset": true
+    },
+    {
+     "do": "png",
+     "file": "png",
+     "as": "i"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "h",
+       "size": 12
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        10,
+        150
+       ],
+       "text": "Plain text"
+      },
+      {
+       "op": "font",
+       "var": "e",
+       "size": 12
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        10,
+        120
+       ],
+       "text": "Embedded"
+      },
+      {
+       "op": "draw_image",
+       "a": [
+        100,
+        20,
+        50,
+        40
+       ],
+       "var": "i"
+      },
+      {
+       "op": "rect",
+       "a": [
+        10,
+        10,
+        60,
+        40
+       ]
+      },
+      {
+       "op": "stroke"
+      },
+      {
+       "op": "transform",
+       "a": [
+        1,
+        0.2,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "op": "rect",
+       "a": [
+        20,
+        20,
+        30,
+        30
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    },
+    {
+     "do": "text_stamp",
+     "text": "COPY",
+     "font": "h",
+     "size": 30,
+     "options": {
+      "opacity": 0.5,
+      "rotation": 30
+     }
+    },
+    {
+     "do": "image_stamp",
+     "image": "i",
+     "width": 20,
+     "height": 20,
+     "options": {
+      "center_x": 30,
+      "center_y": 30
+     }
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "times": 2,
+    "options": {
+     "document_id": "00112233445566778899aabbccddeeff",
+     "compress": false,
+     "xref": "table"
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "id": [
+     "00112233445566778899aabbccddeeff",
+     "00112233445566778899aabbccddeeff"
+    ],
+    "pages": [
+     {
+      "text": "Plain text"
+     }
+    ]
+   },
+   {
+    "id": [
+     "00112233445566778899aabbccddeeff",
+     "00112233445566778899aabbccddeeff"
+    ],
+    "pages": [
+     {
+      "text": "Plain text"
+     }
+    ]
+   }
+  ],
+  "repeat": "fresh",
+  "outputs_equal": true
+ }
+}

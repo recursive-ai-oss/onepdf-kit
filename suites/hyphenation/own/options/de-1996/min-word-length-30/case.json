@@ -1,0 +1,59 @@
+{
+ "id": "own:hyphenation/options/de-1996/min-word-length-30",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; at least LeftMin letters stay before a hyphen and RightMin after it; all three are set through HyphenationOptions",
+  "package XML documentation of OnePdf.Hyphenation"
+ ],
+ "tags": [
+  "feature:hyphenation.options"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "de-1996",
+   "words": [
+    "Tat",
+    "Tafel",
+    "Tische",
+    "Bücherei",
+    "Silbentrennung",
+    "Kindergarten",
+    "Zusammenarbeit",
+    "Rechtsschutzversicherung",
+    "Wörterbuch"
+   ],
+   "options": {
+    "min_word_length": 30
+   }
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "de-1996",
+   "left_min": 2,
+   "right_min": 2,
+   "breaks": {
+    "Tat": [],
+    "Tafel": [],
+    "Tische": [],
+    "Bücherei": [],
+    "Silbentrennung": [],
+    "Kindergarten": [],
+    "Zusammenarbeit": [],
+    "Rechtsschutzversicherung": [],
+    "Wörterbuch": []
+   },
+   "min_word_length": 30
+  }
+ }
+}

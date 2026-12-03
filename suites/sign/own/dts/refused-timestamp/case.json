@@ -1,0 +1,43 @@
+{
+ "id": "own:sign/dts/refused-timestamp",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "RFC 3161"
+ ],
+ "tags": [
+  "feature:sign.sign.dts",
+  "feature:sign.sign.errors"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "dts",
+     "options": {},
+     "tsa": {
+      "mode": "rejected"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "failure": "timestamp_rejected"
+   }
+  ]
+ }
+}

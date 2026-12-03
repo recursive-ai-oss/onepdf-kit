@@ -1,0 +1,62 @@
+{
+ "id": "own:tagging/links/inline-annotation-is-made-indirect",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "ISO 32000-2 14.7.4.3: an object reference needs an indirect object; tagging doc: annotations written inline"
+ ],
+ "tags": [
+  "feature:tagging.links"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "tag",
+     "roles": {
+      "default": "P"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "annotations_made_indirect": 1,
+    "annotations_tagged": 1
+   }
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "annots": [
+    [
+     {
+      "struct_parent": true
+     }
+    ]
+   ]
+  }
+ }
+}

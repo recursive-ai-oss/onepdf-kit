@@ -1,0 +1,66 @@
+{
+ "id": "own:annotate/markup/modified/utc",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.2 Table 168 (/M) and 7.9.4 (dates)",
+  "docs/markup-annotations.md (written as given, never from the clock)"
+ ],
+ "tags": [
+  "feature:annotate.markup.modified"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        358,
+        110,
+        372
+       ]
+      }
+     ],
+     "modified": "2026-11-04T09:30:00+00:00"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 1,
+     "annots": [
+      {
+       "m": "2026-11-04T09:30:00Z"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

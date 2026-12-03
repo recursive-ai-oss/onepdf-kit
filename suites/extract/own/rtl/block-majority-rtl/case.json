@@ -1,0 +1,190 @@
+{
+ "id": "own:extract/rtl/block-majority-rtl",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Bidirectional text: lines are read in visual order and put into logical order by UAX #9); Unicode UAX #9"
+ ],
+ "tags": [
+  "feature:extract.order.rtl",
+  "feature:extract.line",
+  "feature:extract.word"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "שלום עולם טוב\nשלום abc עולם\nמה שלומך היום",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       133.6,
+       92.0,
+       180.8
+      ],
+      "lines": [
+       {
+        "text": "שלום עולם טוב",
+        "direction": "rtl",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         167.6,
+         92.0,
+         180.8
+        ],
+        "words": [
+         {
+          "text": "שלום",
+          "bounds": [
+           68.0,
+           167.6,
+           92.0,
+           180.8
+          ],
+          "visible": true
+         },
+         {
+          "text": "עולם",
+          "bounds": [
+           41.0,
+           167.6,
+           65.0,
+           180.8
+          ],
+          "visible": true
+         },
+         {
+          "text": "טוב",
+          "bounds": [
+           20.0,
+           167.6,
+           38.0,
+           180.8
+          ],
+          "visible": true
+         }
+        ]
+       },
+       {
+        "text": "שלום abc עולם",
+        "direction": "rtl",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         150.6,
+         92.0,
+         163.8
+        ],
+        "words": [
+         {
+          "text": "שלום",
+          "bounds": [
+           68.0,
+           150.6,
+           92.0,
+           163.8
+          ],
+          "visible": true
+         },
+         {
+          "text": "abc",
+          "bounds": [
+           47.0,
+           150.6,
+           65.0,
+           163.8
+          ],
+          "visible": true
+         },
+         {
+          "text": "עולם",
+          "bounds": [
+           20.0,
+           150.6,
+           44.0,
+           163.8
+          ],
+          "visible": true
+         }
+        ]
+       },
+       {
+        "text": "מה שלומך היום",
+        "direction": "rtl",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         133.6,
+         92.0,
+         146.8
+        ],
+        "words": [
+         {
+          "text": "מה",
+          "bounds": [
+           80.0,
+           133.6,
+           92.0,
+           146.8
+          ],
+          "visible": true
+         },
+         {
+          "text": "שלומך",
+          "bounds": [
+           47.0,
+           133.6,
+           77.0,
+           146.8
+          ],
+          "visible": true
+         },
+         {
+          "text": "היום",
+          "bounds": [
+           20.0,
+           133.6,
+           44.0,
+           146.8
+          ],
+          "visible": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

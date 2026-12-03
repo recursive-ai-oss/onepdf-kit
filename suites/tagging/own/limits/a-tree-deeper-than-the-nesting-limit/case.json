@@ -1,0 +1,58 @@
+{
+ "id": "own:tagging/limits/a-tree-deeper-than-the-nesting-limit",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "tagging doc: refusals (PdfTaggingException, PdfTaggingFailure); the document is left as it was",
+  "tagging doc: calls throw PdfLimitException when the tree would be deeper than PdfLimits.MaxNestingDepth or hold too many elements (while the plan is built)"
+ ],
+ "tags": [
+  "feature:tagging.refuse"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_repeat",
+     "role": "Div",
+     "count": 20,
+     "nested": true
+    }
+   ],
+   "open": {
+    "editing": true,
+    "limits": {
+     "max_nesting_depth": 8
+    }
+   },
+   "save": {
+    "mode": "none"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "error": {
+     "type": "PdfLimitException"
+    }
+   }
+  ]
+ }
+}

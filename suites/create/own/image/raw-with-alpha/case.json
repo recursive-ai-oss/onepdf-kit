@@ -1,0 +1,94 @@
+{
+ "id": "own:create/image/raw-with-alpha",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9 (images)",
+  "ISO 32000-2 11.6.5.3"
+ ],
+ "tags": [
+  "feature:create.image.raw"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "raw_image",
+     "width": 2,
+     "height": 1,
+     "color": "gray",
+     "samples": "2060",
+     "alpha": "80ff",
+     "as": "i"
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "draw_image",
+       "a": [
+        0,
+        0,
+        10,
+        10
+       ],
+       "var": "i"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "images": {
+     "count": 1,
+     "items": [
+      {
+       "width": 2,
+       "height": 1,
+       "bpc": 8,
+       "cs": "/DeviceGray",
+       "samples": "2060",
+       "smask": {
+        "width": 2,
+        "height": 1,
+        "bpc": 8,
+        "samples": "80ff"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "1": {
+    "has_alpha": true
+   }
+  }
+ }
+}

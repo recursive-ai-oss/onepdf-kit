@@ -1,0 +1,98 @@
+{
+ "id": "own:layout/engine/indent/first-line-indent-rtl",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Pipeline: the first-line indent is on the start side (the right in a right-to-left paragraph)"
+ ],
+ "tags": [
+  "feature:layouttext.indent"
+ ],
+ "requires": [
+  "layout_paragraph"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_paragraph",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "fonts": {
+    "add": [
+     {
+      "input": "mono",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "input": "mono_b",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "input": "mono_i",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "input": "mono_bi",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": true
+     }
+    ],
+    "default_family": "Kit Mono"
+   },
+   "empty_registry": true,
+   "width": 40,
+   "spans": [
+    {
+     "text": "aa bb cc",
+     "style": {
+      "families": [
+       "Kit Mono"
+      ],
+      "size": 10
+     }
+    }
+   ],
+   "paragraph": {
+    "first_line_indent": 20,
+    "direction": "right_to_left",
+    "alignment": "start"
+   }
+  }
+ },
+ "expect": {
+  "lines": [
+   {
+    "text": "aa",
+    "x": 8,
+    "width": 12
+   },
+   {
+    "text": "bb cc",
+    "x": 10,
+    "width": 30
+   }
+  ]
+ }
+}

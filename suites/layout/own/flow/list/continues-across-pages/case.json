@@ -1,0 +1,189 @@
+{
+ "id": "own:layout/flow/list/continues-across-pages",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Lists: markers share one column as wide as the widest marker, contents line up on a hanging indent, markers end at the same place",
+  "onepdf-csharp docs/layout.md, Pagination core: items go in order; spacing is never added at a page top; a break ends the page"
+ ],
+ "tags": [
+  "feature:layoutflow.list"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "default_text_style": [
+     [
+      "font_size",
+      10
+     ],
+     [
+      "line_height",
+      1
+     ]
+    ],
+    "pages": [
+     {
+      "size": [
+       200,
+       30
+      ],
+      "margin": 0,
+      "content": {
+       "list": {
+        "numbered": "arabic",
+        "marker_gap": 4,
+        "items": [
+         {
+          "text": {
+           "content": "i1",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "i2",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "i3",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "i4",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "3.",
+     "x0": 0,
+     "baseline": 28,
+     "page": 0,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "4.",
+     "x0": 0,
+     "baseline": 8,
+     "page": 1,
+     "run": true
+    }
+   },
+   {
+    "text": {
+     "text": "i4",
+     "x0": 16,
+     "baseline": 8,
+     "page": 1,
+     "run": true
+    }
+   }
+  ],
+  "pages": 2
+ }
+}

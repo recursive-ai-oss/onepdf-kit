@@ -1,0 +1,351 @@
+{
+ "id": "own:layout/doc/access/roundtrip/text-is-in-logical-order",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Tagging and direction: extraction returns the text in logical order, the structure tree matches the element tree, links and outlines resolve (ISO 32000-2 14.7 (logical structure) and 14.8 (tagged PDF)); the file is read back with qpdf, pdftotext and the kit's own reader"
+ ],
+ "tags": [
+  "feature:layoutaccess.roundtrip"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "title": "Kit report",
+    "language": "en",
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 10,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "heading",
+            1
+           ]
+          ],
+          "text": {
+           "content": "Quarterly report",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "text": {
+           "content": "Sales rose in every region.",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "heading",
+            2
+           ]
+          ],
+          "text": {
+           "content": "North",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         },
+         {
+          "list": {
+           "items": [
+            {
+             "text": {
+              "content": "one",
+              "format": [
+               [
+                "font_size",
+                10
+               ],
+               [
+                "line_height",
+                1.0
+               ]
+              ]
+             }
+            },
+            {
+             "text": {
+              "content": "two",
+              "format": [
+               [
+                "font_size",
+                10
+               ],
+               [
+                "line_height",
+                1.0
+               ]
+              ]
+             }
+            }
+           ],
+           "bulleted": true
+          }
+         },
+         {
+          "table": {
+           "columns": [
+            {
+             "constant": 60
+            },
+            {
+             "constant": 60
+            }
+           ],
+           "header": [
+            {
+             "cells": [
+              {
+               "text": {
+                "content": "Region",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              },
+              {
+               "text": {
+                "content": "Sales",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              }
+             ]
+            }
+           ],
+           "rows": [
+            {
+             "cells": [
+              {
+               "text": {
+                "content": "North",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              },
+              {
+               "text": {
+                "content": "1,204",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "cells": [
+              {
+               "text": {
+                "content": "South",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              },
+              {
+               "text": {
+                "content": "987",
+                "format": [
+                 [
+                  "font_size",
+                  10
+                 ],
+                 [
+                  "line_height",
+                  1.0
+                 ]
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         },
+         {
+          "decorate": [
+           [
+            "hyperlink",
+            "https://example.com/"
+           ]
+          ],
+          "text": {
+           "content": "source",
+           "format": [
+            [
+             "font_size",
+             10
+            ],
+            [
+             "line_height",
+             1.0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "invariants": false,
+  "checks": [
+   {
+    "order": {
+     "tokens": [
+      "Quarterly report",
+      "Sales rose",
+      "North",
+      "one",
+      "two",
+      "Region",
+      "Sales",
+      "1,204",
+      "987",
+      "source"
+     ]
+    }
+   }
+  ],
+  "pdftotext": {
+   "order": [
+    "Quarterly",
+    "report",
+    "Sales",
+    "rose",
+    "one",
+    "two",
+    "Region"
+   ]
+  }
+ }
+}

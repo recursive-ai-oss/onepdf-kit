@@ -39,3 +39,20 @@ Decoded bytes are exact. There is no tolerance for a filter's output.
   a replay keeps, in order, every record that touches the clip rectangle and at least one is culled; a device on the base
   class sees `fills` = fill + fill-and-stroke records and `text_runs` = text records.
 
+## Text extraction (`extract`)
+
+- **Text, order, counts, flags and names**: exact. Page text, line text, word text, glyph text, block order, `direction`,
+  `vertical`, `table`, `role`, `cells`, `visible`, `renderMode`, `mcid`, `font`.
+- **Geometry** (`size`, `matrix`, `advance`, `bounds`, `origin`, `quad`, `applied`, `width`, `height`): within 0.0011, one unit
+  of the last decimal the form writes plus rounding noise.
+- **Plain text** is compared without trailing white space on any line and without trailing line feeds; leading white space
+  (the Layout grid) counts.
+- **Word glyph indices** are compared in order, except inside an `/ActualText` span, where they are compared as a set.
+- `fontId` and `ActualTextSpan` are compared as relations, never as numbers (docs/extraction-json.md).
+
+## Layout (`layout`)
+
+- Positions and sizes of painted items and text: 0.02 pt (`TOL` in `ops/layout.py`); a case may state a tighter `tol`, never a looser one.
+- Gradient axes and radii: 0.01 pt; gradient colours are compared as ramps at 41 sample positions, 2e-3 per component.
+- Alpha: 1e-4. Painted area of curved shapes: 0.5 % relative. Ink regions: 0.05 pt^2 of symmetric difference.
+- Output bytes of two layouts of one description: exact (document ID fixed by the adapter).

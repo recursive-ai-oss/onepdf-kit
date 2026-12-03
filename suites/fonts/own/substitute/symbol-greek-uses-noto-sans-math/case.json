@@ -1,0 +1,106 @@
+{
+ "id": "own:fonts/substitute/symbol-greek-uses-noto-sans-math",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Which face each font gets)",
+  "ISO 32000-2 Annex D.5 (Symbol set and encoding)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.embed",
+  "feature:fonts.package.faces"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "package"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "match": "Symbol",
+       "expect": {
+        "has_tag": true,
+        "name_without_tag": "Symbol",
+        "program": {
+         "has_name": false,
+         "advances_match_widths": true
+        },
+        "to_unicode": {
+         "97": "α",
+         "98": "β",
+         "100": "δ"
+        }
+       },
+       "boxes": {
+        "97": [
+         [
+          0.055,
+          -0.01,
+          0.6,
+          0.546
+         ]
+        ],
+        "98": [
+         [
+          0.085,
+          -0.24,
+          0.586,
+          0.765
+         ]
+        ],
+        "100": [
+         [
+          0.054,
+          -0.01,
+          0.55,
+          0.76
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "entries": [
+     {
+      "base_font": "Symbol",
+      "outcome": "Embedded",
+      "substitute": "NotoSansMath-Regular",
+      "missing_codes": []
+     }
+    ]
+   }
+  }
+ }
+}

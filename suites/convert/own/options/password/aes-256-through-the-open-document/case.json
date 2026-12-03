@@ -1,0 +1,59 @@
+{
+ "id": "own:convert/options/password/aes-256-through-the-open-document",
+ "suite": "convert",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.6.4"
+ ],
+ "tags": [
+  "feature:convert.document",
+  "feature:convert.options.password"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "generator": "tools/gen/convert_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every converted file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every converted file; what was removed is read from the file as qpdf writes it",
+  "note": "the document is opened with the password; the option's password is not needed again"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "password": "secret",
+    "provider": "package"
+   },
+   "via": "document"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B"
+    },
+    "header_version": "1.7",
+    "grep": {
+     "absent": [
+      "/Encrypt"
+     ]
+    }
+   }
+  ],
+  "changes": {
+   "has": [
+    {
+     "kind": "EncryptionRemoved",
+     "min": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "own:pdfua/save/a-conforming-document-is-written",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-1 (PDF/UA-1)",
+  "pdfua doc: a full save prepares, checks and writes"
+ ],
+ "tags": [
+  "feature:pdfua.save",
+  "feature:pdfua.xmp"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "pdfua": {}
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [],
+  "output": {
+   "vera": {
+    "ua1": true
+   },
+   "visible": true,
+   "text_same_as_input": true,
+   "xmp": {
+    "pdfuaid_part": 1,
+    "title": "Kit document"
+   },
+   "catalog": {
+    "lang": "en-US",
+    "marked": true,
+    "display_title": true
+   }
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "own:fonts/substitute/zapfdingbats-uses-noto-sans-symbols-2",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Which face each font gets)",
+  "ISO 32000-2 Annex D.6 (ZapfDingbats set and encoding)"
+ ],
+ "tags": [
+  "feature:fonts.substitute.embed",
+  "feature:fonts.package.faces"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "package"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "match": "ZapfDingbats",
+       "expect": {
+        "has_tag": true,
+        "name_without_tag": "ZapfDingbats",
+        "program": {
+         "has_name": false,
+         "advances_match_widths": true
+        }
+       },
+       "boxes": {
+        "33": [
+         [
+          0.051,
+          -0.044,
+          1.025,
+          0.554
+         ]
+        ],
+        "66": [
+         [
+          0.051,
+          -0.054,
+          0.825,
+          0.72
+         ]
+        ],
+        "97": [
+         [
+          0.051,
+          -0.078,
+          0.835,
+          0.706
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "entries": [
+     {
+      "base_font": "ZapfDingbats",
+      "outcome": "Embedded",
+      "substitute": "NotoSansSymbols2-Regular",
+      "missing_codes": []
+     }
+    ]
+   }
+  }
+ }
+}

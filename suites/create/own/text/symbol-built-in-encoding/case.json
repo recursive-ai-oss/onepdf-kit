@@ -1,0 +1,107 @@
+{
+ "id": "own:create/text/symbol-built-in-encoding",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Fonts (standard 14)",
+  "ISO 32000-2 D.5 and D.6 (built-in encodings of Symbol and ZapfDingbats)"
+ ],
+ "tags": [
+  "feature:create.font.standard"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Symbol",
+     "as": "f",
+     "measure": [
+      {
+       "text": "α",
+       "size": 1000
+      }
+     ]
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "font",
+       "var": "f",
+       "size": 10
+      },
+      {
+       "op": "draw_text",
+       "a": [
+        10,
+        100
+       ],
+       "text": "αβ∀∞±"
+      }
+     ]
+    },
+    {
+     "do": "diagnostics"
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "shown": {
+     "page": [
+      [
+       97,
+       98,
+       34,
+       165,
+       177
+      ]
+     ]
+    },
+    "ptext": [
+     {
+      "page": 0,
+      "contains": "αβ∀∞±"
+     }
+    ]
+   }
+  ],
+  "report": {
+   "1": {
+    "base_font": "Symbol",
+    "measured": [
+     631
+    ]
+   },
+   "3": {
+    "diagnostics": []
+   }
+  }
+ }
+}

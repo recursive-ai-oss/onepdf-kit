@@ -1,0 +1,74 @@
+{
+ "id": "own:repair/filters/ascii85-no-end-marker",
+ "suite": "repair",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.3 (ASCII85Decode filter)",
+  "onepdf-csharp PdfStream.GetDecodedBytes: damaged filter data yields the part that decoded (the standard defines no result for damaged data, so only the bytes before the damage are judged)"
+ ],
+ "tags": [
+  "feature:repair.filters"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ],
+   "data_for": [
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "ASCII85Decode"
+       },
+       "Length": 110
+      },
+      "raw": {
+       "length": 110,
+       "sha256": "f9fb203d5f93b24b3b9d1b3f4b34fe623c6238a1a62b883057d086cce9c28539"
+      },
+      "filters": [
+       "ASCII85Decode"
+      ],
+      "decoded_prefix": {
+       "length": 34,
+       "sha256": "4676cfd5f23e76d7c06e54c6ac762768951a9212aad78b4804d9ac94941dc311"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

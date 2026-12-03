@@ -1,0 +1,100 @@
+{
+ "id": "own:annotate/failclosed/later-call-still-works",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (the document is unchanged after a failure, so the next call works on it)"
+ ],
+ "tags": [
+  "feature:annotate.redact.failclosed"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.5,
+        329.0,
+        121.5,
+        338.0
+       ]
+      },
+      {
+       "page": 1,
+       "rect": [
+        0,
+        0,
+        100,
+        100
+       ]
+      }
+     ]
+    },
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        56.5,
+        329.0,
+        121.5,
+        338.0
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {
+     "type": "PdfRedactionException",
+     "page": 1
+    }
+   },
+   {
+    "result": {
+     "glyphs_removed": 11
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "absent": [
+     [
+      0,
+      "ALPHASECRET"
+     ]
+    ],
+    "contains": [
+     [
+      0,
+      "BETASECRET"
+     ]
+    ]
+   }
+  }
+ }
+}

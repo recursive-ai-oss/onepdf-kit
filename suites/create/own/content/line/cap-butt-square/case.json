@@ -1,0 +1,105 @@
+{
+ "id": "own:create/content/line/cap-butt-square",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.3 (graphics state), 8.4 (graphics state parameters) 8.4.3.3"
+ ],
+ "tags": [
+  "feature:create.content.line"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "line_width",
+       "a": [
+        6
+       ]
+      },
+      {
+       "op": "line_cap",
+       "mode": "projecting_square"
+      },
+      {
+       "op": "move_to",
+       "a": [
+        20,
+        20
+       ]
+      },
+      {
+       "op": "line_to",
+       "a": [
+        100,
+        20
+       ]
+      },
+      {
+       "op": "stroke"
+      },
+      {
+       "op": "line_cap",
+       "mode": "butt"
+      },
+      {
+       "op": "move_to",
+       "a": [
+        20,
+        40
+       ]
+      },
+      {
+       "op": "line_to",
+       "a": [
+        100,
+        40
+       ]
+      },
+      {
+       "op": "stroke"
+      }
+     ]
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "drawn": [
+     {
+      "page": 0,
+      "file": "expected.txt"
+     }
+    ]
+   }
+  ]
+ }
+}

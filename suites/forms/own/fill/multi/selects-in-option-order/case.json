@@ -1,0 +1,60 @@
+{
+ "id": "own:forms/fill/multi/selects-in-option-order",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.4 (choice fields) (/V is an array of the selected export values, /I their option indices in ascending order)",
+  "docs/forms.md (filling)"
+ ],
+ "tags": [
+  "feature:forms.fill.multi"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_values",
+     "field": "interests",
+     "values": [
+      "sport",
+      "art"
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "fields": {
+    "interests": {
+     "value": [
+      "art",
+      "sp"
+     ],
+     "i": [
+      0,
+      2
+     ]
+    }
+   }
+  }
+ }
+}

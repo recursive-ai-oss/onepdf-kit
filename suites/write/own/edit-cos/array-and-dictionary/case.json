@@ -1,0 +1,161 @@
+{
+ "id": "own:write/edit-cos/array-and-dictionary",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 (indirect objects)",
+  "ISO 32000-2 7.3.6 (arrays)",
+  "ISO 32000-2 7.3.7 (dictionaries)"
+ ],
+ "tags": [
+  "feature:write.edit.cos"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_object",
+     "value": [
+      1,
+      2,
+      3
+     ],
+     "as": "arr"
+    },
+    {
+     "do": "add_object",
+     "value": {
+      "dict": {
+       "A": 1,
+       "B": 2
+      }
+     },
+     "as": "d"
+    },
+    {
+     "do": "edit",
+     "target": {
+      "catalog": true
+     },
+     "action": "dict_set",
+     "key": "Arr",
+     "value": {
+      "var": "arr"
+     }
+    },
+    {
+     "do": "edit",
+     "target": {
+      "catalog": true
+     },
+     "action": "dict_set",
+     "key": "Dict",
+     "value": {
+      "var": "d"
+     }
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "arr"
+     },
+     "action": "array_append",
+     "value": 4
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "arr"
+     },
+     "action": "array_insert",
+     "index": 0,
+     "value": 0
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "arr"
+     },
+     "action": "array_remove",
+     "index": 2
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "arr"
+     },
+     "action": "array_set",
+     "index": 1,
+     "value": 99
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "d"
+     },
+     "action": "dict_set",
+     "key": "C",
+     "value": 3
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "d"
+     },
+     "action": "dict_remove",
+     "key": "A"
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "d"
+     },
+     "action": "dict_set",
+     "key": "B",
+     "value": null
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "at": [
+     {
+      "path": "Root/Arr",
+      "is": [
+       0,
+       99,
+       3,
+       4
+      ]
+     },
+     {
+      "path": "Root/Dict",
+      "is": {
+       "dict": {
+        "C": 3
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

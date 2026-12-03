@@ -1,0 +1,129 @@
+{
+ "id": "own:layout/media/image/jpeg-devicergb",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Rows, columns, layers, lists, images: Image(bytes | path) for JPEG and PNG, with FitWidth (the default), FitHeight, Contain, Cover, Stretch, Dpi and Align",
+  "ISO 32000-2 7.4.8 DCTDecode: a JPEG is stored as it is"
+ ],
+ "tags": [
+  "feature:layoutmedia.image"
+ ],
+ "requires": [
+  "layout_media"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_media",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "img": {
+    "file": "photo-rgb-16x8.jpg"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "column": {
+        "items": [
+         {
+          "decorate": [
+           [
+            "width",
+            100
+           ]
+          ],
+          "image": {
+           "input": "img",
+           "calls": []
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "images": {
+     "images": [
+      {
+       "width": 16,
+       "height": 8,
+       "filter": "DCTDecode",
+       "colorspace": "DeviceRGB",
+       "raw_sha256": "a9d04de19df2ca447fdfa78a222f97ac9cb501bbcab2435b3e5f03dfab3f4db5"
+      }
+     ],
+     "distinct": 1
+    }
+   },
+   {
+    "image": {
+     "bbox": [
+      0,
+      0,
+      100,
+      50.0
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "id": "own:sign/timestamp/on-pkcs7",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "RFC 3161"
+ ],
+ "tags": [
+  "feature:sign.sign.timestamp"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "sign",
+     "credential": {
+      "p12": "rsa",
+      "chain": [
+       "inter",
+       "root"
+      ]
+     },
+     "options": {
+      "format": "pkcs7",
+      "field_name": "Approval",
+      "signing_time": "2024-06-01T12:00:00Z"
+     },
+     "tsa": {
+      "mode": "ok"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "output": {
+     "sig": {
+      "cms": {
+       "trusted": true,
+       "timestamp": {
+        "hash": "sha256"
+       },
+       "verifies": true
+      },
+      "field_name": "Approval"
+     }
+    },
+    "readback": {
+     "options": {
+      "anchors": [
+       "root"
+      ],
+      "validation_time": "2024-06-02T00:00:00Z"
+     },
+     "expect": {
+      "is_valid": true,
+      "integrity": "valid",
+      "signature_check": "valid",
+      "chain": "trusted",
+      "byte_range": "valid"
+     }
+    }
+   }
+  ]
+ }
+}

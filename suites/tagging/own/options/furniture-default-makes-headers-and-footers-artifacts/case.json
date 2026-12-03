@@ -1,0 +1,116 @@
+{
+ "id": "own:tagging/options/furniture-default-makes-headers-and-footers-artifacts",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.7.2 (structure hierarchy), 14.7.4 (structure content); the tree is read from the saved bytes",
+  "tagging doc: PdfTagOptions.KeepHeadersAndFooters (default false)"
+ ],
+ "tags": [
+  "feature:tagging.options.furniture"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract",
+     "detect_headers_and_footers": true
+    },
+    {
+     "do": "tag",
+     "roles": {
+      "default": "P"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "asked": [
+     "0:1",
+     "1:1",
+     "2:1",
+     "3:1"
+    ]
+   }
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "P",
+        "k": [
+         "0|Harbor entrance depth"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "1|Pilot station schedule"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "2|Quay tide table"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "3|Anchorage rules"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "sequences": [
+    [
+     "P",
+     "Artifact[Pagination]/Header",
+     "Artifact[Pagination]/Footer"
+    ],
+    [
+     "P",
+     "Artifact[Pagination]/Header",
+     "Artifact[Pagination]/Footer"
+    ],
+    [
+     "P",
+     "Artifact[Pagination]/Header",
+     "Artifact[Pagination]/Footer"
+    ],
+    [
+     "P",
+     "Artifact[Pagination]/Header",
+     "Artifact[Pagination]/Footer"
+    ]
+   ]
+  }
+ }
+}

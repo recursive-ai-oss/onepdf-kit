@@ -1,0 +1,47 @@
+{
+ "id": "own:extract/option/hyphens-join-hyphen",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Plain text modes: a line ending in a hyphen after a letter, followed by a lowercase line start, is joined without the hyphen)"
+ ],
+ "tags": [
+  "feature:extract.option.hyphens"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "joinHyphenatedWords": true
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "contains": [
+     "example",
+     "readymade",
+     "keep well-\nKnown as is",
+     "range 3-\nx stays"
+    ],
+    "absent": [
+     "exam-",
+     "ready-"
+    ]
+   }
+  ]
+ }
+}

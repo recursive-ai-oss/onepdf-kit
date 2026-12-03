@@ -1,0 +1,59 @@
+{
+ "id": "own:pdfua/fonts-library/embedding-can-be-turned-off-and-the-save-then-refuses",
+ "suite": "pdfua",
+ "origin": "own",
+ "refs": [
+  "ISO 14289-1 (PDF/UA-1)",
+  "pdfua doc: EmbedLibraryFonts = false"
+ ],
+ "tags": [
+  "feature:pdfua.fonts.library"
+ ],
+ "requires": [
+  "ua_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "ua_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "overlay_text",
+     "page": 0,
+     "text": "Page footer",
+     "x": 72,
+     "y": 40,
+     "artifact": true
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {
+     "pdfua": {
+      "embed_library_fonts": false
+     }
+    }
+   },
+   "register_fonts_package": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "save_error": {
+   "type": "PdfUAException",
+   "clauses_include": [
+    "7.21.4.1"
+   ]
+  }
+ },
+ "isolate": true
+}

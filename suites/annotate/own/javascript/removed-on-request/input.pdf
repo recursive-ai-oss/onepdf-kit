@@ -1,0 +1,97 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles << /Names [(secret.txt) 8 0 R] >> /JavaScript << /Names [(init) 10 0 R] >> >> /AF [8 0 R] /OpenAction 11 0 R /AcroForm << /Fields [16 0 R] >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >>  >> /Annots [9 0 R 15 0 R 16 0 R] /AA << /O 12 0 R >> >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Contents 18 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >>  >>  >>
+endobj
+7 0 obj
+<< /Type /EmbeddedFile /Length 22 >>
+stream
+EMBEDDEDSECRET payload
+endstream
+endobj
+8 0 obj
+<< /Type /Filespec /F (secret.txt) /UF (secret.txt) /EF << /F 7 0 R >> /AFRelationship /Data >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /FileAttachment /Rect [250 340 270 360] /FS 8 0 R /Name /PushPin /P 5 0 R /F 4 >>
+endobj
+10 0 obj
+<< /S /JavaScript /JS (var a = 'JSSECRET1';) >>
+endobj
+11 0 obj
+<< /S /JavaScript /JS (var a = 'JSSECRET2';) >>
+endobj
+12 0 obj
+<< /S /JavaScript /JS (var a = 'JSSECRET3';) >>
+endobj
+13 0 obj
+<< /S /JavaScript /JS (var a = 'JSSECRET4';) >>
+endobj
+14 0 obj
+<< /S /JavaScript /JS (var a = 'JSSECRET5';) >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [250 300 280 320] /Border [0 0 0] /A 14 0 R /P 5 0 R >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (calc) /Rect [20 100 100 120] /P 5 0 R /F 4 /AA << /K 13 0 R >> >>
+endobj
+17 0 obj
+<<  /Length 261 >>
+stream
+BT /F1 10 Tf 20 360 Td (Header public line zeta0) Tj ET
+BT /F1 10 Tf 20 330 Td (alpha ALPHASECRET zeta1) Tj ET
+BT /F1 10 Tf 20 300 Td [(beta ) -500 (BETASECRET) -500 ( zeta2)] TJ ET
+BT /F1 10 Tf 14 TL 20 284 Td (GAMMASECRET zeta3) ' 0 0 (DELTASECRET zeta4) " ET
+endstream
+endobj
+18 0 obj
+<<  /Length 261 >>
+stream
+BT /F1 10 Tf 20 360 Td (Header public line zeta0) Tj ET
+BT /F1 10 Tf 20 330 Td (alpha ALPHASECRET zeta1) Tj ET
+BT /F1 10 Tf 20 300 Td [(beta ) -500 (BETASECRET) -500 ( zeta2)] TJ ET
+BT /F1 10 Tf 14 TL 20 284 Td (GAMMASECRET zeta3) ' 0 0 (DELTASECRET zeta4) " ET
+endstream
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000015 00000 n 
+0000000231 00000 n 
+0000000294 00000 n 
+0000000389 00000 n 
+0000000486 00000 n 
+0000000674 00000 n 
+0000000813 00000 n 
+0000000905 00000 n 
+0000001016 00000 n 
+0000001138 00000 n 
+0000001202 00000 n 
+0000001266 00000 n 
+0000001330 00000 n 
+0000001394 00000 n 
+0000001458 00000 n 
+0000001567 00000 n 
+0000001694 00000 n 
+0000002008 00000 n 
+trailer
+<< /Size 19 /Root 1 0 R /ID [<4B49544B49544B49544B49544B49544B> <4B49544B49544B49544B49544B49544B>] >>
+startxref
+2322
+%%EOF

@@ -1,0 +1,213 @@
+{
+ "id": "own:tagging/limits/a-page-under-the-operator-limit-is-tagged",
+ "suite": "tagging",
+ "origin": "own",
+ "refs": [
+  "tagging doc: refusals (PdfTaggingException, PdfTaggingFailure); the document is left as it was",
+  "tagging doc: the operator count of the tagged page is checked against MaxOperatorsPerPage"
+ ],
+ "tags": [
+  "feature:tagging.refuse"
+ ],
+ "requires": [
+  "tag_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; the tree and the marked content are read from qpdf's reading of the bytes; pdftotext (poppler) reads the text; veraPDF reads the files that claim conformance; the display list of the unchanged page is computed by the kit's own recorder from the operator semantics; the expectation is what the generator put in"
+ },
+ "operation": {
+  "type": "tag_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "extract"
+    },
+    {
+     "do": "plan_new"
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 0
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 1
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 2
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 3
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 4
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 5
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 6
+      }
+     ]
+    },
+    {
+     "do": "plan_add",
+     "role": "P",
+     "content": [
+      {
+       "kind": "block",
+       "page": 0,
+       "block": 7
+      }
+     ]
+    },
+    {
+     "do": "apply"
+    }
+   ],
+   "open": {
+    "editing": true,
+    "limits": {
+     "max_operators_per_page": 100
+    }
+   },
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output": {
+   "visible": true,
+   "text_same_as_input": true,
+   "tree": {
+    "t": "<root>",
+    "k": [
+     {
+      "t": "Document",
+      "k": [
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 0"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 1"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 2"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 3"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 4"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 5"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 6"
+        ]
+       },
+       {
+        "t": "P",
+        "k": [
+         "0|Line number 7"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

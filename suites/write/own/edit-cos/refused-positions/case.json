@@ -1,0 +1,89 @@
+{
+ "id": "own:write/edit-cos/refused-positions",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.10 (indirect objects)",
+  "ISO 32000-2 7.3.6 (arrays)",
+  "ISO 32000-2 7.3.7 (dictionaries)"
+ ],
+ "tags": [
+  "feature:write.edit.cos"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_object",
+     "value": [
+      1,
+      2,
+      3
+     ],
+     "as": "arr"
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "arr"
+     },
+     "action": "array_insert",
+     "index": 99,
+     "value": 1
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "arr"
+     },
+     "action": "array_remove",
+     "index": -1
+    },
+    {
+     "do": "edit",
+     "target": {
+      "var": "arr"
+     },
+     "action": "array_set",
+     "index": 3,
+     "value": 1
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "failures": [
+   {
+    "step": 1,
+    "kind": "argument"
+   },
+   {
+    "step": 2,
+    "kind": "argument"
+   },
+   {
+    "step": 3,
+    "kind": "argument"
+   }
+  ],
+  "outputs": [
+   {}
+  ]
+ }
+}

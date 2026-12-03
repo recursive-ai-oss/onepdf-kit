@@ -1,0 +1,56 @@
+{
+ "id": "seed:pdfa/verapdf/3b-6-8-t02-pass-b",
+ "suite": "pdfa",
+ "origin": "collection",
+ "refs": [
+  "ISO 19005-2:2011 and ISO 19005-3:2012: the clause each veraPDF corpus file is built to break or to satisfy"
+ ],
+ "tags": [
+  "feature:pdfa.check",
+  "feature:pdfa.options.part",
+  "feature:pdfa.options.conformance"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/PDF_A-3b/6.8 Embedded files/veraPDF test suite 6-8-t02-pass-b.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "a30ffd89591ff9fcc95ab351528330c2d41b593ff642104b63018197091ad99a",
+  "expectation": "veraPDF 1.28.2 --flavour 3b; no library under test was consulted"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "open": {
+    "editing": false
+   },
+   "steps": [
+    {
+     "do": "check",
+     "options": {
+      "part": 3,
+      "conformance": "B"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "input_verapdf": {
+   "flavour": "3b",
+   "compliant": true,
+   "fails": []
+  },
+  "reports": {
+   "0": {
+    "violations": {
+     "empty": true
+    }
+   }
+  }
+ }
+}

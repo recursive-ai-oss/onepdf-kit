@@ -1,0 +1,110 @@
+{
+ "id": "own:annotate/markup/kinds/highlight",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.10 (text markup annotations)",
+  "ISO 32000-2 12.5.2 Table 168 and 12.5.6.10 Table 181 (the keys of annotations and text markup annotations)",
+  "docs/markup-annotations.md (a Highlight draws with the Multiply blend mode; the default colour is yellow)",
+  "/QuadPoints are written upper left, upper right, lower left, lower right, the order viewers produce and read (ISO 32000-2 Table 181 describes counterclockwise order, files contain this one)"
+ ],
+ "tags": [
+  "feature:annotate.markup.kinds"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "highlight",
+     "quads": [
+      {
+       "rect": [
+        20,
+        300,
+        110,
+        312
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 1,
+     "annots": [
+      {
+       "subtype": "Highlight",
+       "rect_contains": [
+        20,
+        300,
+        110,
+        312
+       ],
+       "quad_points": [
+        20,
+        312,
+        110,
+        312,
+        20,
+        300,
+        110,
+        300
+       ],
+       "f": 4,
+       "p_page": 0,
+       "ap": {
+        "bbox_equals_rect": true,
+        "coords_in_bbox": true,
+        "blend": [
+         "Multiply"
+        ],
+        "regex": [
+         "\\b(f|f\\*|B|B\\*)\\b",
+         "1 1 0 rg"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "pixels": [
+    {
+     "page": 0,
+     "at": [
+      60,
+      306
+     ],
+     "colour": [
+      255,
+      255,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

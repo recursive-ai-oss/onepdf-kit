@@ -1,0 +1,48 @@
+{
+ "id": "own:hyphenation/custom/word-of-256-characters-is-left-alone",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "The TeXbook, appendix H (\\patterns, \\hyphenation)",
+  "package XML documentation of OnePdf.Hyphenation: PatternHyphenator.FromPatterns",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words over 255 characters are left alone"
+ ],
+ "tags": [
+  "feature:hyphenation.custom"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: the patterns, exceptions, words and expected break points are written by the generator",
+  "witness": "construction: tools/gen/hyph_ref.py applies Liang's algorithm; the first example is worked by hand in the reference's self test"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "custom",
+   "patterns": [
+    "a1a"
+   ],
+   "exceptions": [],
+   "words": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   "options": {
+    "min_word_length": 1,
+    "left_min": 2,
+    "right_min": 2
+   }
+  }
+ },
+ "expect": {
+  "value": {
+   "breaks": {
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": []
+   },
+   "left_min": 2,
+   "right_min": 2
+  }
+ }
+}

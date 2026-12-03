@@ -1,0 +1,67 @@
+{
+ "id": "own:create/stamp/text-center",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Builders (Stamps)"
+ ],
+ "tags": [
+  "feature:create.stamp.center"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "std_font",
+     "name": "Courier",
+     "as": "f"
+    },
+    {
+     "do": "text_stamp",
+     "text": "DRAFT",
+     "font": "f",
+     "size": 20,
+     "options": {
+      "center_x": 50,
+      "center_y": 30
+     }
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "words": [
+     {
+      "page": 0,
+      "text": "DRAFT",
+      "x_min": 20,
+      "x_max": 80,
+      "tol": 2
+     }
+    ]
+   }
+  ]
+ }
+}

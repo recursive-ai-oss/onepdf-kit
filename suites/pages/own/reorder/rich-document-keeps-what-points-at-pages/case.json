@@ -1,0 +1,257 @@
+{
+ "id": "own:pages/reorder/rich-document-keeps-what-points-at-pages",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3 (page tree)",
+  "ISO 32000-2 12.3.2 (destinations)",
+  "ISO 32000-2 12.3.3 (document outline)"
+ ],
+ "tags": [
+  "feature:pages.reorder"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "reorder",
+     "order": [
+      4,
+      3,
+      2,
+      1,
+      0
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 5",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 5,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 4",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 1,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 3",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 2,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 2",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 3,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     },
+     {
+      "text": "Page 1",
+      "rotate": 90,
+      "media": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "annots": [
+       {
+        "subtype": "Link",
+        "page": 4,
+        "rect": [
+         10,
+         10,
+         60,
+         30
+        ]
+       },
+       {
+        "subtype": "Widget"
+       }
+      ]
+     }
+    ],
+    "outlines": [
+     {
+      "title": "Chapter 1",
+      "page": 5,
+      "kids": []
+     },
+     {
+      "title": "Chapter 2",
+      "page": 4,
+      "kids": [
+       {
+        "title": "Section",
+        "page": 1,
+        "kids": []
+       }
+      ]
+     },
+     {
+      "title": "Chapter 3",
+      "page": 3,
+      "kids": []
+     },
+     {
+      "title": "Chapter 4",
+      "page": 2,
+      "kids": []
+     },
+     {
+      "title": "Chapter 5",
+      "page": 1,
+      "kids": []
+     }
+    ],
+    "named_dests": {
+     "dest5": 1,
+     "dest4": 2,
+     "dest3": 3,
+     "dest2": 4,
+     "dest1": 5
+    },
+    "fields": [
+     {
+      "name": "f1",
+      "page": 5
+     },
+     {
+      "name": "f2",
+      "page": 4
+     },
+     {
+      "name": "f3",
+      "page": 3
+     },
+     {
+      "name": "f4",
+      "page": 2
+     },
+     {
+      "name": "f5",
+      "page": 1
+     }
+    ],
+    "struct": {
+     "types": [
+      "Document",
+      "P",
+      "P",
+      "P",
+      "P",
+      "P"
+     ],
+     "pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,362 @@
+{
+ "id": "own:decrypt/aes-256-r6/owner-password",
+ "suite": "decrypt",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.6.1 (encryption: general), 7.6.2 (the standard security handler)",
+  "ISO 32000-2 7.6.3 (general encryption algorithm), 7.6.4.3.2 (Algorithm 2.B)"
+ ],
+ "tags": [
+  "feature:decrypt.aes-256.r6",
+  "feature:open.password",
+  "feature:decrypt.password.owner"
+ ],
+ "requires": [
+  "inspect"
+ ],
+ "provenance": {
+  "generator": "tools/gen/decrypt_cases.py with tools/gen/crypto.py: a plaintext document encrypted by the clauses of ISO 32000-2 7.6; the expected objects are the plaintext",
+  "witness": "qpdf 12.3.2 decrypts every file to the same objects with the case's password, and --show-encryption agrees on revision, key length, permissions and methods (build.py --witness)"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "open": {
+    "password": "owner"
+   },
+   "probe": [
+    1,
+    16
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "encrypted": true,
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Metadata": {
+       "ref": [
+        8,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Resources": {
+       "dict": {}
+      },
+      "Contents": {
+       "ref": [
+        4,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 80
+      },
+      "raw": {
+       "length": 62,
+       "sha256": "9862ad729f663be76d596e9ef726f18c08f82d87e8876249485974a36926dd1a"
+      },
+      "decoded": {
+       "length": 204,
+       "sha256": "98fcd638b5583c435c0a0e4343b177a0c618e129d0bb9df61faf6555ab98a1e4"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Title": {
+       "string": "456e63727970746564207469746c65"
+      },
+      "Author": {
+       "string": "5a6feb20436166e9"
+      },
+      "Keywords": [
+       {
+        "string": "6f6e65"
+       },
+       {
+        "string": "74776f"
+       },
+       {
+        "dict": {
+         "Deep": {
+          "string": "6e6573746564"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Text": {
+       "string": "706c61696e20737472696e67"
+      },
+      "List": [
+       {
+        "string": "78"
+       },
+       {
+        "string": "797a"
+       },
+       12,
+       {
+        "name": "Nm"
+       }
+      ],
+      "Inner": {
+       "dict": {
+        "Bin": {
+         "string": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627"
+        },
+        "Num": {
+         "real": 1.5
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "Form"
+       },
+       "Length": 320
+      },
+      "raw": {
+       "length": 300,
+       "sha256": "04773f8726c81cafcfa1a09a82664b98b00d2021031a1715bca1154f2dad3472"
+      },
+      "decoded": {
+       "length": 300,
+       "sha256": "04773f8726c81cafcfa1a09a82664b98b00d2021031a1715bca1154f2dad3472"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "Metadata"
+       },
+       "Subtype": {
+        "name": "XML"
+       },
+       "Length": 400
+      },
+      "raw": {
+       "length": 379,
+       "sha256": "a74a94579e25dd5fb869703eaef8ae032a28ce92d075bf3c4da9e4619237ab53"
+      },
+      "decoded": {
+       "length": 379,
+       "sha256": "a74a94579e25dd5fb869703eaef8ae032a28ce92d075bf3c4da9e4619237ab53"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "EmbeddedFile"
+       },
+       "Length": 224
+      },
+      "raw": {
+       "length": 198,
+       "sha256": "de52ac711ab43f8002954b0d466cbadc55bd8cfcc30996a540b9ea9520993931"
+      },
+      "decoded": {
+       "length": 198,
+       "sha256": "de52ac711ab43f8002954b0d466cbadc55bd8cfcc30996a540b9ea9520993931"
+      },
+      "filters": []
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Filter": {
+       "name": "Standard"
+      },
+      "V": 5,
+      "R": 6,
+      "O": {
+       "string": "94e5e517edf6fa08b7ee965c77b0d6f73615d6f67f808134f9333b2fe25676e8e122115e2a117f77517ddeb0f3e6b17c"
+      },
+      "U": {
+       "string": "1e0821d02ba50ccd918c6ed21c652111461274ee59072b525f307f9f61b3dce17b5358fb1a3e4fa3a57c4f635959ba98"
+      },
+      "P": -4,
+      "Length": 256,
+      "CF": {
+       "dict": {
+        "StdCF": {
+         "dict": {
+          "CFM": {
+           "name": "AESV3"
+          },
+          "AuthEvent": {
+           "name": "DocOpen"
+          },
+          "Length": 32
+         }
+        }
+       }
+      },
+      "StmF": {
+       "name": "StdCF"
+      },
+      "StrF": {
+       "name": "StdCF"
+      },
+      "OE": {
+       "string": "b668381674a1626522f96fec2e2dfa75c2a91af9e97ed9c93b2d98120d50d134"
+      },
+      "UE": {
+       "string": "9c6036072f5c7f5f56d8e0b3a403562ee9820f26f42d43a0f246099248a4f232"
+      },
+      "Perms": {
+       "string": "49da940520a3574b52a9e1d511e8dcc0"
+      }
+     }
+    }
+   }
+  ],
+  "trailer": {
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   },
+   "ID": [
+    {
+     "string": "5a1f0c3d9e8b7a6f5e4d3c2b1a090807"
+    },
+    {
+     "string": "0102030405060708090a0b0c0d0e0f10"
+    }
+   ]
+  },
+  "access": "owner",
+  "permissions": {
+   "print": true,
+   "modify": true,
+   "copy": true,
+   "annotate": true,
+   "fill_forms": true,
+   "accessibility": true,
+   "assemble": true,
+   "print_high": true
+  },
+  "encryption": {
+   "version": 5,
+   "revision": 6,
+   "key_bits": 256,
+   "encrypt_metadata": true,
+   "raw_permissions": -4,
+   "perms_valid": true
+  }
+ }
+}

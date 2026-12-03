@@ -1,0 +1,186 @@
+{
+ "id": "own:hyphenation/pattern/exceptions/no",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own",
+  "the language's \\hyphenation list: the entry replaces the patterns"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "no",
+   "words": [
+    "Antwerpen",
+    "Armstrong",
+    "Armstrongs",
+    "Beograd",
+    "Beograds",
+    "Brynjulf",
+    "Brynjulfs",
+    "Brynjulv",
+    "Brynjulvs",
+    "Danskøya",
+    "Demosthenes",
+    "Gandhi",
+    "Gandhis",
+    "Helmut",
+    "Kamtsjatka",
+    "Medina",
+    "Nielsen",
+    "Nielsens",
+    "Notodden",
+    "Notoddens",
+    "Sienkiewicz",
+    "Steinar",
+    "Steinars",
+    "Steinsland",
+    "Stendhal",
+    "Stendhals",
+    "Zarathustra",
+    "Zarathustras",
+    "attende",
+    "austrøn",
+    "avise",
+    "aviser",
+    "betre",
+    "bilskyss",
+    "bilskyssen",
+    "bordende",
+    "bortanfor",
+    "bortre",
+    "båtskyss",
+    "båtskyssen"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "no",
+   "left_min": 2,
+   "right_min": 2,
+   "breaks": {
+    "Antwerpen": [
+     3,
+     6
+    ],
+    "Armstrong": [
+     3
+    ],
+    "Armstrongs": [
+     3
+    ],
+    "Beograd": [
+     3
+    ],
+    "Beograds": [
+     3
+    ],
+    "Brynjulf": [
+     5
+    ],
+    "Brynjulfs": [
+     5
+    ],
+    "Brynjulv": [
+     5
+    ],
+    "Brynjulvs": [
+     5
+    ],
+    "Danskøya": [
+     5
+    ],
+    "Demosthenes": [
+     4,
+     8
+    ],
+    "Gandhi": [
+     3
+    ],
+    "Gandhis": [
+     3
+    ],
+    "Helmut": [],
+    "Kamtsjatka": [
+     3,
+     8
+    ],
+    "Medina": [
+     2
+    ],
+    "Nielsen": [],
+    "Nielsens": [],
+    "Notodden": [
+     3
+    ],
+    "Notoddens": [
+     3
+    ],
+    "Sienkiewicz": [
+     4,
+     7
+    ],
+    "Steinar": [],
+    "Steinars": [],
+    "Steinsland": [
+     6
+    ],
+    "Stendhal": [],
+    "Stendhals": [],
+    "Zarathustra": [
+     4,
+     9
+    ],
+    "Zarathustras": [
+     4,
+     9
+    ],
+    "attende": [
+     5
+    ],
+    "austrøn": [
+     4
+    ],
+    "avise": [
+     2
+    ],
+    "aviser": [],
+    "betre": [],
+    "bilskyss": [
+     3
+    ],
+    "bilskyssen": [
+     3
+    ],
+    "bordende": [
+     4
+    ],
+    "bortanfor": [
+     6
+    ],
+    "bortre": [],
+    "båtskyss": [
+     3
+    ],
+    "båtskyssen": [
+     3
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "id": "own:fonts/substitute/pdf-widths-win-over-the-faces-advances",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents)",
+  "docs/fonts.md, Widths: the subset's hmtx advances are set to the PDF's widths and /Widths is never rewritten"
+ ],
+ "tags": [
+  "feature:fonts.substitute.embed",
+  "feature:fonts.substitute.widths"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "embed_substitutes",
+     "options": {
+      "provider": "package",
+      "widths": "adjust_program"
+     }
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "match": "^(?:[A-Z]{6}\\+)?Arial$",
+       "expect": {
+        "subtype": "TrueType",
+        "has_tag": true,
+        "name_without_tag": "Arial",
+        "widths": [
+         707,
+         707,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         596,
+         596
+        ],
+        "first_char": 65,
+        "descriptor": {
+         "file_key": "FontFile2"
+        },
+        "program": {
+         "kind": "truetype",
+         "has_name": false,
+         "advances_match_widths": true
+        }
+       },
+       "boxes": {
+        "65": [
+         [
+          0.002,
+          0.0,
+          0.665,
+          0.688
+         ]
+        ],
+        "66": [
+         [
+          0.082,
+          0.0,
+          0.6143,
+          0.688
+         ]
+        ],
+        "97": [
+         [
+          0.0425,
+          -0.0098,
+          0.5562,
+          0.5381
+         ]
+        ],
+        "98": [
+         [
+          0.0645,
+          -0.0098,
+          0.5142,
+          0.7246
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    "verapdf": {
+     "flavour": "ua1",
+     "absent": [
+      "7.21.5"
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "entries": [
+     {
+      "outcome": "Embedded",
+      "width_changes": [
+       {
+        "code": 65,
+        "pdf_width": 707,
+        "program_width": 666.9921875
+       },
+       {
+        "code": 66,
+        "pdf_width": 707,
+        "program_width": 666.9921875
+       },
+       {
+        "code": 97,
+        "pdf_width": 596,
+        "program_width": 556.15234375
+       },
+       {
+        "code": 98,
+        "pdf_width": 596,
+        "program_width": 556.15234375
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

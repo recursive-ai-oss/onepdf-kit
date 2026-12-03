@@ -1,0 +1,56 @@
+{
+ "id": "own:sign/errors/page-out-of-range",
+ "suite": "sign",
+ "origin": "own",
+ "refs": [
+  "docs/signatures.md (PageIndex)"
+ ],
+ "tags": [
+  "feature:sign.sign.errors"
+ ],
+ "requires": [
+  "sig_write"
+ ],
+ "provenance": {
+  "generator": "tools/gen/sign_cases_write.py (inputs built byte by byte; the expectation states what a signing call must leave)",
+  "witness": "openssl 3.6.2 (cms -verify, ts -verify, ts -query -text); qpdf 12.3.2 (--check, --json); the library's own VerifySignatures over its output"
+ },
+ "operation": {
+  "type": "sig_write",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "sign",
+     "credential": {
+      "p12": "rsa",
+      "chain": [
+       "inter",
+       "root"
+      ]
+     },
+     "options": {
+      "page_index": 5,
+      "rect": [
+       50,
+       50,
+       150,
+       100
+      ],
+      "field_name": "Approval",
+      "signing_time": "2024-06-01T12:00:00Z"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "steps": [
+   {
+    "failure": "argument"
+   }
+  ]
+ }
+}

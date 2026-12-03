@@ -1,0 +1,67 @@
+{
+ "id": "own:create/markers/restore-inside-sequence-refused",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md: Restore throws while a sequence begun after its Save is open; marked-content sequences and save levels must nest (ISO 32000-2 14.6.1)"
+ ],
+ "tags": [
+  "feature:create.content.markers"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "blank_page",
+     "index": 0,
+     "width": 200,
+     "height": 200
+    },
+    {
+     "do": "draw",
+     "target": {
+      "page": 0
+     },
+     "calls": [
+      {
+       "op": "save"
+      },
+      {
+       "op": "begin_mc",
+       "tag": "P"
+      },
+      {
+       "op": "restore"
+      }
+     ],
+     "commit": false
+    }
+   ],
+   "create": true,
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "failures": [
+   {
+    "step": 1,
+    "kind": "state"
+   }
+  ]
+ }
+}

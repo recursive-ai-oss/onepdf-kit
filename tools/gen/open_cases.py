@@ -73,6 +73,78 @@ def cases() -> list:
         add(spec(f"own:syntax/open/{src}-two-revisions", "open_summary", d.finish(), summary_expect(d), ["open.path", "open.bytes", "open.stream"],
                  [R_OPEN, "ISO 32000-2 7.5.6 (incremental updates)"], {"source": src}, requires=["open_summary", f"open_summary:{src}"]))
 
+    # -- the numbers a summary reports: page count by walking /Pages (7.7.3), object count, trailer of each section kind --------
+    R_TREE = "ISO 32000-2 7.7.3 (page tree): the pages are the leaves of the tree, whatever its depth and shape"
+    R_SIZE = "ISO 32000-2 7.5.4 and 7.5.8.3: the cross-reference data names every object number the file holds"
+
+    def page(n, parent):
+        return D(Type=N("Page"), Parent=Ref(parent), MediaBox=[0, 0, 10, 10], Resources=D())
+
+    def summary_case(cid, d, rows, refs, witness_pages):
+        data = d.finish()
+        last = d.revisions[-1]
+        c = spec(cid, "open_summary", data, summary_expect(d), rows, refs, {"source": "path"}, requires=["open_summary", "open_summary:path"])
+        common.WITNESS[cid] = {"pdf": data, "objects": [e for e in last["objects"]], "probe": (1, d.max_num + 1)}
+        if witness_pages:      # PDFium refuses a document with no pages; qpdf reads the objects of that one
+            common.PDFIUM[cid] = {"pdf": data, "pages": witness_pages}
+        add(c)
+
+    # A tree three levels deep, a leaf beside inner nodes, and an inner node with no leaves at all.
+    d = Doc("1.7")
+    d.put(1, 0, D(Type=N("Catalog"), Pages=Ref(2)))
+    d.put(2, 0, D(Type=N("Pages"), Kids=[Ref(3), Ref(6), Ref(7), Ref(10)], Count=5))
+    d.put(3, 0, D(Type=N("Pages"), Parent=Ref(2), Kids=[Ref(4), Ref(5)], Count=2))
+    d.put(4, 0, page(4, 3))
+    d.put(5, 0, page(5, 3))
+    d.put(6, 0, page(6, 2))
+    d.put(7, 0, D(Type=N("Pages"), Parent=Ref(2), Kids=[Ref(8)], Count=2))
+    d.put(8, 0, D(Type=N("Pages"), Parent=Ref(7), Kids=[Ref(9), Ref(11)], Count=2))
+    d.put(9, 0, page(9, 8))
+    d.put(10, 0, D(Type=N("Pages"), Parent=Ref(2), Kids=[], Count=0))
+    d.put(11, 0, page(11, 8))
+    d.xref_table(page_count=5)
+    summary_case("own:syntax/open/page-count-nested-tree", d, ["open.path"], [R_TREE], 5)
+
+    d = Doc("1.7")
+    d.put(1, 0, D(Type=N("Catalog"), Pages=Ref(2)))
+    d.put(2, 0, D(Type=N("Pages"), Kids=[], Count=0))
+    d.xref_table(page_count=0)
+    summary_case("own:syntax/open/page-count-no-pages", d, ["open.path"], [R_TREE], 0)
+
+    d = Doc("1.7")
+    d.put(1, 0, D(Type=N("Catalog"), Pages=Ref(2)))
+    d.put(2, 0, D(Type=N("Pages"), Kids=[Ref(3 + i) for i in range(150)], Count=150))
+    for i in range(150):
+        d.put(3 + i, 0, page(3 + i, 2))
+    d.xref_table(page_count=150)
+    summary_case("own:syntax/open/page-count-150-flat", d, ["open.path"], [R_TREE], 150)
+
+    # The object count is one more than the highest number the cross-reference data holds: a table with a gap, a number
+    # that only an object stream holds, and a hybrid file whose update names a higher number.
+    d = Doc("1.7")
+    base_doc(d)
+    d.put(40, 0, D(Far=True))
+    d.xref_table()
+    summary_case("own:syntax/open/object-count-after-a-gap", d, ["open.path"], [R_SIZE], 1)
+
+    d = Doc("1.5")
+    d.put(1, 0, D(Type=N("Catalog"), Pages=Ref(2)))
+    d.put_objstm(4, [(2, D(Type=N("Pages"), Kids=[Ref(3)], Count=1), None),
+                     (3, D(Type=N("Page"), Parent=Ref(2), MediaBox=[0, 0, 10, 10], Resources=D()), None),
+                     (25, D(Highest=True), None)])
+    d.xref_stream(5)
+    summary_case("own:syntax/open/object-count-highest-in-object-stream", d, ["open.path"], [R_SIZE], 1)
+
+    d = Doc("1.5")
+    base_doc(d)
+    d.put(5, 0, D(Producer=S(b"plain object")))
+    d.put_objstm(6, [(7, D(Hidden=True), None), (8, D(Hidden=True, Pi=Rl(3.5)), None)], hidden=True)
+    d.xref_table(info=5, ident=[S(b"0123456789abcdef"), S(b"fedcba9876543210")])
+    d.put(10, 0, D(Updated=S(b"in the update table")))
+    # The update's stream is numbered below the highest object: whether a table-less stream counts as "known" is then moot.
+    d.hybrid(9, info=5, ident=[S(b"0123456789abcdef"), S(b"fedcba9876543210")])
+    summary_case("own:syntax/open/hybrid-file", d, ["open.path"], [R_SIZE, "ISO 32000-2 7.5.8.4 (hybrid-reference files)"], 1)
+
     # -- TryOpen ----------------------------------------------------------------------------------------------------------
     d = info_doc()
     for src in SOURCES:

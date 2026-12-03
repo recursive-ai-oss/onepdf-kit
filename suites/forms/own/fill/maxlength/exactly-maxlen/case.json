@@ -1,0 +1,57 @@
+{
+ "id": "own:forms/fill/maxlength/exactly-maxlen",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7.4.3 (text fields) /MaxLen",
+  "docs/forms.md (filling)"
+ ],
+ "tags": [
+  "feature:forms.fill.maxlength"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "set_value",
+     "field": "code",
+     "value": "abcd"
+    },
+    {
+     "do": "properties",
+     "field": "code"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null,
+   {
+    "max_length": 4
+   }
+  ],
+  "output": {
+   "fields": {
+    "code": {
+     "value": "abcd"
+    }
+   }
+  }
+ }
+}

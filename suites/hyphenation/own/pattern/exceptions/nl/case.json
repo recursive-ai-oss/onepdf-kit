@@ -1,0 +1,278 @@
+{
+ "id": "own:hyphenation/pattern/exceptions/nl",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "hyph-utf8 pattern files (tools/gen/data/hyphenation)",
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; the minimums are the language's own",
+  "the language's \\hyphenation list: the entry replaces the patterns"
+ ],
+ "tags": [
+  "feature:hyphenation.pattern"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "nl",
+   "words": [
+    "aandachtstrekker",
+    "aandachtstrekkers",
+    "achtender",
+    "achtenders",
+    "achtendertig",
+    "achtendertigste",
+    "beheerstaken",
+    "beschermengel",
+    "beschermengelen",
+    "bestuurslagen",
+    "bestuurstaken",
+    "bijstandstrekker",
+    "bijstandstrekkers",
+    "buitenantenne",
+    "buitenantennes",
+    "donderaal",
+    "handelstaal",
+    "herenen",
+    "kettingsteken",
+    "landstaal",
+    "meestal",
+    "ministersportefeuille",
+    "ministersportefeuilles",
+    "onthoofdingen",
+    "palingsteken",
+    "rechtstaal",
+    "schilderstalent",
+    "souveniertje",
+    "souveniertjes",
+    "spiegelei",
+    "verengelste",
+    "verhollandste",
+    "verinlandste",
+    "verkindste",
+    "vernederlandste",
+    "verrechtste",
+    "versteedste",
+    "walste",
+    "waterstaatsingenieur",
+    "waterstaatsingenieurs"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "nl",
+   "left_min": 2,
+   "right_min": 2,
+   "breaks": {
+    "aandachtstrekker": [
+     3,
+     9,
+     13
+    ],
+    "aandachtstrekkers": [
+     3,
+     9,
+     13
+    ],
+    "achtender": [
+     4,
+     6
+    ],
+    "achtenders": [
+     4,
+     6
+    ],
+    "achtendertig": [
+     4,
+     6,
+     9
+    ],
+    "achtendertigste": [
+     4,
+     6,
+     9,
+     12
+    ],
+    "beheerstaken": [
+     2,
+     7,
+     9
+    ],
+    "beschermengel": [
+     2,
+     8,
+     10
+    ],
+    "beschermengelen": [
+     2,
+     8,
+     10,
+     12
+    ],
+    "bestuurslagen": [
+     2,
+     8,
+     10
+    ],
+    "bestuurstaken": [
+     2,
+     8,
+     10
+    ],
+    "bijstandstrekker": [
+     3,
+     9,
+     13
+    ],
+    "bijstandstrekkers": [
+     3,
+     9,
+     13
+    ],
+    "buitenantenne": [
+     3,
+     6,
+     8,
+     11
+    ],
+    "buitenantennes": [
+     3,
+     6,
+     8,
+     11
+    ],
+    "donderaal": [
+     3,
+     6
+    ],
+    "handelstaal": [
+     3,
+     7
+    ],
+    "herenen": [
+     3,
+     4
+    ],
+    "kettingsteken": [
+     3,
+     7,
+     10
+    ],
+    "landstaal": [
+     5
+    ],
+    "meestal": [
+     5
+    ],
+    "ministersportefeuille": [
+     2,
+     5,
+     9,
+     12,
+     14,
+     19
+    ],
+    "ministersportefeuilles": [
+     2,
+     5,
+     9,
+     12,
+     14,
+     19
+    ],
+    "onthoofdingen": [
+     3,
+     7,
+     10
+    ],
+    "palingsteken": [
+     2,
+     6,
+     9
+    ],
+    "rechtstaal": [
+     6
+    ],
+    "schilderstalent": [
+     5,
+     9,
+     11
+    ],
+    "souveniertje": [
+     3,
+     5
+    ],
+    "souveniertjes": [
+     3,
+     5
+    ],
+    "spiegelei": [
+     4,
+     7
+    ],
+    "verengelste": [
+     3,
+     5,
+     9
+    ],
+    "verhollandste": [
+     3,
+     6,
+     11
+    ],
+    "verinlandste": [
+     3,
+     5,
+     10
+    ],
+    "verkindste": [
+     3,
+     8
+    ],
+    "vernederlandste": [
+     3,
+     5,
+     8,
+     13
+    ],
+    "verrechtste": [
+     3,
+     9
+    ],
+    "versteedste": [
+     3,
+     9
+    ],
+    "walste": [
+     4
+    ],
+    "waterstaatsingenieur": [
+     2,
+     5,
+     11,
+     13,
+     15,
+     17
+    ],
+    "waterstaatsingenieurs": [
+     2,
+     5,
+     11,
+     13,
+     15,
+     17
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}
