@@ -1,24 +1,3 @@
 {"format": "onepdf-kit-deviations/1", "entries": [
  {"case": "own:fonts/substitute/symbol-every-annex-d-code-draws-its-own-character", "suite": "fonts", "category": "library-bug", "reason": "the case cannot be passed by any library: it lists no acceptable box for codes 32, 195, 225 and 241 (glyphs without an outline), and for code 109 only a Liberation Serif glyph while every other code needs Noto Sans Math, which one subset cannot hold"}
-,{"case": "own:safety/limits/appearance/quads-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/appearance/quads-past-the-limit-are-left-out-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/appearance/text-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/appearance/text-past-the-limit-is-cut-with-a-diagnostic", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/metadata/xmp-past-the-limit-is-ignored-with-a-warning", "suite": "safety", "category": "library-bug", "reason": "The XMP size bound (MaxMetadata) is applied by the document model, which is not built yet"}
-,{"case": "own:safety/limits/operators/100-operators-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/operators/102-operators-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/operators/several-content-streams-count-together", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/pixels/declared-size-of-a-hundred-thousand-squared", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/pixels/image-at-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/pixels/image-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/annotation-appearance-that-draws-itself", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/form-that-draws-itself", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/forms-nested-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/forms-nested-within-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/pattern-that-paints-with-itself", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/two-forms-that-draw-each-other", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/recursion/type3-glyph-that-shows-its-own-font", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/type4/long-program-past-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/type4/long-program-under-the-default", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
-,{"case": "own:safety/limits/type4/short-program-under-the-limit", "suite": "safety", "category": "library-bug", "reason": "the adapter declines: adapter lacks inspect:interpret"}
 ]}
