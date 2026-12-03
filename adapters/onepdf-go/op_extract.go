@@ -127,7 +127,7 @@ func extractOptions(args map[string]json.RawMessage) ([]onepdf.TextOption, error
 			_ = json.Unmarshal(v, &n)
 			out = append(out, onepdf.WithTextParallelism(n))
 		case "retainGlyphs":
-			if isBool {
+			if isBool && string(v) != "null" {
 				out = append(out, onepdf.WithRetainGlyphs(b))
 			}
 		default:
