@@ -178,6 +178,17 @@ func opFontwork(c *call) result {
 	s.ws = &writeScript{args: c.req.Args, doc: doc, vars: map[string]onepdf.Ref{}}
 	var steps []json.RawMessage
 	json.Unmarshal(c.req.Args["steps"], &steps)
+	// The suite's reference starts with installed fonts on; the library starts
+	// with them off, so a script that inspects the switch turns them on first.
+	for _, raw := range steps {
+		var st fwStep
+		json.Unmarshal(raw, &st)
+		if st.str("do") == "provider_state" {
+			onepdf.UseSystemFonts(true)
+			defer onepdf.UseSystemFonts(false)
+			break
+		}
+	}
 	var reports []any
 	for i, raw := range steps {
 		var st fwStep
@@ -514,12 +525,12 @@ func fwSubstitute(a *onepdf.Substitute) any {
 }
 
 func (s *fwScript) stepProviderState(st fwStep, r map[string]any) error {
-	// The library never reads installed fonts, so "use system fonts" is always false.
-	r["use_system_fonts"] = false
+	r["use_system_fonts"] = onepdf.SystemFontsEnabled()
 	r["default_is_null"] = onepdf.DefaultFontProvider() == nil
 	r["document_provider_null"] = s.doc.FontProvider() == nil
 	if st.has("set_system_fonts") {
-		r["use_system_fonts_after"] = false
+		onepdf.UseSystemFonts(st.boolean("set_system_fonts", true))
+		r["use_system_fonts_after"] = onepdf.SystemFontsEnabled()
 	}
 	if st.boolean("register_package", false) {
 		fonts.Register()
