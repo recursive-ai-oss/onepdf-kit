@@ -17,13 +17,13 @@ func init() {
 
 // formStep is one step of a form_edit request (docs/suite-forms.md).
 type formStep struct {
-	Do      string           `json:"do"`
-	Field   string           `json:"field"`
-	Value   *string          `json:"value"`
-	Values  []string         `json:"values"`
-	Checked bool             `json:"checked"`
-	Via     string           `json:"via"`
-	Name    string           `json:"name"`
+	Do      string   `json:"do"`
+	Field   string   `json:"field"`
+	Value   *string  `json:"value"`
+	Values  []string `json:"values"`
+	Checked bool     `json:"checked"`
+	Via     string   `json:"via"`
+	Name    string   `json:"name"`
 	Options struct {
 		Generate *bool    `json:"generate_appearances"`
 		Override bool     `json:"override_read_only"`
