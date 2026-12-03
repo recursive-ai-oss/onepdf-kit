@@ -7,7 +7,6 @@ import (
 	"recursiveai.org/go/onepdf"
 )
 
-
 // pageList is the `pages` argument, or every page.
 func pageList(args map[string]json.RawMessage, count int) []int {
 	if raw, ok := args["pages"]; ok {
