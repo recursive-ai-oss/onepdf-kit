@@ -1,0 +1,34 @@
+{
+ "id": "own:interpret/option/dpi-scale-unit",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "Dpi, when positive, replaces Scale (PdfInterpretOptions.Dpi: scale = dpi / 72); UserUnit still multiplies"
+ ],
+ "tags": [
+  "feature:interpret.option.dpi"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "dpi": 150,
+    "scale": 1.5
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}
