@@ -21,6 +21,13 @@ def visible(rec, oc) -> bool:
     ov = rec.opts.get("oc_override") or {}
     show, hide = set(ov.get("show", [])), set(ov.get("hide", []))
 
+    # Automatic states (8.11.4.4): for the View event, a group named by an /AS entry takes its /Usage /View /ViewState.
+    auto = set()
+    for a in pdf.res(d.get("AS")) or []:
+        a = pdf.res(a)
+        if isinstance(a, dict) and str(pdf.res(a.get("Event"))) == "View":
+            auto |= {r.n for r in (pdf.res(a.get("OCGs")) or []) if isinstance(r, Ref)}
+
     def group_on(ref) -> bool:
         g = pdf.res(ref)
         if not isinstance(g, dict):
@@ -31,6 +38,10 @@ def visible(rec, oc) -> bool:
             return False
         if nm in show:
             return True
+        if isinstance(ref, Ref) and ref.n in auto:
+            vs = pdf.res((pdf.res((pdf.res(g.get("Usage")) or {}).get("View")) or {}).get("ViewState"))
+            if vs is not None:
+                return str(vs) == "ON"
         if isinstance(ref, Ref):
             if ref.n in off:
                 return False

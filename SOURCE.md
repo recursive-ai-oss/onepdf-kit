@@ -11,12 +11,21 @@
   - `pdf20examples/*` (7 files): the PDF Association's PDF 2.0 examples, https://github.com/pdf-association/pdf20examples, CC BY-SA 4.0, unmodified, attribution: PDF Association. Licence text: https://creativecommons.org/licenses/by-sa/4.0/ (the upstream `LICENSE.md` is in the source project's `testdata/pdf20examples/`).
   - `verapdf/*` (23 files): the veraPDF corpus, https://github.com/veraPDF/veraPDF-corpus at commit bb75f4f0073d9350dfd058c0162a367e6fadf25e, CC BY 4.0, unmodified, attribution: veraPDF Consortium, https://creativecommons.org/licenses/by/4.0/. Each file's upstream URL and SHA-256 are in the source project's `testdata/MANIFEST.csv`; the SHA-256 of each copy is in its `case.json`.
 
+- `suites/interpret/own/`: written by `tools/gen/build.py` from the ISO 32000-2 clauses each case cites. The PDFs are
+  written by `tools/gen/interpret_*.py`; the expected display list of each is recorded by `tools/record/record_interpret.py`
+  from the operator semantics of the standard (`record_interpret.py --check` reports 0 differ) and never from a library's
+  output. CC0.
+- `suites/interpret/fonts/`: five fonts made by `tools/gen/interpret_fonts_make.py` (fontTools 4.55.3 builds the TrueType and
+  OpenType files, the Type 1 program is written by the script itself). Every glyph is a rectangle or triangle listed in
+  `tools/gen/interpret_font_data.py`, so each outline is known by construction. CC0.
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |
 |---|---|---|---|
 | qpdf | 12.4.2 release zip (`qpdf --version` prints 12.3.2) | https://github.com/qpdf/qpdf/releases/tag/v12.4.2, SHA-256 `db367d897829f22c4198ce1094143c9d467bd6ee7dfabc44ba6f02056b24f8b1` | `--json=2 --json-stream-data=inline` with `--decode-level=none` and `all`: objects, stored and decoded stream bytes |
 | pypdfium2 | 5.9.0 (PyPI) | https://pypi.org/project/pypdfium2/5.9.0/ | standing second witness: opens every generated file and compares the page count; renders every CCITT picture |
+| fontTools | 4.55.3 (PyPI) | https://pypi.org/project/fonttools/4.55.3/ | builds the interpretation suite's test fonts (`tools/gen/interpret_fonts_make.py`); a build tool, not a witness |
 | Pillow (libtiff 4.7.0) | 11.3.0 (PyPI) | https://pypi.org/project/pillow/11.3.0/ | decodes the CCITT data in a TIFF wrapper where libtiff has the mode |
 
 qpdf is run as a black box only. Where qpdf and the generator disagree and the standard decides, the case is marked

@@ -38,6 +38,12 @@ def mesh_fields(pdf, sd, st, cs, fns) -> str:
     bpcomp = int(r(d.get("BitsPerComponent", 8)))
     bpf = int(r(d.get("BitsPerFlag", 8))) if st != 5 else 0
     ncomp = 1 if fns is not None else cs.n
+    if st == 5 and bpc % 8 == 0 and bpcomp % 8 == 0:
+        vpr = int(r(d.get("VerticesPerRow", 2)))
+        n_vert = len(data) // ((2 * bpc + ncomp * bpcomp) // 8)
+        rows = n_vert // vpr if vpr else 0
+        tris = max(0, rows - 1) * max(0, vpr - 1) * 2
+        return _capped(rows * vpr, tris)
     read, align, left = _bits(data)
     if st == 4:
         n_vert = tris = 0
@@ -94,3 +100,13 @@ def mesh_fields(pdf, sd, st, cs, fns) -> str:
         patches += 1
     div = 8 if patches <= 16 else (4 if patches <= 256 else 2)
     return f" vertices={patches * (div + 1) ** 2} triangles={patches * 2 * div * div} patches={patches} div={div}"
+
+
+MAX_TRIANGLES = 1 << 20
+
+
+def _capped(vertices: int, triangles: int) -> str:
+    """Past 2^20 triangles the mesh is cut and the record says so (docs/suite-interpret.md, Meshes)."""
+    if triangles > MAX_TRIANGLES:
+        return f" vertices={vertices} triangles={MAX_TRIANGLES} truncated"
+    return f" vertices={vertices} triangles={triangles}"

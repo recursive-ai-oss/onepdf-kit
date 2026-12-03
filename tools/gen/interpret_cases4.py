@@ -106,6 +106,14 @@ def build(m) -> None:
     pdf.resources = f"/Font << /F1 {f1} 0 R >>"
     add("font/cff-simple", "interpret.font.cff", ["Adobe Technical Note 5176 (CFF), ISO 32000-2 9.6.2 (Type1C programs in simple fonts)"], pdf, mask=["glyph_ids"],
         outlines={"code_names": {65: "A", 66: "B", 67: "C", 32: "space"}, "check_gid": False})
+    # mesh tessellation caps: a lattice of 1025 x 1025 vertices (2 * 1024 * 1024 triangles) is cut at 2^20 triangles
+    pdf = Pdf()
+    vpr = 1025
+    row = b"".join(struct.pack(">HH", (x * 64) % 65536, 0) + b"\x80\x80\x80" for x in range(vpr))
+    big = pdf.stream(f"ShadingType 5 /ColorSpace /DeviceRGB /Decode [0 100 0 100 0 1 0 1 0 1] /BitsPerCoordinate 16 /BitsPerComponent 8 /VerticesPerRow {vpr}", row * vpr, flate=True)
+    pdf.content = b"/S sh\n"
+    pdf.resources = f"/Shading << /S {big} 0 R >>"
+    add("shading/mesh-cap", "interpret.shading.mesh", ["docs: meshes are cut at 2^20 triangles with a diagnostic; the record says `truncated`; how many vertices stay is not judged"], pdf, mask=["mesh_hash", "mesh_cap"])
     # SMaskInData
     pdf = Pdf()
     j1 = pdf.stream("Type /XObject /Subtype /Image /Width 2 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /JPXDecode /SMaskInData 1", b"jpx")

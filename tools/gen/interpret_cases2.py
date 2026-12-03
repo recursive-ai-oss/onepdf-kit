@@ -207,6 +207,15 @@ def marked(m) -> None:
     pdf.resources = f"/Properties << /X {ocg} 0 R >>"
     pdf.catalog_extra = f"/OCProperties << /OCGs [{ocg} 0 R] /D << /BaseState /OFF /ON [{ocg} 0 R] >> >>"
     add("oc/base-off-on-list", "interpret.optionalcontent", [f"{S32} 8.11.4.3 (BaseState, ON and OFF arrays)"], pdf)
+    # usage: /AS applies the configuration's automatic state for the View event
+    pdf = Pdf()
+    ocg1 = pdf.add("<< /Type /OCG /Name (ViewOff) /Usage << /View << /ViewState /OFF >> >> >>")
+    ocg2 = pdf.add("<< /Type /OCG /Name (ViewOn) /Usage << /View << /ViewState /ON >> >> >>")
+    ocg3 = pdf.add("<< /Type /OCG /Name (NoUsage) >>")
+    pdf.content = b"/OC /A BDC 1 0 0 rg 0 0 20 20 re f EMC /OC /B BDC 0 1 0 rg 30 0 20 20 re f EMC /OC /C BDC 0 0 1 rg 60 0 20 20 re f EMC\n"
+    pdf.resources = f"/Properties << /A {ocg1} 0 R /B {ocg2} 0 R /C {ocg3} 0 R >>"
+    pdf.catalog_extra = (f"/OCProperties << /OCGs [{ocg1} 0 R {ocg2} 0 R {ocg3} 0 R] /D << /BaseState /ON /AS [<< /Event /View /OCGs [{ocg1} 0 R {ocg2} 0 R] /Category [/View] >>] >> >>")
+    add("oc/usage-as", "interpret.optionalcontent", [f"{S32} 8.11.4.4 (usage application dictionaries, /AS), 8.11.4.3"], pdf)
     # marked content
     S("mc/pass-through", "interpret.markedcontent", [f"{S32} 14.6 (marked content), 14.6.2 (BMC, BDC, EMC)"],
       "/Artifact BMC 1 0 0 rg 0 0 20 20 re f EMC\n/P << /MCID 0 /Lang (en-US) /Arr [1 2.5 /N (s)] /D << /K [1 2] >> >> BDC 0 1 0 rg 30 0 20 20 re f\n/Span /Pr BDC 0 0 1 rg 60 0 20 20 re f EMC EMC\n"
