@@ -174,7 +174,7 @@ def judge_extras(case, resp, expected_text: str):
         for k, (e, g) in enumerate(zip(ex["outlines"], got)):
             if e["code"] != g.get("code") or ("gid" in e and e["gid"] != g.get("gid")):
                 return f"glyph {k}: expected code {e['code']} gid {e.get('gid')}, got code {g.get('code')} gid {g.get('gid')}"
-            why = None if e["contours"] is None else _same_outline(e["contours"], g.get("path", []))
+            why = None if e["contours"] is None else _same_outline(e["contours"], g.get("path", []), ex.get("outlines_unordered", False))
             if why:
                 return f"glyph {k} (code {e['code']}): {why}"
     if "base_device" in ex:
@@ -217,10 +217,21 @@ def _contours(path):
     return out
 
 
-def _same_outline(expected, path):
+def _canon(c):
+    """A closed contour as the lexicographically smallest rotation of its points rounded to 1e-4."""
+    if len(c) > 1 and c[-1] == c[0]:
+        c = c[:-1]
+    pts = [(round(x, 4), round(y, 4)) for x, y in c]
+    return min(tuple(pts[i:] + pts[:i]) for i in range(len(pts))) if pts else ()
+
+
+def _same_outline(expected, path, unordered=False):
     got = _contours(path)
     if len(got) != len(expected):
         return f"{len(got)} contours, expected {len(expected)}"
+    if unordered:
+        a, b = sorted(_canon(c) for c in expected), sorted(_canon(c) for c in got)
+        return None if a == b else f"contours {b} differ from {a}"
     for e, g in zip(expected, got):
         if g and len(g) == len(e) + 1 and g[-1] == g[0]:
             g = g[:-1]

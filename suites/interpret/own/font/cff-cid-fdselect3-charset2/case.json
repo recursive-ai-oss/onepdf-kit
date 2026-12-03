@@ -1,0 +1,162 @@
+{
+ "id": "own:interpret/font/cff-cid-fdselect3-charset2",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "Adobe Technical Note 5176 (CFF), Technical Note 5177 (Type 2 charstrings): CID-keyed fonts (ROS, CIDCount, FDArray, FDSelect formats 0 and 3, charset formats 0, 1 and 2 giving CIDs), the private dictionary of the glyph's font dictionary supplies its local subroutines",
+  "ISO 32000-2 9.7.4.2 (the CID of a CIDFontType0 font with a CID-keyed CFF program is looked up in the charset)"
+ ],
+ "tags": [
+  "feature:interpret.font.cff"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "mask": [
+   "glyph_ids",
+   "unicode"
+  ],
+  "outlines": [
+   {
+    "code": 5,
+    "gid": 1,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.3,
+       0.0
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.1,
+       0.3
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 6,
+    "gid": 2,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.3,
+       0.0
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.1,
+       0.3
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 7,
+    "gid": 5,
+    "contours": [
+     [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.4,
+       0.0
+      ],
+      [
+       0.4,
+       0.4
+      ],
+      [
+       0.0,
+       0.4
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 100,
+    "gid": 3,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.2,
+       0.0
+      ],
+      [
+       0.3,
+       0.1
+      ],
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.15,
+       0.1
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 101,
+    "gid": 4,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.1,
+       0.25
+      ],
+      [
+       0.2,
+       0.25
+      ]
+     ]
+    ]
+   },
+   {
+    "code": 9,
+    "contours": null
+   }
+  ]
+ }
+}
