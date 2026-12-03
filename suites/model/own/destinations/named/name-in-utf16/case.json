@@ -1,0 +1,60 @@
+{
+ "id": "own:model/destinations/named/name-in-utf16",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.3.2.3 (named destinations): the catalog /Dests dictionary (1.1) and the /Names /Dests name tree (1.2)"
+ ],
+ "tags": [
+  "feature:model.destinations.named"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "named",
+   "resolve": [
+    "章一",
+    "plain",
+    "missing-name",
+    "missing-name"
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "names": [
+    "plain",
+    "章一"
+   ],
+   "resolved": {
+    "章一": {
+     "fit": "Fit",
+     "page": 0,
+     "remote": false,
+     "structure": false
+    },
+    "plain": {
+     "fit": "XYZ",
+     "page": 1,
+     "remote": false,
+     "structure": false,
+     "left": 10,
+     "top": 190,
+     "zoom": 1
+    },
+    "missing-name": null
+   }
+  }
+ }
+}

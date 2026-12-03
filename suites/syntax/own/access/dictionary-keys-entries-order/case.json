@@ -1,0 +1,322 @@
+{
+ "id": "own:syntax/access/dictionary-keys-entries-order",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.3.7 (dictionary objects): an entry whose value is null is the same as no entry",
+  "ISO 32000-2 7.3.7: a dictionary is an unordered set of entries; the library lists them in the order the file gives them"
+ ],
+ "tags": [
+  "feature:cos.dict.read",
+  "feature:cos.null"
+ ],
+ "requires": [
+  "access"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness); the accessor answers follow the standard's null and reference rules and the object model's documented getters"
+ },
+ "operation": {
+  "type": "access",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "queries": [
+    {
+     "at": [
+      5
+     ],
+     "call": "keys"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "entries"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "count"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "has",
+     "key": "Zeta"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "has",
+     "key": "Int"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "has",
+     "key": "Dic"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "has",
+     "key": "Missing"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "has",
+     "key": "NullVal"
+    },
+    {
+     "at": [
+      5
+     ],
+     "call": "has",
+     "key": "NullRef"
+    },
+    {
+     "at": [
+      5,
+      "Dic"
+     ],
+     "call": "count"
+    },
+    {
+     "at": [
+      5,
+      "Dic"
+     ],
+     "call": "keys"
+    },
+    {
+     "at": [
+      11
+     ],
+     "call": "count"
+    },
+    {
+     "at": [
+      12
+     ],
+     "call": "keys"
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "answers": [
+   [
+    "Zeta",
+    "Alpha",
+    "Mid",
+    "Nm",
+    "Str",
+    "Arr",
+    "Dic",
+    "Ref",
+    "Real",
+    "Neg",
+    "Big",
+    "IntRef",
+    "NameRef",
+    "StrRef",
+    "ArrRef",
+    "DictRef",
+    "Strm",
+    "NullRef",
+    "Bool",
+    "BoolRef",
+    "Int"
+   ],
+   [
+    [
+     "Zeta",
+     1
+    ],
+    [
+     "Alpha",
+     {
+      "real": 2.5
+     }
+    ],
+    [
+     "Mid",
+     true
+    ],
+    [
+     "Nm",
+     {
+      "name": "Value"
+     }
+    ],
+    [
+     "Str",
+     {
+      "string": "616263"
+     }
+    ],
+    [
+     "Arr",
+     [
+      1,
+      {
+       "real": 2.5
+      },
+      {
+       "name": "N"
+      },
+      {
+       "string": "73"
+      },
+      null,
+      {
+       "ref": [
+        7,
+        0
+       ]
+      }
+     ]
+    ],
+    [
+     "Dic",
+     {
+      "dict": {
+       "In": 1
+      }
+     }
+    ],
+    [
+     "Ref",
+     {
+      "ref": [
+       6,
+       0
+      ]
+     }
+    ],
+    [
+     "Real",
+     {
+      "real": 3.9
+     }
+    ],
+    [
+     "Neg",
+     {
+      "real": -3.9
+     }
+    ],
+    [
+     "Big",
+     9223372036854775807
+    ],
+    [
+     "IntRef",
+     {
+      "ref": [
+       7,
+       0
+      ]
+     }
+    ],
+    [
+     "NameRef",
+     {
+      "ref": [
+       8,
+       0
+      ]
+     }
+    ],
+    [
+     "StrRef",
+     {
+      "ref": [
+       9,
+       0
+      ]
+     }
+    ],
+    [
+     "ArrRef",
+     {
+      "ref": [
+       10,
+       0
+      ]
+     }
+    ],
+    [
+     "DictRef",
+     {
+      "ref": [
+       11,
+       0
+      ]
+     }
+    ],
+    [
+     "Strm",
+     {
+      "ref": [
+       12,
+       0
+      ]
+     }
+    ],
+    [
+     "NullRef",
+     {
+      "ref": [
+       13,
+       0
+      ]
+     }
+    ],
+    [
+     "Bool",
+     false
+    ],
+    [
+     "BoolRef",
+     {
+      "ref": [
+       14,
+       0
+      ]
+     }
+    ],
+    [
+     "Int",
+     42
+    ]
+   ],
+   21,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   1,
+   [
+    "In"
+   ],
+   1,
+   [
+    "Length"
+   ]
+  ]
+ }
+}

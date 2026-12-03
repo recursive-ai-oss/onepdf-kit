@@ -79,16 +79,16 @@ def cases() -> list:
         add(spec(f"own:syntax/try-open/valid-{src}", "try_open", d.finish(), {"status": "ok", "opened": True}, ["open.tryopen"], [R_TRY],
                  {"source": src}, requires=["try_open", f"try_open:{src}"]))
     for name, data in (("not-a-pdf", b"plain text, not a PDF\n"), ("empty", b""), ("header-only", b"%PDF-1.7\n")):
-        add(spec(f"own:syntax/try-open/{name}", "try_open", data, {"status": "ok", "opened": False, "category": "format"}, ["open.tryopen", "open.error.format"],
-                 [R_TRY], {"source": "bytes"}))
+        add(spec(f"own:syntax/try-open/{name}", "try_open", data, {"status": "ok", "opened": False, "category": "format", "object_number": -1, "offset": -1}, ["open.tryopen", "open.error.format"],
+                 [R_TRY + "; the error names no object or offset (-1) when the damage is in no object"], {"source": "bytes"}))
     # Well-formed objects and table, but no object is a catalog and the trailer names none.
     d = Doc("1.7")
     d.put(1, 0, D(Type=N("Pages"), Kids=[], Count=0))
     d.put(2, 0, D(Note=S(b"no catalog anywhere in this file")))
     d.xref_table(root=1)
     data = d.finish().replace(b"/Root 1 0 R", b"/Foo  1 0 R")
-    add(spec("own:syntax/try-open/no-catalog", "try_open", data, {"status": "ok", "opened": False, "category": "format"},
-             ["open.tryopen", "open.error.format"], [R_TRY + " (7.5.5, Table 15: Root is required)"], {"source": "bytes"}))
+    add(spec("own:syntax/try-open/no-catalog", "try_open", data, {"status": "ok", "opened": False, "category": "format", "object_number": -1, "offset": -1},
+             ["open.tryopen", "open.error.format"], [R_TRY + " (7.5.5, Table 15: Root is required); the error names no object or offset (-1)"], {"source": "bytes"}))
     d = Doc("1.7")
     base_doc(d)
     for n in range(5, 15):

@@ -1,0 +1,23 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 180] vert=0 adv=79.2 0 codes=48656c6c6f20576f726c64 glyphs=[72@0,0,0.6:u48 101@7.2,0,0.6:u65 108@14.4,0,0.6:u6c 108@21.6,0,0.6:u6c 111@28.8,0,0.6:u6f 32@36,0,0.6:u20 87@43.2,0,0.6:u57 111@50.4,0,0.6:u6f 114@57.6,0,0.6:u72 108@64.8,0,0.6:u6c 100@72,0,0.6:u64]
+  text font=/F1 size=12 mode=0 tc=2 tw=0 th=1 rise=0 tm=[1 0 0 1 10 166] vert=0 adv=55.2 0 codes=737061636564 glyphs=[115@0,0,0.6:u73 112@9.2,0,0.6:u70 97@18.4,0,0.6:u61 99@27.6,0,0.6:u63 101@36.8,0,0.6:u65 100@46,0,0.6:u64]
+  text font=/F1 size=12 mode=0 tc=2 tw=5 th=1 rise=0 tm=[1 0 0 1 65.2 166] vert=0 adv=56 0 codes=6120622063 glyphs=[97@0,0,0.6:u61 32@9.2,0,0.6:u20 98@23.4,0,0.6:u62 32@32.6,0,0.6:u20 99@46.8,0,0.6:u63]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=0.5 rise=0 tm=[1 0 0 1 10 152] vert=0 adv=21.6 0 codes=6e6172726f77 glyphs=[110@0,0,0.6:u6e 97@3.6,0,0.6:u61 114@7.2,0,0.6:u72 114@10.8,0,0.6:u72 111@14.4,0,0.6:u6f 119@18,0,0.6:u77]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1.5 rise=0 tm=[1 0 0 1 31.6 152] vert=0 adv=43.2 0 codes=77696465 glyphs=[119@0,0,0.6:u77 105@10.8,0,0.6:u69 100@21.6,0,0.6:u64 101@32.4,0,0.6:u65]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 138] vert=0 adv=64.8 0 codes=6e657874206c696e65 glyphs=[110@0,0,0.6:u6e 101@7.2,0,0.6:u65 120@14.4,0,0.6:u78 116@21.6,0,0.6:u74 32@28.8,0,0.6:u20 108@36,0,0.6:u6c 105@43.2,0,0.6:u69 110@50.4,0,0.6:u6e 101@57.6,0,0.6:u65]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 124] vert=0 adv=36 0 codes=71756f7465 glyphs=[113@0,0,0.6:u71 117@7.2,0,0.6:u75 111@14.4,0,0.6:u6f 116@21.6,0,0.6:u74 101@28.8,0,0.6:u65]
+  text font=/F1 size=12 mode=0 tc=1 tw=3 th=1 rise=0 tm=[1 0 0 1 10 110] vert=0 adv=55.2 0 codes=647120612062 glyphs=[100@0,0,0.6:u64 113@8.2,0,0.6:u71 32@16.4,0,0.6:u20 97@27.6,0,0.6:u61 32@35.8,0,0.6:u20 98@47,0,0.6:u62]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=5 tm=[1 0 0 1 10 90] vert=0 adv=14.4 0 codes=7570 glyphs=[117@0,0,0.6:u75 112@7.2,0,0.6:u70]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=-4 tm=[1 0 0 1 24.4 90] vert=0 adv=28.8 0 codes=646f776e glyphs=[100@0,0,0.6:u64 111@7.2,0,0.6:u6f 119@14.4,0,0.6:u77 110@21.6,0,0.6:u6e]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 76] vert=0 adv=14.4 0 codes=7464 glyphs=[116@0,0,0.6:u74 100@7.2,0,0.6:u64]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 62] vert=0 adv=57.6 0 codes=6166746572205444 glyphs=[97@0,0,0.6:u61 102@7.2,0,0.6:u66 116@14.4,0,0.6:u74 101@21.6,0,0.6:u65 114@28.8,0,0.6:u72 32@36,0,0.6:u20 84@43.2,0,0.6:u54 68@50.4,0,0.6:u44]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0.5 1 20 40] vert=0 adv=43.2 0 codes=6d6174726978 glyphs=[109@0,0,0.6:u6d 97@7.2,0,0.6:u61 116@14.4,0,0.6:u74 114@21.6,0,0.6:u72 105@28.8,0,0.6:u69 120@36,0,0.6:u78]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[0.8 0.6 -0.6 0.8 100 40] vert=0 adv=50.4 0 codes=726f7461746564 glyphs=[114@0,0,0.6:u72 111@7.2,0,0.6:u6f 116@14.4,0,0.6:u74 97@21.6,0,0.6:u61 116@28.8,0,0.6:u74 101@36,0,0.6:u65 100@43.2,0,0.6:u64]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[0.8 0.6 -0.6 0.8 140.32 70.24] vert=0 adv=7.2 0 codes=41 glyphs=[65@0,0,0.6:u41]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[0.8 0.6 -0.6 0.8 144.928 73.696] vert=0 adv=7.2 0 codes=42 glyphs=[66@0,0,0.6:u42]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[0.8 0.6 -0.6 0.8 153.088 79.816] vert=0 adv=7.2 0 codes=43 glyphs=[67@0,0,0.6:u43]
+  text font=/F1 size=12 mode=0 tc=0 tw=0 th=1 rise=0 tm=[0.8 0.6 -0.6 0.8 158.7472 84.0604] vert=0 adv=7.2 0 codes=44 glyphs=[68@0,0,0.6:u44]
+  text font=/F1 size=8 mode=0 tc=0 tw=0 th=1 rise=0 tm=[1 0 0 1 10 20] vert=0 adv=62.4 0 codes=7365636f6e64206f626a656374 glyphs=[115@0,0,0.6:u73 101@4.8,0,0.6:u65 99@9.6,0,0.6:u63 111@14.4,0,0.6:u6f 110@19.2,0,0.6:u6e 100@24,0,0.6:u64 32@28.8,0,0.6:u20 111@33.6,0,0.6:u6f 98@38.4,0,0.6:u62 106@43.2,0,0.6:u6a 101@48,0,0.6:u65 99@52.8,0,0.6:u63 116@57.6,0,0.6:u74]
+end-page

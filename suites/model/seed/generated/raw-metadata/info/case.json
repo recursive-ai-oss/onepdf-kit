@@ -1,0 +1,40 @@
+{
+ "id": "seed:model/generated/raw-metadata/info",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 14.3.3 (document information dictionary), read by pdfium",
+  "suites/syntax/seed/generated/raw-metadata"
+ ],
+ "tags": [
+  "feature:model.info"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-metadata/input.pdf (SOURCE.md)",
+  "sha256": "df8a4d72885e3f185a26d7a7dc0020dbf6827c2209d45d8e04637cae7bebcc86",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-metadata/input.pdf"
+  },
+  "args": {
+   "view": "info"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "title": "Title é",
+   "author": "Ada",
+   "subject": "Metadata test",
+   "keywords": "alpha, beta",
+   "creator": "onepdf-generator",
+   "producer": "hand-assembled"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /ExtGState << /G1 << /LW 6 /LC 1 /LJ 2 /ML 4 /D [[5 2] 1] /RI /Saturation /CA 0.5 /ca 0.25 /AIS true /BM /Multiply >> /G2 << /OP true /OPM 1 /BM [/Foo /Screen] /TK false >> /G3 << /op true /OP false /BM /Compatible >> /G4 << /Font [5 0 R 12] /SMask /None /CA 1 /ca 1 /AIS false /TK true /OP false /op false /OPM 0 /BM /Normal >> /G5 << /LW 0 /D [[] 0] >> >> >>  >>
+endobj
+4 0 obj
+<< /Length 139 >>
+stream
+/G1 gs 1 0 0 rg 0 0 1 RG 10 10 80 80 re B
+/G2 gs 100 10 80 80 re B
+/G3 gs 10 100 80 80 re f
+/G4 gs 100 100 80 80 re f
+/G5 gs 5 5 20 20 re f
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000585 00000 n 
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+775
+%%EOF

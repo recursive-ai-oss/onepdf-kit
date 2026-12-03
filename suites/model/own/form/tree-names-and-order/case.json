@@ -1,0 +1,112 @@
+{
+ "id": "own:model/form/tree-names-and-order",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7 (interactive forms): 12.7.4.1 field dictionaries (Tables 226 and 227), 12.7.4.2 field flags",
+  "ISO 32000-2 12.7.4.2 (field names): the fully qualified name joins the partial names with periods"
+ ],
+ "tags": [
+  "feature:model.form.fields"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "form",
+   "find": [
+    "form.address.city",
+    "solo",
+    "form.address",
+    "form",
+    "address.city",
+    "nothing",
+    "form.name."
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "fields": [
+    {
+     "partial_name": "form",
+     "full_name": "form",
+     "object": 10,
+     "parent": -1,
+     "children": [
+      {
+       "partial_name": "name",
+       "full_name": "form.name",
+       "object": 11,
+       "parent": 10,
+       "children": [],
+       "widgets": [
+        11
+       ],
+       "kind": "text",
+       "value": "Ann"
+      },
+      {
+       "partial_name": "address",
+       "full_name": "form.address",
+       "object": 12,
+       "parent": 10,
+       "children": [
+        {
+         "partial_name": "street",
+         "full_name": "form.address.street",
+         "children": [],
+         "widgets": [
+          13
+         ]
+        },
+        {
+         "partial_name": "city",
+         "full_name": "form.address.city",
+         "children": [],
+         "widgets": [
+          14
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "partial_name": "solo",
+     "full_name": "solo",
+     "object": 15,
+     "children": [],
+     "widgets": [
+      15
+     ]
+    }
+   ],
+   "all": [
+    "form",
+    "form.name",
+    "form.address",
+    "form.address.street",
+    "form.address.city",
+    "solo"
+   ],
+   "terminal": [
+    "form.name",
+    "form.address.street",
+    "form.address.city",
+    "solo"
+   ],
+   "present": true
+  }
+ }
+}

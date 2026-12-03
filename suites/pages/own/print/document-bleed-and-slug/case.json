@@ -1,0 +1,113 @@
+{
+ "id": "own:pages/print/document-bleed-and-slug",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.11.2 (page boundaries)",
+  "ISO 32000-2 14.11.3 (printer's marks)"
+ ],
+ "tags": [
+  "feature:pages.print.document"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "doc_print_geometry",
+     "bleed": 9,
+     "slug": 18
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 1",
+      "media": [
+       -27,
+       -27,
+       227,
+       227
+      ],
+      "crop": [
+       -27,
+       -27,
+       227,
+       227
+      ],
+      "bleed": [
+       -9,
+       -9,
+       209,
+       209
+      ],
+      "trim": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "art": [
+       -27,
+       -27,
+       227,
+       227
+      ]
+     },
+     {
+      "text": "Page 2",
+      "media": [
+       -27,
+       -27,
+       227,
+       227
+      ],
+      "crop": [
+       -27,
+       -27,
+       227,
+       227
+      ],
+      "bleed": [
+       -9,
+       -9,
+       209,
+       209
+      ],
+      "trim": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "art": [
+       -27,
+       -27,
+       227,
+       227
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

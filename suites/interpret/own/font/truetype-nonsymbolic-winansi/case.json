@@ -1,0 +1,198 @@
+{
+ "id": "own:interpret/font/truetype-nonsymbolic-winansi",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.6.5 (TrueType fonts), 9.6.5.4 (encodings of TrueType fonts)"
+ ],
+ "tags": [
+  "feature:interpret.font.truetype"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "outlines": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "outlines": [
+   {
+    "code": 65,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 2
+   },
+   {
+    "code": 66,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.6,
+       0.0
+      ],
+      [
+       0.35,
+       0.8
+      ]
+     ]
+    ],
+    "gid": 3
+   },
+   {
+    "code": 67,
+    "contours": [
+     [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.7,
+       0.0
+      ],
+      [
+       0.7,
+       0.3
+      ],
+      [
+       0.0,
+       0.3
+      ]
+     ]
+    ],
+    "gid": 4
+   },
+   {
+    "code": 32,
+    "contours": [],
+    "gid": 1
+   },
+   {
+    "code": 65,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 2
+   },
+   {
+    "code": 233,
+    "contours": [
+     [
+      [
+       0.06,
+       0.0
+      ],
+      [
+       0.5,
+       0.0
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.06,
+       0.5
+      ]
+     ]
+    ],
+    "gid": 5
+   },
+   {
+    "code": 65,
+    "contours": [
+     [
+      [
+       0.05,
+       0.0
+      ],
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.7
+      ],
+      [
+       0.05,
+       0.7
+      ]
+     ]
+    ],
+    "gid": 2
+   },
+   {
+    "code": 66,
+    "contours": [
+     [
+      [
+       0.1,
+       0.0
+      ],
+      [
+       0.6,
+       0.0
+      ],
+      [
+       0.35,
+       0.8
+      ]
+     ]
+    ],
+    "gid": 3
+   }
+  ]
+ }
+}

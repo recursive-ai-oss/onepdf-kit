@@ -1,0 +1,25 @@
+onepdf-display-list 6
+page box=0 0 200 200 name=CropBox rotate=0 unit=1 scale=1 size=200 200 base=[1 0 0 -1 0 200]
+  begin-mc /OC props=<</Name <4c617965722041> /Type /OCG>>
+    gs ctm=[1 0 0 -1 0 200] fill=rgb(1 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 10 10 L 30 10 L 30 30 L 10 30 Z
+  end-mc
+  begin-mc /OC props=<</Name <4c617965722043> /Type /OCG>>
+    gs ctm=[1 0 0 -1 0 200] fill=rgb(0 0 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 58 10 L 78 10 L 78 30 L 58 30 Z
+  end-mc
+  begin-mc /OC props=<</OCGs [5 0 R 6 0 R] /P /AnyOn /Type /OCMD>>
+    gs ctm=[1 0 0 -1 0 200] fill=rgb(0 1 1) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 106 10 L 126 10 L 126 30 L 106 30 Z
+  end-mc
+  begin-mc /OC props=<</OCGs [5 0 R 6 0 R] /P /AnyOff /Type /OCMD>>
+    gs ctm=[1 0 0 -1 0 200] fill=rgb(0.5 0.5 0.5) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 154 10 L 174 10 L 174 30 L 154 30 Z
+  end-mc
+  begin-mc /OC props=<</Type /OCMD /VE [/And 5 0 R [/Not 6 0 R]]>>
+    gs ctm=[1 0 0 -1 0 200] fill=rgb(0 0 0) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+    fill nonzero M 178 10 L 198 10 L 198 30 L 178 30 Z
+  end-mc
+  gs ctm=[1 0 0 -1 0 200] fill=gray(0.5) stroke=gray(0) lw=1 cap=0 join=0 miter=10 dash=[] phase=0 flat=1 ri=RelativeColorimetric fa=1 sa=1 bm=Normal sm=0 ais=0 op=000
+  fill nonzero M 40 70 L 60 70 L 60 90 L 40 90 Z
+end-page

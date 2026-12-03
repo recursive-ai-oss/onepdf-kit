@@ -15,6 +15,7 @@ dictionary, stored digest, decoded digest, filter names and undecoded filter (do
 | `predictor-tiff/` | predictor 2 at 1 to 4 colours and 1, 2, 4, 8, 16 bits |
 | `parms/`, `chain/` | `/DecodeParms` as dictionary, array aligned with the filters, null entries, indirect; filter arrays of one to three filters; no filter; empty array |
 | `ccitt-g4/`, `ccitt-g3-1d/`, `ccitt-g3-mixed/`, `ccitt-options/` | CCITTFax: every 2-D mode (pass, horizontal, V0, VR1-3, VL1-3), every white and black terminating, make-up and extended make-up code, `/K` below, at and above 0, `/Columns` 8 to 2624 and the default 1728, `/Rows`, `/BlackIs1`, `/EncodedByteAlign`, `/EndOfLine`, `/EndOfBlock`, `/DamagedRowsBeforeError`, data without EOFB or RTC, the uncompressed-mode extension |
+| `parms/abbreviated-*`, `parms/dp-*`, `parms/external-*` | each abbreviated name (AHx, A85, LZW, Fl, RL, CCF, DCT) alone, in an array, in a chain and mixed with full names; `/DP` in a stream dictionary ignored (it is an inline-image key) and `/DecodeParms` winning over it; an external file's `/FFilter` and `/FDecodeParms` changing nothing in a stream that is read as empty |
 | `crypt/` | the `Identity` Crypt filter alone and in a chain on an unencrypted file |
 | `image/` | DCT, JPX and JBIG2 data is left undecoded and named by `undecoded_filter`, alone and after Flate, LZW, ASCIIHex |
 
@@ -33,7 +34,7 @@ ISO 32000-2 7.2.3 and 7.4.5 decide those cases; they are marked unwitnessed in t
 
 - Pictures whose width is not a multiple of 8 (the value of the padding bits is not specified).
 - What a decoder returns after damage beyond the rows before it, and `/DamagedRowsBeforeError` with damaged data beyond that prefix.
-- Damaged filter data (a missing or wrong Adler-32, truncation keeping what decoded, bad ASCII85 characters): `repair`.
+- Damaged filter data (a missing or wrong Adler-32, truncation keeping what decoded, bad ASCII85 characters, damaged CCITT rows under `/DamagedRowsBeforeError`): `repair.filters`. The CCITT cases with a damaged row that already stand here are extra evidence for the options row.
 - Decompression limits: `safety`. Encrypted data and the named-handler Crypt filter: `decrypt`.
-- Abbreviated filter names and `/DP` (inline images), `/F` external-file filters.
+- Abbreviated names and `/DP` in the inline images of a content stream: `interpret`.
 - Real image data in DCT, JPX, JBIG2 (placeholder bytes only).

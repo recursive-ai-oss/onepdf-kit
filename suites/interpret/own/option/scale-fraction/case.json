@@ -1,0 +1,33 @@
+{
+ "id": "own:interpret/option/scale-fraction",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "the Scale option multiplies user space to output space"
+ ],
+ "tags": [
+  "feature:interpret.option.scale"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "scale": 0.5
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt"
+ }
+}

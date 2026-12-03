@@ -1,0 +1,53 @@
+{
+ "id": "own:model/annotations/attached/compressed-content",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.11 (file specifications) and 7.11.4 (embedded file streams, Tables 43 and 46)",
+  "ISO 32000-2 12.5.6.15 (Table 187): the attached file is the annotation's /FS"
+ ],
+ "tags": [
+  "feature:model.annotations.attached"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "annotations"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "index": 0,
+     "annotations": [
+      {
+       "attached_file": {
+        "name": "n.txt",
+        "has_content": true,
+        "content": {
+         "length": 768,
+         "sha256": "f3a25aa93aa2fbba28d79260535bbd6a5eb0fc1c24a8b0f04e12b484c1dfe363"
+        },
+        "page": 0,
+        "size": 768,
+        "checksum": "e6899eaaf06fd702f3ed3f988eb19362"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

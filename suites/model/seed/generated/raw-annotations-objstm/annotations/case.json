@@ -1,0 +1,101 @@
+{
+ "id": "seed:model/generated/raw-annotations-objstm/annotations",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 12.5.2 (annotation dictionaries), read from the raw objects",
+  "suites/syntax/seed/generated/raw-annotations-objstm"
+ ],
+ "tags": [
+  "feature:model.annotations"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/raw-annotations-objstm/input.pdf (SOURCE.md)",
+  "sha256": "d577cf61c7f8405a4cec7d3b299d4094cda040bda33007dbada20aa1f2160c0a",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/raw-annotations-objstm/input.pdf"
+  },
+  "args": {
+   "view": "annotations"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "index": 0,
+     "annotations": [
+      {
+       "subtype": "Link",
+       "rect": [
+        72,
+        700,
+        200,
+        715
+       ],
+       "contents": null
+      },
+      {
+       "subtype": "Link",
+       "rect": [
+        72,
+        680,
+        200,
+        695
+       ],
+       "contents": null
+      },
+      {
+       "subtype": "Text",
+       "rect": [
+        400,
+        740,
+        420,
+        760
+       ],
+       "contents": "Check this reference"
+      },
+      {
+       "subtype": "Highlight",
+       "rect": [
+        72,
+        735,
+        300,
+        752
+       ],
+       "contents": "Highlighted sentence"
+      },
+      {
+       "subtype": "FreeText",
+       "rect": [
+        320,
+        600,
+        540,
+        640
+       ],
+       "contents": "Draft stamp text"
+      },
+      {
+       "subtype": "Square",
+       "rect": [
+        72,
+        500,
+        200,
+        560
+       ],
+       "contents": "A square"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

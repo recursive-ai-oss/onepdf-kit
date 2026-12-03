@@ -1,0 +1,72 @@
+{
+ "id": "own:model/form/kinds",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7 (interactive forms): 12.7.4.1 field dictionaries (Tables 226 and 227), 12.7.4.2 field flags",
+  "ISO 32000-2 12.7.4: /FT is Btn, Tx, Ch or Sig; 12.7.5.2.1 (Table 228): Ff bit 16 makes a radio button, bit 17 a push button; 12.7.5.4 (Table 232): bit 18 makes a combo box"
+ ],
+ "tags": [
+  "feature:model.form.kinds"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "form"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "fields": [
+    {
+     "kind": "text",
+     "partial_name": "t"
+    },
+    {
+     "kind": "checkbox",
+     "partial_name": "cb"
+    },
+    {
+     "kind": "radio",
+     "partial_name": "rb"
+    },
+    {
+     "kind": "pushbutton",
+     "partial_name": "pb"
+    },
+    {
+     "kind": "combo",
+     "partial_name": "co"
+    },
+    {
+     "kind": "list",
+     "partial_name": "lb"
+    },
+    {
+     "kind": "signature",
+     "partial_name": "sg"
+    },
+    {
+     "kind": "unknown",
+     "partial_name": "un"
+    },
+    {
+     "kind": "unknown",
+     "partial_name": "fo"
+    }
+   ],
+   "present": true
+  }
+ }
+}

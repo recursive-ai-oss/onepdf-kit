@@ -1,0 +1,58 @@
+{
+ "id": "own:model/form/inherited-through-three-levels",
+ "suite": "model",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.7 (interactive forms): 12.7.4.1 field dictionaries (Tables 226 and 227), 12.7.4.2 field flags",
+  "12.7.4.1: inheritable attributes come from the nearest ancestor that has them"
+ ],
+ "tags": [
+  "feature:model.form.fields",
+  "feature:model.form.kinds"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "generator": "tools/gen/model_*.py (every object is chosen by the generator, and the expected model is what the generator put in, read through the clause named in refs)",
+  "witness": "qpdf 12.4.2 and pypdfium2 5.9.0 read the same bytes (build.py --witness, tools/gen/model_witness.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "view": "form"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "all": [
+    "top",
+    "top.mid",
+    "top.mid.leaf"
+   ],
+   "fields": [
+    {
+     "kind": "unknown",
+     "children": [
+      {
+       "kind": "radio",
+       "children": [
+        {
+         "full_name": "top.mid.leaf",
+         "kind": "radio",
+         "value": "x",
+         "flags": 32768
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "present": true
+  }
+ }
+}

@@ -30,4 +30,6 @@ fi
 "$cache/tools/qpdf/qpdf" --version | head -1
 "$cache/venv/bin/python" -c "import PIL" 2>/dev/null || \
   uv pip install --python "$cache/venv/bin/python" "pillow==$PILLOW_VERSION"
+"$cache/venv/bin/python" -c "import fontTools" 2>/dev/null || \
+  uv pip install --python "$cache/venv/bin/python" "fonttools==4.55.3"
 "$cache/venv/bin/python" -c "import pypdfium2; print('pypdfium2', pypdfium2.version.PYPDFIUM_INFO)"

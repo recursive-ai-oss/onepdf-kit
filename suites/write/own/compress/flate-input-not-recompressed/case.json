@@ -1,0 +1,58 @@
+{
+ "id": "own:write/compress/flate-input-not-recompressed",
+ "suite": "write",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.4.4 (FlateDecode)",
+  "ISO 32000-2 7.3.8.2 (stream dictionary, /Filter)"
+ ],
+ "tags": [
+  "feature:write.save.compress"
+ ],
+ "requires": [
+  "save"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "save",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [],
+   "save": {
+    "mode": "full",
+    "options": {
+     "compress": true
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "same_graph_as_input": true,
+    "pages": [
+     {
+      "text": "Page 1"
+     },
+     {
+      "text": "Page 2"
+     }
+    ],
+    "at": [
+     {
+      "path": "Root/Pages/Kids/0/Contents",
+      "stream_filter": [
+       "/FlateDecode"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

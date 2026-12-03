@@ -1,0 +1,31 @@
+{
+ "id": "own:interpret/image/no-decoder-dct",
+ "suite": "interpret",
+ "origin": "own",
+ "refs": [
+  "with no decoder registered the device gets the encoded image and a diagnostic (the display-list format, Images)"
+ ],
+ "tags": [
+  "feature:interpret.image.decoders",
+  "feature:interpret.image.encoded"
+ ],
+ "requires": [
+  "interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/interpret_cases.py (every byte of the PDF is written by the case)",
+  "recorder": "tools/record/record_interpret.py (the operator semantics of the clauses in refs; no library output is used)"
+ },
+ "operation": {
+  "type": "interpret",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "file": "expected.txt",
+  "diagnostics_min": 1
+ },
+ "isolate": true
+}

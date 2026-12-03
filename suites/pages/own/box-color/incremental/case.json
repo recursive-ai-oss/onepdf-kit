@@ -1,0 +1,61 @@
+{
+ "id": "own:pages/box-color/incremental",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.11.2 (page boundaries)",
+  "ISO 32000-2 14.11.2.2 (Table 395: box colour information)"
+ ],
+ "tags": [
+  "feature:pages.box.color"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "box_color",
+     "index": 0,
+     "box": "art",
+     "info": {
+      "red": 0.25
+     }
+    }
+   ],
+   "save": {
+    "mode": "incremental",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "prefix_of_input": true,
+    "at": [
+     {
+      "path": "Root/Pages/Kids/0/BoxColorInfo/ArtBox/C",
+      "is": [
+       {
+        "real": 0.25
+       },
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

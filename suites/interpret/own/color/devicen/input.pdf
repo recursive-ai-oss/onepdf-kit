@@ -1,0 +1,39 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /ColorSpace << /Dn [/DeviceN [/Cyan /Magenta] /DeviceRGB 5 0 R << /Subtype /DeviceN /Colorants << >> >>] /Non [/Separation /None /DeviceGray << /FunctionType 2 /Domain [0 1] /C0 [1] /C1 [0] /N 1 >>] /All [/Separation /All /DeviceGray << /FunctionType 2 /Domain [0 1] /C0 [1] /C1 [0] /N 1 >>] >> >>  >>
+endobj
+4 0 obj
+<< /Length 190 >>
+stream
+/Dn cs 0 0 sc 0 0 20 20 re f 1 0 sc 30 0 20 20 re f 0.5 0.25 sc 60 0 20 20 re f 1 1 sc 90 0 20 20 re f
+/Dn cs 0 30 20 20 re f
+/Non cs 0.5 sc 30 30 20 20 re f /All cs 0.5 sc 60 30 20 20 re f
+
+endstream
+endobj
+5 0 obj
+<< /FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1] /Length 34 >>
+stream
+{ 2 copy add 2 div 3 1 roll exch }
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000065 00000 n 
+0000000122 00000 n 
+0000000522 00000 n 
+0000000763 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+902
+%%EOF

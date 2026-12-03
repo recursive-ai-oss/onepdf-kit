@@ -1,0 +1,65 @@
+{
+ "id": "seed:model/generated/chrome-links-outline-objstm/annotations",
+ "suite": "model",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 12.5.2 (annotation dictionaries), read from the raw objects",
+  "suites/syntax/seed/generated/chrome-links-outline-objstm"
+ ],
+ "tags": [
+  "feature:model.annotations"
+ ],
+ "requires": [
+  "model"
+ ],
+ "provenance": {
+  "source": "suites/syntax/seed/generated/chrome-links-outline-objstm/input.pdf (SOURCE.md)",
+  "sha256": "516f64ea26ef7cdcd977ab3eb3d73f500dea14d8aba8e0079c446a8c5469f794",
+  "witness": "qpdf 12.4.2 --json=2 and pypdfium2 5.9.0 (tools/record/model_seeds.py)"
+ },
+ "operation": {
+  "type": "model",
+  "input": {
+   "path": "suites/syntax/seed/generated/chrome-links-outline-objstm/input.pdf"
+  },
+  "args": {
+   "view": "annotations"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "model": {
+   "pages": [
+    {
+     "index": 0,
+     "annotations": [
+      {
+       "subtype": "Link",
+       "rect": [
+        113.25,
+        704.66998,
+        177,
+        717.41998
+       ],
+       "contents": null
+      },
+      {
+       "subtype": "Link",
+       "rect": [
+        233.25,
+        704.66998,
+        282,
+        717.41998
+       ],
+       "contents": null
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "annotations": []
+    }
+   ]
+  }
+ }
+}
