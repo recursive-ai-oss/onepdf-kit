@@ -166,7 +166,7 @@ func interpretOptions(args map[string]json.RawMessage) []onepdf.InterpretOption 
 			hide[n] = true
 		}
 		opts = append(opts, onepdf.WithOptionalContent(func(g *onepdf.Dict) (bool, bool) {
-			name, _ := g.String("Name")
+			name, _ := g.Text("Name")
 			switch {
 			case hide[string(name)]:
 				return false, true

@@ -88,7 +88,7 @@ func opSurvive(c *call) result {
 	}
 
 	// Pages.
-	pages := doc.NumPages()
+	pages := doc.PageCount()
 	maxPages := int(argInt(c.req.Args, "max_pages", 100))
 	run := 0
 	maxMs := 0.0

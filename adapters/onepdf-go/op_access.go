@@ -135,7 +135,7 @@ func answer(doc *onepdf.Document, q *query) any {
 		return canon(n)
 	case "string":
 		if dict != nil {
-			if s, ok := dict.String(key); ok {
+			if s, ok := dict.Text(key); ok {
 				return canon(s)
 			}
 		}
@@ -233,7 +233,7 @@ func walk(doc *onepdf.Document, q *query) target {
 			e, _ = rev.Lookup(num)
 		} else {
 			obj, _ = doc.Object(num)
-			e, _ = doc.Lookup(num)
+			e, _ = doc.XRef(num)
 		}
 		t.obj = obj
 		if obj != nil {
@@ -289,7 +289,7 @@ func identity(doc *onepdf.Document, q *query, ref onepdf.Ref) any {
 	if q.Revision != nil {
 		e, ok = doc.Revision(*q.Revision).Lookup(ref.Number)
 	} else {
-		e, ok = doc.Lookup(ref.Number)
+		e, ok = doc.XRef(ref.Number)
 	}
 	out := map[string]any{"ref": []int{ref.Number, ref.Generation}, "container": -1, "offset": -1}
 	if ok {

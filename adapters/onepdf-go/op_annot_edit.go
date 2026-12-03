@@ -216,33 +216,33 @@ func annotRedactOptions(step map[string]json.RawMessage) []onepdf.RedactOption {
 	json.Unmarshal(step["options"], &o)
 	var opts []onepdf.RedactOption
 	if o.VectorMode == "clip_out" {
-		opts = append(opts, onepdf.RedactClipOut())
+		opts = append(opts, onepdf.WithRedactClipOut())
 	}
 	if o.FullyContained {
-		opts = append(opts, onepdf.RedactFullyContainedOnly())
+		opts = append(opts, onepdf.WithRedactFullyContainedOnly())
 	}
 	if o.Annotations == "keep" {
-		opts = append(opts, onepdf.RedactKeepAnnotations())
+		opts = append(opts, onepdf.WithRedactKeepAnnotations())
 	}
 	if o.Overlay != nil {
-		opts = append(opts, onepdf.RedactWithOverlay(onepdf.RedactOverlay{Color: o.Overlay.Color, TextColor: o.Overlay.TextColor, TextSize: o.Overlay.TextSize}))
+		opts = append(opts, onepdf.WithRedactOverlay(onepdf.RedactOverlay{Color: o.Overlay.Color, TextColor: o.Overlay.TextColor, TextSize: o.Overlay.TextSize}))
 	}
 	if len(o.MetadataTerms) > 0 {
-		opts = append(opts, onepdf.RedactMetadataTerms(o.MetadataTerms...))
+		opts = append(opts, onepdf.WithRedactMetadataTerms(o.MetadataTerms...))
 	}
 	if o.RemoveEmbeddedFiles {
-		opts = append(opts, onepdf.RedactRemoveEmbeddedFiles())
+		opts = append(opts, onepdf.WithRedactRemoveEmbeddedFiles())
 	}
 	if o.RemoveJavaScript {
-		opts = append(opts, onepdf.RedactRemoveJavaScript())
+		opts = append(opts, onepdf.WithRedactRemoveJavaScript())
 	}
 	if o.RemoveThumbnails {
-		opts = append(opts, onepdf.RedactRemoveThumbnails())
+		opts = append(opts, onepdf.WithRedactRemoveThumbnails())
 	}
 	if o.Decoders == "kit_raw" {
 		set := onepdf.NewImageDecoders()
 		set.Register("DCTDecode", onepdf.ImageDecoderFunc(annotKitRaw))
-		opts = append(opts, onepdf.RedactDecoders(set))
+		opts = append(opts, onepdf.WithRedactDecoders(set))
 	}
 	return opts
 }
@@ -331,7 +331,7 @@ func annotAddMarkup(doc *onepdf.Document, step map[string]json.RawMessage, ans m
 		opts = append(opts, onepdf.WithMarkupPopup(r, p.Open))
 	}
 	if argString(step, "caret_symbol") == "paragraph" {
-		opts = append(opts, onepdf.WithMarkupCaretSymbol(true))
+		opts = append(opts, onepdf.WithMarkupCaretParagraph(true))
 	}
 	a, err := page.AddMarkup(kind, quads, opts...)
 	if err != nil {

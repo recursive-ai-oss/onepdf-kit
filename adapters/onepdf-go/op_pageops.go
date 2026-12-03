@@ -137,16 +137,16 @@ func margins(raw json.RawMessage) onepdf.PrintMargins {
 func importOptions(o map[string]bool, at *int) []onepdf.ImportOption {
 	var opts []onepdf.ImportOption
 	if v, ok := o["outlines"]; ok {
-		opts = append(opts, onepdf.ImportOutlines(v))
+		opts = append(opts, onepdf.WithImportOutlines(v))
 	}
 	if v, ok := o["fields"]; ok {
-		opts = append(opts, onepdf.ImportFields(v))
+		opts = append(opts, onepdf.WithImportFields(v))
 	}
 	if v, ok := o["structure"]; ok {
-		opts = append(opts, onepdf.ImportStructure(v))
+		opts = append(opts, onepdf.WithImportStructure(v))
 	}
 	if at != nil {
-		opts = append(opts, onepdf.ImportAt(*at))
+		opts = append(opts, onepdf.WithImportAt(*at))
 	}
 	return opts
 }
@@ -155,7 +155,7 @@ func rectOf(v []float64) (onepdf.Rect, error) {
 	if len(v) != 4 {
 		return onepdf.Rect{}, fmt.Errorf("%w: a rectangle needs four numbers", onepdf.ErrArgument)
 	}
-	return onepdf.Rect{Left: v[0], Bottom: v[1], Right: v[2], Top: v[3]}, nil
+	return onepdf.Rect{X0: v[0], Y0: v[1], X1: v[2], Y1: v[3]}, nil
 }
 
 func (s *writeScript) pageStep(a *stepArgs, raw json.RawMessage, report map[string]any) error {
@@ -410,7 +410,7 @@ func (s *writeScript) reportPages(colors bool) []any {
 	var out []any
 	for pg := range s.doc.Pages() {
 		e := map[string]any{}
-		rect := func(r onepdf.Rect) []float64 { return []float64{r.Left, r.Bottom, r.Right, r.Top} }
+		rect := func(r onepdf.Rect) []float64 { return []float64{r.X0, r.Y0, r.X1, r.Y1} }
 		e["media"], e["crop"], e["bleed"], e["trim"], e["art"] = rect(pg.MediaBox()), rect(pg.CropBox()), rect(pg.BleedBox()), rect(pg.TrimBox()), rect(pg.ArtBox())
 		e["rotate"], e["user_unit"] = pg.Rotate(), pg.UserUnit()
 		explicit := []string{}

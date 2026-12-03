@@ -38,7 +38,7 @@ func extractFromDocument(c *call, via string, opts []onepdf.TextOption, jsonOpts
 	}
 	switch via {
 	case "page":
-		for _, i := range pageList(args, doc.NumPages()) {
+		for _, i := range pageList(args, doc.PageCount()) {
 			p, err := doc.Page(i)
 			if err != nil {
 				return fail(err)

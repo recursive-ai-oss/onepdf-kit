@@ -23,7 +23,7 @@ func objectsIn(doc *onepdf.Document, rev *onepdf.Revision, first, last int) []an
 			entry, ok = rev.Lookup(n)
 		} else {
 			obj, _ = doc.Object(n)
-			entry, ok = doc.Lookup(n)
+			entry, ok = doc.XRef(n)
 		}
 		if obj == nil || !ok || entry.Kind == onepdf.EntryFree {
 			continue

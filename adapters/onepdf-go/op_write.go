@@ -433,7 +433,7 @@ func (s *writeScript) step(raw json.RawMessage, report map[string]any) error {
 					if err != nil {
 						return err
 					}
-					if err := st.Dict().Put(unescapeName(k), o); err != nil {
+					if err := st.Dict().Set(unescapeName(k), o); err != nil {
 						return err
 					}
 				}
@@ -545,13 +545,13 @@ func (s *writeScript) edit(a *stepArgs) error {
 		if err != nil {
 			return err
 		}
-		return d.Put(unescapeName(a.Key), val)
+		return d.Set(unescapeName(a.Key), val)
 	case "dict_remove":
 		d, err := dictOf()
 		if err != nil {
 			return err
 		}
-		return d.Remove(unescapeName(a.Key))
+		return d.Delete(unescapeName(a.Key))
 	case "array_append", "array_insert", "array_set", "array_remove", "array_clear":
 		arr, err := arrayOf()
 		if err != nil {
@@ -559,7 +559,7 @@ func (s *writeScript) edit(a *stepArgs) error {
 		}
 		switch a.Action {
 		case "array_append":
-			return arr.Add(val)
+			return arr.Append(val)
 		case "array_insert":
 			return arr.Insert(idx, val)
 		case "array_set":
@@ -688,10 +688,10 @@ func saveOptions(raw json.RawMessage) ([]onepdf.SaveOption, error) {
 			if err != nil {
 				return nil, fmt.Errorf("%w: %v", onepdf.ErrArgument, err)
 			}
-			eo = append(eo, onepdf.EncryptPermissions(p))
+			eo = append(eo, onepdf.WithPermissions(p))
 		}
 		if n.EncryptMetadata != nil && !*n.EncryptMetadata {
-			eo = append(eo, onepdf.EncryptClearMetadata())
+			eo = append(eo, onepdf.WithClearMetadata())
 		}
 		opts = append(opts, onepdf.WithEncryption(c, n.User, n.Owner, eo...))
 	default:

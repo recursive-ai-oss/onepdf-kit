@@ -290,7 +290,7 @@ func (s *sigwState) options(doc *onepdf.Document, o *sigwOptions, tsa sign.Times
 		opts = append(opts, sign.WithPage(o.PageIndex))
 	}
 	if len(o.Rect) == 4 {
-		opts = append(opts, sign.WithRect(onepdf.Rect{Left: o.Rect[0], Bottom: o.Rect[1], Right: o.Rect[2], Top: o.Rect[3]}))
+		opts = append(opts, sign.WithRect(onepdf.Rect{X0: o.Rect[0], Y0: o.Rect[1], X1: o.Rect[2], Y1: o.Rect[3]}))
 	}
 	if o.Format == "pkcs7" {
 		opts = append(opts, sign.WithFormat(sign.FormatPKCS7))

@@ -20,7 +20,7 @@ const dateLayout = "2006-01-02T15:04:05Z"
 
 func utc(t time.Time) string { return t.UTC().Format(dateLayout) }
 
-func rectJSON(r onepdf.Rect) []float64 { return []float64{r.Left, r.Bottom, r.Right, r.Top} }
+func rectJSON(r onepdf.Rect) []float64 { return []float64{r.X0, r.Y0, r.X1, r.Y1} }
 
 func digest(b []byte) m { return m{"length": len(b), "sha256": sha(b)} }
 
@@ -132,7 +132,7 @@ func modelRect(args map[string]json.RawMessage) result {
 	}
 	out := []any{}
 	for _, r := range rects {
-		e := m{"rect": rectJSON(r), "width": r.Width(), "height": r.Height(), "empty": r.IsEmpty(),
+		e := m{"rect": rectJSON(r), "width": r.Width(), "height": r.Height(), "empty": rectNoArea(r),
 			"bounds": rectJSON(r), "finite": r.IsFinite()}
 		if inflate != nil {
 			e["inflated"] = rectJSON(r.Inflate(*inflate))
@@ -162,7 +162,7 @@ func modelPages(doc *onepdf.Document, args map[string]json.RawMessage) result {
 	var display, boxcolor bool
 	json.Unmarshal(args["display"], &display)
 	json.Unmarshal(args["boxcolor"], &boxcolor)
-	res := result{"count": doc.PageCount(), "collection_count": doc.NumPages()}
+	res := result{"count": doc.PageCount(), "collection_count": doc.PageCount()}
 	pages := []any{}
 	for p := range doc.Pages() {
 		e := m{"index": p.Index(), "object": objNum(p.Dict()), "index_of": doc.PageIndex(objNum(p.Dict()))}
@@ -358,7 +358,7 @@ func modelLabels(doc *onepdf.Document) result {
 	}
 	res["ranges"] = ranges
 	labels, pageLabels := []any{}, []any{}
-	for i := 0; i < doc.NumPages(); i++ {
+	for i := 0; i < doc.PageCount(); i++ {
 		if l == nil {
 			labels = append(labels, nil)
 		} else {
