@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"errors"
+	"strings"
 
 	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/layout"
@@ -19,6 +20,7 @@ type lcDoc struct {
 	doc  *layout.Document
 	opts []layout.PDFOption
 	w    []onepdf.WriterOption
+	set  map[string]any
 }
 
 // lcCompose builds the library's document from a description.
@@ -32,8 +34,16 @@ func lcCompose(desc map[string]any, inputs map[string][]byte) *lcDoc {
 	out := &lcDoc{doc: d}
 	for _, k := range sortedKeys(desc) {
 		v := desc[k]
+		if k != "pages" && k != "default_text_style" && k != "widows_and_orphans" && k != "fonts" && k != "options" && k != "viewer_preferences" && k != "print" {
+			// A list is the argument list of the call: {"debug": [true]}, {"keywords": [["a", "b"]]}.
+			if a, ok := v.([]any); ok && len(a) == 1 {
+				v = a[0]
+			}
+		}
 		switch k {
-		case "fonts", "pages":
+		case "fonts", "pages", "viewer_preferences":
+		case "print":
+			lcFail("print geometry")
 		case "direction":
 			d.Direction = lcDirection(lcStr(v))
 		case "default_text_style":
@@ -49,7 +59,7 @@ func lcCompose(desc map[string]any, inputs map[string][]byte) *lcDoc {
 		case "subject":
 			out.opts = append(out.opts, layout.WithSubject(lcStr(v)))
 		case "keywords":
-			out.opts = append(out.opts, layout.WithKeywords(lcStr(v)))
+			out.opts = append(out.opts, layout.WithKeywords(lcKeywords(v)))
 		case "language":
 			out.opts = append(out.opts, layout.WithLanguage(lcStr(v)))
 		case "widows_and_orphans":
@@ -96,6 +106,10 @@ func (o *lcDoc) options(b *lcBuilder, d *layout.Document, m map[string]any) {
 		case "knuth_plass":
 			kp := lcKnuthPlass(lcObj(v))
 			b.kp = &kp
+		case "table_of_contents":
+			d.ResolveContents = lcBool(v)
+		case "fonts":
+			lcFail("a separate font registry in the options")
 		default:
 			lcFail("document option %s", k)
 		}
@@ -193,4 +207,18 @@ func lcErrorResult(err error) result {
 		msg = "PdfLayoutException: " + msg
 	}
 	return errorResult("other", msg)
+}
+
+// lcKeywords reads a keyword text or a list of keywords, written comma separated without empty entries.
+func lcKeywords(v any) string {
+	if a, ok := v.([]any); ok {
+		var ks []string
+		for _, k := range a {
+			if t := strings.TrimSpace(lcStr(k)); t != "" {
+				ks = append(ks, t)
+			}
+		}
+		return strings.Join(ks, ", ")
+	}
+	return lcStr(v)
 }

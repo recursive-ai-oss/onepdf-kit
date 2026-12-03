@@ -608,14 +608,20 @@ func (b *lcBuilder) list(spec map[string]any) layout.Element {
 			if s, ok := v.(string); ok {
 				l.Style = lcNumberStyle(s)
 			}
+		case "bullet":
+			l.Bullet = lcStr(v)
 		case "start":
 			l.Start = lcInt(v)
 		case "suffix":
 			l.Suffix = lcStr(v)
+			l.NoSuffix = l.Suffix == ""
 		case "spacing":
 			l.Spacing = lcLen(v)
 		case "marker_gap":
 			l.MarkerGap = lcLen(v)
+			if l.MarkerGap == 0 {
+				l.MarkerGap = 1e-9 // zero means 6 pt in the library; a tiny gap is none
+			}
 		case "marker_width":
 			l.MarkerWidth = lcLen(v)
 		case "marker_size":
@@ -644,11 +650,11 @@ func (b *lcBuilder) list(spec map[string]any) layout.Element {
 
 func lcNumberStyle(s string) layout.NumberStyle {
 	switch strings.ReplaceAll(s, "_", "") {
-	case "", "decimal":
+	case "", "decimal", "arabic":
 		return layout.Decimal
-	case "loweralpha":
+	case "loweralpha", "lowerletters":
 		return layout.LowerAlpha
-	case "upperalpha":
+	case "upperalpha", "upperletters":
 		return layout.UpperAlpha
 	case "lowerroman":
 		return layout.LowerRoman
@@ -667,8 +673,15 @@ func (b *lcBuilder) multiColumn(spec map[string]any) layout.Element {
 		case "items":
 		case "count":
 			m.Count = lcInt(v)
+			if m.Count == 0 {
+				// The library's zero value means "the default"; a requested zero is refused as invalid.
+				m.Count = -1
+			}
 		case "gap":
 			m.Gap = lcLen(v)
+			if m.Gap == 0 {
+				m.Gap = 1e-9 // the library's zero means 12 pt; a tiny gap is none
+			}
 		case "spacing":
 			m.Spacing = lcLen(v)
 		case "sequential":

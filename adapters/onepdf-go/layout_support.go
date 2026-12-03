@@ -145,34 +145,58 @@ func sortedKeys(m map[string]any) []string {
 }
 
 var lcNamedColors = map[string]layout.Color{
-	"black": {R: 0, G: 0, B: 0}, "white": {R: 255, G: 255, B: 255}, "red": {R: 255, G: 0, B: 0}, "green": {R: 0, G: 128, B: 0},
-	"blue": {R: 0, G: 0, B: 255}, "yellow": {R: 255, G: 255, B: 0}, "grey": {R: 128, G: 128, B: 128}, "gray": {R: 128, G: 128, B: 128},
-	"lightgrey": {R: 211, G: 211, B: 211}, "lightgray": {R: 211, G: 211, B: 211}, "darkgrey": {R: 169, G: 169, B: 169},
-	"orange": {R: 255, G: 165, B: 0}, "purple": {R: 128, G: 0, B: 128}, "cyan": {R: 0, G: 255, B: 255}, "magenta": {R: 255, G: 0, B: 255},
-	"lime": {R: 0, G: 255, B: 0}, "navy": {R: 0, G: 0, B: 128}, "teal": {R: 0, G: 128, B: 128}, "maroon": {R: 128, G: 0, B: 0},
+	"black": {R: 0, G: 0, B: 0}, "white": {R: 255, G: 255, B: 255}, "red": {R: 255, G: 0, B: 0}, "green": {R: 0, G: 160, B: 0},
+	"blue": {R: 0, G: 0, B: 255}, "yellow": {R: 255, G: 224, B: 0}, "grey": {R: 128, G: 128, B: 128}, "gray": {R: 128, G: 128, B: 128},
+	"lightgrey": {R: 217, G: 217, B: 217}, "lightgray": {R: 217, G: 217, B: 217}, "darkgrey": {R: 64, G: 64, B: 64}, "darkgray": {R: 64, G: 64, B: 64},
+	"orange": {R: 255, G: 128, B: 0},
 }
 
-// lcColor reads "#rrggbb", a colour name or {"gray": g}.
+func lcUnit(f float64) uint8 {
+	f = max(0, min(1, f))
+	return uint8(f*255 + 0.5)
+}
+
+// lcColor reads "#rrggbb", "#rgb", the same without the hash, a colour name, {"gray": g}, {"rgb": [r, g, b]} (0 to 1)
+// or {"bytes": [r, g, b]}.
 func lcColor(v any) layout.Color {
 	switch x := v.(type) {
 	case string:
-		if strings.HasPrefix(x, "#") && len(x) == 7 {
-			n, err := strconv.ParseUint(x[1:], 16, 32)
+		h := strings.TrimPrefix(x, "#")
+		isHex := func() bool {
+			for _, c := range h {
+				if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F') {
+					return false
+				}
+			}
+			return true
+		}
+		if (len(h) == 6 || len(h) == 3) && isHex() {
+			if len(h) == 3 {
+				h = string([]byte{h[0], h[0], h[1], h[1], h[2], h[2]})
+			}
+			n, err := strconv.ParseUint(h, 16, 32)
 			if err == nil {
 				return layout.Color{R: uint8(n >> 16), G: uint8(n >> 8), B: uint8(n)}
 			}
+		}
+		if strings.HasPrefix(x, "#") {
+			panic(lcError{fmt.Errorf("%w: %q is not a colour", layout.ErrInvalid, x)})
 		}
 		if c, ok := lcNamedColors[strings.ToLower(strings.ReplaceAll(strings.ReplaceAll(x, "_", ""), "-", ""))]; ok {
 			return c
 		}
 	case map[string]any:
 		if g, ok := x["gray"]; ok {
-			b := uint8(lcNum(g)*255 + 0.5)
+			b := lcUnit(lcNum(g))
 			return layout.Color{R: b, G: b, B: b}
 		}
 		if _, ok := x["rgb"]; ok {
 			a := lcArr(x["rgb"])
-			return layout.Color{R: uint8(lcNum(a[0])*255 + 0.5), G: uint8(lcNum(a[1])*255 + 0.5), B: uint8(lcNum(a[2])*255 + 0.5)}
+			return layout.Color{R: lcUnit(lcNum(a[0])), G: lcUnit(lcNum(a[1])), B: lcUnit(lcNum(a[2]))}
+		}
+		if _, ok := x["bytes"]; ok {
+			a := lcArr(x["bytes"])
+			return layout.Color{R: uint8(lcInt(a[0])), G: uint8(lcInt(a[1])), B: uint8(lcInt(a[2]))}
 		}
 	}
 	lcFail("colour %v", v)
