@@ -30,8 +30,8 @@ def all_specs(suites: list[str]) -> list:
         from gen import filter_cases, filter_ccitt
         out += filter_cases.cases() + filter_ccitt.cases()
     if "repair" in suites:
-        from gen import repair_cases
-        out += repair_cases.cases()
+        from gen import repair_cases, repair_pages_cases, repair_syntax_cases
+        out += repair_cases.cases() + repair_syntax_cases.cases() + repair_pages_cases.cases()
     return out
 
 

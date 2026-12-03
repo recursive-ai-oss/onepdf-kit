@@ -119,6 +119,10 @@ def _pages(exp, resp) -> str | None:
             for k, v in e.items():
                 if a.get(k) != v:
                     return f"lost_pages[{i}].{k}: expected {v!r}, got {a.get(k)!r}"
+    for want in exp.get("lost_pages_include", []):
+        got = resp.get("lost_pages") or []
+        if not any(all(g.get(k) == v for k, v in want.items()) for g in got):
+            return f"lost_pages: expected an entry like {want}, got {got!r}"
     return None
 
 

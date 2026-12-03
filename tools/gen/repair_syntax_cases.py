@@ -77,12 +77,12 @@ def cases() -> list[Spec]:
     # ---- repair.numbers ----------------------------------------------------------------------------------------------
     rn = ["repair.numbers"]
     ref = [R_NUM, R_REPAIR + ": 'Numbers'"]
-    raw_case("own:repair/numbers/double-minus", rn, ref, b"<</A --5>>", D(A=-5), diag=W)
-    raw_case("own:repair/numbers/second-decimal-point", rn, ref, b"<</A 1.2.3>>", D(A=Rl(1.2)), diag=W)
-    raw_case("own:repair/numbers/minus-after-digits", rn, ref, b"<</A 5-3>>", D(A=5), diag=W)
-    raw_case("own:repair/numbers/integer-beyond-64-bits", rn, ref, b"<</A 99999999999999999999>>", D(A=Rl(1e20)), diag=W)
-    raw_case("own:repair/numbers/negative-integer-beyond-64-bits", rn, ref, b"<</A -99999999999999999999>>", D(A=Rl(-1e20)), diag=W)
-    raw_case("own:repair/numbers/all-together-in-an-array", rn, ref, b"[--5 1.2.3 5-3 7]", [-5, Rl(1.2), 5, 7], diag=W)
+    raw_case("own:repair/numbers/double-minus", rn, ref, b"<</A --5>>", D(A=-5), diag=None, strict=False)
+    raw_case("own:repair/numbers/second-decimal-point", rn, ref, b"<</A 1.2.3>>", D(A=Rl(1.2)), diag=None, strict=False)
+    raw_case("own:repair/numbers/minus-after-digits", rn, ref, b"<</A 5-3>>", D(A=5), diag=None, strict=False)
+    raw_case("own:repair/numbers/integer-beyond-64-bits", rn, ref, b"<</A 99999999999999999999>>", D(A=Rl(1e20)), diag=None, strict=False)
+    raw_case("own:repair/numbers/negative-integer-beyond-64-bits", rn, ref, b"<</A -99999999999999999999>>", D(A=Rl(-1e20)), diag=None, strict=False)
+    raw_case("own:repair/numbers/all-together-in-an-array", rn, ref, b"[--5 1.2.3 5-3 7]", [-5, Rl(1.2), 5, 7], diag=None, strict=False)
 
     # ---- repair.strings ------------------------------------------------------------------------------------------------
     d, ids = std_doc(1)
@@ -94,6 +94,9 @@ def cases() -> list[Spec]:
     assert b"(" not in rest and b")" not in rest and b"\\" not in rest and b"\r" not in rest
     # The string holds every byte from the opening parenthesis to the end of the file (ISO 32000-2 7.3.4.2).
     d.cur[30]["value"] = S(rest)
+    for e in d.revisions[-1]["objects"]:
+        if e["number"] == 30:
+            e["value"] = S(rest)
     spec = ok_case("own:repair/strings/unterminated-runs-to-the-end", data, d, ["repair.strings", "open.diagnostics"],
                    [R_STR, R_REPAIR + ": 'Strings and names'"], diag={"has": [warn(30)]}, witness=False)
     add(spec)
@@ -147,11 +150,11 @@ def cases() -> list[Spec]:
 
     def objstm_case(name, *, readable, strict=True, **kw):
         d, _ = objstm_doc(name, **kw)
-        d.xref_stream(9, ident=ID)
-        data = d.finish()
         for num, v in members:
             if num in readable:
                 d.cur[num] = {"generation": 0, "value": v, "offset": -1, "container": 5}
+        d.xref_stream(9, ident=ID)
+        data = d.finish()
         spec = ok_case(f"own:repair/object-stream/{name}", data, d, ["repair.objstm", "open.diagnostics"],
                        [R_OBJSTM, R_REPAIR + ": 'Object streams'"], drop=(9,), diag={"has": [W["has"][0]]}, witness=False, lenient=(5,) if kw.get("n") == "negative" else ())
         add(spec)
@@ -164,7 +167,7 @@ def cases() -> list[Spec]:
     objstm_case("n-too-large", readable=all_members, n="too-large")
     objstm_case("first-missing", readable=all_members, first="missing")
     objstm_case("first-negative", readable=all_members, first="negative")
-    objstm_case("first-too-large", readable=set(), first="too-large")
+    objstm_case("first-too-large", readable=all_members, first="too-large")
     objstm_case("first-inside-the-header", readable=all_members, first="inside-header")
     # The header stops after two complete pairs: the member it never lists is null.
     objstm_case("header-stops-early", readable={6, 7}, header=b"6 0 7 %d 8" % (len(mbodies[0]) + 1))

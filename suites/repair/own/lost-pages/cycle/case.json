@@ -1,0 +1,220 @@
+{
+ "id": "own:repair/lost-pages/cycle",
+ "suite": "repair",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.7.3.2 (page tree nodes), 7.7.3.3 (page objects)",
+  "onepdf-csharp docs/repair.md (the family's repair rules): 'Lost pages and the saved page tree'"
+ ],
+ "tags": [
+  "feature:repair.lostpages",
+  "feature:repair.pagetree"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:pages"
+ ],
+ "provenance": {
+  "generator": "tools/gen/repair_cases.py: a sound file from the kit's writer, then one stated byte-level damage; the intended objects are known by construction",
+  "witness": "qpdf 12.3.2 recovers the same objects where it can read the file (build.py --witness); pypdfium2 5.9.0 counts the pages; cases neither reads the same way are named in docs/suite-repair.md"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    8
+   ],
+   "pages": true
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {}
+      },
+      "MediaBox": [
+       0,
+       0,
+       100,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       50,
+       60
+      ]
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Kids": [
+       {
+        "ref": [
+         2,
+         0
+        ]
+       },
+       {
+        "ref": [
+         4,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   }
+  ],
+  "trailer": {
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "diagnostics": {
+   "has": [
+    {
+     "severity": "warning"
+    }
+   ]
+  },
+  "page_count": 2,
+  "pages": [
+   {
+    "media_box": [
+     0,
+     0,
+     50,
+     60
+    ],
+    "crop_box": [
+     0,
+     0,
+     50,
+     60
+    ],
+    "rotate": 0
+   },
+   {
+    "media_box": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "crop_box": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "rotate": 0
+   }
+  ],
+  "lost_pages": [
+   {
+    "index": 0,
+    "reason": "repeated",
+    "object": 2,
+    "parent": 5
+   }
+  ]
+ }
+}

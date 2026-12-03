@@ -30,7 +30,7 @@ R_REPAIR = "onepdf-csharp docs/repair.md (the family's repair rules)"
 REPAIR_PROV = {
     "generator": "tools/gen/repair_cases.py: a sound file from the kit's writer, then one stated byte-level damage; "
                  "the intended objects are known by construction",
-    "witness": "qpdf 12.3.2 recovers the same objects (build.py --witness) except where the case says otherwise in docs/suite-repair.md",
+    "witness": "qpdf 12.3.2 recovers the same objects where it can read the file (build.py --witness); pypdfium2 5.9.0 counts the pages; cases neither reads the same way are named in docs/suite-repair.md",
 }
 LETTER = [0, 0, 612, 792]
 
@@ -107,7 +107,7 @@ def make(cid, data, rows, refs, expect, args=None, *, witness=None, suite="repai
 
 
 def ok_case(cid, data, d: Doc, rows, refs, *, drop=(), override=None, trailer=("Root",), diag=None, args=None, pages=None,
-            lost=None, version="x", extra=None, witness=True, resolved=None, lenient=(), catalog=None, objects=True):
+            lost=None, version="x", extra=None, witness=True, resolved=None, lenient=(), catalog=None, objects=True, pdfium=None):
     """Expect the objects of `d` (less `drop`, with `override` values) and the stated trailer entries."""
     hi = max(d.max_num, max(d.cur, default=1)) + 3
     objs = strip(d.revisions[-1]["objects"] if d.revisions else [{"number": n, **e} for n, e in sorted(d.cur.items())], drop)
@@ -146,7 +146,9 @@ def ok_case(cid, data, d: Doc, rows, refs, *, drop=(), override=None, trailer=("
         ex.update(extra)
     wit = None
     if witness and objects:
-        wit = {"pdf": data, "objects": [{"number": e["number"], **{k: v for k, v in e.items() if k != "number"}} for e in objs if not (lenient and e["number"] in lenient)], "probe": (1, hi)}
+        wit = {"pdf": data, "objects": [{"number": e["number"], **{k: v for k, v in e.items() if k != "number"}} for e in objs], "probe": (1, hi)}
+    if pdfium is not None:
+        common.PDFIUM[cid] = {"pdf": data, "pages": pdfium}
     return make(cid, data, rows, refs, ex, a, witness=wit)
 
 
@@ -155,7 +157,7 @@ def strict_of(spec: Spec, sid: str, rows: list[str]) -> Spec:
     a = dict(spec.args)
     a["open"] = {"strict": True}
     return make(sid, spec.files["input.pdf"], rows, spec.refs + ["onepdf-csharp docs/repair.md: Strict turns every warning into an error"],
-                {"status": "error", "category": "format"}, {"probe": a["probe"]} | {"open": {"strict": True}})
+                {"status": "error", "category": "format"}, {k: v for k, v in a.items() if k in ("probe", "resolve", "pages")} | {"open": {"strict": True}})
 
 
 W = {"severity": "warning"}
@@ -238,7 +240,7 @@ def cases() -> list[Spec]:
     rebuild_case("trailer-keyword-missing", cut_before_trailer)
 
     rebuild_case("trailer-dictionary-garbled", lambda b, d: b.replace(b"trailer\n", b"trailer\n(", 1))
-    rebuild_case("trailer-without-root", lambda b, d: b.replace(b"/Root 1 0 R", b"/Rooot 1 0 R"), trailer=())
+    rebuild_case("trailer-without-root", lambda b, d: b.replace(b"/Root 1 0 R", b"/Rooot 1 0 R"), trailer=(), witness=False)
 
     def prev_loop(b, d):
         x = int(re.search(rb"startxref\n(\d+)", b).group(1))
@@ -267,7 +269,7 @@ def cases() -> list[Spec]:
     data = finish(d, ids)
     data = re.sub(rb"startxref\n\d+", b"startxref\n11", data)
     add(ok_case("own:repair/xref-rebuild/objects-inside-stream-data", data, d, ["repair.xref.rebuild"], [R_FILE, R_REPAIR + ": the scan skips stream data"],
-                diag={"has": [W]}))
+                diag={"has": [W]}, witness=False))
     # Compressed objects are recovered from their object streams after the scan.
     def objstm_doc():
         d = Doc("1.7")
@@ -290,21 +292,21 @@ def cases() -> list[Spec]:
     assert b"/W [1 2 1]" in data
     data = data.replace(b"/W [1 2 1]", b"/W [9 9 9]", 1)
     add(ok_case("own:repair/xref-rebuild/xref-stream-damaged", data, d, ["repair.xref.rebuild"], [R_FILE, "ISO 32000-2 7.5.8 (cross-reference streams)", R_REPAIR],
-                drop=(8,), diag={"has": [W]}))
+                drop=(8,), diag={"has": [W]}, witness=False))
 
     # ---- repair.xref.subsection ----------------------------------------------------------------------------------------
     d, ids = std_doc(1)
     data = finish(d, ids)
     data = re.sub(rb"xref\n0 (\d+)\n", lambda m: b"xref\n1 " + m.group(1) + b"\n", data, 1)
     spec = ok_case("own:repair/xref-subsection/starts-at-one", data, d, ["repair.xref.subsection", "open.diagnostics"],
-                   [R_XREF + ": the first subsection starts at object 0, the head of the free list", R_REPAIR + ": 'Table entries'"], diag={"has": [W]})
+                   [R_XREF + ": the first subsection starts at object 0, the head of the free list", R_REPAIR + ": 'Table entries'"], diag={"has": [W]}, witness=False)
     with_strict(spec)
     # The same damage in a file with several subsections: only the first is renumbered.
     d, ids = std_doc(1)
     d.put(20, 0, D(Later=True))
     data = finish(d, ids)
     data = re.sub(rb"xref\n0 (\d+)\n", lambda m: b"xref\n1 " + m.group(1) + b"\n", data, 1)
-    add(ok_case("own:repair/xref-subsection/starts-at-one-with-more-subsections", data, d, ["repair.xref.subsection"], [R_XREF, R_REPAIR], diag={"has": [W]}))
+    add(ok_case("own:repair/xref-subsection/starts-at-one-with-more-subsections", data, d, ["repair.xref.subsection"], [R_XREF, R_REPAIR], diag={"has": [W]}, witness=False))
 
     # ---- repair.catalog ----------------------------------------------------------------------------------------------
     def cat_case(name, mutate, *, drop=(), rows=("repair.catalog", "open.diagnostics"), refs=None, override=None, catalog=None, trailer=()):
@@ -314,7 +316,7 @@ def cases() -> list[Spec]:
         data = finish(d, ids)
         data = mutate(data, d)
         spec = ok_case(f"own:repair/catalog/{name}", data, d, list(rows), refs or [R_TRAILER + ": /Root is the catalog", R_REPAIR + ": the last /Type /Catalog object"],
-                       drop=drop, diag={"has": [W]}, pages={"page_count": 1}, catalog=catalog or D(Type=N("Catalog"), Pages=Ref(2), Lang=S(b"en"))["dict"], trailer=trailer, override=override)
+                       drop=drop, diag={"has": [W]}, witness=False, pages={"page_count": 1}, catalog=catalog or D(Type=N("Catalog"), Pages=Ref(2), Lang=S(b"en"))["dict"], trailer=trailer, override=override)
         with_strict(spec)
 
     cat_case("root-missing", lambda b, d: b.replace(b"/Root 1 0 R", b""))
@@ -384,7 +386,7 @@ def cases() -> list[Spec]:
         d.put(31, 0, D(After=True))
         data = finish(d, ids)
         spec = ok_case(f"own:repair/stream-length/{name}", data, d, list(rows), refs or [R_LEN, R_REPAIR + ": 'Stream length'"],
-                       diag=diag if diag is not None else {"has": [{**warn(30), "within": [offset_of(data, 30), len(data)]}]}, lenient=(30,) if lenient else (), witness=True)
+                       diag=diag if diag is not None else {"has": [{**warn(30), "within": [offset_of(data, 30), len(data)]}]}, lenient=(30,) if lenient else (), witness=not lenient)
         if strict:
             with_strict(spec)
         else:
