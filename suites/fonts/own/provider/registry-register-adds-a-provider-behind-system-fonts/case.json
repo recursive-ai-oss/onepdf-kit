@@ -1,0 +1,80 @@
+{
+ "id": "own:fonts/provider/registry-register-adds-a-provider-behind-system-fonts",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/pdf-fonts.md (font providers), docs/fonts.md (Fonts package) (Register adds a provider to the process-wide chain; twice has no effect)"
+ ],
+ "tags": [
+  "feature:fonts.provider.registry",
+  "feature:fonts.package.register"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "provider_state",
+     "set_system_fonts": false,
+     "register_package": true,
+     "ask": [
+      {
+       "font_name": "Arial"
+      },
+      {
+       "font_name": "Verdana"
+      }
+     ]
+    },
+    {
+     "do": "provider_state",
+     "register_package": true,
+     "ask": [
+      {
+       "font_name": "Arial"
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "0": {
+    "answers": [
+     {
+      "name": "LiberationSans-Regular"
+     },
+     null
+    ]
+   },
+   "1": {
+    "answers": [
+     {
+      "name": "LiberationSans-Regular",
+      "cache_key": "OnePdf.Fonts/LiberationSans-Regular"
+     }
+    ]
+   }
+  }
+ },
+ "isolate": true
+}

@@ -1,0 +1,32 @@
+{
+ "id": "own:safety/fonts/cmap-as-tounicode-codespace-range-of-4-bytes-full",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "Adobe Technote 5014 (CMap and CIDFont files), section 7 (CMap syntax); ISO 32000-2 9.7.5 and 9.10.3",
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'): every input is hostile, so no crash or hang, no page over 10 s and peak memory under 1 GiB (the family's security design)"
+ ],
+ "tags": [],
+ "requires": [
+  "survive"
+ ],
+ "provenance": {
+  "generator": "tools/gen/safety_*.py: a file built to stress one path of the read pipeline; it has no expected content",
+  "attack": "the same map used as a /ToUnicode CMap: codespace range of 4 bytes full",
+  "witness": "none: the case judges survival (time, memory and the kind of error), never content"
+ },
+ "operation": {
+  "type": "survive",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "survive": {
+   "errors": [
+    "format",
+    "limit"
+   ]
+  }
+ }
+}

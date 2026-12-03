@@ -1,0 +1,50 @@
+{
+ "id": "own:convert/options/language/keeps-the-files-lang",
+ "suite": "convert",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.9.2.2"
+ ],
+ "tags": [
+  "feature:convert.options.language"
+ ],
+ "requires": [
+  "pdfa_convert"
+ ],
+ "provenance": {
+  "generator": "tools/gen/convert_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every converted file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every converted file; what was removed is read from the file as qpdf writes it"
+ },
+ "operation": {
+  "type": "pdfa_convert",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "language": "de-DE"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "verapdf": "2b",
+    "xmp": {
+     "part": "2",
+     "conformance": "B"
+    },
+    "header_version": "1.7",
+    "grep": {
+     "present": [
+      "/Lang\\s*\\(fr-FR\\)"
+     ],
+     "absent": [
+      "de-DE"
+     ]
+    }
+   }
+  ]
+ }
+}

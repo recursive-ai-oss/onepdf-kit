@@ -41,6 +41,20 @@
   reports 0 differ), CC0. `suites/layout/fonts/noto/`: Noto Sans Arabic, Devanagari, Hebrew, Thai and CJK subsets copied byte for byte from the source
   project's `testdata/fonts` (upstream https://github.com/notofonts, SIL OFL 1.1, `OFL.txt` beside them; SHA-256 in that project's `fonts/README.md`).
 
+- `suites/safety/own/` (except `limits/`): written by `tools/gen/safety_*.py` (CC0). The files are hostile on purpose and carry
+  no expected content: each case judges survival (`docs/suite-safety.md`). Every byte is chosen by the generator or is a
+  seeded mutation of a file it built (the seed and the byte positions are in each case's `provenance.attack`).
+  Data the generator reads, all checked in:
+  - `tools/gen/data/tiny-*.jpg`: four 16 by 16 JPEG pictures (RGB, grey, progressive, CMYK) written by Pillow 11.3.0 from a
+    synthetic gradient for this kit; CC0. The malformed JPEG cases cut and patch their bytes.
+  - `suites/interpret/fonts/*`: the test fonts above, cut, flipped and patched.
+  - `suites/decrypt/own/*/empty-user-password/input.pdf`: four encrypted files of this kit, cut and flipped.
+- `suites/safety/seed/repros/`: 28 cases written by `tools/record/safety_repros.py` (`--check` reports 0 differ) from the C#
+  project's `testdata/repros/`: Recursive AI's own minimised reproductions of crashes and hangs, released here under CC0. A PDF
+  is copied byte for byte; the content stream and the two font programs among them are wrapped in the smallest page that uses
+  them (the case says which). `page-tree-w9-damaged.pdf` is the IRS Form W-9 (a US government work, https://www.irs.gov/pub/irs-pdf/fw9.pdf,
+  17 U.S.C. 105) with 4,096 bytes overwritten, as the C# manifest records. No expectation comes from a library.
+
 ## Witness tools (`tools/fetch-tools.sh`)
 
 | Tool | Version | Source | Used for |
@@ -49,6 +63,7 @@
 | pypdfium2 | 5.9.0 (PyPI) | https://pypi.org/project/pypdfium2/5.9.0/ | standing second witness: opens every generated file and compares the page count; renders every CCITT picture |
 | fontTools | 4.55.3 (PyPI) | https://pypi.org/project/fonttools/4.55.3/ | builds the interpretation suite's test fonts (`tools/gen/interpret_fonts_make.py`); a build tool, not a witness |
 | Pillow (libtiff 4.7.0) | 11.3.0 (PyPI) | https://pypi.org/project/pillow/11.3.0/ | decodes the CCITT data in a TIFF wrapper where libtiff has the mode |
+| veraPDF | 1.28.2 greenfield installer (needs Java 17 or newer) | https://software.verapdf.org/releases/1.28/verapdf-greenfield-1.28.2-installer.zip, SHA-256 `d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89` | the `fonts` suite: which clauses of ISO 14289-1 (`--flavour ua1`) a file fails, chiefly 7.21.4.1 (fonts embedded) and 7.21.5 (advance widths agree with `/Widths`); run as a black box |
 
 qpdf is run as a black box only. Where qpdf and the generator disagree and the standard decides, the case is marked
 unwitnessed in the generator and named in its suite page.
@@ -97,3 +112,15 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
 - `suites/sign/own/`: written by `tools/gen/sign_cases.py` and `sign_cases_write.py`; expectations come from the clauses each case cites and
   from openssl (`cms -verify`, `ts -verify`, `ts -query -text`, `pkcs7 -print_certs`) and qpdf 12.3.2 run over the library's outputs.
   The library under test is asked only for its report or its bytes.
+- `suites/pdfa/own/` and `suites/convert/own/`: written by `tools/gen/pdfa_*.py` and `tools/gen/convert_cases.py` (CC0). Every input byte is chosen by
+  the generator (`pdfa_common.py`: the documents, a small RGB ICC profile written from ICC.1:2001-12, a CFF font with one glyph, JPEG 2000 box
+  structures from ISO/IEC 15444-1 Annex I; `pdfa_defects.py`: one defect per function, each with the clause it breaks). The expectation is what the clause
+  in `refs` requires, witnessed by veraPDF 1.28.2 on the output (and, for a refusal, on the input) and by qpdf 12.4.2. The test font is
+  `tools/gen/data/fonts/kit-text.ttf` (CC0). `signed-base.pdf` (CC0, `tools/gen/data/`) is the signed input of one conversion case.
+- `suites/pdfa/seed/verapdf/` (30 files) and `suites/convert/seed/verapdf/` (the same 30 files): the veraPDF corpus files for PDF/A-2a, 2b, 2u and 3b,
+  https://github.com/veraPDF/veraPDF-corpus at commit bb75f4f0073d9350dfd058c0162a367e6fadf25e, CC BY 4.0, unmodified, attribution: veraPDF Consortium,
+  https://creativecommons.org/licenses/by/4.0/. Each file's upstream URL and SHA-256 are in the source project's `testdata/MANIFEST.csv`; the SHA-256 of
+  each copy is in its `case.json`. `tools/record/pdfa_seeds.py --check` reports 0 differ; the expectation is veraPDF's verdict, not a library's.
+- **veraPDF 1.28.2** (greenfield, https://software.verapdf.org/rel/1.28/verapdf-greenfield-1.28.2-installer.zip, SHA-256
+  `d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89`), installed by `tools/fetch-tools.sh` (needs a Java runtime) and read through
+  `tools/onepdf_kit/verapdf.py`. GPL-3.0-or-later or MPL-2.0; run as a black box, never linked or vendored.

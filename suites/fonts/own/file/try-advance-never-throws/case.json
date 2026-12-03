@@ -1,0 +1,69 @@
+{
+ "id": "own:fonts/file/try-advance-never-throws",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Low level: PdfFontFile) (TryGetAdvanceWidth returns false for a glyph outside the font and never throws)"
+ ],
+ "tags": [
+  "feature:fonts.file.lookup"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "f": {
+    "file": "kit-text.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "font_file",
+     "file": "f",
+     "try": [
+      2,
+      3,
+      9999,
+      -1
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "0": {
+    "try_ok": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "try_values": [
+     600,
+     650,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

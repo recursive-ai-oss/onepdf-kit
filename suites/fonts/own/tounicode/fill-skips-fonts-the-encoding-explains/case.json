@@ -1,0 +1,59 @@
+{
+ "id": "own:fonts/tounicode/fill-skips-fonts-the-encoding-explains",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Embedding fonts into existing documents) (Filling in /ToUnicode) (WinAnsi, MacRoman or Standard without /Differences are skipped)"
+ ],
+ "tags": [
+  "feature:fonts.tounicode.fill"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_missing_tounicode"
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "fonts": {
+     "count": 1,
+     "items": [
+      {
+       "expect": {
+        "to_unicode": null
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "report": {
+   "0": {
+    "codes_added": 0,
+    "fonts_changed": 0,
+    "entries": []
+   }
+  }
+ }
+}

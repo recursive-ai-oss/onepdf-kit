@@ -6,7 +6,7 @@ Run by the kit with the witness venv's Python (`$KIT_CACHE/venv/bin/python`, ins
     fontinspect.py < program-bytes
 
 Output: `kind` (`truetype`, `cff-otf`, `cff`), `tables`, `glyph_count`, `units_per_em`, `fs_type`, `advances` (hmtx, in glyph
-order, for sfnt programs), `nonempty` (glyph ids that have an outline), `glyph_names`, `cmap` (platform/encoding keys with
+order, for sfnt programs), `nonempty` (glyph ids that have an outline), `bounds` (the box of each glyph, from `glyf`), `cff_widths` (glyph name -> advance of a bare CFF), `glyph_names`, `cmap` (platform/encoding keys with
 their code -> glyph id maps), `has_name`, `postscript_name` (the name table's, if any, or the CFF's).
 """
 
@@ -36,6 +36,9 @@ def main() -> int:
             if "glyf" in f:
                 out["nonempty"] = [i for i, g in enumerate(order) if f["glyf"][g].numberOfContours != 0]
             out["glyph_names"] = order
+            if "glyf" in f:
+                gl = f["glyf"]
+                out["bounds"] = [[getattr(gl[g], k, 0) for k in ("xMin", "yMin", "xMax", "yMax")] if gl[g].numberOfContours != 0 else None for g in order]
             out["has_name"] = "name" in f
             out["postscript_name"] = f["name"].getDebugName(6) if "name" in f else None
             cm = {}
@@ -45,6 +48,7 @@ def main() -> int:
             out["cmap"] = cm
         else:
             from fontTools.cffLib import CFFFontSet
+            from fontTools.pens.basePen import NullPen
             c = CFFFontSet()
             c.decompile(io.BytesIO(data), None)
             out["kind"] = "cff"
@@ -53,6 +57,13 @@ def main() -> int:
             top = c[c.fontNames[0]]
             out["cid_keyed"] = hasattr(top, "ROS")
             out["charset"] = list(top.charset)
+            out["defaults"] = [getattr(top.Private, "defaultWidthX", 0), getattr(top.Private, "nominalWidthX", 0)] if hasattr(top, "Private") else None
+            widths = {}
+            for g in top.charset:
+                cs = top.CharStrings[g]
+                cs.draw(NullPen())        # running the charstring sets its width (the first operand, or defaultWidthX)
+                widths[g] = cs.width
+            out["cff_widths"] = widths
     except Exception as e:  # noqa: BLE001
         out = {"error": f"{type(e).__name__}: {e}"}
     json.dump(out, sys.stdout)

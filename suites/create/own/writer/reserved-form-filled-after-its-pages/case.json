@@ -1,0 +1,94 @@
+{
+ "id": "own:create/writer/reserved-form-filled-after-its-pages",
+ "suite": "create",
+ "origin": "own",
+ "refs": [
+  "docs/content-creation.md, Streaming creation",
+  "ISO 32000-2 7.5 (file structure)",
+  "ISO 32000-2 8.10 (form XObjects)"
+ ],
+ "tags": [
+  "feature:create.writer.forms"
+ ],
+ "requires": [
+  "compose"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "compose",
+  "args": {
+   "steps": [
+    {
+     "do": "reserve_form",
+     "bbox": [
+      0,
+      0,
+      40,
+      20
+     ],
+     "as": "rf"
+    },
+    {
+     "do": "begin_page",
+     "width": 200,
+     "height": 100
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_page": true
+     },
+     "calls": [
+      {
+       "op": "draw_form",
+       "var": "rf"
+      }
+     ]
+    },
+    {
+     "do": "draw",
+     "target": {
+      "writer_form": "rf"
+     },
+     "calls": [
+      {
+       "op": "rect",
+       "a": [
+        0,
+        0,
+        40,
+        20
+       ]
+      },
+      {
+       "op": "fill"
+      }
+     ]
+    }
+   ],
+   "writer": {},
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "content_has": [
+       "Do"
+      ]
+     }
+    ]
+   }
+  ],
+  "form_xobjects": 1
+ }
+}

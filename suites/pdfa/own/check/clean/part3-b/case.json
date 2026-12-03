@@ -1,0 +1,51 @@
+{
+ "id": "own:pdfa/check/clean/part3-b",
+ "suite": "pdfa",
+ "origin": "own",
+ "refs": [
+  "ISO 19005-3:2012 (PDF/A-3) level B"
+ ],
+ "tags": [
+  "feature:pdfa.check",
+  "feature:pdfa.options.conformance",
+  "feature:pdfa.options.part"
+ ],
+ "requires": [
+  "pdfa_work"
+ ],
+ "provenance": {
+  "generator": "tools/gen/pdfa_cases.py (every byte of the input is chosen by the generator; the expectation follows the clauses in refs)",
+  "witness": "veraPDF 1.28.2 validates every saved file for the flavour the case claims (and the input of a refusal for the clause it names); qpdf 12.4.2 --check reads every saved file"
+ },
+ "operation": {
+  "type": "pdfa_work",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "check",
+     "options": {
+      "part": 3,
+      "conformance": "B"
+     }
+    }
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "input_verapdf": {
+   "flavour": "3b",
+   "compliant": true
+  },
+  "reports": {
+   "0": {
+    "violations": {
+     "empty": true
+    }
+   }
+  }
+ }
+}

@@ -21,6 +21,9 @@ from .cases import Case
 RESULT_FORMAT = "onepdf-kit-results/1"
 STATUSES = ("pass", "fail", "deviation", "unsupported", "stale")
 PROGRESS_EVERY = 100
+# What the kit measured around isolated requests (an operation's `execute` adds `_kit` to the answer): the wall time and
+# the peak resident memory of the adapter process. Filled by `judge_case`, reported in the results file.
+MEASURED: list[dict] = []
 
 
 def build(manifest: dict, directory: Path) -> None:
@@ -44,6 +47,12 @@ def judge_case(case: Case, adapter: protocol.Adapter, handler, capabilities: set
     else:
         resp = adapter.run(case.id, case.op, payload, args)
     status = resp.get("status")
+    if "_kit" in resp:
+        kit = resp["_kit"]
+        err = resp.get("error")
+        MEASURED.append({"id": case.id, "seconds": round(kit.get("seconds", 0), 3), "peak_mb": round(kit.get("peak_mb", 0), 1),
+                         "answer": status if status != "error" or not isinstance(err, dict) else f"error:{err.get('category')}",
+                         "max_page_ms": resp.get("max_page_ms")})
     if status == "unsupported":
         return "unsupported", str(resp.get("reason", ""))
     if status == "crash":
@@ -82,6 +91,7 @@ def run(adapter_dir: Path, cases: list[Case], suites_run: list[str], full: bool,
     listed: list[dict] = []
     unsupported: dict[tuple, list[str]] = {}
     started = time.time()
+    MEASURED.clear()
     try:
         for n, c in enumerate(cases, 1):
             if c.isolate:
@@ -129,6 +139,7 @@ def run(adapter_dir: Path, cases: list[Case], suites_run: list[str], full: bool,
         "counts": counts,
         "features": features,
         "cases": listed,
+        "measurements": list(MEASURED),
         "unsupported": [{"suite": s, "op": o, "reason": r, "count": len(ids), "cases": ids}
                         for (s, o, r), ids in sorted(unsupported.items())],
     }

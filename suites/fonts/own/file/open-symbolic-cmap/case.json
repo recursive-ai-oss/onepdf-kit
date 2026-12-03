@@ -1,0 +1,89 @@
+{
+ "id": "own:fonts/file/open-symbolic-cmap",
+ "suite": "fonts",
+ "origin": "own",
+ "refs": [
+  "docs/fonts.md (Low level: PdfFontFile)",
+  "OpenType cmap, post, CFF tables"
+ ],
+ "tags": [
+  "feature:fonts.file.open",
+  "feature:fonts.file.lookup"
+ ],
+ "requires": [
+  "fontwork"
+ ],
+ "provenance": {
+  "generator": "tools/gen/create_cases.py and tools/gen/fonts_cases.py (the script states what the library is asked to draw or embed; the reference document spells out the operators and geometry that request means)",
+  "witness": "qpdf --check and --json read every saved file; the recorder (tools/record, from ISO 32000-2) interprets the reference document and the saved page; pdftotext reads text; fontTools reads embedded programs"
+ },
+ "operation": {
+  "type": "fontwork",
+  "inputs": {
+   "f": {
+    "file": "kit-symbolic.ttf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "font_file",
+     "file": "f",
+     "unicode": [
+      65,
+      233,
+      65536
+     ],
+     "names": [
+      "A",
+      "eacute",
+      "nothing"
+     ],
+     "glyph_names": [
+      0,
+      2
+     ],
+     "advances": [
+      2,
+      3
+     ],
+     "symbolic": [
+      65,
+      66,
+      2032
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {}
+  ],
+  "report": {
+   "0": {
+    "kind": "TrueType",
+    "has_symbolic_cmap": true,
+    "has_unicode_cmap": false,
+    "symbolic_glyphs": [
+     2,
+     3,
+     0
+    ],
+    "unicode_glyphs": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}
