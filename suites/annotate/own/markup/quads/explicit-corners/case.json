@@ -1,0 +1,87 @@
+{
+ "id": "own:annotate/markup/quads/explicit-corners",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.10 (text markup annotations) (an arbitrary quadrilateral, not only an upright rectangle)",
+  "/QuadPoints are written upper left, upper right, lower left, lower right, the order viewers produce and read (ISO 32000-2 Table 181 describes counterclockwise order, files contain this one)"
+ ],
+ "tags": [
+  "feature:annotate.markup.quads"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "add_markup",
+     "page": 0,
+     "kind": "underline",
+     "quads": [
+      [
+       30,
+       380,
+       100,
+       370,
+       30,
+       368,
+       100,
+       358
+      ]
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 1,
+     "annots": [
+      {
+       "subtype": "Underline",
+       "quad_points": [
+        30,
+        380,
+        100,
+        370,
+        30,
+        368,
+        100,
+        358
+       ],
+       "rect_contains": [
+        30,
+        358,
+        100,
+        380
+       ],
+       "ap": {
+        "bbox_equals_rect": true,
+        "coords_in_bbox": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

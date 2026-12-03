@@ -1,0 +1,65 @@
+{
+ "id": "own:forms/flatten/incremental-save",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.5 (algorithm for appearance streams: the transformed /BBox is fitted onto /Rect)",
+  "ISO 32000-2 7.5.6"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "incremental"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   null
+  ],
+  "output": {
+   "prefix": true,
+   "acroform": "absent",
+   "text": {
+    "contains": [
+     [
+      0,
+      "ValueOne"
+     ],
+     [
+      0,
+      "ValueTwo"
+     ],
+     [
+      0,
+      "ValueThree"
+     ],
+     [
+      0,
+      "Static page text 1"
+     ]
+    ]
+   }
+  }
+ }
+}

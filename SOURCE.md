@@ -66,3 +66,10 @@ unwitnessed in the generator and named in its suite page.
   used only to sign the test input of `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing.
 - Witnesses at run time: qpdf (`--check`, `--json=2`, `--show-xref`; pin above), `openssl cms -verify` for signatures, `pdftotext`
   (poppler) where installed.
+
+## forms and annotate suites
+
+Every input is written by `tools/gen/forms_*.py` and `tools/gen/annotate_*.py` (CC0). The one signed input,
+`tools/gen/data/signed-base.pdf`, was made by `tools/record/annotate_signed.py` with `openssl cms -sign` and a throwaway key
+that was not kept. Expectations come from the clauses named in each case's `refs`; witnesses: qpdf (`--check`, `--json`),
+pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.

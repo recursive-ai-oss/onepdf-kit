@@ -1,0 +1,81 @@
+{
+ "id": "own:forms/appearance-style/all-settings-at-once",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 12.5.6.19 Table 192 (/MK: /BG background, /BC border colour)",
+  "ISO 32000-2 12.7.4.3 Table 228 (/DA: the default appearance string: font, size and colour operators)"
+ ],
+ "tags": [
+  "feature:forms.appearance.style"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "appearance",
+     "field": "name",
+     "background": {
+      "rgb": [
+       1,
+       1,
+       0.8
+      ]
+     },
+     "border_color": {
+      "gray": 0
+     },
+     "text_color": {
+      "gray": 0.2
+     },
+     "font_size": 10
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "count": 1
+   }
+  ],
+  "output": {
+   "widgets": {
+    "name": [
+     {
+      "mk": {
+       "BG": [
+        1,
+        1,
+        0.8
+       ],
+       "BC": [
+        0
+       ]
+      },
+      "da_regex": [
+       "/Helv 10 Tf",
+       "0?\\.20* g\\b"
+      ],
+      "text": "Styled"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "id": "own:annotate/annots/removed-with-their-popups",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "docs/redaction.md (annotations that meet an area are removed with their pop-ups)"
+ ],
+ "tags": [
+  "feature:annotate.redact.annots"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        25,
+        95,
+        75,
+        125
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "annotations_removed": {
+      "min": 1
+     }
+    }
+   }
+  ],
+  "output": {
+   "pages": [
+    {
+     "annot_count": 1,
+     "annots": [
+      {
+       "subtype": "Text",
+       "contents": "KEEPNOTE"
+      }
+     ]
+    }
+   ],
+   "bytes_absent": [
+    "ANNOTSECRET"
+   ]
+  }
+ }
+}

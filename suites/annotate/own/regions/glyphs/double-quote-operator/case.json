@@ -1,0 +1,106 @@
+{
+ "id": "own:annotate/regions/glyphs/double-quote-operator",
+ "suite": "annotate",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 14.8 and 12.5.6.23: content removed by redaction is not recoverable from the file",
+  "docs/redaction.md (Tj, TJ, ' and \" become a TJ whose numbers move the remaining glyphs back to where they were)"
+ ],
+ "tags": [
+  "feature:annotate.redact.regions"
+ ],
+ "requires": [
+  "annot_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "annot_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "redact",
+     "regions": [
+      {
+       "page": 0,
+       "rect": [
+        20.5,
+        255.0,
+        85.5,
+        264.0
+       ]
+      }
+     ]
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "glyphs_removed": 11,
+     "pages_processed": 1
+    }
+   }
+  ],
+  "output": {
+   "text": {
+    "contains": [
+     [
+      0,
+      "Header public line zeta0"
+     ],
+     [
+      0,
+      "zeta4"
+     ],
+     [
+      0,
+      "ALPHASECRET"
+     ],
+     [
+      0,
+      "BETASECRET"
+     ],
+     [
+      0,
+      "GAMMASECRET"
+     ]
+    ],
+    "absent": [
+     [
+      0,
+      "DELTASECRET"
+     ]
+    ]
+   },
+   "bytes_absent": [
+    "DELTASECRET"
+   ],
+   "positions": [
+    {
+     "page": 0,
+     "text": "zeta4",
+     "same_as_original": true
+    }
+   ],
+   "pages": [
+    {
+     "content": {
+      "q_balanced": true
+     }
+    }
+   ]
+  }
+ }
+}

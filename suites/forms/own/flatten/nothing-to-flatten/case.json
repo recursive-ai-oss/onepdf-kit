@@ -1,0 +1,49 @@
+{
+ "id": "own:forms/flatten/nothing-to-flatten",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (flattening)"
+ ],
+ "tags": [
+  "feature:forms.flatten"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 0,
+     "removed": 0,
+     "form_removed": true
+    }
+   }
+  ],
+  "output": {
+   "acroform": "absent"
+  }
+ }
+}

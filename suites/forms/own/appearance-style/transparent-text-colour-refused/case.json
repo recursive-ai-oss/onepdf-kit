@@ -1,0 +1,44 @@
+{
+ "id": "own:forms/appearance-style/transparent-text-colour-refused",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (text colour must not be transparent)"
+ ],
+ "tags": [
+  "feature:forms.appearance.style"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "appearance",
+     "field": "name",
+     "text_color": "transparent"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "error": {}
+   }
+  ]
+ }
+}

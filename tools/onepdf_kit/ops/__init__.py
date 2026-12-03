@@ -11,8 +11,10 @@ from __future__ import annotations
 def handlers() -> dict:
     # One operation per line, sorted, so suites added side by side merge cleanly.
     from . import access
+    from . import annot_edit
     from . import dump
     from . import extract
+    from . import form_edit
     from . import inspect
     from . import interpret
     from . import layout
@@ -29,8 +31,10 @@ def handlers() -> dict:
 
     return {
         "access": access,
+        "annot_edit": annot_edit,
         "dump": dump,
         "extract": extract,
+        "form_edit": form_edit,
         "inspect": inspect,
         "interpret": interpret,
         "layout": layout,

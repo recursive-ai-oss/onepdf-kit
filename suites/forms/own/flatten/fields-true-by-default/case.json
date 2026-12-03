@@ -1,0 +1,63 @@
+{
+ "id": "own:forms/flatten/fields-true-by-default",
+ "suite": "forms",
+ "origin": "own",
+ "refs": [
+  "docs/forms.md (flattening) (Fields defaults to true; markup and links stay without IncludeMarkup)"
+ ],
+ "tags": [
+  "feature:forms.flatten.fields"
+ ],
+ "requires": [
+  "form_edit"
+ ],
+ "provenance": {
+  "generator": "tools/gen (every byte of the input is chosen by the generator; the expected result follows the clauses in refs)",
+  "witness": "qpdf (--check, --json) reads every saved file; pdftotext (poppler) and pypdfium2 (pdfium) read its text; the expectation is what the generator put in, read through the clause named in refs"
+ },
+ "operation": {
+  "type": "form_edit",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "flatten"
+    }
+   ],
+   "save": {
+    "mode": "full"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "steps": [
+   {
+    "result": {
+     "drawn": 1
+    }
+   }
+  ],
+  "output": {
+   "acroform": "absent",
+   "pages": [
+    {
+     "annot_subtypes": [
+      "Highlight",
+      "Link"
+     ]
+    }
+   ],
+   "text": {
+    "contains": [
+     [
+      0,
+      "ValueOne"
+     ]
+    ]
+   }
+  }
+ }
+}
