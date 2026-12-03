@@ -53,6 +53,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       49.33,
+       51.16
+      ],
       "ascent": 0.9,
       "descent": -0.2,
       "origin": [
@@ -99,6 +103,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       57.99,
+       56.16
+      ],
       "ascent": 0.9,
       "descent": -0.2,
       "origin": [
@@ -145,6 +153,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       66.65,
+       61.16
+      ],
       "ascent": 0.9,
       "descent": -0.2,
       "origin": [
@@ -191,6 +203,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       75.31,
+       66.16
+      ],
       "ascent": 0.9,
       "descent": -0.2,
       "origin": [
@@ -237,6 +253,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       153.5,
+       157.0
+      ],
       "ascent": 0.9,
       "descent": -0.2,
       "origin": [
@@ -283,6 +303,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       160.5,
+       157.0
+      ],
       "ascent": 0.9,
       "descent": -0.2,
       "origin": [

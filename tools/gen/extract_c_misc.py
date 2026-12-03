@@ -40,12 +40,9 @@ def tagged_page(paras, tag_order, extra_untagged=(), nest=False, inline=None, mc
         pdf.set(n, {"Type": Name("StructElem"), "S": Name("P"), "P": Ref(docel), "Pg": Ref(pg), "K": kid})
     kids = [Ref(pels[k]) for k in listed]
     if nest:
-        mid = pdf.reserve()
         half = max(1, len(kids) // 2)
         sect1 = pdf.add({"Type": Name("StructElem"), "S": Name("Sect"), "P": Ref(docel), "K": kids[:half]})
         sect2 = pdf.add({"Type": Name("StructElem"), "S": Name("Sect"), "P": Ref(docel), "K": kids[half:]})
-        for s_, ks in ((sect1, kids[:half]), (sect2, kids[half:])):
-            pass
         kids = [Ref(sect1), Ref(sect2)]
     pdf.set(docel, {"Type": Name("StructElem"), "S": Name("Document"), "P": Ref(root), "K": kids})
     pdf.set(root, {"Type": Name("StructTreeRoot"), "K": Ref(docel), "ParentTree": {"Nums": [0, [Ref(n) for n in pels]]}})
@@ -75,8 +72,8 @@ def build():
         {"page_count": 1, "pages": [e]})
 
     # glyphs outside the tree (running heads and feet) go above or below the content, by where they stand
-    paras2 = [(20, 200, ["Paragraph A of the page", "second line of A"]), (20, 140, ["Paragraph B in the", "middle of it"]), (20, 100, ["Paragraph C near the", "bottom of the page"])]
-    pdf, c, bl, arts = tagged_page(paras2, [2, 0, 1], extra_untagged=[(20, 280, "Running head", 10), (20, 15, "Running foot", 10)])
+    paras2 = [(20, 200, ["Paragraph A of the page", "second line of A here", "and a third line of A"]), (20, 140, ["Paragraph B in the", "middle of the page", "with three lines too"]), (20, 80, ["Paragraph C near the", "bottom of the page", "and its last line"])]
+    pdf, c, bl, arts = tagged_page(paras2, [2, 0, 1], extra_untagged=[(20, 280, "Head", 10), (20, 15, "Foot", 10)])
     blocks = [arts[0], bl[2], bl[0], bl[1], arts[1]]
     add("structure/untagged-head-and-foot", ["option.structure", "block"], [R_TREE, "docs/text-layout.md (Structure tree: glyphs the tree does not list are placed above the content when their centre is in the top 24% of the page, otherwise below)"], pdf,
         {"page_count": 1, "pages": [page_expect(c, blocks, glyphs=False, used_structure_tree=True)]})

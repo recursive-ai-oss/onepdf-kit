@@ -100,9 +100,15 @@ internal sealed class ExtractOperation : IOperation
     {
         string jsonText = PdfExtractionJson.ToJson(pages, json);
         w.WritePropertyName("extraction");
-        w.WriteRawValue(jsonText);
+        using (JsonDocument parsed = JsonDocument.Parse(jsonText))
+        {
+            // The indented form spans lines; the protocol carries one line per answer, so it is re-emitted compactly.
+            parsed.RootElement.WriteTo(w);
+        }
         if (Bool(args, "raw"))
         {
+            w.WriteString("jsonFormat", PdfExtractionJson.Format);
+            w.WriteNumber("jsonVersion", PdfExtractionJson.Version);
             w.WriteString("jsonText", jsonText);
             using var ms = new MemoryStream();
             PdfExtractionJson.Write(ms, pages, json);
@@ -120,6 +126,7 @@ internal sealed class ExtractOperation : IOperation
         {
             w.WriteStartObject();
             w.WriteNumber("glyphCount", p.Glyphs.Count);
+            w.WriteString("text", p.Text);
             w.WriteStartArray("glyphs");
             foreach (PdfTextGlyph g in p.Glyphs)
             {
@@ -137,6 +144,19 @@ internal sealed class ExtractOperation : IOperation
                 w.WriteNumber("ascent", Round(g.Ascent));
                 w.WriteNumber("descent", Round(g.Descent));
                 w.WriteNumber("size", Round(g.Size));
+                (double ax, double ay) = g.Matrix.Apply(0.25, 0.5);
+                w.WriteStartArray("applied");
+                w.WriteNumberValue(Round(ax));
+                w.WriteNumberValue(Round(ay));
+                w.WriteEndArray();
+                if (Bool(args, "withText"))
+                {
+                    // WithText returns a copy: same geometry, other text.
+                    PdfTextGlyph copy = g.WithText("*");
+                    w.WriteString("copyText", copy.Text);
+                    w.WriteBoolean("copySameMatrix", copy.Matrix.Equals(g.Matrix) && copy.Advance == g.Advance && copy.RenderMode == g.RenderMode);
+                }
+
                 w.WriteBoolean("clipped", g.IsClipped);
                 w.WriteNumber("fillColor", g.FillColor);
                 (double ox, double oy) = g.Origin;

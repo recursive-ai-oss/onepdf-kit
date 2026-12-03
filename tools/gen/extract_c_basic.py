@@ -117,3 +117,8 @@ def build():
     for via, row in (("extractor", "extractor"), ("try-create", "extractor"), ("extractor-document", "extractor")):
         e = {"page_count": 3, "extractor_page_count": 3, "pages": pages if via != "extractor-document" else docpages}
         add(f"api/{via}", [row, "page"] + (["document"] if via == "extractor-document" else []), [R_9_10], pdf, e, args={"via": via}, requires=["extract:extractor"])
+
+    # input that is not a PDF is refused with the format category, whichever entry point is used
+    for via in ("page", "document", "extractor"):
+        add(f"api/not-a-pdf-{via}", ["page" if via == "page" else ("document" if via == "document" else "extractor")], ["docs/adapter-protocol.md (error categories)"], b"This is not a PDF file.\n",
+            {"status": "error", "category": "format"}, args={"via": via}, requires=["extract:extractor"] if via == "extractor" else [])

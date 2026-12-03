@@ -54,6 +54,8 @@ def build():
         c.bt(); c.tf(H, 20); c.Tm(0.866, 0.5, -0.5, 0.866, 50, 40); c.rgb(1, 0, 0); c.Tj("Quad"); c.et()
         c.bt(); c.tf(H, 14); c.Td(150, 150); c.gray(0.5); c.Tj("Ab"); c.et()
     pdf, c = one_page(f, box=(0, 0, 300, 200))
+    add("glyph/copy-with-text", ["glyph", "actualtext"], ["PdfTextGlyph.WithText: a copy with other text and the same geometry (XML documentation)"], pdf,
+        {"page_count": 1, "pages": [{"glyphs": [{"copy_text": "*"} for _ in c.glyphs]}]}, args={"withText": True})
     add("glyph/members-origin-quad", ["glyph"], ["docs/text-layout.md (the producer: matrix, ascent 0.9, descent -0.2, quad corners bottom-left, bottom-right, top-right, top-left before the matrix)", R_9_4],
         pdf, {"page_count": 1, "pages": [{"glyphs": glyph_list(c, extras=True), "glyph_count": len(c.glyphs)}]})
 
@@ -187,7 +189,7 @@ def build():
         for g in e["glyphs"]:
             if g["span"]:
                 # the box of a span's glyphs is judged in actualtext/span-glyph-geometry; these cases judge text and spans
-                for k in ("matrix", "advance", "bounds"):
+                for k in ("matrix", "advance", "bounds", "applied"):
                     g.pop(k)
         add(label, rows, refs, pdf, {"page_count": 1, "pages": [e]}, args=opt_args(opts) if opts else None, witness=witness)
         return pdf, c, full

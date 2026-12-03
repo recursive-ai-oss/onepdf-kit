@@ -200,6 +200,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       59.0,
+       176.0
+      ],
       "span": 0,
       "actualText": null
      },

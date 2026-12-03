@@ -1,0 +1,38 @@
+{
+ "id": "own:extract/modes/option-mode-layout",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "docs/text-layout.md (Plain text modes) (PdfPageText.Text is the text of the mode in the options)"
+ ],
+ "tags": [
+  "feature:extract.mode.layout"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "options": {
+    "mode": "layout"
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "page_text": "Name                Qty       Price\nApples              12        3.40\nPears               7         2.95\n    indented by four cells\nback at the margin"
+   }
+  ]
+ }
+}

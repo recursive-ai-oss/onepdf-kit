@@ -137,6 +137,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       23.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -164,6 +168,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       29.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -191,6 +199,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       35.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -218,6 +230,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       41.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -245,6 +261,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       47.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -272,6 +292,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       53.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -299,6 +323,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       59.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -326,6 +354,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       62.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -353,6 +385,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       68.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -380,6 +416,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       74.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -407,6 +447,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       80.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -434,6 +478,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       83.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -461,6 +509,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       89.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -488,6 +540,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       95.0,
+       156.0
+      ],
       "clipped": false
      },
      {
@@ -515,6 +571,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       101.0,
+       156.0
+      ],
       "clipped": false
      }
     ]

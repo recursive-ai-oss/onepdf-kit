@@ -179,7 +179,7 @@ def opt_args(opts, **kw):
     return a
 
 
-GROUPS = ["extract_c_basic", "extract_c_options", "extract_c_unicode", "extract_c_glyph", "extract_c_order", "extract_c_script"]
+GROUPS = ["extract_c_basic", "extract_c_options", "extract_c_unicode", "extract_c_glyph", "extract_c_order", "extract_c_script", "extract_c_misc", "extract_c_forms"]
 
 
 def cases() -> list[Spec]:

@@ -1,0 +1,97 @@
+{
+ "id": "own:extract/type3/tounicode",
+ "suite": "extract",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 9.6.5, 9.10.3 (ToUnicode of a Type 3 font)"
+ ],
+ "tags": [
+  "feature:extract.type3",
+  "feature:extract.glyph",
+  "feature:extract.word"
+ ],
+ "requires": [
+  "extract"
+ ],
+ "provenance": {
+  "generator": "tools/gen/extract_*.py: every content stream is written by the generator, which records the glyphs each text operator shows (ISO 32000-2 9.3, 9.4) and the words, lines and blocks the author builds",
+  "witness": "see docs/suite-extract.md: where a case says so, pdftotext 26.01.0 and pdfium (pypdfium2 5.9.0) read the same bytes and agree on the words (build.py --witness)"
+ },
+ "operation": {
+  "type": "extract",
+  "input": {
+   "file": "input.pdf"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "page_count": 1,
+  "pages": [
+   {
+    "width": 300,
+    "height": 200,
+    "used_structure_tree": false,
+    "text": "Ж中 xéЖ",
+    "blocks": [
+     {
+      "role": "body",
+      "table": false,
+      "bounds": [
+       20.0,
+       147.6,
+       63.2,
+       160.8
+      ],
+      "lines": [
+       {
+        "text": "Ж中 xéЖ",
+        "direction": "ltr",
+        "vertical": false,
+        "cells": [
+         0
+        ],
+        "bounds": [
+         20.0,
+         147.6,
+         63.2,
+         160.8
+        ],
+        "words": [
+         {
+          "text": "Ж中",
+          "bounds": [
+           20.0,
+           147.6,
+           34.4,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": [
+           0,
+           1
+          ]
+         },
+         {
+          "text": "xéЖ",
+          "bounds": [
+           41.6,
+           147.6,
+           63.2,
+           160.8
+          ],
+          "visible": true,
+          "glyphs": [
+           3,
+           4,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

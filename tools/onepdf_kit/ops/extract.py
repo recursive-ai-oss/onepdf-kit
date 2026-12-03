@@ -51,16 +51,16 @@ def norm_text(s: str) -> str:
 
 def _glyph(i, e, a, extra, where):
     for k, v in e.items():
-        if k in ("fontGroup", "span"):
+        if k in ("fontGroup", "span", "copy_text"):
             continue
-        src = extra if k in ("actualText", "ascent", "descent", "origin", "quad", "clipped", "fillColor") else a
+        src = extra if k in ("actualText", "ascent", "descent", "origin", "quad", "clipped", "fillColor", "applied") else a
         if src is None:
             return f"{where}: glyph {i} {k}: the answer has no such member"
         got = src.get(k)
         if k in ("size", "advance", "ascent", "descent"):
             if not near(v, got):
                 return f"{where}: glyph {i} {k}: expected {v}, got {got!r} (text {a.get('text')!r})"
-        elif k in ("matrix", "bounds", "origin", "quad"):
+        elif k in ("matrix", "bounds", "origin", "quad", "applied"):
             if not seq_near(v, got):
                 return f"{where}: glyph {i} {k}: expected {v}, got {got!r} (text {a.get('text')!r})"
         elif got != v:
@@ -87,6 +87,10 @@ def _glyphs(exp, act, extras, where, groups):
                 return f"{where}: glyph {i}: font group {e['fontGroup']} has font ids {fmap[e['fontGroup']]} and {fid}"
             if rmap.setdefault(fid, e["fontGroup"]) != e["fontGroup"]:
                 return f"{where}: glyph {i}: font id {fid} stands for groups {rmap[fid]} and {e['fontGroup']}"
+        if "copy_text" in e:
+            ex = extras[i] if extras and i < len(extras) else {}
+            if ex.get("copyText") != e["copy_text"] or ex.get("copySameMatrix") is not True:
+                return f"{where}: glyph {i}: WithText gave {ex.get('copyText')!r} (same geometry: {ex.get('copySameMatrix')}), expected {e['copy_text']!r} with the same geometry"
         if "span" in e:
             s = extras[i]["span"] if extras else None
             if (e["span"] == 0) != (s == 0):
@@ -253,6 +257,8 @@ def _page(i, e, resp, groups):
         d = _blocks(e["blocks"], a.get("blocks"), where)
         if d:
             return d
+    if "page_text" in e and norm_text(extra.get("text", "")) != norm_text(e["page_text"]):
+        return f"{where}: PdfPageText.Text: expected {e['page_text']!r}, got {extra.get('text')!r}"
     if "glyph_count" in extra or "glyph_count" in e:
         if "glyph_count" in e and extra.get("glyphCount") != e["glyph_count"]:
             return f"{where}: expected {e['glyph_count']} glyphs kept, got {extra.get('glyphCount')}"
@@ -312,6 +318,8 @@ def judge(case, resp) -> str | None:
             return f"page {i}: ReadGlyphs: expected {e['count']} glyphs {e['text']!r}, got {got!r}"
     if "json_form" in exp:
         spec = exp["json_form"]
+        if resp.get("jsonFormat") != "onepdf.extraction" or resp.get("jsonVersion") != 1:
+            return f"PdfExtractionJson.Format/Version: got {resp.get('jsonFormat')!r} {resp.get('jsonVersion')!r}"
         for key in ("jsonText", "jsonWritten"):
             if key in resp:
                 d = _form(resp[key], spec.get("indented", False), key)

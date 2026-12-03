@@ -74,7 +74,9 @@ def glyph_json(g: G, text: str) -> dict:
 def glyph_extras(g: G) -> dict:
     x, y = g.matrix[4], g.matrix[5]
     q = g.box()
-    return {"ascent": -0.0 + (0.9 if not g.vertical else 0.9), "descent": -0.2 if not g.vertical else -0.2,
+    from .extract_sim import apply
+    ax, ay = apply(g.matrix, 0.25, 0.5)
+    return {"applied": [r3(ax), r3(ay)], "ascent": -0.0 + (0.9 if not g.vertical else 0.9), "descent": -0.2 if not g.vertical else -0.2,
             "origin": [r3(x), r3(y)], "quad": [r3(v) for p in q for v in p], "clipped": g.clipped,
             "fillColor": g.color}
 

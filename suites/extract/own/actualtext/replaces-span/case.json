@@ -129,6 +129,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       23.0,
+       176.0
+      ],
       "span": 0,
       "actualText": null
      },
@@ -157,6 +161,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       29.0,
+       176.0
+      ],
       "span": 0,
       "actualText": null
      },
@@ -224,6 +232,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       50.0,
+       176.0
+      ],
       "span": 0,
       "actualText": null
      },
@@ -252,6 +264,10 @@
       "visible": true,
       "mcid": -1,
       "fontGroup": 0,
+      "applied": [
+       53.0,
+       176.0
+      ],
       "span": 0,
       "actualText": null
      }
