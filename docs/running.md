@@ -11,7 +11,9 @@ bin/kit run --adapter onepdf-csharp [--suite s]... [--filter text]...
 bin/kit deviations --adapter A [--from-results FILE --category library-bug|intended --reason TEXT | --reason-from-detail]
 bin/kit parity --adapter A --against B [--a-file F] [--b-file F]
 bin/kit features [args]                              runs tools/features/features.py with the same arguments
-python3 tools/gen/build.py [--suite s] [--write|--check|--witness]
+python3 tools/gen/build.py [--suite s] [--write|--check]
+$KIT_CACHE/venv/bin/python tools/gen/build.py --witness      qpdf, pdfium and libtiff read every generated file (needs fetch-tools.sh)
+python3 tools/record/syntax_seeds.py --source <testdata dir> [--write|--check]   the seed cases
 ```
 
 - `--suite` and `--filter` repeat. A filter keeps the cases whose id contains the text; with a filter the run is

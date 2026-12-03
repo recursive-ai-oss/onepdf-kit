@@ -1,0 +1,28 @@
+{
+ "id": "own:syntax/text-string/encode-mixed-scripts",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.9.2.2 (text string type) and Annex D.2 (PDFDocEncoding): a text string encodes as PDFDocEncoding or as UTF-16BE with a byte-order mark and reads back as the same text"
+ ],
+ "tags": [
+  "feature:cos.string.text"
+ ],
+ "requires": [
+  "text_string"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "text_string",
+  "args": {
+   "encode": "مرحبا hello שלום"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "round_trip": "مرحبا hello שלום"
+ }
+}

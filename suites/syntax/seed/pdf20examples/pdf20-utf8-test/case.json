@@ -1,0 +1,903 @@
+{
+ "id": "seed:syntax/pdf20examples/pdf20-utf8-test",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/pdf20examples/pdf20-utf8-test.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "a7ca717ef062df0a65e58487d26358c81424b76084a2000ca1c74b9e5776b7a1",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    25
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Lang": {
+       "string_text": "en-UK"
+      },
+      "MarkInfo": {
+       "dict": {
+        "Marked": true
+       }
+      },
+      "OCProperties": {
+       "dict": {
+        "D": {
+         "dict": {
+          "OFF": [
+           {
+            "ref": [
+             3,
+             0
+            ]
+           },
+           {
+            "ref": [
+             4,
+             0
+            ]
+           }
+          ],
+          "Order": [
+           {
+            "ref": [
+             3,
+             0
+            ]
+           },
+           {
+            "ref": [
+             4,
+             0
+            ]
+           }
+          ]
+         }
+        },
+        "OCGs": [
+         {
+          "ref": [
+           3,
+           0
+          ]
+         },
+         {
+          "ref": [
+           4,
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "Outlines": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "PageLabels": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "PageMode": {
+       "name": "UseOutlines"
+      },
+      "Pages": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "StructTreeRoot": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      },
+      "ViewerPreferences": {
+       "dict": {
+        "DisplayDocTitle": true
+       }
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Author": {
+       "string_text": "Peter Wyatt"
+      },
+      "CreationDate": {
+       "string_text": "D:20211230134641+11'00'"
+      },
+      "Creator": {
+       "string_text": "By hand"
+      },
+      "ModDate": {
+       "string_text": "D:20211230134824+11'00'"
+      },
+      "Producer": {
+       "string_text": "By hand"
+      },
+      "Subject": {
+       "string_text": "PDF 2.0 UTF-8 test file"
+      },
+      "Title": {
+       "string_text": "表ポあA鷗ŒéＢ逍Üßªąñ丂㐀𠀀"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Name": {
+       "string_text": "Layer 1"
+      },
+      "Type": {
+       "name": "OCG"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Name": {
+       "string_text": "گچپژ"
+      },
+      "Type": {
+       "name": "OCG"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Nums": [
+       0,
+       {
+        "dict": {
+         "P": {
+          "string_text": "Prefix"
+         },
+         "S": {
+          "name": "r"
+         },
+         "Type": {
+          "name": "PageLabel"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         13,
+         0
+        ]
+       }
+      ],
+      "ParentTree": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "ParentTreeNextKey": 1,
+      "Type": {
+       "name": "StructTreeRoot"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 3,
+      "First": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       69,
+       769,
+       0
+      ],
+      "Next": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "PDF 2.0 with UTF-8 test file"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       69,
+       717,
+       0
+      ],
+      "Next": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "‪‪test‪"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Dest": [
+       {
+        "ref": [
+         12,
+         0
+        ]
+       },
+       {
+        "name": "XYZ"
+       },
+       69,
+       736,
+       0
+      ],
+      "Parent": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "🌈️\n"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       {
+        "real": 595.32
+       },
+       {
+        "real": 841.92
+       }
+      ],
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "T1": {
+           "ref": [
+            16,
+            0
+           ]
+          }
+         }
+        },
+        "XObject": {
+         "dict": {
+          "Fm0": {
+           "ref": [
+            17,
+            0
+           ]
+          },
+          "Fm1": {
+           "ref": [
+            18,
+            0
+           ]
+          },
+          "Im0": {
+           "ref": [
+            19,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "StructParents": 0,
+      "Tabs": {
+       "name": "S"
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       {
+        "ref": [
+         20,
+         0
+        ]
+       },
+       {
+        "ref": [
+         21,
+         0
+        ]
+       },
+       {
+        "ref": [
+         22,
+         0
+        ]
+       },
+       {
+        "ref": [
+         23,
+         0
+        ]
+       },
+       {
+        "ref": [
+         24,
+         0
+        ]
+       }
+      ],
+      "P": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "S": {
+       "name": "Document"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Nums": [
+       0,
+       [
+        {
+         "ref": [
+          20,
+          0
+         ]
+        },
+        {
+         "ref": [
+          21,
+          0
+         ]
+        },
+        {
+         "ref": [
+          22,
+          0
+         ]
+        },
+        {
+         "ref": [
+          23,
+          0
+         ]
+        },
+        {
+         "ref": [
+          24,
+          0
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 705,
+       "sha256": "a9cf588a8e4ff9b6b506bda180dce2f0d076ecade09fa0759c2aa19c361ac1df"
+      },
+      "decoded": {
+       "length": 705,
+       "sha256": "a9cf588a8e4ff9b6b506bda180dce2f0d076ecade09fa0759c2aa19c361ac1df"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 17,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        72,
+        72
+       ],
+       "Matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "OC": {
+        "dict": {
+         "OCGs": {
+          "ref": [
+           3,
+           0
+          ]
+         },
+         "Type": {
+          "name": "OCMD"
+         }
+        }
+       },
+       "Resources": {
+        "dict": {}
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 29,
+       "sha256": "71b20825ad0d04dee7657d9ad6ee82d6939d4e995ac7dc6afc5e3575e0a26fde"
+      },
+      "decoded": {
+       "length": 29,
+       "sha256": "71b20825ad0d04dee7657d9ad6ee82d6939d4e995ac7dc6afc5e3575e0a26fde"
+      }
+     }
+    }
+   },
+   {
+    "number": 18,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BBox": [
+        0,
+        0,
+        72,
+        72
+       ],
+       "Matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "OC": {
+        "dict": {
+         "OCGs": {
+          "ref": [
+           4,
+           0
+          ]
+         },
+         "Type": {
+          "name": "OCMD"
+         }
+        }
+       },
+       "Resources": {
+        "dict": {}
+       },
+       "Subtype": {
+        "name": "Form"
+       },
+       "Type": {
+        "name": "XObject"
+       }
+      },
+      "raw": {
+       "length": 31,
+       "sha256": "5c2df7f3ddd5c7e1bb61548df7962709ef2f8d6fd7d3f773e2a34af3404f6e3d"
+      },
+      "decoded": {
+       "length": 31,
+       "sha256": "5c2df7f3ddd5c7e1bb61548df7962709ef2f8d6fd7d3f773e2a34af3404f6e3d"
+      }
+     }
+    }
+   },
+   {
+    "number": 19,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "BitsPerComponent": 8,
+       "ColorSpace": {
+        "name": "DeviceRGB"
+       },
+       "Filter": [
+        {
+         "name": "FlateDecode"
+        }
+       ],
+       "Height": 234,
+       "Subtype": {
+        "name": "Image"
+       },
+       "Type": {
+        "name": "XObject"
+       },
+       "Width": 468
+      },
+      "raw": {
+       "length": 7351,
+       "sha256": "07858eebf2e0cb900bc340086458838200718ba6ccc3bc629809d4498256cd0a"
+      },
+      "decoded": {
+       "length": 328536,
+       "sha256": "f51e2a32590166599ad8f9598fe24d7ac351766a26006f82f0a59b71ae61bc38"
+      }
+     }
+    }
+   },
+   {
+    "number": 20,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       0
+      ],
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "S": {
+       "name": "H1"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 21,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       1
+      ],
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "S": {
+       "name": "H2"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 22,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       2
+      ],
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "S": {
+       "name": "H3"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 23,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "K": [
+       3
+      ],
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "S": {
+       "name": "P"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   },
+   {
+    "number": 24,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "ActualText": {
+       "string_text": "PDF Association logo with UTF-8 via ActualText"
+      },
+      "Alt": {
+       "string_text": "PDF Association logo with UTF-8 AltText"
+      },
+      "K": [
+       4
+      ],
+      "P": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Pg": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "S": {
+       "name": "Figure"
+      },
+      "Type": {
+       "name": "StructElem"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

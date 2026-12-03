@@ -1,0 +1,30 @@
+ISO 32000-1/veraPDF test suite 6-8-3-3-t01-fail-b.pdf
+ISO 32000-2/veraPDF test suite 6-1-3-t04-fail-b.pdf
+Isartor test files/PDFA-1b/6.1 File structure/6.1.3 File trailer/isartor-6-1-3-t02-fail-a.pdf
+Isartor test files/PDFA-1b/6.9 Interactive Forms/isartor-6-9-t01-fail-a.pdf
+PDF_A-2a/6.2 Graphics/6.2.11 Fonts/6.2.11.7 Unicode character maps/6.2.11.7.3 Level A conformance/veraPDF test suite 6-2-11-7-3-t01-fail-b.pdf
+PDF_A-2a/6.2 Graphics/6.2.11 Fonts/6.2.11.7 Unicode character maps/6.2.11.7.3 Level A conformance/veraPDF test suite 6-2-11-7-3-t01-fail-d.pdf
+PDF_A-2a/6.2 Graphics/6.2.11 Fonts/6.2.11.7 Unicode character maps/6.2.11.7.3 Level A conformance/veraPDF test suite 6-2-11-7-3-t01-pass-a.pdf
+PDF_A-2b/6.1 File structure/6.1.12 Permissions/veraPDF test suite 6-1-12-t01-pass-a.pdf
+PDF_A-2b/6.5 Action/6.5.1 General/veraPDF test suite 6-5-1-t01-fail-g.pdf
+PDF_A-2u/6.2 Graphics/6.2.11 Fonts/6.2.11.7 Unicode character maps/6.2.11.7.2 Level A and Level U conformance/veraPDF test suite 6-2-11-7-2-t01-fail-f.pdf
+PDF_A-4/6.1 File structure/6.1.11 Permissions/veraPDF test suite 6-1-11-t01-pass-a.pdf
+PDF_A-4/6.2 Graphics/6.2.9 Transparency/veraPDF test suite 6-2-9-t06-fail-d.pdf
+PDF_A-4e/6.9 Embedded files/veraPDF test suite 6-9-t01-pass-a.pdf
+PDF_UA-1/7.18 Annotations/7.18.1 General/7.18.1-t01-pass-a.pdf
+PDF_UA-1/7.18 Annotations/7.18.1 General/7.18.1-t03-pass-f.pdf
+PDF_UA-1/7.18 Annotations/7.18.5 Links/7.18.5-t01-pass-b.pdf
+PDF_UA-1/7.2 Text/7.2-t24-fail-a.pdf
+PDF_UA-1/7.2 Text/7.2-t24-pass-a.pdf
+PDF_UA-1/7.3 Graphics/7.3-t01-fail-a.pdf
+PDF_UA-1/7.3 Graphics/7.3-t01-pass-a.pdf
+PDF_UA-1/7.3 Graphics/7.3-t01-pass-b.pdf
+PDF_UA-1/7.9 Notes and references/7.9-t01-fail-a.pdf
+PDF_UA-1/7.9 Notes and references/7.9-t01-fail-b.pdf
+PDF_UA-1/7.9 Notes and references/7.9-t01-pass-a.pdf
+PDF_UA-2/8.2 Logical structure/8.2.5 Additional requirements for specific structure types/8.2.5.28 Figure/8.2.5.28.2 Figure properties/8.2.5.28.2-t01-fail-a.pdf
+PDF_UA-2/8.2 Logical structure/8.2.5 Additional requirements for specific structure types/8.2.5.28 Figure/8.2.5.28.2 Figure properties/8.2.5.28.2-t01-pass-a.pdf
+PDF_UA-2/8.2 Logical structure/8.2.5 Additional requirements for specific structure types/8.2.5.28 Figure/8.2.5.28.2 Figure properties/8.2.5.28.2-t01-pass-b.pdf
+PDF_UA-2/8.2 Logical structure/8.2.5 Additional requirements for specific structure types/8.2.5.28 Figure/8.2.5.28.2 Figure properties/8.2.5.28.2-t01-pass-c.pdf
+PDF_UA-2/8.8 Intra-document destinations/8.8-t01-fail-a.pdf
+PDF_UA-2/8.8 Intra-document destinations/8.8-t02-fail-a.pdf

@@ -1,0 +1,59 @@
+{
+ "id": "own:syntax/open/stream-two-revisions",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure): the same bytes give the same document whatever they are read from",
+  "ISO 32000-2 7.5.6 (incremental updates)"
+ ],
+ "tags": [
+  "feature:open.path",
+  "feature:open.bytes",
+  "feature:open.stream"
+ ],
+ "requires": [
+  "open_summary",
+  "open_summary:stream"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "open_summary",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "source": "stream"
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "object_count": 6,
+  "page_count": 2,
+  "revisions": 2,
+  "catalog": {
+   "Type": {
+    "name": "Catalog"
+   },
+   "Pages": {
+    "ref": [
+     2,
+     0
+    ]
+   }
+  },
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   },
+   "Prev": 263
+  }
+ }
+}

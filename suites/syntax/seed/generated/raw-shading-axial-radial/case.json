@@ -1,0 +1,561 @@
+{
+ "id": "seed:syntax/generated/raw-shading-axial-radial",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/generated/pdf/raw-shading-axial-radial.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "e8fa453ffbea9bec309974f0bfe36ea86514e63b123c09bfd19afd0e7a2f73c3",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    17
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 2,
+      "Kids": [
+       {
+        "ref": [
+         14,
+         0
+        ]
+       },
+       {
+        "ref": [
+         16,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BaseFont": {
+       "name": "Helvetica"
+      },
+      "Encoding": {
+       "name": "WinAnsiEncoding"
+      },
+      "Subtype": {
+       "name": "Type1"
+      },
+      "Type": {
+       "name": "Font"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C0": [
+       1,
+       0,
+       0
+      ],
+      "C1": [
+       0,
+       0,
+       1
+      ],
+      "Domain": [
+       0,
+       1
+      ],
+      "FunctionType": 2,
+      "N": 1
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C0": [
+       1,
+       1,
+       0
+      ],
+      "C1": [
+       0,
+       {
+        "real": 0.6
+       },
+       0
+      ],
+      "Domain": [
+       0,
+       1
+      ],
+      "FunctionType": 2,
+      "N": 1
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "C0": [
+       0,
+       {
+        "real": 0.6
+       },
+       0
+      ],
+      "C1": [
+       0,
+       0,
+       {
+        "real": 0.5
+       }
+      ],
+      "Domain": [
+       0,
+       1
+      ],
+      "FunctionType": 2,
+      "N": 2
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Bounds": [
+       {
+        "real": 0.4
+       }
+      ],
+      "Domain": [
+       0,
+       1
+      ],
+      "Encode": [
+       0,
+       1,
+       0,
+       1
+      ],
+      "FunctionType": 3,
+      "Functions": [
+       {
+        "ref": [
+         5,
+         0
+        ]
+       },
+       {
+        "ref": [
+         6,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Domain": [
+        0,
+        1,
+        0,
+        1
+       ],
+       "FunctionType": 4,
+       "Range": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ]
+      },
+      "raw": {
+       "length": 28,
+       "sha256": "60f7c33ca64867a8a8f9dd119a64a960775e88e7be8bd91630671fe13d1fc063"
+      },
+      "decoded": {
+       "length": 28,
+       "sha256": "60f7c33ca64867a8a8f9dd119a64a960775e88e7be8bd91630671fe13d1fc063"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "ColorSpace": {
+       "name": "DeviceRGB"
+      },
+      "Coords": [
+       72,
+       0,
+       272,
+       0
+      ],
+      "Extend": [
+       true,
+       true
+      ],
+      "Function": {
+       "ref": [
+        4,
+        0
+       ]
+      },
+      "ShadingType": 2
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Background": [
+       {
+        "real": 0.9
+       },
+       {
+        "real": 0.9
+       },
+       {
+        "real": 0.9
+       }
+      ],
+      "ColorSpace": {
+       "name": "DeviceRGB"
+      },
+      "Coords": [
+       400,
+       600,
+       10,
+       420,
+       590,
+       70
+      ],
+      "Extend": [
+       false,
+       true
+      ],
+      "Function": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "ShadingType": 3
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "ColorSpace": {
+       "name": "DeviceRGB"
+      },
+      "Domain": [
+       0,
+       1,
+       0,
+       1
+      ],
+      "Function": {
+       "ref": [
+        8,
+        0
+       ]
+      },
+      "Matrix": [
+       200,
+       0,
+       0,
+       120,
+       72,
+       450
+      ],
+      "ShadingType": 1
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "BBox": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "ColorSpace": {
+       "name": "DeviceRGB"
+      },
+      "Coords": [
+       0,
+       0,
+       100,
+       100
+      ],
+      "Extend": [
+       false,
+       false
+      ],
+      "Function": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "ShadingType": 2
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 190,
+       "sha256": "47afeeadc0bd6a49e6fd7a099766fa6938552c973f924c8e1ee074060a4adcbf"
+      },
+      "decoded": {
+       "length": 190,
+       "sha256": "47afeeadc0bd6a49e6fd7a099766fa6938552c973f924c8e1ee074060a4adcbf"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        },
+        "Shading": {
+         "dict": {
+          "Ax": {
+           "ref": [
+            9,
+            0
+           ]
+          },
+          "Ax2": {
+           "ref": [
+            12,
+            0
+           ]
+          },
+          "Fn": {
+           "ref": [
+            11,
+            0
+           ]
+          },
+          "Rad": {
+           "ref": [
+            10,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 15,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {},
+      "raw": {
+       "length": 87,
+       "sha256": "f26ffa2fa6e177d32cfeeaa5fe87f16ac73751cb3c838e0e8be226e988f2a099"
+      },
+      "decoded": {
+       "length": 87,
+       "sha256": "f26ffa2fa6e177d32cfeeaa5fe87f16ac73751cb3c838e0e8be226e988f2a099"
+      }
+     }
+    }
+   },
+   {
+    "number": 16,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        15,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       612,
+       792
+      ],
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {
+        "Font": {
+         "dict": {
+          "F1": {
+           "ref": [
+            3,
+            0
+           ]
+          }
+         }
+        },
+        "Shading": {
+         "dict": {
+          "Ax": {
+           "ref": [
+            9,
+            0
+           ]
+          },
+          "Ax2": {
+           "ref": [
+            12,
+            0
+           ]
+          },
+          "Fn": {
+           "ref": [
+            11,
+            0
+           ]
+          },
+          "Rad": {
+           "ref": [
+            10,
+            0
+           ]
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

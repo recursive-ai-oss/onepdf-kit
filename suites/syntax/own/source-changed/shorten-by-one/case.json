@@ -1,0 +1,32 @@
+{
+ "id": "own:syntax/source-changed/shorten-by-one",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "A file opened by path whose length changed since open raises the source-changed error instead of returning other bytes (PdfSourceChangedException: Open, 'a file or seekable stream whose length changed since open throws')"
+ ],
+ "tags": [
+  "feature:open.error.sourcechanged"
+ ],
+ "requires": [
+  "source_changed"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "source_changed",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "mutation": "shorten-by-one",
+   "object": 5
+  }
+ },
+ "expect": {
+  "status": "error",
+  "category": "source_changed"
+ }
+}

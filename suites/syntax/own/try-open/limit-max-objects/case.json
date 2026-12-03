@@ -1,0 +1,37 @@
+{
+ "id": "own:syntax/try-open/limit-max-objects",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "A bound the caller sets (a limit on the number of objects) is checked before the work: the open fails with the limit error"
+ ],
+ "tags": [
+  "feature:open.tryopen",
+  "feature:open.error.limit"
+ ],
+ "requires": [
+  "try_open",
+  "try_open:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "try_open",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "source": "bytes",
+   "limits": {
+    "MaxObjects": 8
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "opened": false,
+  "category": "limit"
+ }
+}

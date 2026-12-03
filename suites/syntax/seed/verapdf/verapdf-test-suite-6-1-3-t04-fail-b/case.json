@@ -1,0 +1,437 @@
+{
+ "id": "seed:syntax/verapdf/verapdf-test-suite-6-1-3-t04-fail-b",
+ "suite": "syntax",
+ "origin": "collection",
+ "refs": [
+  "ISO 32000-2 7.5 (file structure) and 7.3 (objects): the objects of the file as qpdf reads them"
+ ],
+ "tags": [
+  "feature:cos.stream.read",
+  "feature:open.path",
+  "feature:xref.table"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "source": "testdata/verapdf/ISO 32000-2/veraPDF test suite 6-1-3-t04-fail-b.pdf of the C# project (copied unmodified, see SOURCE.md)",
+  "sha256": "08ec23ebcc0598f1235d2ca10df49af364ea371c1c2105ed6079c65354233586",
+  "expectation": "qpdf 12.3.2 --json=2 (tools/gen/witness.py); no library under test was consulted"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    15
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Metadata": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Outlines": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "OutputIntents": [
+       {
+        "ref": [
+         4,
+         0
+        ]
+       }
+      ],
+      "PageMode": {
+       "name": "UseOutlines"
+      },
+      "Pages": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "PieceInfo": {
+       "dict": {
+        "pdfa_Name": {
+         "dict": {
+          "LastModified": {
+           "string_text": "D:20201220180732+03'00"
+          },
+          "Private": {
+           "dict": {
+            "NewFeature": {
+             "dict": {
+              "Feature1": true,
+              "Feature2": false
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "Type": {
+       "name": "Catalog"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Subtype": {
+        "name": "XML"
+       },
+       "Type": {
+        "name": "Metadata"
+       }
+      },
+      "raw": {
+       "length": 882,
+       "sha256": "c758453fd1edf89a65fc104599ed4eb185199a142e3107fdbd81d8ca8f359113"
+      },
+      "decoded": {
+       "length": 882,
+       "sha256": "c758453fd1edf89a65fc104599ed4eb185199a142e3107fdbd81d8ca8f359113"
+      }
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 6,
+      "First": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Type": {
+       "name": "Outlines"
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "DestOutputProfile": {
+       "ref": [
+        7,
+        0
+       ]
+      },
+      "Info": {
+       "string_text": "RGB"
+      },
+      "OutputConditionIdentifier": {
+       "string_text": "Apple RGB"
+      },
+      "S": {
+       "name": "GTS_PDFA1"
+      },
+      "Type": {
+       "name": "OutputIntent"
+      }
+     }
+    }
+   },
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 1,
+      "Kids": [
+       {
+        "ref": [
+         8,
+         0
+        ]
+       }
+      ],
+      "Type": {
+       "name": "Pages"
+      }
+     }
+    }
+   },
+   {
+    "number": 6,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Count": 5,
+      "First": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Last": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        3,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "veraPDF test suite: 6-1-3-t04-fail-b"
+      }
+     }
+    }
+   },
+   {
+    "number": 7,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "N": 3
+      },
+      "raw": {
+       "length": 282,
+       "sha256": "a9155fec7ddccf0422530f943ad728d37c3cfcd13bed3251f471fc53cea06793"
+      },
+      "decoded": {
+       "length": 552,
+       "sha256": "94559b531a2481650e1bcfb8fbf4295e6d315f6ebf3660b9ad6ea96d3c8f8b82"
+      }
+     }
+    }
+   },
+   {
+    "number": 8,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Contents": {
+       "ref": [
+        11,
+        0
+       ]
+      },
+      "CropBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "MediaBox": [
+       0,
+       0,
+       500,
+       500
+      ],
+      "Parent": {
+       "ref": [
+        5,
+        0
+       ]
+      },
+      "Resources": {
+       "dict": {}
+      },
+      "Type": {
+       "name": "Page"
+      }
+     }
+    }
+   },
+   {
+    "number": 9,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "clause 6-1-3"
+      }
+     }
+    }
+   },
+   {
+    "number": 10,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected message: The Info key is absent in the trailer dictionary while the PieceInfo entry is present in the document catalog dictionary"
+      }
+     }
+    }
+   },
+   {
+    "number": 11,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "FlateDecode"
+       }
+      },
+      "raw": {
+       "length": 37,
+       "sha256": "fd547aa6975913b964d6bc21888b1ca7741cd24c0aa402045303da68e5936fd2"
+      },
+      "decoded": {
+       "length": 36,
+       "sha256": "4d6eb19dfbbcf2236df6961a618df2b43badc05bd9b2cbe9abf746376bc91815"
+      }
+     }
+    }
+   },
+   {
+    "number": 12,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        9,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "topic 04"
+      }
+     }
+    }
+   },
+   {
+    "number": 13,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        10,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        14,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "expected result: fail"
+      }
+     }
+    }
+   },
+   {
+    "number": 14,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Next": {
+       "ref": [
+        13,
+        0
+       ]
+      },
+      "Parent": {
+       "ref": [
+        6,
+        0
+       ]
+      },
+      "Prev": {
+       "ref": [
+        12,
+        0
+       ]
+      },
+      "Title": {
+       "string_text": "instance b"
+      }
+     }
+    }
+   }
+  ]
+ }
+}
