@@ -1,0 +1,141 @@
+{
+ "id": "own:syntax/header/version-catalog-in-object-stream",
+ "suite": "syntax",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-1 7.7.2, Table 28 (document catalog, /Version) and ISO 32000-2 Table 29: the catalog's version is the document's when it is later than the header's"
+ ],
+ "tags": [
+  "feature:xref.version"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    1,
+    7
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 1,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Catalog"
+      },
+      "Pages": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "Version": {
+       "name": "1.7"
+      }
+     }
+    }
+   },
+   {
+    "number": 2,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Pages"
+      },
+      "Kids": [
+       {
+        "ref": [
+         3,
+         0
+        ]
+       }
+      ],
+      "Count": 1
+     }
+    }
+   },
+   {
+    "number": 3,
+    "generation": 0,
+    "value": {
+     "dict": {
+      "Type": {
+       "name": "Page"
+      },
+      "Parent": {
+       "ref": [
+        2,
+        0
+       ]
+      },
+      "MediaBox": [
+       0,
+       0,
+       200,
+       200
+      ],
+      "Resources": {
+       "dict": {}
+      }
+     }
+    }
+   },
+   {
+    "number": 4,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Type": {
+        "name": "ObjStm"
+       },
+       "N": 3,
+       "First": 14,
+       "Filter": {
+        "name": "FlateDecode"
+       },
+       "Length": 130
+      },
+      "raw": {
+       "length": 130,
+       "sha256": "3e1372f4502837c448356f8150e897c5ce4846bd215413acb1802370836dcdec"
+      },
+      "decoded": {
+       "length": 163,
+       "sha256": "87970ba97ae2f3dff5ce77f67845585e78060d5615159267a7d54588289ef7bf"
+      },
+      "filters": [
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

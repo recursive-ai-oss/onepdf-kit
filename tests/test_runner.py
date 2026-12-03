@@ -130,6 +130,18 @@ class CanonTests(unittest.TestCase):
         self.assertIsNone(canon.differ(s("b"), s("b")))
         self.assertIn("decoded", canon.differ(s("b"), s("c")))
 
+    def test_access_judge_checks_order_types_and_every_answer(self):
+        from onepdf_kit.ops import access
+        qs = [{"at": [5], "call": "keys"}, {"at": [5], "call": "int", "key": "A", "default": 0}, {"at": [5], "call": "get", "key": "A"}]
+        c = Case(id="x", suite="syntax", origin="own", op="access", operation={"type": "access", "input": INPUT, "args": {"queries": qs}},
+                 expect={"status": "ok", "answers": [["B", "A"], 3, {"real": 3.5}]}, base=ROOT, requires=["access"], tags=[])
+        ok = {"status": "ok", "answers": [["B", "A"], 3, {"real": 3.5}]}
+        self.assertIsNone(access.judge(c, ok))
+        self.assertIsNotNone(access.judge(c, dict(ok, answers=[["A", "B"], 3, {"real": 3.5}])))
+        self.assertIsNotNone(access.judge(c, dict(ok, answers=[["B", "A"], {"real": 3.0}, {"real": 3.5}])))   # an integer is not a real
+        self.assertIsNotNone(access.judge(c, dict(ok, answers=[["B", "A"], 3, 3])))
+        self.assertIsNotNone(access.judge(c, dict(ok, answers=[["B", "A"], 3])))
+
 
 class CaseFilesTests(unittest.TestCase):
     def test_every_committed_case_loads_and_builds_its_request(self):

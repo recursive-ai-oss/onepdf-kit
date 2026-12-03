@@ -1,0 +1,72 @@
+{
+ "id": "own:filters/parms/abbreviated-dct-is-undecoded",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.7 (inline images), Table 6 and Table 91: the abbreviations of the filter names and of /DecodeParms"
+ ],
+ "tags": [
+  "feature:filters.parms",
+  "feature:filters.image"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": {
+        "name": "DCT"
+       },
+       "Length": 206
+      },
+      "raw": {
+       "length": 206,
+       "sha256": "7a886c6c8c7895d82b02dbbbcd5e755ac695d7b15f193068fde4c56085b92012"
+      },
+      "decoded": {
+       "length": 206,
+       "sha256": "7a886c6c8c7895d82b02dbbbcd5e755ac695d7b15f193068fde4c56085b92012"
+      },
+      "filters": [
+       "DCTDecode"
+      ],
+      "undecoded_filter": "DCTDecode"
+     }
+    }
+   }
+  ]
+ }
+}

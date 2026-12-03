@@ -1,0 +1,77 @@
+{
+ "id": "own:filters/parms/abbreviated-and-full-names-mixed",
+ "suite": "filters",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.9.7 (inline images), Table 6 and Table 91: the abbreviations of the filter names and of /DecodeParms"
+ ],
+ "tags": [
+  "feature:filters.parms",
+  "feature:filters.chain"
+ ],
+ "requires": [
+  "dump"
+ ],
+ "provenance": {
+  "generator": "tools/gen (written from the ISO 32000-2 clauses in refs; every byte is chosen by the generator)",
+  "witness": "qpdf 12.3.2 reads every object, stored and decoded stream bytes as constructed (build.py --witness)"
+ },
+ "operation": {
+  "type": "dump",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    5,
+    5
+   ]
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "version": "1.7",
+  "trailer": {
+   "Size": 6,
+   "Root": {
+    "ref": [
+     1,
+     0
+    ]
+   }
+  },
+  "objects": [
+   {
+    "number": 5,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": [
+        {
+         "name": "AHx"
+        },
+        {
+         "name": "FlateDecode"
+        }
+       ],
+       "Length": 141
+      },
+      "raw": {
+       "length": 141,
+       "sha256": "b06e5e52e3b6853c32b3936adc90d320c388d35d6619c9d0cff04a049892f5fb"
+      },
+      "decoded": {
+       "length": 672,
+       "sha256": "648db97f4af1ed32d9821c4aee5aacd4a5deedcae8ae2d1676f98e5faacbf736"
+      },
+      "filters": [
+       "ASCIIHexDecode",
+       "FlateDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
