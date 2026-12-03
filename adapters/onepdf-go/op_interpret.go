@@ -99,14 +99,6 @@ func opInterpret(c *call) result {
 	return res
 }
 
-func argBool(args map[string]json.RawMessage, key string) bool {
-	var b bool
-	if raw, ok := args[key]; ok {
-		_ = json.Unmarshal(raw, &b)
-	}
-	return b
-}
-
 func num(v float64) any {
 	if math.IsNaN(v) || math.IsInf(v, 0) {
 		return nil
