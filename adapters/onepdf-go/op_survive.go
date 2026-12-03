@@ -133,7 +133,7 @@ func opSurvive(c *call) result {
 			_, _ = f.DefaultValue()
 		}
 	}
-	rep := sign.Verify(doc)
+	rep, _ := sign.Verify(doc)
 	if rep != nil {
 		sigs = len(rep.Signatures)
 	}
