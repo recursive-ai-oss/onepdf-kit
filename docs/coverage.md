@@ -55,7 +55,7 @@ matching cases and a row marked `unmapped` has none.
 | write | 33 | 32 | 0 | 0 | 1 |
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
-| create | 55 | 54 | 1 | 0 | 0 |
+| create | 55 | 55 | 0 | 0 | 0 |
 | fonts | 35 | 34 | 0 | 0 | 1 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 50 | 48 | 0 | 0 | 2 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 17 | 16 | 0 | 0 | 1 |
 | layoutaccess | 6 | 6 | 0 | 0 | 0 |
 | hyphenation | 6 | 6 | 0 | 0 | 0 |
-| **total** | 718 | 693 | 9 | 1 | 15 |
+| **total** | 718 | 694 | 8 | 1 | 15 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -89,7 +89,7 @@ matching cases and a row marked `unmapped` has none.
 | interpret | 70 | 61 | 8 | 1 | 0 |
 | pages | 23 | 23 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
-| create | 54 | 53 | 1 | 0 | 0 |
+| create | 54 | 54 | 0 | 0 | 0 |
 | fonts | 34 | 34 | 0 | 0 | 0 |
 | annotate | 29 | 29 | 0 | 0 | 0 |
 | sign | 48 | 48 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ matching cases and a row marked `unmapped` has none.
 | structure | 13 | 13 | 0 | 0 | 0 |
 | layout | 143 | 143 | 0 | 0 | 0 |
 | hyphenation | 6 | 6 | 0 | 0 | 0 |
-| **total** | 718 | 693 | 9 | 1 | 15 |
+| **total** | 718 | 694 | 8 | 1 | 15 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -550,7 +550,7 @@ matching cases and a row marked `unmapped` has none.
 | create.writer.links | Link annotations to a URI or to a named destination, with a structure element and a description | `PdfStreamPageBuilder.AddLink`, `PdfStreamPageBuilder.AddLinkToDestination` | create | readback+qpdf+mutool | covered | own:create/writer/link-uri |
 | create.writer.outline | Bookmarks by level, page and top; named destinations; page-label ranges | `PdfDocumentWriter.AddBookmark`, `PdfDocumentWriter.BookmarkCount`, `PdfDocumentWriter.AddNamedDestination`, `PdfDocumentWriter.AddPageLabelRange` | create | readback+qpdf+mutool | covered | own:create/writer/bookmarks-and-destinations, own:create/writer/outline-level-skipping-is-refused, own:create/writer/outline-levels-and-destinations, own:create/writer/outline-page-out-of-range-is-refused |
 | create.writer.structure | A structure tree while writing: elements and nesting, options, role map, tagged content on a page, the current element, bookmark and destination elements | `PdfDocumentWriter.BeginStructureElement`, `PdfDocumentWriter.EndStructureElement`, `PdfDocumentWriter.CurrentStructureElement`, `PdfDocumentWriter.MapRole`, `PdfDocumentWriter.SetBookmarkElement`, `PdfDocumentWriter.SetDestinationElement`, `PdfStreamPageBuilder.BeginTaggedContent`, `PdfStructureElement.*`, `PdfStructureElementOptions.*`, `PdfStructureAttributes.*` | create | readback+qpdf+verapdf | covered | own:create/writer/structure-attributes-and-explicit-end, own:create/writer/structure-bookmark-and-destination-elements, own:create/writer/structure-elements-nest-and-carry-options, own:create/writer/structure-end-without-begin-is-refused, own:create/writer/structure-role-map |
-| create.writer.diagnostics | Diagnostics gathered while writing | `PdfDocumentWriter.Diagnostics` | create | readback | partial | own:create/writer/diagnostics-start-empty |
+| create.writer.diagnostics | Diagnostics gathered while writing | `PdfDocumentWriter.Diagnostics` | create | readback | covered | own:create/writer/diagnostics-character-outside-the-encoding, own:create/writer/diagnostics-clean-document-has-none, own:create/writer/diagnostics-damaged-png-chunk-is-dropped, own:create/writer/diagnostics-glyph-missing-from-embedded-font, own:create/writer/diagnostics-several-notes-keep-their-order, own:create/writer/diagnostics-start-empty |
 
 ## fonts: font programs, embedding, ToUnicode, substitution and the Fonts package
 
