@@ -97,11 +97,11 @@ class SimpleFont(Font):
         elif enc:
             d["Encoding"] = Name(enc)
         if self.flags is not None:
-            d["FontDescriptor"] = pdf.add({"Type": Name("FontDescriptor"), "FontName": Name(self.base), "Flags": self.flags,
+            d["FontDescriptor"] = Ref(pdf.add({"Type": Name("FontDescriptor"), "FontName": Name(self.base), "Flags": self.flags,
                                            "FontBBox": [-100, -250, 1000, 900], "ItalicAngle": 0, "Ascent": 900, "Descent": -200,
-                                           "CapHeight": 700, "StemV": 80})
+                                           "CapHeight": 700, "StemV": 80}))
         if self.tounicode is not None:
-            d["ToUnicode"] = pdf.stream({}, cmap_to_unicode(self.tounicode, 1, self.tu_ranges, self.tu_style))
+            d["ToUnicode"] = Ref(pdf.stream({}, cmap_to_unicode(self.tounicode, 1, self.tu_ranges, self.tu_style)))
         d.update(self.extra)
         return pdf.add(d)
 
@@ -141,16 +141,16 @@ class CidFont(Font):
         desc = {"Type": Name("FontDescriptor"), "FontName": Name(self.base), "Flags": 4 if self.embed else 6,
                 "FontBBox": [0, -200, 1000, 900], "ItalicAngle": 0, "Ascent": 900, "Descent": -200, "CapHeight": 700, "StemV": 80}
         if self.embed:
-            desc["FontFile2"] = pdf.stream({"Length1": len(self.embed)}, self.embed, flate=True)
+            desc["FontFile2"] = Ref(pdf.stream({"Length1": len(self.embed)}, self.embed, flate=True))
         cidfont = {"Type": Name("Font"), "Subtype": Name(self.subtype), "BaseFont": Name(self.base),
                    "CIDSystemInfo": {"Registry": self.registry, "Ordering": self.ordering, "Supplement": 0},
-                   "FontDescriptor": pdf.add(desc), "DW": self.dw}
+                   "FontDescriptor": Ref(pdf.add(desc)), "DW": self.dw}
         if self.subtype == "CIDFontType2":
             cidfont["CIDToGIDMap"] = Name("Identity") if self.cid_to_gid is None else self.cid_to_gid
         d = {"Type": Name("Font"), "Subtype": Name("Type0"), "BaseFont": Name(self.base),
              "Encoding": Name(self.cmap), "DescendantFonts": [Ref(pdf.add(cidfont))]}
         if self.tounicode is not None:
-            d["ToUnicode"] = pdf.stream({}, cmap_to_unicode(self.tounicode, self.tu_width, None, self.tu_style))
+            d["ToUnicode"] = Ref(pdf.stream({}, cmap_to_unicode(self.tounicode, self.tu_width, None, self.tu_style)))
         return pdf.add(d)
 
 
@@ -189,7 +189,7 @@ class Type3Font(Font):
              "Resources": {}}
         if self.tounicode is not None:
             from .extract_pdf import cmap_to_unicode as cm
-            d["ToUnicode"] = pdf.stream({}, cm(self.tounicode, 1))
+            d["ToUnicode"] = Ref(pdf.stream({}, cm(self.tounicode, 1)))
         return pdf.add(d)
 
 

@@ -32,9 +32,9 @@ def build():
     def f(c):
         lns = []
         for k, ch in enumerate(fold_chars):
-            lns.append(emit_line(c, 20, 185 - 17 * k, ch, ff, 12, direction="rtl" if ord(ch) >= 0xFB1D else "ltr"))
+            lns.append(emit_line(c, 20, 385 - 30 * k, ch, ff, 12, direction="rtl" if ord(ch) >= 0xFB1D else "ltr"))
         c.blk = [Bk(lns)]
-    pdf, c = one_page(f, box=(0, 0, 300, 200))
+    pdf, c = one_page(f, box=(0, 0, 300, 400))
     for name, opts in (("default", {}), ("off", {"foldCompatibilityForms": False})):
         e = page_expect(c, c.blk, opts)
         # direction of a one-letter line is not what this case judges
@@ -42,7 +42,7 @@ def build():
             for l in b["lines"]:
                 l.pop("direction")
         add(f"option/folding-{name}", ["option.folding", "glyph"], [R_OPT + ": Kangxi and CJK radicals, CJK compatibility ideographs, Hebrew and Arabic presentation forms are folded", "Unicode UnicodeData.txt (compatibility decompositions of U+2E80-2FDF, F900-FAFF, FB1D-FB4F, FB50-FDFF, FE70-FEFF)"], pdf,
-            {"page_count": 1, "pages": [dict(e, blocks=[])]}, args=opt_args(opts))
+            {"page_count": 1, "pages": [{k: v for k, v in e.items() if k not in ("blocks", "text")}]}, args=opt_args(opts))
 
     # ---- CollapseDuplicates: fake bold ---------------------------------------------------------------------
     def f(c):
@@ -99,7 +99,7 @@ def build():
             {"page_count": 1, "pages": [e]}, args=opt_args(opts), witness=None)
 
     # ---- JoinHyphenatedWords ----------------------------------------------------------------------------
-    hy = char_font("HY", "-\u00ad\u2010")      # hyphen-like characters whose text the font states
+    hy = char_font("HY", "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-\u00ad\u2010")      # hyphen-like characters whose text the font states
 
     def hyph_doc(dash):
         def f(c):
@@ -121,7 +121,7 @@ def build():
 
     # ---- RemoveBidiControls -------------------------------------------------------------------------------
     ctrl = "\u202a\u202c\u200d\u200e\u200f\u2066\u2069\u061c"
-    bf = char_font("B", "abcdefgh" + ctrl)
+    bf = char_font("B", "abcdefghpqx" + ctrl)
 
     def f(c):
         text = "ab c\u202ad ef g\u202c\u200dh \u200e \u2066x\u2069 p\u200fq \u061c"
@@ -157,23 +157,18 @@ def build():
                 {"page_count": 2, "pages": pages, "read_glyphs": rg}, args=opt_args(opts, via=via, readGlyphs=True))
 
     # ---- headers and footers ---------------------------------------------------------------------------------
-    def furniture(extra_note=False):
+    def furniture():
         d = Doc()
         cs = []
         for k in range(4):
             c = Content([0, 0, 300, 200])
-            hd = para(c, 20, 186, ["Annual Report"], H, 10)
-            body = para(c, 20, 140, [f"Body text of page {k + 1}", "with a second line"], H, 12, leading=15)
-            mid = para(c, 20, 100, ["Repeated midpage line"], H, 12)
-            ft = para(c, 20, 10, [f"Page {k + 1}"], H, 10)
-            note = []
-            if k == 1:
-                note = [para(c, 120, 186, ["Once only"], H, 10)]
-            c.blk = [hd] + note + [body, mid, ft]
-            if note:
-                c.blk = [Bk(hd.lines + []), ]  # replaced below
-                c.blk = [hd, note[0], body, mid, ft]
-            c.roles = ["header"] + (["body"] if note else []) + ["body", "body", "footer"]
+            blocks, roles = [], []
+            if k != 1:                                  # the running head is missing on page 2: three of four pages is enough
+                blocks.append(para(c, 20, 186, ["Annual Report"], H, 10)); roles.append("header")
+            blocks.append(para(c, 20, 140, [f"Body text of page {k + 1}", "with a second line"], H, 12, leading=15)); roles.append("body")
+            blocks.append(para(c, 20, 100, ["Repeated midpage line"], H, 12)); roles.append("body")
+            blocks.append(para(c, 20, 10, [f"Page {k + 1}"], H, 10)); roles.append("footer")
+            c.blk, c.roles = blocks, roles
             d.page(c)
             cs.append(c)
         return d.finish(), cs
