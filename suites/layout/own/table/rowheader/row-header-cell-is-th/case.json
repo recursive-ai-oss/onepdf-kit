@@ -1,0 +1,236 @@
+{
+ "id": "own:layout/table/rowheader/row-header-cell-is-th",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Tables: a row-header cell is tagged TH with row scope; header-row cells are TH with /Scope /Column; spans become /ColSpan and /RowSpan"
+ ],
+ "tags": [
+  "feature:layouttable.rowheader"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "table": {
+        "columns": [
+         {
+          "constant": 40
+         },
+         {
+          "constant": 40
+         }
+        ],
+        "cell_padding": 0,
+        "rows": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "A",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "row_header"
+             ]
+            ]
+           },
+           {
+            "text": {
+             "content": "B",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "C",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "row_header"
+             ]
+            ]
+           },
+           {
+            "text": {
+             "content": "D",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "header": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "x",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           },
+           {
+            "text": {
+             "content": "y",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "struct": {
+     "type": "TH",
+     "count": 4
+    }
+   },
+   {
+    "struct": {
+     "type": "TD",
+     "count": 2
+    }
+   },
+   {
+    "th_scope": {
+     "scope": "Row",
+     "count": 2
+    }
+   },
+   {
+    "th_scope": {
+     "scope": "Column",
+     "count": 2
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

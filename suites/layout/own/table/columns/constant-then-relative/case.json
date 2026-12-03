@@ -1,0 +1,207 @@
+{
+ "id": "own:layout/table/columns/constant-then-relative",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Tables: Widths. Constant columns keep their width; automatic columns take the widest content of their cells when there is room; relative columns share what the automatic ones leave by weight, never below their narrowest content"
+ ],
+ "tags": [
+  "feature:layouttable.columns"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "width",
+         100
+        ]
+       ],
+       "table": {
+        "columns": [
+         {
+          "constant": 40
+         },
+         {
+          "relative": 1
+         },
+         {
+          "relative": 1
+         }
+        ],
+        "cell_padding": 0,
+        "rows": [
+         {
+          "cells": [
+           {
+            "text": {
+             "content": "A",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "cell_background",
+              "#cccccc"
+             ]
+            ]
+           },
+           {
+            "text": {
+             "content": "B",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "cell_background",
+              "#ff0000"
+             ]
+            ]
+           },
+           {
+            "text": {
+             "content": "C",
+             "format": [
+              [
+               "font_size",
+               10
+              ],
+              [
+               "line_height",
+               1.0
+              ]
+             ]
+            },
+            "cell": [
+             [
+              "cell_background",
+              "#00ff00"
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "fill": {
+     "bbox": [
+      0,
+      0,
+      40,
+      10
+     ],
+     "color": "#cccccc"
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      40,
+      0,
+      70,
+      10
+     ],
+     "color": "#ff0000"
+    }
+   },
+   {
+    "fill": {
+     "bbox": [
+      70,
+      0,
+      100,
+      10
+     ],
+     "color": "#00ff00"
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

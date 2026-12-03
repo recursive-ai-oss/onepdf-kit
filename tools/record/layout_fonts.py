@@ -121,6 +121,17 @@ markClass u0301 <anchor 0 800> @TOP;
 feature mark { pos base [u0065 u0061 u006F] <anchor 300 700> mark @TOP; } mark;
 """
     out["kit-hb-mark.ttf"] = build("Kit Mark", "Regular", 400, False, lambda c: 0 if c == 0x301 else 600, latin() + [0x301], mark_feat)
+    locl_feat = """
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn DEU;
+feature locl {
+    script latn;
+    language DEU;
+    sub u0073 by s.de;
+} locl;
+"""
+    out["kit-locl.ttf"] = build("Kit Locl", "Regular", 400, False, lambda c: 500, latin(), locl_feat, {"s.de": 300})
     out["kit-collection.ttc"] = collection([out["kit-mono-regular.ttf"], out["kit-mono-bold.ttf"]])
     out["kit-color.ttf"] = color_font()
     out["red-8x8.png"] = png(8, 8, (255, 0, 0))

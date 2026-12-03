@@ -1,0 +1,64 @@
+{
+ "id": "own:layout/fonts/default/embedded-as-a-subset",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Fonts: text is shaped and embedded as a subset of the glyphs used (ISO 32000-2 9.6.4, a six-letter tag and a plus sign)"
+ ],
+ "tags": [
+  "feature:layouttext.fonts.default"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {},
+  "args": {
+   "document": {
+    "fonts": {},
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "AB",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "subset_fonts": {
+     "names": [
+      "LiberationSans"
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

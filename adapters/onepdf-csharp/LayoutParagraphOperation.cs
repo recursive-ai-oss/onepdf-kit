@@ -72,10 +72,26 @@ internal sealed class LayoutParagraphOperation : IOperation
         var spans = new List<TextSpan>();
         foreach (JsonElement s in a.GetProperty("spans").EnumerateArray())
         {
-            spans.Add(new TextSpan(s.GetProperty("text").GetString()!, s.TryGetProperty("style", out JsonElement st) ? Style(st) : new TextStyle()));
+            string spanText = s.GetProperty("text").GetString()!;
+            if (s.TryGetProperty("repeat", out JsonElement rep))
+            {
+                // A long text without a long case file: the text repeated n times.
+                spanText = string.Concat(Enumerable.Repeat(spanText, rep.GetInt32()));
+            }
+
+            spans.Add(new TextSpan(spanText, s.TryGetProperty("style", out JsonElement st) ? Style(st) : null));
         }
 
-        var para = new TextParagraph(spans);
+        TextParagraph para;
+        try
+        {
+            para = new TextParagraph(spans);
+        }
+        catch (ArgumentException e)
+        {
+            throw new OperationError("other", "ArgumentException: " + e.Message);
+        }
+
         if (a.TryGetProperty("paragraph", out JsonElement pp))
         {
             foreach (JsonProperty p in pp.EnumerateObject())
