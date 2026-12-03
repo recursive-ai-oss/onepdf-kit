@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"bytes"
 	"encoding/base64"
 	"encoding/hex"
@@ -196,6 +197,44 @@ func (s *lcDocSpec) produce(route string, id []byte) ([]byte, []layout.Diagnosti
 		opts = append(opts, layout.WithViewerPreferences(lcViewerPreferences(vp)))
 	}
 	opts = append(opts, layout.WithWriterOptions(wo...))
+	save := lcSaveOptions(lcObj(s.args["save"]))
+	switch route {
+	case "pdf_document", "pdf_document_save":
+		doc, diags, err := d.doc.PDF(opts...)
+		if err != nil {
+			return nil, diags, err
+		}
+		var buf bytes.Buffer
+		if route == "pdf_document_save" {
+			err = doc.Save(&buf, save...)
+		} else {
+			err = doc.Save(&buf, onepdf.WithDocumentID(lcDocumentID))
+		}
+		return buf.Bytes(), diags, err
+	case "render_document":
+		target, err := onepdf.New(onepdf.WithEditing())
+		if err != nil {
+			return nil, nil, err
+		}
+		if err := target.InsertBlankPage(0, 100, 100); err != nil {
+			return nil, nil, err
+		}
+		before := target.PageCount()
+		diags, err := d.doc.AppendTo(target, opts...)
+		if err != nil {
+			return nil, diags, err
+		}
+		s.pages = target.PageCount() - before
+		var buf bytes.Buffer
+		err = target.Save(&buf, onepdf.WithDocumentID(lcDocumentID))
+		return buf.Bytes(), diags, err
+	case "save_options":
+		opts = append(opts, layout.WithSaveOptions(save...))
+		route = "bytes"
+	}
+	if len(save) > 0 {
+		opts = append(opts, layout.WithSaveOptions(save...))
+	}
 	switch route {
 	case "bytes", "stream", "path":
 		var buf bytes.Buffer
@@ -238,11 +277,6 @@ func opLayoutDoc(c *call) result {
 	return lcRun(func() result {
 		a := lcArgs(c)
 		spec := &lcDocSpec{desc: lcObj(a["document"]), after: lcArr(a["after"]), args: a, inputs: lcInputs(c)}
-		if lcHas(a, "save") {
-			if o := lcStr(a["output"]); o == "" || o == "save_options" || o == "pdf_document_save" {
-				lcFail("conformance save not yet available (save options)")
-			}
-		}
 		route := lcStr(a["output"])
 		if route == "" {
 			route = "bytes"
@@ -457,4 +491,74 @@ func lcModel(s *lcDocSpec) map[string]any {
 			"debug": lcBool(lcUnwrap(s.desc["debug"])) || lcBool(opts["debug"]), "table_of_contents": toc},
 		"pages": pages,
 	}
+}
+
+// lcSaveOptions reads the core save options of a case. A PDF/A save is not
+// available yet.
+func lcSaveOptions(m map[string]any) []onepdf.SaveOption {
+	var o []onepdf.SaveOption
+	for _, k := range sortedKeys(m) {
+		v := m[k]
+		switch k {
+		case "pdf_a":
+			lcFail("PDF/A save in flight")
+		case "pdf_ua":
+			ua := onepdf.PDFUAOptions{}
+			if sm := lcObj(v); sm != nil {
+				if lcStr(sm["part"]) == "part2" {
+					ua.Part = onepdf.PDFUA2
+				}
+				ua.Language = lcStr(sm["language"])
+			}
+			o = append(o, onepdf.WithPDFUA(ua))
+		case "compress_streams":
+			o = append(o, onepdf.WithCompressedStreams(lcBool(v)))
+		case "document_id":
+			b, err := hex.DecodeString(lcStr(v))
+			if err != nil {
+				lcFail("document id %v", v)
+			}
+			o = append(o, onepdf.WithDocumentID(b))
+		case "minimum_version":
+			o = append(o, onepdf.WithMinimumVersion(lcStr(v)))
+		case "use_object_streams":
+			o = append(o, onepdf.WithObjectStreams(lcBool(v)))
+		case "xref_format":
+			if lcStr(v) == "stream" {
+				o = append(o, onepdf.WithXRefFormat(onepdf.XRefStream))
+			} else {
+				o = append(o, onepdf.WithXRefFormat(onepdf.XRefTable))
+			}
+		case "encryption":
+			if lcStr(v) == "set" {
+				ne := lcObj(m["new_encryption"])
+				cipher := onepdf.CipherAES128
+				switch lcStr(ne["cipher"]) {
+				case "aes256":
+					cipher = onepdf.CipherAES256
+				case "rc4":
+					cipher = onepdf.CipherRC4
+				}
+				var eo []onepdf.EncryptOption
+				if p, has := ne["permissions"]; has && p != nil {
+					raw, _ := json.Marshal(p)
+					perm, err := parsePermissions(raw)
+					if err != nil {
+						lcFail("permissions %v", p)
+					}
+					eo = append(eo, onepdf.EncryptPermissions(perm))
+				}
+				if em, has := ne["encrypt_metadata"]; has && !lcBool(em) {
+					eo = append(eo, onepdf.EncryptClearMetadata())
+				}
+				o = append(o, onepdf.WithEncryption(cipher, lcStr(ne["user_password"]), lcStr(ne["owner_password"]), eo...))
+			} else if lcStr(v) == "remove" {
+				o = append(o, onepdf.WithoutEncryption())
+			}
+		case "new_encryption":
+		default:
+			lcFail("save option %s", k)
+		}
+	}
+	return o
 }

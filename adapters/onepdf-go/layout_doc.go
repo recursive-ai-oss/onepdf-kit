@@ -43,7 +43,7 @@ func lcCompose(desc map[string]any, inputs map[string][]byte) *lcDoc {
 		switch k {
 		case "fonts", "pages", "viewer_preferences":
 		case "print":
-			lcFail("print geometry")
+			d.Print = lcPrint(v)
 		case "direction":
 			d.Direction = lcDirection(lcStr(v))
 		case "default_text_style":
@@ -164,7 +164,7 @@ func (b *lcBuilder) section(p map[string]any) *layout.Section {
 			st := b.styleList(v)
 			style = &st
 		case "print":
-			lcFail("print geometry")
+			s.Print = lcPrint(v)
 		}
 	}
 	if s.Size == (layout.Size{}) {
@@ -266,4 +266,94 @@ func lcPalette(v any) layout.ColorPalette {
 	}
 	lcFail("palette %v", v)
 	return layout.PaletteDefault
+}
+
+// lcPrint reads print geometry: {"bleed", "slug", "bleed_sides", "slug_sides", "bleed_background", "crop_box", "art_box", "marks",
+// "<box>_color"} or the composer overload [bleed, slug, marks?] where each is a number or four sides.
+func lcPrint(v any) *layout.Print {
+	p := &layout.Print{}
+	sides := func(x any) layout.Insets {
+		if a, ok := x.([]any); ok && len(a) == 4 {
+			// left, bottom, right, top
+			return layout.Insets{Left: lcLen(a[0]), Bottom: lcLen(a[1]), Right: lcLen(a[2]), Top: lcLen(a[3])}
+		}
+		return layout.All(lcLen(x))
+	}
+	box := func(x any) *onepdf.Rect {
+		a := lcArr(x)
+		r := onepdf.Rect{Left: lcLen(a[0]), Bottom: lcLen(a[1]), Right: lcLen(a[2]), Top: lcLen(a[3])}
+		return &r
+	}
+	marks := func(x any) *onepdf.PrinterMarks {
+		m := lcObj(x)
+		pm := &onepdf.PrinterMarks{Crop: lcBool(m["crop_marks"]), Registration: lcBool(m["registration_marks"])}
+		if lcHas(m, "offset") {
+			pm.Offset = lcLen(m["offset"])
+		}
+		if lcHas(m, "length") {
+			pm.Length = lcLen(m["length"])
+		}
+		if lcHas(m, "registration_size") {
+			pm.Circle = lcLen(m["registration_size"])
+		}
+		if lcHas(m, "line_width") {
+			pm.LineWidth = lcLen(m["line_width"])
+		}
+		return pm
+	}
+	color := func(x any) *layout.BoxColor {
+		m := lcObj(x)
+		c := &layout.BoxColor{R: lcNum(m["red"]), G: lcNum(m["green"]), B: lcNum(m["blue"])}
+		if lcHas(m, "line_width") {
+			c.LineWidth = lcLen(m["line_width"])
+		}
+		if lcStr(m["style"]) == "dashed" {
+			for _, d := range lcArr(m["dash"]) {
+				c.Dash = append(c.Dash, lcNum(d))
+			}
+		}
+		return c
+	}
+	if a, ok := v.([]any); ok {
+		p.Bleed, p.Slug = sides(a[0]), layout.Insets{}
+		if len(a) > 1 {
+			p.Slug = sides(a[1])
+		}
+		if len(a) > 2 {
+			p.Marks = marks(a[2])
+			if !p.Marks.Crop && !p.Marks.Registration {
+				p.Marks = nil
+			}
+		}
+		return p
+	}
+	m := lcObj(v)
+	for _, k := range sortedKeys(m) {
+		x := m[k]
+		switch k {
+		case "bleed", "bleed_sides":
+			p.Bleed = sides(x)
+		case "slug", "slug_sides":
+			p.Slug = sides(x)
+		case "bleed_background":
+			p.NoBleedBackground = !lcBool(x)
+		case "crop_box":
+			p.CropBox = box(x)
+		case "art_box":
+			p.ArtBox = box(x)
+		case "marks":
+			p.Marks = marks(x)
+		case "crop_box_color":
+			p.CropColor = color(x)
+		case "bleed_box_color":
+			p.BleedColor = color(x)
+		case "trim_box_color":
+			p.TrimColor = color(x)
+		case "art_box_color":
+			p.ArtColor = color(x)
+		default:
+			lcFail("print setting %s", k)
+		}
+	}
+	return p
 }
