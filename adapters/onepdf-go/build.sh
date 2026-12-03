@@ -8,7 +8,7 @@ dir=$(cd "$(dirname "$0")" && pwd)
 out=${KIT_OUT:-$dir/../../out}/adapters/onepdf-go
 mkdir -p "$out"
 lib=$(cd "$ONEPDF_GO" && pwd)
-printf 'go 1.24\n\nuse (\n\t%s\n\t%s\n)\n' "$dir" "$lib" > "$out/go.work"
+printf "go 1.24\n\nuse (\n\t%s\n\t%s\n\t%s\n)\n" "$dir" "$lib" "$lib/fonts" > "$out/go.work"
 export GOWORK="$out/go.work" GOTOOLCHAIN=${GOTOOLCHAIN:-local}
 cd "$dir"
 exec go build -o "$out/adapter" .

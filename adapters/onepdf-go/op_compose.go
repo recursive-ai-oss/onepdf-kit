@@ -108,6 +108,13 @@ func opCompose(c *call) result {
 }
 
 func csFailureKind(err error) (string, bool) {
+	var fe *onepdf.FontEmbedError
+	if errors.As(err, &fe) {
+		if fe.Reason == onepdf.EmbedProgramForbidsEmbedding {
+			return "rights", true
+		}
+		return "other", true
+	}
 	if errors.Is(err, onepdf.ErrUnsupported) {
 		return "other", true
 	}
@@ -377,7 +384,50 @@ func (s *csScript) step(m map[string]any, rep map[string]any) error {
 			rep["measured"] = out
 		}
 	case "font", "font_source":
-		return csUnsupported("embedded fonts are the fonts unit's")
+		data, err := s.file(csStr(m, "file"))
+		if err != nil {
+			return err
+		}
+		face := 0
+		if csHas(m, "face_index") {
+			face = csInt(m, "face_index")
+		}
+		ff, err := onepdf.OpenFontFile(data, face)
+		if err != nil {
+			return err
+		}
+		var opts []onepdf.EmbedOption
+		if csHas(m, "subset") {
+			opts = append(opts, onepdf.WithSubsetting(csBool(m, "subset", true)))
+		}
+		if csHas(m, "base_font_name") {
+			opts = append(opts, onepdf.WithBaseFontName(csStr(m, "base_font_name")))
+		}
+		if csBool(m, "ignore_restrictions", false) {
+			opts = append(opts, onepdf.WithIgnoreEmbeddingRestrictions())
+		}
+		var f onepdf.CreatedFont
+		if s.w != nil {
+			f, err = s.w.AddFont(ff, opts...)
+		} else {
+			var d *onepdf.Document
+			if d, err = s.doc(m); err == nil {
+				f, err = d.AddFont(ff, opts...)
+			}
+		}
+		if err != nil {
+			return err
+		}
+		s.store(m, f)
+		rep["base_font"], rep["ascent"], rep["descent"] = f.BaseFontName(), f.Ascent(), f.Descent()
+		if csHas(m, "measure") {
+			var out []float64
+			for _, x := range m["measure"].([]any) {
+				mm := x.(map[string]any)
+				out = append(out, f.MeasureText(csStr(mm, "text"), csF(mm, "size")))
+			}
+			rep["measured"] = out
+		}
 	case "jpeg", "png", "raw_image":
 		return s.image(op, m, rep)
 	case "gradient":
@@ -927,7 +977,23 @@ func (s *csScript) call(b *onepdf.ContentBuilder, c map[string]any, step map[str
 	case "measure_text":
 		return b.MeasureText(csStr(c, "text")), b.Err()
 	case "glyph_run":
-		return nil, csUnsupported("glyph runs need an embedded font")
+		if err := need(2); err != nil {
+			return nil, err
+		}
+		var gl []onepdf.ShapedGlyph
+		for _, x := range c["glyphs"].([]any) {
+			g := x.(map[string]any)
+			sg := onepdf.ShapedGlyph{GID: csInt(g, "gid"), Cluster: csInt(g, "cluster"), Advance: csF(g, "advance")}
+			if csHas(g, "dx") {
+				sg.DX = csF(g, "dx")
+			}
+			if csHas(g, "dy") {
+				sg.DY = csF(g, "dy")
+			}
+			gl = append(gl, sg)
+		}
+		total := b.DrawGlyphRun(a[0], a[1], gl, csStr(c, "text"))
+		return total, b.Err()
 	case "begin_mc":
 		if csHas(c, "mcid") {
 			b.BeginMarkedContentID(csStr(c, "tag"), csInt(c, "mcid"))
