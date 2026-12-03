@@ -1,0 +1,124 @@
+{
+ "id": "own:layout/text/blockstyle/language",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Text: Text has Italic, LetterSpacing, Kerning, Ligatures, Feature, FontFamily and Language on the whole block",
+  "OpenType: the language system selects locl substitutions"
+ ],
+ "tags": [
+  "feature:layouttext.blockstyle"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "locl": {
+    "path": "suites/layout/fonts/kit-locl.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      },
+      {
+       "input": "locl",
+       "family": "Kit Locl"
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "ss",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "font_family",
+          "Kit Locl"
+         ],
+         [
+          "language",
+          "de"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "visual": {
+     "baseline": 8,
+     "chars": "ss",
+     "x": [
+      0,
+      3
+     ]
+    }
+   }
+  ],
+  "pages": 1
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "own:hyphenation/options/en-gb/left-min-and-right-min-swapped",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Words under 5 characters are not hyphenated; at least LeftMin letters stay before a hyphen and RightMin after it; all three are set through HyphenationOptions",
+  "package XML documentation of OnePdf.Hyphenation"
+ ],
+ "tags": [
+  "feature:hyphenation.options"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: every expected break point is computed by tools/gen/hyph_ref.py (Liang's algorithm) from the pattern files in tools/gen/data/hyphenation",
+  "witness": "construction: the reference applies the language's public pattern and exception files (hyph-utf8 commit 5684c0f) with the minimums the file's header states"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "breaks",
+   "language": "en-gb",
+   "words": [
+    "organisation",
+    "neighbourhood",
+    "hyphenation",
+    "development",
+    "characteristic",
+    "television",
+    "archaeology",
+    "photograph",
+    "colourful"
+   ],
+   "options": {
+    "left_min": 3,
+    "right_min": 2
+   }
+  }
+ },
+ "expect": {
+  "value": {
+   "language": "en-gb",
+   "left_min": 3,
+   "right_min": 2,
+   "breaks": {
+    "organisation": [
+     5,
+     8
+    ],
+    "neighbourhood": [
+     5,
+     9
+    ],
+    "hyphenation": [
+     6,
+     7
+    ],
+    "development": [
+     5,
+     7
+    ],
+    "characteristic": [
+     4,
+     6,
+     9,
+     12
+    ],
+    "television": [
+     4,
+     6
+    ],
+    "archaeology": [
+     6
+    ],
+    "photograph": [
+     3,
+     5
+    ],
+    "colourful": [
+     3,
+     6
+    ]
+   },
+   "min_word_length": 5
+  }
+ }
+}

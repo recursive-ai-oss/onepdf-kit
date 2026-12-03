@@ -1,0 +1,121 @@
+{
+ "id": "own:layout/doc/style/set-after-the-slots",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout.md, Default text style: page.DefaultTextStyle sets the style all text on those pages starts from and doc.DefaultTextStyle for every page; inheritance is field by field; a page's settings win over the document's; the line height multiple is 1.2 when nothing else is said"
+ ],
+ "tags": [
+  "feature:layoutdoc.defaulttextstyle"
+ ],
+ "requires": [
+  "layout_doc"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_doc*.py: the document and every expected value are written by the generator",
+  "witness": "construction from the test fonts' metrics and the documented page arithmetic; the file is read back with qpdf (--check, --json) and the kit's own reader; PDF/A and PDF/UA by veraPDF where a case says so"
+ },
+ "operation": {
+  "type": "layout_doc",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "serif": {
+    "path": "suites/layout/fonts/kit-serif.ttf"
+   },
+   "sym": {
+    "path": "suites/layout/fonts/kit-sym.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      },
+      {
+       "input": "serif",
+       "family": "Kit Serif"
+      },
+      {
+       "input": "sym",
+       "family": "Kit Sym"
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       100
+      ],
+      "margin": 0,
+      "content": {
+       "text": {
+        "content": "ab"
+       }
+      }
+     }
+    ],
+    "default_text_style": [
+     [
+      "font_size",
+      10
+     ],
+     [
+      "font_family",
+      "Kit Serif"
+     ]
+    ]
+   }
+  }
+ },
+ "expect": {
+  "pages": 1,
+  "checks": [
+   {
+    "text": {
+     "text": "ab",
+     "x0": 0,
+     "baseline": 9.0,
+     "x1": 10,
+     "run": true
+    }
+   }
+  ],
+  "overlap_ok": true
+ }
+}

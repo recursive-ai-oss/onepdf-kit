@@ -1,0 +1,167 @@
+{
+ "id": "own:layout/break/knuth-plass/text-opt-in",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Knuth-Plass line breaking",
+  "onepdf-csharp docs/layout-text.md, Knuth-Plass: opt in per text with OptimalLineBreaks (GreedyLineBreaks opts out), or for every text of the document"
+ ],
+ "tags": [
+  "feature:layouttext.linebreak.optimal"
+ ],
+ "requires": [
+  "layout"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   }
+  },
+  "args": {
+   "document": {
+    "fonts": {
+     "add": [
+      {
+       "input": "mono",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": false
+      },
+      {
+       "input": "mono_b",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": false
+      },
+      {
+       "input": "mono_i",
+       "family": "Kit Mono",
+       "weight": 400,
+       "italic": true
+      },
+      {
+       "input": "mono_bi",
+       "family": "Kit Mono",
+       "weight": 700,
+       "italic": true
+      }
+     ],
+     "default_family": "Kit Mono"
+    },
+    "pages": [
+     {
+      "size": [
+       200,
+       200
+      ],
+      "margin": 0,
+      "content": {
+       "decorate": [
+        [
+         "width",
+         72
+        ]
+       ],
+       "text": {
+        "content": "aa a aaaa aa a a a aaa aaa a aaa aaaaaa aaaaaa aaa aa aaaa aa aaaa aa aaaa aaa aaaaaa",
+        "format": [
+         [
+          "font_size",
+          10
+         ],
+         [
+          "line_height",
+          1.0
+         ],
+         [
+          "optimal_line_breaks"
+         ],
+         [
+          "justify"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "checks": [
+   {
+    "text": {
+     "text": "aa a aaaa aa",
+     "x0": 0,
+     "baseline": 8,
+     "x1": 72
+    }
+   },
+   {
+    "text": {
+     "text": "a a a aaa aaa",
+     "x0": 0,
+     "baseline": 18,
+     "x1": 72
+    }
+   },
+   {
+    "text": {
+     "text": "a aaa aaaaaa",
+     "x0": 0,
+     "baseline": 28,
+     "x1": 72
+    }
+   },
+   {
+    "text": {
+     "text": "aaaaaa aaa",
+     "x0": 0,
+     "baseline": 38,
+     "x1": 72
+    }
+   },
+   {
+    "text": {
+     "text": "aa aaaa aa",
+     "x0": 0,
+     "baseline": 48,
+     "x1": 72
+    }
+   },
+   {
+    "text": {
+     "text": "aaaa aa aaaa",
+     "x0": 0,
+     "baseline": 58,
+     "x1": 72
+    }
+   },
+   {
+    "text": {
+     "text": "aaa aaaaaa",
+     "x0": 0,
+     "baseline": 68
+    }
+   }
+  ],
+  "pages": 1,
+  "overlap_ok": false
+ }
+}

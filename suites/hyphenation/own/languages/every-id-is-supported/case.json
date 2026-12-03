@@ -1,0 +1,82 @@
+{
+ "id": "own:hyphenation/languages/every-id-is-supported",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md (Hyphenation patterns): Hyphenators.Languages lists the 26 bundled ids"
+ ],
+ "tags": [
+  "feature:hyphenation.languages"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py",
+  "witness": "spec: the statements of the library's public documentation (layout-text.md, Hyphenation patterns) and the packages' XML documentation"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "supported",
+   "tags": [
+    "en-us",
+    "en-gb",
+    "de-1996",
+    "de-1901",
+    "de-ch-1901",
+    "fr",
+    "es",
+    "it",
+    "nl",
+    "pt",
+    "pl",
+    "da",
+    "no",
+    "nb",
+    "nn",
+    "bg",
+    "sk",
+    "sl",
+    "lt",
+    "et",
+    "uk",
+    "gl",
+    "la",
+    "cy",
+    "ga",
+    "el-monoton"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "en-us": true,
+   "en-gb": true,
+   "de-1996": true,
+   "de-1901": true,
+   "de-ch-1901": true,
+   "fr": true,
+   "es": true,
+   "it": true,
+   "nl": true,
+   "pt": true,
+   "pl": true,
+   "da": true,
+   "no": true,
+   "nb": true,
+   "nn": true,
+   "bg": true,
+   "sk": true,
+   "sl": true,
+   "lt": true,
+   "et": true,
+   "uk": true,
+   "gl": true,
+   "la": true,
+   "cy": true,
+   "ga": true,
+   "el-monoton": true
+  }
+ }
+}

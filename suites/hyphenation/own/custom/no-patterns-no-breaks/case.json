@@ -1,0 +1,40 @@
+{
+ "id": "own:hyphenation/custom/no-patterns-no-breaks",
+ "suite": "hyphenation",
+ "origin": "own",
+ "refs": [
+  "F. M. Liang, Word Hy-phen-a-tion by Com-put-er (1983)",
+  "The TeXbook, appendix H (\\patterns, \\hyphenation)",
+  "package XML documentation of OnePdf.Hyphenation: PatternHyphenator.FromPatterns"
+ ],
+ "tags": [
+  "feature:hyphenation.custom"
+ ],
+ "requires": [
+  "hyphenate"
+ ],
+ "provenance": {
+  "generator": "tools/gen/hyph_cases.py: the patterns, exceptions, words and expected break points are written by the generator",
+  "witness": "construction: tools/gen/hyph_ref.py applies Liang's algorithm; the first example is worked by hand in the reference's self test"
+ },
+ "operation": {
+  "type": "hyphenate",
+  "args": {
+   "action": "custom",
+   "patterns": [],
+   "exceptions": [],
+   "words": [
+    "hyphenation",
+    "international"
+   ]
+  }
+ },
+ "expect": {
+  "value": {
+   "breaks": {
+    "hyphenation": [],
+    "international": []
+   }
+  }
+ }
+}

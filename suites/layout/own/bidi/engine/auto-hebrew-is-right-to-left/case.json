@@ -1,0 +1,99 @@
+{
+ "id": "own:layout/bidi/engine/auto-hebrew-is-right-to-left",
+ "suite": "layout",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/layout-text.md, Pipeline: Start and End follow the direction of that bidi paragraph, forced or taken from the first strong character (UAX #9 P2, P3)"
+ ],
+ "tags": [
+  "feature:layouttext.bidi"
+ ],
+ "requires": [
+  "layout_paragraph"
+ ],
+ "provenance": {
+  "generator": "tools/gen/layout_*.py: the document and every expected position are written by the generator",
+  "witness": "construction: the test fonts' metrics (tools/record/layout_fonts.py) and the documented box arithmetic; the kit's reader is cross-checked against pdftotext -bbox and pdfium (tests/test_layout_pdf.py)"
+ },
+ "operation": {
+  "type": "layout_paragraph",
+  "inputs": {
+   "mono": {
+    "path": "suites/layout/fonts/kit-mono-regular.ttf"
+   },
+   "mono_b": {
+    "path": "suites/layout/fonts/kit-mono-bold.ttf"
+   },
+   "mono_i": {
+    "path": "suites/layout/fonts/kit-mono-italic.ttf"
+   },
+   "mono_bi": {
+    "path": "suites/layout/fonts/kit-mono-bolditalic.ttf"
+   },
+   "sym": {
+    "path": "suites/layout/fonts/kit-sym.ttf"
+   }
+  },
+  "args": {
+   "fonts": {
+    "add": [
+     {
+      "input": "mono",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "input": "mono_b",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "input": "mono_i",
+      "family": "Kit Mono",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "input": "mono_bi",
+      "family": "Kit Mono",
+      "weight": 700,
+      "italic": true
+     },
+     {
+      "input": "sym",
+      "family": "Kit Sym"
+     }
+    ],
+    "default_family": "Kit Mono"
+   },
+   "empty_registry": true,
+   "width": 100,
+   "spans": [
+    {
+     "text": "אבג",
+     "style": {
+      "families": [
+       "Kit Mono",
+       "Kit Sym"
+      ],
+      "size": 10
+     }
+    }
+   ],
+   "paragraph": {
+    "direction": "auto",
+    "alignment": "start"
+   }
+  }
+ },
+ "expect": {
+  "lines": [
+   {
+    "text": "אבג",
+    "x": 88
+   }
+  ]
+ }
+}
