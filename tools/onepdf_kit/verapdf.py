@@ -40,6 +40,12 @@ class ReportError(RuntimeError):
     """veraPDF produced no usable report for a file (a PARSE failure, a crash, an unfinished job). The runner fails the case with this text."""
 
 
+class WrongPassword(ReportError):
+    """veraPDF 1.28.2 refused an AES-256 (R6) file as having an unknown or wrong password. The files are valid (qpdf and
+    the libraries open them with the empty user password); the tool rejects about 2 % of them, so the runner asks for the
+    output again (docs/running.md)."""
+
+
 @dataclass
 class Rule:
     clause: str
@@ -122,6 +128,8 @@ def validate(pdf: bytes, flavour: str) -> Report:
                                capture_output=True, timeout=300)
         xml = r.stdout.decode("utf-8", "replace")
         if "<validationReport" not in xml:
+            if _wrong_password(xml) and _is_r6(pdf):
+                raise WrongPassword("veraPDF reports an unknown or wrong password for an AES-256 (R6) file")
             raise ReportError(f"veraPDF gave no report ({r.returncode}): {(r.stderr or r.stdout)[:200]!r}")
         store.mkdir(parents=True, exist_ok=True)
         tmp = cached.with_suffix(f".{os.getpid()}.tmp")
@@ -130,6 +138,19 @@ def validate(pdf: bytes, flavour: str) -> Report:
     rep = parse(xml)
     _MEMO[key] = rep
     return rep
+
+
+def _wrong_password(xml: str) -> bool:
+    low = xml.lower()
+    return "password" in low and "encrypted" in low
+
+
+def _is_r6(pdf: bytes) -> bool:
+    """The standard handler's /Encrypt dictionary (never inside an object stream) names revision 6."""
+    i = pdf.rfind(b"/Standard")
+    if i < 0:
+        return False
+    return re.search(rb"/R\s*6(?![0-9])", pdf[max(0, i - 400):i + 600]) is not None
 
 
 def parse(xml: str) -> Report:

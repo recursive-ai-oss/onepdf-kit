@@ -23,6 +23,8 @@ adapter's standard error in `<adapter>.stderr.log`. The JSON is `onepdf-kit-resu
   passes, or that names no case in a full run).
 - `cases` lists every case that is not a pass. A passing case appears only in the counts. `features` counts
   statuses per `feature:<row>` tag, which `bin/kit features --results FILE` reads.
+- `witness_retries` lists the cases that were run again because veraPDF refused an AES-256 output as a wrong password (`id`, `attempts`,
+  `outcome`); see `running.md`.
 - A run exits non-zero when any case is `fail` or `stale`, or any case is `unsupported` without a deviation:
   declining a case is a result the adapter's list must own, like a failure.
 - `bin/kit parity --adapter A --against B` lists the cases B passes that A does not, minus A's recorded
