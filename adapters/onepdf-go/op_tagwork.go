@@ -10,9 +10,9 @@ import (
 
 	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/fonts"
-	"recursiveai.org/go/onepdf/text"
 	"recursiveai.org/go/onepdf/pdfa"
 	"recursiveai.org/go/onepdf/pdfua"
+	"recursiveai.org/go/onepdf/text"
 )
 
 // tag_work and struct_work (docs/suite-tagging.md, docs/suite-structure.md): one script engine. The kit sends

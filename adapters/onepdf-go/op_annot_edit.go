@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"recursiveai.org/go/onepdf"
-	"recursiveai.org/go/onepdf/redact"
 	"recursiveai.org/go/onepdf/device"
+	"recursiveai.org/go/onepdf/redact"
 )
 
 // annot_edit (docs/suite-annotate.md): open the document for editing, run a list of steps (write markup
