@@ -236,7 +236,7 @@ func (b *lcBuilder) image(spec map[string]any) layout.Element {
 	return im
 }
 
-func lcSvgLimit(l *layout.SvgLimits, name string, v int) {
+func lcSvgLimit(l *layout.SVGLimits, name string, v int) {
 	switch name {
 	case "max_document_bytes":
 		l.MaxBytes = v
@@ -282,9 +282,9 @@ func (b *lcBuilder) svg(spec map[string]any) layout.Element {
 	} else {
 		data = b.pictureBytes(spec)
 	}
-	var limits *layout.SvgLimits
+	var limits *layout.SVGLimits
 	if lim := lcObj(spec["limits"]); lim != nil {
-		l := layout.DefaultSvgLimits()
+		l := layout.DefaultSVGLimits()
 		for _, k := range sortedKeys(lim) {
 			lcSvgLimit(&l, k, lcInt(lim[k]))
 		}

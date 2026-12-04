@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io"
+	"recursiveai.org/go/onepdf/tag"
 	"strings"
 
 	"recursiveai.org/go/onepdf/layout"
@@ -327,8 +328,8 @@ func (b *lcBuilder) decorator(x *lcBoxer, name string, a []any) {
 	case "expand_height":
 		x.set(3, "expand", func(bx *layout.Box) { bx.ExpandHeight = true })
 	case "aside", "footnote", "title":
-		t := map[string]string{"aside": "Aside", "footnote": "FENote", "title": "Title"}[name]
-		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Type: t, Child: c} })
+		t := map[string]tag.Role{"aside": tag.Aside, "footnote": tag.FENote, "title": tag.Title}[name]
+		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Role: t, Child: c} })
 	case "heading":
 		lvl := lcInt(a[0])
 		out := len(a) > 1 && !lcBool(a[1])
@@ -428,11 +429,11 @@ func (b *lcBuilder) decorator(x *lcBoxer, name string, a []any) {
 				cp.Alt = t
 				return &cp
 			}
-			return layout.Tagged{Role: "Figure", Alt: t, Child: c}
+			return layout.Tagged{Role: tag.Figure, Alt: t, Child: c}
 		})
 	case "group":
-		r := lcStr(a[0])
-		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Type: r, Child: c} })
+		r, _ := tag.ParseRole(lcStr(a[0])) // an unknown name is the zero role, which Group refuses
+		x.wrap(func(c layout.Element) layout.Element { return layout.Group{Role: r, Child: c} })
 	case "language":
 		l := lcStr(a[0])
 		x.wrap(func(c layout.Element) layout.Element { return layout.Language{Tag: l, Child: c} })

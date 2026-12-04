@@ -229,7 +229,7 @@ func (s *lcDocSpec) produce(route string, id []byte) ([]byte, []layout.Diagnosti
 			return nil, nil, err
 		}
 		before := target.PageCount()
-		diags, err := d.doc.AppendTo(target, opts...)
+		diags, err := d.doc.AppendToDocument(target, opts...)
 		if err != nil {
 			return nil, diags, err
 		}

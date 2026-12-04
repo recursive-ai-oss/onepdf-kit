@@ -66,7 +66,8 @@ func opHyphenate(c *call) result {
 	case "supported":
 		m := map[string]any{}
 		for _, t := range a.Tags {
-			m[t] = hyphen.Supported(t)
+			_, ok := hyphen.Resolve(t)
+			m[t] = ok
 		}
 		return result{"value": m}
 	case "resolve":

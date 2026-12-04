@@ -315,9 +315,9 @@ func lcPrint(v any) *layout.Print {
 		}
 		return pm
 	}
-	color := func(x any) *layout.BoxColor {
+	color := func(x any) *onepdf.BoxColor {
 		m := lcObj(x)
-		c := &layout.BoxColor{R: lcNum(m["red"]), G: lcNum(m["green"]), B: lcNum(m["blue"])}
+		c := &onepdf.BoxColor{R: lcNum(m["red"]), G: lcNum(m["green"]), B: lcNum(m["blue"])}
 		if lcHas(m, "line_width") {
 			c.LineWidth = lcLen(m["line_width"])
 		}
