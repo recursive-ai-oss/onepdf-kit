@@ -242,9 +242,10 @@ def file_reader():
     case(SPECS, "file/advance-of-missing-glyph", "fonts", ["fonts.file.lookup"], [r + " (GetAdvanceWidth is checked against the glyph range)"],
          [{"do": "font_file", "file": "f", "advances": [2, 9999]}], op=OP, create=False, input_pdf=doc(), inputs={"f": TT}, failures=[{"step": 0, "kind": "argument"}], outputs=[{}])
     rights = [("restricted", 0x0002, "Restricted", False, True), ("preview", 0x0004, "PreviewAndPrint", True, True), ("editable", 0x0008, "Editable", True, True),
-              ("nosubset", 0x0100, "Installable", True, False), ("bitmaponly", 0x0200, "BitmapOnly", False, True), ("restricted-preview-mix", 0x0006, "Restricted", False, True)]
+              ("nosubset", 0x0100, "Installable", True, False), ("bitmaponly", 0x0200, "BitmapOnly", False, True), ("restricted-preview-mix", 0x0006, "PreviewAndPrint", True, True)]
     for nm, bits, name, emb_ok, sub_ok in rights:
-        case(SPECS, f"file/rights-{nm}", "fonts", ["fonts.file.rights"], [r, "OpenType OS/2 table, fsType (bit 1 restricted, 2 preview and print, 3 editable, 8 no subsetting, 9 bitmap only)"],
+        case(SPECS, f"file/rights-{nm}", "fonts", ["fonts.file.rights"], [r, "OpenType OS/2 table, fsType (bit 1 restricted, 2 preview and print, 3 editable, 8 no subsetting, 9 bitmap only)"]
+             + (["OpenType OS/2, fsType (https://learn.microsoft.com/en-us/typography/opentype/spec/os2): Restricted License embedding takes effect only when bit 1 is the only one of bits 0-3 set; OS/2 versions 0-2 give the least restrictive set bit precedence and applications may assume that for a mix"] if nm == "restricted-preview-mix" else []),
              [{"do": "font_file", "file": "f"}], op=OP, create=False, input_pdf=doc(), inputs={"f": f"kit-text-{nm}.ttf"},
              report=rep(fs_type=bits, rights=name, allows_embedding=emb_ok, allows_subsetting=sub_ok), outputs=[{}])
     case(SPECS, "file/rights-installable", "fonts", ["fonts.file.rights"], [r, "OpenType OS/2 table, fsType 0"], [{"do": "font_file", "file": "f"}], op=OP, create=False, input_pdf=doc(),

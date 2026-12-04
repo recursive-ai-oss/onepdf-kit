@@ -4,7 +4,8 @@
  "origin": "own",
  "refs": [
   "docs/fonts.md (Low level: PdfFontFile)",
-  "OpenType OS/2 table, fsType (bit 1 restricted, 2 preview and print, 3 editable, 8 no subsetting, 9 bitmap only)"
+  "OpenType OS/2 table, fsType (bit 1 restricted, 2 preview and print, 3 editable, 8 no subsetting, 9 bitmap only)",
+  "OpenType OS/2, fsType (https://learn.microsoft.com/en-us/typography/opentype/spec/os2): Restricted License embedding takes effect only when bit 1 is the only one of bits 0-3 set; OS/2 versions 0-2 give the least restrictive set bit precedence and applications may assume that for a mix"
  ],
  "tags": [
   "feature:fonts.file.rights"
@@ -47,8 +48,8 @@
   "report": {
    "0": {
     "fs_type": 6,
-    "rights": "Restricted",
-    "allows_embedding": false,
+    "rights": "PreviewAndPrint",
+    "allows_embedding": true,
     "allows_subsetting": true
    }
   }

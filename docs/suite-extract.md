@@ -58,8 +58,8 @@ lines, not every bound.
 - Layout mode is judged against the documented grid: column = round((x - left margin) / (0.5 x size)), a blank after the
   previous word, a blank line where a gap exceeds 1.6 times the median distance between baselines (the page's own
   words: "line pitch" is that median).
-- ActualText cases judge text, span membership and the first glyph's text; the box of a span's glyphs is judged
-  once, in `actualtext/span-glyph-geometry`.
+- ActualText cases judge text, span membership and the first glyph's text; the geometry of a span's glyphs (the
+  first glyph's box covers the span, the rest have zero advance at its origin) is judged once, in `actualtext/span-glyph-geometry`.
 
 ## Not covered
 

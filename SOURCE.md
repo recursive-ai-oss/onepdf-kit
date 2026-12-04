@@ -140,6 +140,10 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
   which Pillow 11.3.0 decodes to the same pixels (the check done when the PNGs were written).
 - `tools/gen/data/fonts/`: fonts built by `tools/gen/fonts_make.py` (fontTools 4.55.3, build tool and inspector, not a library under test);
   every glyph is a rectangle, so ids, advances and names are known by construction. CC0.
+  - `fonts/own/file/rights-restricted-preview-mix` (fsType 0x0006): the expectation (PreviewAndPrint, embedding allowed) is from the
+    OpenType OS/2 table specification, `fsType`, https://learn.microsoft.com/en-us/typography/opentype/spec/os2 (read 2026-12-04, page
+    last updated 2024-05-31): Restricted License embedding takes effect only when bit 1 is the only one of bits 0 to 3 set, and for
+    OS/2 versions 0 to 2 the least restrictive set bit takes precedence, which applications may assume for any mix.
 - `tools/gen/data/images/`: PNGs written by the encoder in `tools/gen/images_make.py` and JPEGs written by Pillow 11.3.0 from pixel arrays
   defined there. CC0.
 

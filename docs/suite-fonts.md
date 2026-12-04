@@ -27,4 +27,4 @@ Substitute cases take their expectations from the upstream font releases (tools/
 ## Not covered
 
 - `PdfFontEmbedFailure.TooLarge` is api-shape-only (`fonts.embed.toolarge`): the bounds are the format's own maxima and no valid program reaches them.
-- Deviations on the C# adapter: the fsType mix 0x0006 and the Symbol substitute drawing Latin glyphs when Liberation Serif is chosen (3 cases).
+- Deviations on the C# adapter: the Symbol substitute drawing Latin glyphs when Liberation Serif is chosen (2 cases).

@@ -204,13 +204,27 @@ def build():
         c.blk = [Bk([Ln([[0], [2, 3, 4], [6]])])]
     pdf0, c0, full0 = actual("actualtext/replaces-span", ["actualtext", "glyph", "word"], ["ISO 32000-2 14.9.4 (replacement text: /ActualText); docs/text-layout.md (clean-up 3: the first glyph carries the string, the rest carry empty text)"], body)
 
+    # docs/text-layout.md (clean-up 3): in a replaced span the first glyph carries the string and a box covering the whole span;
+    # the rest carry empty text and zero advance at the first glyph's origin (so a mark or a neighbouring part never opens a word
+    # gap, and Arabic and Devanagari words stay whole). Their own boxes are not documented, so they are not judged.
     gl = []
+    first = None
     for g in full0:
+        span = g.get("span")
         g = {k: v for k, v in g.items() if k in ("text", "matrix", "advance", "bounds", "size")}
-        if g["text"] == "Hello":
-            g.pop("advance"); g.pop("bounds")      # the first glyph's box may be widened to the span
+        if span:
+            if first is None:
+                first = [dict(x) for x in full0 if x.get("span") == span]
+                x0 = min(x["bounds"][0] for x in first)
+                x1 = max(x["bounds"][2] for x in first)
+                g.pop("advance")          # the first glyph's advance is not documented
+                g["bounds"] = [x0, g["bounds"][1], x1, g["bounds"][3]]
+            else:
+                g["matrix"] = list(first[0]["matrix"])
+                g["advance"] = 0.0
+                g.pop("bounds")
         gl.append(g)
-    add("actualtext/span-glyph-geometry", ["actualtext", "glyph"], ["docs/text-layout.md (clean-up 3: in a span the first glyph carries the string and the rest carry empty text; they keep their geometry)"], pdf0,
+    add("actualtext/span-glyph-geometry", ["actualtext", "glyph"], ["docs/text-layout.md (clean-up 3: in a span the first glyph carries the string and a box covering the whole span; the rest carry empty text and zero advance at the first glyph's origin)", "docs/extraction-json.md (a glyph inside an /ActualText span carries the replacement text (first glyph) or empty text)"], pdf0,
         {"page_count": 1, "pages": [{"glyphs": gl}]})
 
     def body(c):
