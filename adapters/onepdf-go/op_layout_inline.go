@@ -2,17 +2,18 @@ package main
 
 import (
 	"math"
+	"recursiveai.org/go/onepdf/device"
 
 	"recursiveai.org/go/onepdf/layout"
 )
 
 // lcPaintOps draws the calls of a canvas on a box: the box's own coordinates start at its bottom-left corner and
 // run up, as in a PDF content stream.
-func lcPaintOps(ops []any) func(c layout.Canvas, r layout.Rect) {
-	return func(c layout.Canvas, r layout.Rect) {
+func lcPaintOps(ops []any) func(c layout.Canvas, r layout.Frame) {
+	return func(c layout.Canvas, r layout.Frame) {
 		fill, stroke := layout.Color{}, layout.Color{}
 		lw := 1.0
-		var p *layout.Path
+		var p *device.Path
 		pt := func(x, y float64) (float64, float64) { return r.X + x, r.Y + r.H - y }
 		num := func(a []any, i int) float64 {
 			if i < len(a) {
@@ -32,43 +33,43 @@ func lcPaintOps(ops []any) func(c layout.Canvas, r layout.Rect) {
 				lw = num(args, 0)
 			case "move_to", "line_to":
 				if p == nil {
-					p = &layout.Path{}
+					p = &device.Path{}
 				}
 				x, y := pt(num(args, 0), num(args, 1))
 				if name == "move_to" {
-					p.MoveTo(x, y)
+					p.Move(x, y)
 				} else {
-					p.LineTo(x, y)
+					p.Line(x, y)
 				}
 			case "rectangle":
 				if p == nil {
-					p = &layout.Path{}
+					p = &device.Path{}
 				}
 				x, y, w, h := num(args, 0), num(args, 1), num(args, 2), num(args, 3)
 				for i, q := range [][2]float64{{x, y}, {x + w, y}, {x + w, y + h}, {x, y + h}} {
 					px, py := pt(q[0], q[1])
 					if i == 0 {
-						p.MoveTo(px, py)
+						p.Move(px, py)
 					} else {
-						p.LineTo(px, py)
+						p.Line(px, py)
 					}
 				}
 				p.Close()
 			case "ellipse":
 				if p == nil {
-					p = &layout.Path{}
+					p = &device.Path{}
 				}
 				x, y, w, h := num(args, 0), num(args, 1), num(args, 2), num(args, 3)
 				k := 0.5522847498307936
 				cx, cy, rx, ry := x+w/2, y+h/2, w/2, h/2
 				q := func(ux, uy float64) (float64, float64) { return pt(cx+ux*rx, cy+uy*ry) }
 				x0, y0 := q(1, 0)
-				p.MoveTo(x0, y0)
+				p.Move(x0, y0)
 				for _, seg := range [][6]float64{{1, k, k, 1, 0, 1}, {-k, 1, -1, k, -1, 0}, {-1, -k, -k, -1, 0, -1}, {k, -1, 1, -k, 1, 0}} {
 					ax, ay := q(seg[0], seg[1])
 					bx, by := q(seg[2], seg[3])
 					ex, ey := q(seg[4], seg[5])
-					p.CubicTo(ax, ay, bx, by, ex, ey)
+					p.Cubic(ax, ay, bx, by, ex, ey)
 				}
 				p.Close()
 			case "fill":
@@ -173,7 +174,7 @@ func (b *lcBuilder) inlineSpan(sm map[string]any) (layout.Span, *lcInlineElem, b
 		if _, _, err := layout.ImageSize(data); err != nil {
 			panic(lcError{err})
 		}
-		obj.Paint = func(c layout.Canvas, r layout.Rect) { c.Image(data, r) }
+		obj.Paint = func(c layout.Canvas, r layout.Frame) { c.Image(data, r) }
 		obj.AltAsText = true
 	case lcHas(sm, "page_number"):
 		slot := &layout.PageNumberSlot{}
