@@ -12,6 +12,7 @@ import (
 	"recursiveai.org/go/onepdf/fonts"
 	"recursiveai.org/go/onepdf/pdfa"
 	"recursiveai.org/go/onepdf/pdfua"
+	"recursiveai.org/go/onepdf/text"
 )
 
 // tag_work and struct_work (docs/suite-tagging.md, docs/suite-structure.md): one script engine. The kit sends
@@ -29,7 +30,7 @@ func init() {
 type tagScript struct {
 	doc    *onepdf.Document
 	others map[string]*onepdf.Document
-	text   map[string][]*onepdf.PageText
+	text   map[string][]*text.PageText
 	plan   *onepdf.TagPlan
 	elems  map[string]*onepdf.TagElement
 	tree   *onepdf.StructTree
@@ -56,7 +57,7 @@ func opTagWork(c *call) result {
 		return fromError(err)
 	}
 	defer doc.Close()
-	s := &tagScript{doc: doc, others: map[string]*onepdf.Document{}, text: map[string][]*onepdf.PageText{}, elems: map[string]*onepdf.TagElement{}}
+	s := &tagScript{doc: doc, others: map[string]*onepdf.Document{}, text: map[string][]*text.PageText{}, elems: map[string]*onepdf.TagElement{}}
 	for name, b64 := range c.req.Inputs {
 		raw, err := base64.StdEncoding.DecodeString(b64)
 		if err != nil {

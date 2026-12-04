@@ -5,7 +5,7 @@ import (
 	"math"
 	"strconv"
 
-	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/text"
 )
 
 // The extract operation (docs/extraction-json.md): text extraction in the
@@ -27,14 +27,14 @@ func opExtract(c *call) result {
 		return unsupported(err.Error())
 	}
 	jsonOpts := extractJSONOptions(args)
-	var pages []*onepdf.PageText
+	var pages []*text.PageText
 	var extractorPageCount *int
 	if via == "analyze" {
 		page, err := glyphPage(args)
 		if err != nil {
 			return result{"status": "crash", "detail": err.Error()}
 		}
-		pages = append(pages, onepdf.AnalyzeGlyphs(page, opts...))
+		pages = append(pages, text.AnalyzeGlyphs(page, opts...))
 		return extractAnswer(args, pages, jsonOpts, nil)
 	}
 	return extractFromDocument(c, via, opts, jsonOpts, &pages, &extractorPageCount)
@@ -48,7 +48,7 @@ func argBool(args map[string]json.RawMessage, key string) bool {
 	return b
 }
 
-func extractJSONOptions(args map[string]json.RawMessage) []onepdf.TextJSONOption {
+func extractJSONOptions(args map[string]json.RawMessage) []text.JSONOption {
 	var jo struct {
 		IncludeGlyphs *bool `json:"includeGlyphs"`
 		Indented      *bool `json:"indented"`
@@ -56,13 +56,13 @@ func extractJSONOptions(args map[string]json.RawMessage) []onepdf.TextJSONOption
 	if raw, ok := args["json"]; ok {
 		_ = json.Unmarshal(raw, &jo)
 	}
-	var out []onepdf.TextJSONOption
+	var out []text.JSONOption
 	if jo.IncludeGlyphs != nil {
-		out = append(out, onepdf.WithJSONGlyphs(*jo.IncludeGlyphs))
+		out = append(out, text.WithJSONGlyphs(*jo.IncludeGlyphs))
 	}
 	if jo.Indented != nil {
 		if *jo.Indented {
-			out = append(out, onepdf.WithJSONIndent())
+			out = append(out, text.WithJSONIndent())
 		}
 	}
 	return out
@@ -72,7 +72,7 @@ type unsupportedOption string
 
 func (u unsupportedOption) Error() string { return string(u) }
 
-func extractOptions(args map[string]json.RawMessage) ([]onepdf.TextOption, error) {
+func extractOptions(args map[string]json.RawMessage) ([]text.Option, error) {
 	raw, ok := args["options"]
 	if !ok {
 		return nil, nil
@@ -87,7 +87,7 @@ func extractOptions(args map[string]json.RawMessage) ([]onepdf.TextOption, error
 		keys = append(keys, k)
 	}
 	sortStrings(keys)
-	var out []onepdf.TextOption
+	var out []text.Option
 	for _, k := range keys {
 		v := m[k]
 		var b bool
@@ -98,47 +98,47 @@ func extractOptions(args map[string]json.RawMessage) ([]onepdf.TextOption, error
 			_ = json.Unmarshal(v, &s)
 			switch s {
 			case "reading":
-				out = append(out, onepdf.WithTextMode(onepdf.TextReadingOrder))
+				out = append(out, text.WithMode(text.ReadingOrder))
 			case "content":
-				out = append(out, onepdf.WithTextMode(onepdf.TextContentOrder))
+				out = append(out, text.WithMode(text.ContentOrder))
 			case "layout":
-				out = append(out, onepdf.WithTextMode(onepdf.TextLayout))
+				out = append(out, text.WithMode(text.Layout))
 			default:
 				return nil, unsupportedOption("unknown mode " + s)
 			}
 		case "collapseDuplicates":
-			out = append(out, onepdf.WithCollapseDuplicates(b))
+			out = append(out, text.WithCollapseDuplicates(b))
 		case "decomposeLigatures":
-			out = append(out, onepdf.WithDecomposeLigatures(b))
+			out = append(out, text.WithDecomposeLigatures(b))
 		case "detectHeadersAndFooters":
-			out = append(out, onepdf.WithDetectHeadersAndFooters(b))
+			out = append(out, text.WithDetectHeadersAndFooters(b))
 		case "excludeHeadersAndFooters":
 			if b {
-				out = append(out, onepdf.WithExcludeHeadersAndFooters())
+				out = append(out, text.WithExcludeHeadersAndFooters())
 			}
 		case "foldCompatibilityForms":
-			out = append(out, onepdf.WithFoldCompatibilityForms(b))
+			out = append(out, text.WithFoldCompatibilityForms(b))
 		case "includeClippedAndOffPage":
 			if b {
-				out = append(out, onepdf.WithIncludeClippedAndOffPage())
+				out = append(out, text.WithIncludeClippedAndOffPage())
 			}
 		case "joinHyphenatedWords":
 			if b {
-				out = append(out, onepdf.WithJoinHyphenatedWords())
+				out = append(out, text.WithJoinHyphenatedWords())
 			}
 		case "removeBidiControls":
 			if b {
-				out = append(out, onepdf.WithRemoveBidiControls())
+				out = append(out, text.WithRemoveBidiControls())
 			}
 		case "useStructureTree":
-			out = append(out, onepdf.WithUseStructureTree(b))
+			out = append(out, text.WithUseStructureTree(b))
 		case "maxDegreeOfParallelism":
 			var n int
 			_ = json.Unmarshal(v, &n)
-			out = append(out, onepdf.WithTextParallelism(n))
+			out = append(out, text.WithParallelism(n))
 		case "retainGlyphs":
 			if isBool && string(v) != "null" {
-				out = append(out, onepdf.WithRetainGlyphs(b))
+				out = append(out, text.WithRetainGlyphs(b))
 			}
 		default:
 			return nil, unsupportedOption("unknown option " + k)
@@ -148,7 +148,7 @@ func extractOptions(args map[string]json.RawMessage) ([]onepdf.TextOption, error
 }
 
 // glyphPage reads the glyphs of `via: analyze`.
-func glyphPage(args map[string]json.RawMessage) (onepdf.GlyphPage, error) {
+func glyphPage(args map[string]json.RawMessage) (text.GlyphPage, error) {
 	var in struct {
 		Index  int     `json:"index"`
 		Width  float64 `json:"width"`
@@ -172,11 +172,11 @@ func glyphPage(args map[string]json.RawMessage) (onepdf.GlyphPage, error) {
 		} `json:"glyphs"`
 	}
 	if err := json.Unmarshal(args["page"], &in); err != nil {
-		return onepdf.GlyphPage{}, err
+		return text.GlyphPage{}, err
 	}
-	pg := onepdf.GlyphPage{Index: in.Index, Width: in.Width, Height: in.Height}
+	pg := text.GlyphPage{Index: in.Index, Width: in.Width, Height: in.Height}
 	for _, g := range in.Glyphs {
-		tg := onepdf.TextGlyph{
+		tg := text.Glyph{
 			Text: g.Text, Advance: g.Advance, Vertical: g.Vertical, RenderMode: g.RenderMode, Clipped: g.Clipped,
 			Color: -1, MCID: -1, FontID: -1, Span: g.ActualTextSpan,
 		}
@@ -218,17 +218,17 @@ func round3(v float64) float64 {
 	return r
 }
 
-func extractAnswer(args map[string]json.RawMessage, pages []*onepdf.PageText, jsonOpts []onepdf.TextJSONOption, extractorPageCount *int) result {
+func extractAnswer(args map[string]json.RawMessage, pages []*text.PageText, jsonOpts []text.JSONOption, extractorPageCount *int) result {
 	res := result{}
-	text := onepdf.TextJSON(pages, jsonOpts...)
+	jsonRaw := text.JSON(pages, jsonOpts...)
 	// The indented form spans lines; the protocol carries one line per answer, so it is re-emitted compactly.
-	compact := onepdf.TextJSON(pages, jsonOpts...)
+	compact := text.JSON(pages, jsonOpts...)
 	res["extraction"] = json.RawMessage(compact)
 	if argBool(args, "raw") {
-		res["jsonFormat"] = onepdf.TextJSONFormat
-		res["jsonVersion"] = onepdf.TextJSONVersion
-		res["jsonText"] = string(text)
-		res["jsonWritten"] = string(text)
+		res["jsonFormat"] = text.JSONFormat
+		res["jsonVersion"] = text.JSONVersion
+		res["jsonText"] = string(jsonRaw)
+		res["jsonWritten"] = string(jsonRaw)
 	}
 	if extractorPageCount != nil {
 		res["extractorPageCount"] = *extractorPageCount
@@ -281,11 +281,11 @@ func extractAnswer(args map[string]json.RawMessage, pages []*onepdf.PageText, js
 			for _, name := range modes {
 				switch name {
 				case "reading":
-					m[name] = p.TextIn(onepdf.TextReadingOrder)
+					m[name] = p.TextIn(text.ReadingOrder)
 				case "content":
-					m[name] = p.TextIn(onepdf.TextContentOrder)
+					m[name] = p.TextIn(text.ContentOrder)
 				case "layout":
-					m[name] = p.TextIn(onepdf.TextLayout)
+					m[name] = p.TextIn(text.Layout)
 				default:
 					return unsupported("unknown text mode " + strconv.Quote(name))
 				}
@@ -312,7 +312,7 @@ func extractAnswer(args map[string]json.RawMessage, pages []*onepdf.PageText, js
 	return res
 }
 
-func countWords(p *onepdf.PageText) int {
+func countWords(p *text.PageText) int {
 	n := 0
 	for range p.Words() {
 		n++

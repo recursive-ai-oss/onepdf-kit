@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/text"
 )
 
 // The tagging steps of the script: extraction, the plan API, the happy path and the artifact pass.
@@ -140,12 +141,12 @@ func artifactKind(s string) onepdf.TagArtifactKind {
 func (s *tagScript) extract(step map[string]json.RawMessage, ans map[string]any) error {
 	src := strOr(step, "source", "main")
 	d := s.docOf(src)
-	opts := []onepdf.TextOption{onepdf.WithRetainGlyphs(flag(step, "retain_glyphs", true)),
-		onepdf.WithUseStructureTree(flag(step, "use_structure_tree", false))}
+	opts := []text.Option{text.WithRetainGlyphs(flag(step, "retain_glyphs", true)),
+		text.WithUseStructureTree(flag(step, "use_structure_tree", false))}
 	if hasKey(step, "detect_headers_and_footers") {
-		opts = append(opts, onepdf.WithDetectHeadersAndFooters(flag(step, "detect_headers_and_footers", true)))
+		opts = append(opts, text.WithDetectHeadersAndFooters(flag(step, "detect_headers_and_footers", true)))
 	}
-	pages, err := d.Text(opts...)
+	pages, err := text.Extract(d, opts...)
 	if err != nil {
 		return err
 	}
@@ -156,9 +157,9 @@ func (s *tagScript) extract(step map[string]json.RawMessage, ans map[string]any)
 		for _, b := range p.Blocks {
 			role := "Body"
 			switch b.Role {
-			case onepdf.TextHeader:
+			case text.Header:
 				role = "Header"
-			case onepdf.TextFooter:
+			case text.Footer:
 				role = "Footer"
 			}
 			lines := []any{}
@@ -218,7 +219,7 @@ func (s *tagScript) contents(raw json.RawMessage) ([]onepdf.TagContent, error) {
 func (s *tagScript) content(c map[string]json.RawMessage) (onepdf.TagContent, error) {
 	src := strOr(c, "source", "main")
 	page := int(argInt(c, "page", 0))
-	pageText := func() (*onepdf.PageText, error) {
+	pageText := func() (*text.PageText, error) {
 		pages := s.text[src]
 		if page < 0 || page >= len(pages) {
 			return nil, fmt.Errorf("%w: no extraction of page %d", onepdf.ErrArgument, page)
