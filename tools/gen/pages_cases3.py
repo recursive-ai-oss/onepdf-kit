@@ -252,10 +252,10 @@ def vp_cases():
 
 
 def cases() -> list[Spec]:
-    from . import pages_cases, pages_cases2
+    from . import pages_cases, pages_cases2, pages_cases4
     out_: list[Spec] = []
     for f in (pages_cases.reorder_cases, pages_cases.delete_cases, pages_cases.insert_cases, pages_cases.duplicate_cases, pages_cases.rotate_cases,
               pages_cases2.import_cases, pages_cases2.import_option_cases, pages_cases2.merge_cases, pages_cases2.split_cases,
-              box_cases, rotate_unit_cases, color_cases, print_cases, vp_cases):
+              box_cases, rotate_unit_cases, color_cases, print_cases, vp_cases, pages_cases4.import_oc_cases):
         out_ += f()
     return out_

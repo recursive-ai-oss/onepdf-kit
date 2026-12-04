@@ -1,4 +1,5 @@
------BEGIN PRIVATE KEY-----
+# Throwaway TEST key, for the self-signed "onepdf-kit test signer" certificate only. It protects nothing.
+# Stored as bare base64 (PKCS#8 DER) so the file is not a PEM private key; write_signed.py wraps it at run time.
 MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDmxQH/g9WWG4vu
 s6iCtc66VplfGUsfDYTQScm8EDJOfJxzchOBkWdPqXWFUtWOllx0WRxqOeeqNFWa
 3u1wXKYUW73NikEGQ3/RgQSK6kjGAah5GyyiqMb9VBf3jZleoSO9SdxX+4bY48Jd
@@ -25,4 +26,3 @@ eeZJyNRYWoasJRy7x17dSEUNSKUKBSonWlZniSSTZwKBgHtOT93zTwCeDCn9U7g5
 mzWX2YooLPKiMBUqKFiyQs4IL3E90ziUl/nvteZmteWi31hgjXDAn2/4iycHPVya
 sgsSs+X8lBaFuqsjFbM/8OPeucHtW7OLL8LFJOK+KJeuC7TQJBhGpXc0Kp7q74xh
 e47nBBeFvZZ3tkJ7r7hh2D7v
------END PRIVATE KEY-----

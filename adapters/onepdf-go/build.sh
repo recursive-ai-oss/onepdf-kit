@@ -11,7 +11,8 @@ lib=$(cd "$ONEPDF_GO" && pwd)
 # ONEFONT_GO names an onefont-go checkout when the library is built against one instead of the published module.
 extra=""
 if [ -n "${ONEFONT_GO:-}" ]; then extra=$(printf "\t%s\n" "$(cd "$ONEFONT_GO" && pwd)"); fi
-printf "go 1.24\n\nuse (\n\t%s\n\t%s\n\t%s\n%s\n)\n" "$dir" "$lib" "$lib/fonts" "$extra" > "$out/go.work"
+# The fonts module requires onepdf at v0.0.0, which only the workspace can supply: the replace line points it at the checkout.
+printf "go 1.24\n\nuse (\n\t%s\n\t%s\n\t%s\n%s\n)\n\nreplace recursiveai.org/go/onepdf v0.0.0 => %s\n" "$dir" "$lib" "$lib/fonts" "$extra" "$lib" > "$out/go.work"
 export GOWORK="$out/go.work" GOTOOLCHAIN=${GOTOOLCHAIN:-local}
 cd "$dir"
 exec go build -o "$out/adapter" .
