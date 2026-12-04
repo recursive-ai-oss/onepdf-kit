@@ -224,6 +224,69 @@ class Reading:
                 return None
         return cur
 
+    # -- optional content (ISO 32000-2 8.11)
+    @staticmethod
+    def _text_value(v):
+        return v[2:] if isinstance(v, str) and v[:2] in ("u:", "b:") else v
+
+    def oc_registered(self):
+        """The document's optional-content groups: `{ref: (name, visible by default)}`, from /OCProperties and its default
+        configuration. Visibility follows 8.11.4.3: /BaseState (ON when absent), then the /OFF and /ON lists.
+        Returns None without /OCProperties."""
+        root = self.dict_of(self.trailer.get("/Root"))
+        ocp = self.dict_of(root.get("/OCProperties")) if root else None
+        if ocp is None:
+            return None
+        cfg = self.dict_of(ocp.get("/D")) or {}
+        base = cfg.get("/BaseState", "/ON") != "/OFF"
+        on = {r for r in (self.deref(cfg.get("/ON")) or []) if isinstance(r, str)}
+        off = {r for r in (self.deref(cfg.get("/OFF")) or []) if isinstance(r, str)}
+        out = {}
+        for r in self.deref(ocp.get("/OCGs")) or []:
+            g = self.dict_of(r)
+            vis = base
+            if r in off:
+                vis = False
+            elif r in on:
+                vis = True
+            out[r] = (self._text_value(g.get("/Name")) if g else None, vis)
+        return out
+
+    def oc_used_by_page(self, i: int) -> set:
+        """Refs of the optional-content groups the page uses: marked content with /OC, XObjects and annotations with /OC
+        (a membership dictionary counts its groups)."""
+        p = self.pages()[i]
+        d, inh = p["dict"], p["inherited"]
+        res = self.dict_of(d.get("/Resources") or inh.get("Resources")) or {}
+        props = self.dict_of(res.get("/Properties")) or {}
+        xobjs = self.dict_of(res.get("/XObject")) or {}
+        contents = self.deref(d.get("/Contents"))
+        refs = contents if isinstance(contents, list) else ([d.get("/Contents")] if contents is not None else [])
+        data = b"\n".join(self.stream_bytes(r) or b"" for r in refs)
+        found = []
+        for m in re.finditer(rb"/OC\s*/([^\s/<>\[\]()]+)\s*BDC", data):
+            found.append(props.get("/" + m.group(1).decode("latin-1")))
+        for m in re.finditer(rb"/([^\s/<>\[\]()]+)\s+Do\b", data):
+            x = self.dict_of(xobjs.get("/" + m.group(1).decode("latin-1")))
+            if x and "/OC" in x:
+                found.append(x["/OC"])
+        for a in self.deref(d.get("/Annots")) or []:
+            ad = self.dict_of(a)
+            if ad and "/OC" in ad:
+                found.append(ad["/OC"])
+        out = set()
+        for f in found:
+            node = self.dict_of(f)
+            if node is None:
+                continue
+            if node.get("/Type") == "/OCMD":
+                g = node.get("/OCGs")
+                members = self.deref(g) if isinstance(self.deref(g), list) else [g]
+                out.update(m for m in members if isinstance(m, str))
+            elif isinstance(f, str):
+                out.add(f)
+        return out
+
     # -- pages
     def pages(self) -> list[dict]:
         if self._pages is not None:
@@ -1086,6 +1149,34 @@ def _raw_stream_dict(r: Reading, path: str):
     return None
 
 
+def _judge_optional_content(want: dict, r: Reading) -> str | None:
+    """`{"groups": {name: "on"|"off"}, "pages": {"<page index>": [names]}}`: the groups are registered under /OCProperties
+    with the default visibility the source had, and every group a listed page uses is registered, by object (8.11.4)."""
+    reg = r.oc_registered()
+    if reg is None:
+        return "no /OCProperties in the output, expected the imported groups to be registered"
+    by_name: dict = {}
+    for ref, (name, vis) in reg.items():
+        by_name.setdefault(name, []).append((ref, vis))
+    for name, state in want.get("groups", {}).items():
+        got = by_name.get(name)
+        if not got:
+            return f"optional content group {name!r} is not in /OCProperties /OCGs (registered: {sorted(map(str, by_name))})"
+        if len(got) != 1:
+            return f"optional content group {name!r} is registered {len(got)} times"
+        if got[0][1] != (state == "on"):
+            return f"optional content group {name!r} is {'on' if got[0][1] else 'off'} by default, expected {state}"
+    for idx, names in want.get("pages", {}).items():
+        used = r.oc_used_by_page(int(idx))
+        unregistered = sorted(str(u) for u in used if u not in reg)
+        if unregistered:
+            return f"page {idx} uses optional content objects {unregistered} that /OCProperties /OCGs does not list"
+        got = sorted(str(reg[u][0]) for u in used)
+        if got != sorted(names):
+            return f"page {idx} uses optional content groups {got}, expected {sorted(names)}"
+    return None
+
+
 def _judge_catalog(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
     if e.get("all_refs_resolve"):
         for (n, g), ent in r.objs.items():
@@ -1093,6 +1184,10 @@ def _judge_catalog(case, e, pdf, r: Reading, input_pdf, xr) -> str | None:
             bad = _dangling(body, r.objs)
             if bad:
                 return f"object {n} refers to {bad}, which is not in the file"
+    if "optional_content" in e:
+        why = _judge_optional_content(e["optional_content"], r)
+        if why:
+            return why
     if "struct_pages" in e and r.struct()["pages"] != e["struct_pages"]:
         return f"structure tree pages: expected {e['struct_pages']}, got {r.struct()['pages']}"
     if "struct_count" in e:

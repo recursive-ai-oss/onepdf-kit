@@ -53,7 +53,7 @@ matching cases and a row marked `unmapped` has none.
 | extract | 36 | 35 | 0 | 0 | 1 |
 | interpret | 70 | 70 | 0 | 0 | 0 |
 | write | 33 | 32 | 0 | 0 | 1 |
-| pages | 23 | 23 | 0 | 0 | 0 |
+| pages | 24 | 24 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
 | create | 55 | 55 | 0 | 0 | 0 |
 | fonts | 35 | 34 | 0 | 0 | 1 |
@@ -73,7 +73,7 @@ matching cases and a row marked `unmapped` has none.
 | layoutmedia | 17 | 16 | 0 | 0 | 1 |
 | layoutaccess | 6 | 6 | 0 | 0 | 0 |
 | hyphenation | 6 | 6 | 0 | 0 | 0 |
-| **total** | 722 | 707 | 0 | 0 | 15 |
+| **total** | 723 | 708 | 0 | 0 | 15 |
 
 | Suite | Rows | covered | partial | unmapped | api-shape-only |
 |---|---:|---:|---:|---:|---:|
@@ -87,7 +87,7 @@ matching cases and a row marked `unmapped` has none.
 | filters | 15 | 15 | 0 | 0 | 0 |
 | extract | 35 | 35 | 0 | 0 | 0 |
 | interpret | 70 | 70 | 0 | 0 | 0 |
-| pages | 23 | 23 | 0 | 0 | 0 |
+| pages | 24 | 24 | 0 | 0 | 0 |
 | forms | 20 | 20 | 0 | 0 | 0 |
 | create | 54 | 54 | 0 | 0 | 0 |
 | fonts | 34 | 34 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ matching cases and a row marked `unmapped` has none.
 | structure | 13 | 13 | 0 | 0 | 0 |
 | layout | 143 | 143 | 0 | 0 | 0 |
 | hyphenation | 6 | 6 | 0 | 0 | 0 |
-| **total** | 722 | 707 | 0 | 0 | 15 |
+| **total** | 723 | 708 | 0 | 0 | 15 |
 <!-- totals:end -->
 
 ## open: opening documents, options, errors and diagnostics
@@ -453,6 +453,7 @@ matching cases and a row marked `unmapped` has none.
 | pages.duplicate | Duplicate a page as an independent copy | `PdfDocument.DuplicatePage` | pages | construction+readback+qpdf | covered | own:pages/duplicate/*, own:pages/errors/duplicate-out-of-range |
 | pages.rotate | Rotate a page by a delta or set its rotation; non-multiples of 90 refused | `PdfDocument.RotatePage`, `PdfDocument.SetPageRotation` | pages | construction+readback+qpdf | covered | own:pages/rotate/* |
 | pages.import | Import pages from another document at an index, copying the dependency graph, inherited attributes materialised | `PdfDocument.ImportPages` | pages | construction+readback+qpdf | covered | own:pages/import/all-appended, own:pages/import/annotations-and-links-follow, own:pages/import/at-start, own:pages/import/chosen-pages-at-index, own:pages/import/editable-source, own:pages/import/encrypted-source-into-plain, own:pages/import/from-the-same-document, own:pages/import/incremental, own:pages/import/inherited-attributes-materialised, own:pages/import/into-empty-document, own:pages/import/labels-follow-pages, own:pages/import/named-destinations-renamed, own:pages/import/no-labels-no-entry, own:pages/import/same-pages-twice-get-own-annotations, own:pages/import/version-not-lowered, own:pages/import/version-raised-to-source |
+| pages.import.optionalcontent | Optional content on import: the groups the copied content uses (marked content, form XObjects, annotations, membership dictionaries) are registered in the target's `/OCProperties` with the default visibility the source gave them; the target's own groups keep theirs | `PdfDocument.ImportPages` | pages | construction+readback+qpdf | covered | own:pages/import-oc/* |
 | pages.import.fields | `ImportFormFields`: fields are copied and name clashes get `_2`, `_3` | `PdfImportOptions.ImportFormFields` | pages | construction+readback+qpdf | covered | own:pages/import-fields/* |
 | pages.import.outlines | `ImportOutlines`: outline entries for the imported pages | `PdfImportOptions.ImportOutlines` | pages | construction+readback+qpdf | covered | own:pages/import-outlines/* |
 | pages.import.structure | `ImportStructure`: the structure tree pruned to the imported pages | `PdfImportOptions.ImportStructure` | pages | construction+readback+qpdf | covered | own:pages/import-structure/* |

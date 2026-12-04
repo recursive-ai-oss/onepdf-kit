@@ -18,12 +18,19 @@ DATA = Path(__file__).resolve().parent / "data"
 RESERVE = 4096          # bytes of /Contents, written as twice as many hex digits
 
 
+def test_key_pem() -> str:
+    """The throwaway test key as PEM, rebuilt from its bare base64 file (the repository keeps no PEM private key)."""
+    body = [ln.strip() for ln in (DATA / "signer-test-key.b64").read_text().splitlines() if ln.strip() and not ln.startswith("#")]
+    return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body) + "\n-----END PRIVATE KEY-----\n"
+
+
 def sign_range(data: bytes) -> bytes:
     with tempfile.TemporaryDirectory() as t:
         p = Path(t) / "content.bin"
         p.write_bytes(data)
+        (Path(t) / "key.pem").write_text(test_key_pem())
         r = subprocess.run(["openssl", "cms", "-sign", "-binary", "-in", str(p), "-signer", str(DATA / "signer-cert.pem"),
-                            "-inkey", str(DATA / "signer-key.pem"), "-outform", "DER", "-noattr", "-md", "sha256"],
+                            "-inkey", str(Path(t) / "key.pem"), "-outform", "DER", "-noattr", "-md", "sha256"],
                            capture_output=True, check=True)
         return r.stdout
 

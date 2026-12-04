@@ -1,0 +1,77 @@
+{
+ "id": "own:pages/import-oc/source-default-wins-over-target-base-state",
+ "suite": "pages",
+ "origin": "own",
+ "refs": [
+  "ISO 32000-2 8.11.4 (optional content configuration: /OCProperties, /OCGs, /D, /BaseState, /ON, /OFF)",
+  "ISO 32000-2 8.11.3 (making graphical content optional: /OC on marked content, XObjects and annotations)",
+  "ISO 32000-2 7.3.10 (indirect objects: copying the graph a page reaches)"
+ ],
+ "tags": [
+  "feature:pages.import.optionalcontent"
+ ],
+ "requires": [
+  "pageops"
+ ],
+ "provenance": {
+  "generator": "tools/gen/write_cases.py (the input is built byte by byte; the expectation states what the operation must leave, from the clauses in refs)",
+  "witness": "qpdf 12.3.2 (--check, --json, --show-xref) reads every saved file; openssl cms verifies signatures; pdftotext reads page text where installed; the library's own dump of the saved file is compared with qpdf's"
+ },
+ "operation": {
+  "type": "pageops",
+  "inputs": {
+   "src": {
+    "file": "src.pdf"
+   }
+  },
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "steps": [
+    {
+     "do": "import",
+     "source": "src",
+     "indexes": [
+      0
+     ]
+    }
+   ],
+   "sources": {
+    "src": {}
+   },
+   "save": {
+    "mode": "full",
+    "options": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "outputs": [
+   {
+    "pages": [
+     {
+      "text": "Page 1"
+     },
+     {
+      "text": "Src 1"
+     }
+    ],
+    "optional_content": {
+     "groups": {
+      "Target T": "off",
+      "Layer A": "on",
+      "Layer B": "off"
+     },
+     "pages": {
+      "1": [
+       "Layer A",
+       "Layer B"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

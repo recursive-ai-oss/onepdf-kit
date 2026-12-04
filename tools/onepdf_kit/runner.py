@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import cases as cases_mod
 from . import deviations as deviations_mod
-from . import ops, protocol
+from . import ops, protocol, verapdf
 from .cases import Case
 
 RESULT_FORMAT = "onepdf-kit-results/1"
@@ -59,6 +59,8 @@ def judge_case(case: Case, adapter: protocol.Adapter, handler, capabilities: set
         return "fail", f"crash: {resp.get('detail', '')}"[:600]
     try:
         why = handler.judge(case, resp)
+    except verapdf.ReportError as e:
+        why = f"witness failure: {e}"
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         why = f"answer is malformed: {type(e).__name__}: {e}"
     return ("fail", why) if why else ("pass", "")

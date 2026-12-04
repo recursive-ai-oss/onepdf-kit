@@ -36,6 +36,10 @@ FLAVOURS = {"1a", "1b", "2a", "2b", "2u", "3a", "3b", "3u", "4", "4e", "4f", "ua
 ToolMissing = readback.ToolMissing
 
 
+class ReportError(RuntimeError):
+    """veraPDF produced no usable report for a file (a PARSE failure, a crash, an unfinished job). The runner fails the case with this text."""
+
+
 @dataclass
 class Rule:
     clause: str
@@ -94,7 +98,7 @@ _MEMO: dict = {}
 
 
 def validate(pdf: bytes, flavour: str) -> Report:
-    """Validate `pdf` against the profile of `flavour`; raises ToolMissing without the tool and RuntimeError when the tool fails."""
+    """Validate `pdf` against the profile of `flavour`; raises ToolMissing without the tool and ReportError when the tool gives no usable report."""
     if flavour not in FLAVOURS:
         raise ValueError(f"unknown veraPDF flavour {flavour!r}")
     key = hashlib.sha256(pdf).hexdigest() + "-" + flavour
@@ -103,9 +107,14 @@ def validate(pdf: bytes, flavour: str) -> Report:
     ver = version()
     store = cache_dir() / "verapdf-results" / ver
     cached = store / (key + ".xml")
+    xml = ""
     if cached.exists():
         xml = cached.read_text(encoding="utf-8")
-    else:
+        if "<validationReport" not in xml:
+            # An entry written by an older run that stored a failure report: discard it and ask the tool again.
+            cached.unlink(missing_ok=True)
+            xml = ""
+    if not xml:
         with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as t:
             p = Path(t) / "in.pdf"
             p.write_bytes(pdf)
@@ -113,7 +122,7 @@ def validate(pdf: bytes, flavour: str) -> Report:
                                capture_output=True, timeout=300)
         xml = r.stdout.decode("utf-8", "replace")
         if "<validationReport" not in xml:
-            raise RuntimeError(f"veraPDF gave no report ({r.returncode}): {(r.stderr or r.stdout)[:200]!r}")
+            raise ReportError(f"veraPDF gave no report ({r.returncode}): {(r.stderr or r.stdout)[:200]!r}")
         store.mkdir(parents=True, exist_ok=True)
         tmp = cached.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(xml, encoding="utf-8")
@@ -127,9 +136,9 @@ def parse(xml: str) -> Report:
     root = ET.fromstring(xml)
     vr = root.find(".//validationReport")
     if vr is None:
-        raise RuntimeError("veraPDF report has no validationReport")
+        raise ReportError("veraPDF report has no validationReport element (the tool could not parse the file)")
     if vr.get("jobEndStatus") not in (None, "normal"):
-        raise RuntimeError(f"veraPDF could not process the file: {vr.get('jobEndStatus')}")
+        raise ReportError(f"veraPDF could not process the file: {vr.get('jobEndStatus')}")
     rep = Report(vr.get("isCompliant") == "true", vr.get("profileName", ""))
     for rule in vr.iter("rule"):
         if rule.get("status") != "failed":
