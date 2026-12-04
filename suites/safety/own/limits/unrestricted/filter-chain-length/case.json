@@ -1,0 +1,44 @@
+{
+ "id": "own:safety/limits/unrestricted/filter-chain-length",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfLimits.Unrestricted lifts the bound"
+ ],
+ "tags": [
+  "feature:limits.defaults",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "limits": true,
+   "open": {
+    "limits": {
+     "unrestricted": true
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "limits": {
+   "max_filter_chain_length": {
+    "min": 100000
+   }
+  }
+ }
+}

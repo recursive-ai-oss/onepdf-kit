@@ -1,4 +1,4 @@
-# OnePdf 1.25.2.0
+# OnePdf 1.26.0.0
 T class OnePdf.DocumentInfo
   P OnePdf.PdfDictionary Dictionary { get; }
   P System.Collections.Generic.IReadOnlyDictionary<System.String,System.String> Entries { get; }
@@ -1283,13 +1283,16 @@ T class OnePdf.PdfLimits
   M System.String ToString()
   P System.Int32 MaxAppearanceItems { get; init; }
   P System.Int32 MaxAppearanceText { get; init; }
+  P System.Int32 MaxFilterChainLength { get; init; }
   P System.Int32 MaxMetadataBytes { get; init; }
   P System.Int32 MaxNestingDepth { get; init; }
   P System.Int32 MaxObjects { get; init; }
   P System.Int32 MaxRecursionDepth { get; init; }
   P System.Int64 ExpansionCheckThreshold { get; init; }
   P System.Int64 MaxDecodedStreamBytes { get; init; }
+  P System.Int64 MaxDrawCallsPerPage { get; init; }
   P System.Int64 MaxExpansionRatio { get; init; }
+  P System.Int64 MaxGlyphsPerPage { get; init; }
   P System.Int64 MaxImagePixels { get; init; }
   P System.Int64 MaxOperatorsPerPage { get; init; }
   P System.Int64 MaxType4Operations { get; init; }
@@ -1801,6 +1804,7 @@ T class OnePdf.PdfShading
   P System.Boolean AntiAlias { get; }
   P System.Boolean ExtendEnd { get; }
   P System.Boolean ExtendStart { get; }
+  P System.Boolean FunctionLimitExceeded { get; }
   P System.Boolean HasBackground { get; }
   P System.Boolean HasFunction { get; }
   P System.Collections.Generic.IReadOnlyList<System.Double> Coords { get; }

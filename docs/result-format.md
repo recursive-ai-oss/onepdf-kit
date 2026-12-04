@@ -6,7 +6,7 @@ adapter's standard error in `<adapter>.stderr.log`. The JSON is `onepdf-kit-resu
 ```json
 {
   "format": "onepdf-kit-results/1",
-  "adapter": {"name": "onepdf-csharp", "version": "1.25.2", "language": "csharp", "capabilities": ["dump", "dump:revisions"]},
+  "adapter": {"name": "onepdf-csharp", "version": "1.26.0", "language": "csharp", "capabilities": ["dump", "dump:revisions"]},
   "suites": ["filters", "syntax"],
   "started": "2026-12-03T12:00:00Z",
   "seconds": 41.0,

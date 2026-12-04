@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <OnePdfVersion>1.25.2</OnePdfVersion>
+    <OnePdfVersion>1.26.0</OnePdfVersion>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <RestoreLockedMode Condition="'$(KIT_UPDATE_LOCK)' != '1'">true</RestoreLockedMode>
   </PropertyGroup>

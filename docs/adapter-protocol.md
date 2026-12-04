@@ -68,7 +68,7 @@ kit's files. A large input is one long line: read lines whole.
 Adapter to kit, first line:
 
 ```json
-{"type": "hello", "protocol": 2, "name": "onepdf-csharp", "version": "1.25.2", "language": "csharp",
+{"type": "hello", "protocol": 2, "name": "onepdf-csharp", "version": "1.26.0", "language": "csharp",
  "capabilities": ["dump", "dump:revisions"]}
 ```
 

@@ -363,4 +363,86 @@ def cases() -> list[Spec]:
     add(lcase("own:safety/limits/appearance/quads-past-the-limit-are-left-out-with-a-diagnostic", highlight_doc(120), ra + ["open.diagnostics"],
               ["onepdf-csharp PdfLimits.MaxAppearanceItems: the rest is left out with a diagnostic"],
               {"status": "ok", "interpret": {"status": "ok", "fills": 40}, "diagnostics": {"has": [{"severity": "warning"}]}}, {"interpret": {"page": 0}, **lim(max_appearance_items=40)}))
+    # ---- limits.drawcalls, limits.glyphs, limits.filterchain, limits.type4.shading ------------------------------------------------
+    # One `re f` is one device call. At the bound every fill arrives; past it the page stops with an error diagnostic (or the limit
+    # error) after the earlier content has been delivered, so a page of nested forms cannot make a recording device huge.
+    R_DRAW = ["onepdf-csharp PdfLimits.MaxDrawCallsPerPage: the most calls one page may make to its device; past it the page stops with an error diagnostic and keeps what came before"]
+    d, ids = page_doc(rect * 50)
+    add(lcase("own:safety/limits/draw-calls/50-draws-within-the-limit", finish_doc(d, ids), ["limits.drawcalls", "open.limits"], R_DRAW,
+              {"status": "ok", "interpret": {"status": "ok", "fills": 50}}, {"interpret": {"page": 0}, **lim(max_draw_calls_per_page=100)}))
+    d, ids = page_doc(rect * 100)
+    add(lcase("own:safety/limits/draw-calls/100-draws-past-the-limit", finish_doc(d, ids), ["limits.drawcalls", "open.limits"], R_DRAW,
+              {"status": "ok", "interpret": {"status": ["limit", "ok"], "fills_at_most": 60, "fills_at_least": 1, "diagnostic_if_ok": True}},
+              {"interpret": {"page": 0}, **lim(max_draw_calls_per_page=60)}))
+    glyph_res = D(Font=D(F1=D(Type=N("Font"), Subtype=N("Type1"), BaseFont=N("Helvetica"))))
+    R_GLYPH = ["onepdf-csharp PdfLimits.MaxGlyphsPerPage: the most glyphs one page may show; past it the page stops with an error diagnostic and keeps what came before"]
+    run10 = b"BT /F1 10 Tf 10 700 Td (abcdefghij) Tj ET\n"
+    d, ids = page_doc(run10 * 4, glyph_res)
+    add(lcase("own:safety/limits/glyphs/40-glyphs-within-the-limit", finish_doc(d, ids), ["limits.glyphs", "open.limits"], R_GLYPH,
+              {"status": "ok", "interpret": {"status": "ok", "glyphs": 40}}, {"interpret": {"page": 0}, **lim(max_glyphs_per_page=100)}))
+    d, ids = page_doc(run10 * 10, glyph_res)
+    add(lcase("own:safety/limits/glyphs/100-glyphs-past-the-limit", finish_doc(d, ids), ["limits.glyphs", "open.limits"], R_GLYPH,
+              {"status": "ok", "interpret": {"status": ["limit", "ok"], "glyphs_at_most": 55, "glyphs_at_least": 1, "diagnostic_if_ok": True}},
+              {"interpret": {"page": 0}, **lim(max_glyphs_per_page=55)}))
+
+    # A chain of RunLength filters: every stage adds a byte or two, so even a long chain stays small, and the plain data is known.
+    def rl_chain(k: int) -> tuple[bytes, bytes]:
+        plain = b"filter chain"
+        raw = plain
+        for _ in range(k):
+            raw = enc.rl_encode(raw)
+        # decode with the spec's rule (ISO 32000-2 7.4.5) to be sure the construction is what the case claims
+        cur = raw
+        for _ in range(k):
+            out, i = bytearray(), 0
+            while i < len(cur) and cur[i] != 128:
+                n = cur[i]
+                if n < 128:
+                    out += cur[i + 1:i + 2 + n]
+                    i += 2 + n
+                else:
+                    out += bytes([cur[i + 1]]) * (257 - n)
+                    i += 2
+            cur = bytes(out)
+        assert cur == plain
+        return raw, plain
+
+    R_CHAIN = ["onepdf-csharp PdfLimits.MaxFilterChainLength: the most filters a stream's /Filter array may list; a longer chain fails before any stage runs", "ISO 32000-2 7.3.8.2"]
+    for k, limit, refused, name in ((4, 4, False, "4-filters-with-limit-4"), (5, 4, True, "5-filters-with-limit-4"),
+                                    (32, None, False, "32-filters-at-the-default"), (33, None, True, "33-filters-past-the-default")):
+        raw, plain = rl_chain(k)
+        stream_case(f"filter-chain/{name}", raw, plain, [N("RunLengthDecode")] * k, limits={} if limit is None else {"max_filter_chain_length": limit},
+                    expect_error="decoded-limit" if refused else None, rows=["limits.filterchain", "open.limits"], filters=["RunLengthDecode"] * k, refs=R_CHAIN)
+    raw, plain = rl_chain(33)
+    stream_case("filter-chain/33-filters-unrestricted", raw, plain, [N("RunLengthDecode")] * 33, limits={"unrestricted": True},
+                expect_error=None, rows=["limits.filterchain", "limits.defaults"], filters=["RunLengthDecode"] * 33, refs=R_CHAIN)
+
+    # The defaults and Unrestricted of the three bounds, apart from the older ones so each library answers for what it has.
+    d, ids = std_doc(1)
+    data = finish(d, ids)
+    for key, default in (("max_draw_calls_per_page", 1 << 21), ("max_glyphs_per_page", 1 << 19), ("max_filter_chain_length", 32)):
+        short = key.replace("max_", "").replace("_", "-")
+        add(lcase(f"own:safety/limits/defaults/{short}", data, ["limits.defaults", "open.limits"], ["the documented limits: the starting values"],
+                  {"status": "ok", "limits": {key: default}}, {"limits": True}))
+        add(lcase(f"own:safety/limits/unrestricted/{short}", data, ["limits.defaults", "open.limits"], ["onepdf-csharp PdfLimits.Unrestricted lifts the bound"],
+                  {"status": "ok", "limits": {key: {"min": 100_000}}}, {"limits": True, "open": {"limits": {"unrestricted": True}}}))
+
+    # A Type 4 function inside a shading that runs past its budget records a warning once per shading, and a device that is given the
+    # shading is told its colours are not reliable (ISO 32000-2 8.7.4.5.3 axial, 8.7.4.5.4 radial shadings; 7.10.5 Type 4 functions).
+    def shading_page(stype: int, program: bytes):
+        def extra(d):
+            d.put_stream(10, 0, {"FunctionType": 4, "Domain": [0, 1], "Range": [0, 1, 0, 1, 0, 1]}, program)
+        coords = [0, 0, 100, 0] if stype == 2 else [50, 50, 0, 50, 50, 40]
+        sh = D(ShadingType=stype, ColorSpace=N("DeviceRGB"), Coords=coords, Function=Ref(10), Extend=[True, True])
+        d, ids = page_doc(b"/Sh1 sh\n", D(Shading=D(Sh1=sh)), extra)
+        return finish_doc(d, ids)
+
+    R_SH = ["ISO 32000-2 8.7.4.5.3", "ISO 32000-2 7.10.5", "onepdf-csharp PdfShading.FunctionLimitExceeded: true once a Type 4 function in the shading was stopped at MaxType4Operations"]
+    for stype, nm in ((2, "axial"), (3, "radial")):
+        add(lcase(f"own:safety/limits/type4/shading-{nm}-past-the-limit", shading_page(stype, long), ["limits.type4.shading", "limits.type4", "open.limits"], R_SH,
+                  {"status": "ok", "interpret": {"status": "ok", "shadings_flagged": True}, "diagnostics": {"has": [{"severity": "warning"}]}},
+                  {"interpret": {"page": 0}, **lim(max_type4_operations=20)}))
+        add(lcase(f"own:safety/limits/type4/shading-{nm}-within-the-limit", shading_page(stype, long), ["limits.type4.shading", "limits.type4"], R_SH,
+                  {"status": "ok", "interpret": {"status": "ok", "shadings_min": 1, "shadings_flagged": False}, "diagnostics": {"max_severity": "info"}},
+                  {"interpret": {"page": 0}}))
     return [s for s in out if s is not None]

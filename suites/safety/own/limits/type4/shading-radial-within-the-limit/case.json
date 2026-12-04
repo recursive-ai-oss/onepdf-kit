@@ -1,0 +1,46 @@
+{
+ "id": "own:safety/limits/type4/shading-radial-within-the-limit",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "ISO 32000-2 8.7.4.5.3",
+  "ISO 32000-2 7.10.5",
+  "onepdf-csharp PdfShading.FunctionLimitExceeded: true once a Type 4 function in the shading was stopped at MaxType4Operations"
+ ],
+ "tags": [
+  "feature:limits.type4.shading",
+  "feature:limits.type4"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:interpret"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "interpret": {
+    "page": 0
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "interpret": {
+   "status": "ok",
+   "shadings_min": 1,
+   "shadings_flagged": false
+  },
+  "diagnostics": {
+   "max_severity": "info"
+  }
+ }
+}

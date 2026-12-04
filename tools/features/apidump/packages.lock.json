@@ -4,47 +4,47 @@
     "net10.0": {
       "RecursiveAI.OnePdf": {
         "type": "Direct",
-        "requested": "[1.25.2, 1.25.2]",
-        "resolved": "1.25.2",
-        "contentHash": "S/Mkj5OJ55gR9OrZ2neMBHqTfiGQdXh6NTy5ttxvmlbvcYwAGzHAo29u4zXh6A8gQMKIDZb8oVmgintBzEm/6g=="
+        "requested": "[1.26.0, 1.26.0]",
+        "resolved": "1.26.0",
+        "contentHash": "N3I8mizURO+K4HobMsi8qzaig0GJL0nBf5SWOcRUJ2ttI8TW2eEriGj8uS3EOdbSnV0fk3+0A43qrNXEdnl8JA=="
       },
       "RecursiveAI.OnePdf.Fonts": {
         "type": "Direct",
-        "requested": "[1.25.2, 1.25.2]",
-        "resolved": "1.25.2",
-        "contentHash": "6d0KukI4fjqxxBGtwERzAABUp3DQ1rAnDrLCFGpvE71FwAYRaWpxlpAOZRc26Z+O0nV1xwFNpvXk/rY3NRSi5A==",
+        "requested": "[1.26.0, 1.26.0]",
+        "resolved": "1.26.0",
+        "contentHash": "bQY++Wp5hKqw5mfIVNBRBFYk6MpKc15pdW5/XMutV9SVnUv9fxn734fDaM87OlVthkrLpQbH8j0SHbVGFcbbcw==",
         "dependencies": {
-          "RecursiveAI.OnePdf": "1.25.2"
+          "RecursiveAI.OnePdf": "1.26.0"
         }
       },
       "RecursiveAI.OnePdf.Hyphenation": {
         "type": "Direct",
-        "requested": "[1.25.2, 1.25.2]",
-        "resolved": "1.25.2",
-        "contentHash": "I85DR8JGfVvd3SMwsnXbJiS4ij/c6EXZhMug1dIfALHPexDsN6gdQY63UEX36DwsTgYiIBfcsokVXJeZoZ5DRA==",
+        "requested": "[1.26.0, 1.26.0]",
+        "resolved": "1.26.0",
+        "contentHash": "YTNrN0JtYIuG0yLYsjMgpEcxyCPZIrtailcQ4HJxdItwWq+tGr1rkGN7vdtccv5XWm1+95SHw3sA5vaJpVziJQ==",
         "dependencies": {
-          "RecursiveAI.OnePdf": "1.25.2"
+          "RecursiveAI.OnePdf": "1.26.0"
         }
       },
       "RecursiveAI.OnePdf.Layout": {
         "type": "Direct",
-        "requested": "[1.25.2, 1.25.2]",
-        "resolved": "1.25.2",
-        "contentHash": "DhWO7BUckq5URFkr0FOfABDff2Vqgikxlt/5CATHYkHGaVdWs1WtEY8waQ3eQaXjHuJEirou6yNTVEJUF35pgQ==",
+        "requested": "[1.26.0, 1.26.0]",
+        "resolved": "1.26.0",
+        "contentHash": "Uq7Cz3WUKAR5aCHghc1ttCYfowC5/WrKc2OHWE/BfNTk6yCF6vd9oNkSKzF5QCP/Kfcoybi4LFaOG3y9Te8qTw==",
         "dependencies": {
           "RecursiveAI.OneFont": "1.1.0",
-          "RecursiveAI.OnePdf": "1.25.2",
-          "RecursiveAI.OnePdf.Fonts": "1.25.2"
+          "RecursiveAI.OnePdf": "1.26.0",
+          "RecursiveAI.OnePdf.Fonts": "1.26.0"
         }
       },
       "RecursiveAI.OnePdf.Layout.Core": {
         "type": "Direct",
-        "requested": "[1.25.2, 1.25.2]",
-        "resolved": "1.25.2",
-        "contentHash": "1kAsIL8tE4maPKOJ0vhtLqqx/TYE4p00UO6gMxfBHoNZNx+DcoSm1wOvpdGORLLZ/3r/NcBJ4QGPfSPWd+JHFg==",
+        "requested": "[1.26.0, 1.26.0]",
+        "resolved": "1.26.0",
+        "contentHash": "P2f7mo0EL9CNt895fyKqEIwCL67Y+DSg/Be+ne1TcxuyqxdjwnhiBRPfb6zu/6kJ6E5xTnLRruhaVuaHHr3ATQ==",
         "dependencies": {
           "RecursiveAI.OneFont": "1.1.0",
-          "RecursiveAI.OnePdf": "1.25.2"
+          "RecursiveAI.OnePdf": "1.26.0"
         }
       },
       "RecursiveAI.OneFont": {

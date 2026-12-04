@@ -1,0 +1,162 @@
+{
+ "id": "own:safety/limits/filter-chain/33-filters-past-the-default",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfLimits.MaxFilterChainLength: the most filters a stream's /Filter array may list; a longer chain fails before any stage runs",
+  "ISO 32000-2 7.3.8.2"
+ ],
+ "tags": [
+  "feature:limits.filterchain",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    30,
+    30
+   ],
+   "open": {
+    "limits": {}
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": [
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        }
+       ],
+       "Length": 86
+      },
+      "raw": {
+       "length": 86,
+       "sha256": "983f3e489a855804e6df01c4f6d5e27cb56d41c8d9cd2d20044e3867b34e1daa"
+      },
+      "decoded": {
+       "error": "limit"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

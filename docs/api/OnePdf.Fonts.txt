@@ -1,4 +1,4 @@
-# OnePdf.Fonts 1.25.2.0
+# OnePdf.Fonts 1.26.0.0
 T static class OnePdf.Fonts.FontsPackage
   M static System.Void Register()
   P static OnePdf.IPdfFontProvider Provider { get; }
