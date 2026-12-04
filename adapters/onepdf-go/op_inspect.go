@@ -23,6 +23,7 @@ var limitFields = []struct {
 	{"max_decoded_stream_bytes", func(l *onepdf.Limits) *int64 { return &l.MaxDecodedStream }},
 	{"max_expansion_ratio", func(l *onepdf.Limits) *int64 { return &l.MaxExpansionRatio }},
 	{"expansion_check_threshold", func(l *onepdf.Limits) *int64 { return &l.ExpansionThreshold }},
+	{"max_filter_chain_length", func(l *onepdf.Limits) *int64 { return intRef(&l.MaxFilterChain) }},
 	{"max_operators_per_page", func(l *onepdf.Limits) *int64 { return intRef(&l.MaxOperators) }},
 	{"max_type4_operations", func(l *onepdf.Limits) *int64 { return intRef(&l.MaxFunctionOps) }},
 	{"max_image_pixels", func(l *onepdf.Limits) *int64 { return &l.MaxImagePixels }},
@@ -51,6 +52,8 @@ func setLimit(l *onepdf.Limits, name string, v int64) {
 		l.MaxExpansionRatio = v
 	case "expansion_check_threshold":
 		l.ExpansionThreshold = v
+	case "max_filter_chain_length":
+		l.MaxFilterChain = int(v)
 	case "max_operators_per_page":
 		l.MaxOperators = int(v)
 	case "max_type4_operations":
