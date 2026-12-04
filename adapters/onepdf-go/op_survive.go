@@ -7,6 +7,7 @@ import (
 	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/device/displaylist"
 	"recursiveai.org/go/onepdf/sign"
+	"recursiveai.org/go/onepdf/tag"
 	"recursiveai.org/go/onepdf/text"
 )
 
@@ -79,7 +80,7 @@ func opSurvive(c *call) result {
 	_ = doc.Scripts()
 	_ = doc.OptionalContentGroups()
 	_ = doc.ViewerPreferences()
-	if st := doc.Structure(); st != nil {
+	if st := tag.Structure(doc); st != nil {
 		for e := range st.Elements() {
 			if !node() {
 				break

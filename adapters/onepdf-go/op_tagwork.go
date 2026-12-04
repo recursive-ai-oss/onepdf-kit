@@ -12,6 +12,7 @@ import (
 	"recursiveai.org/go/onepdf/fonts"
 	"recursiveai.org/go/onepdf/pdfa"
 	"recursiveai.org/go/onepdf/pdfua"
+	"recursiveai.org/go/onepdf/tag"
 	"recursiveai.org/go/onepdf/text"
 )
 
@@ -31,9 +32,9 @@ type tagScript struct {
 	doc    *onepdf.Document
 	others map[string]*onepdf.Document
 	text   map[string][]*text.PageText
-	plan   *onepdf.TagPlan
-	elems  map[string]*onepdf.TagElement
-	tree   *onepdf.StructTree
+	plan   *tag.Plan
+	elems  map[string]*tag.Element
+	tree   *tag.Tree
 	labels []string
 }
 
@@ -57,7 +58,7 @@ func opTagWork(c *call) result {
 		return fromError(err)
 	}
 	defer doc.Close()
-	s := &tagScript{doc: doc, others: map[string]*onepdf.Document{}, text: map[string][]*text.PageText{}, elems: map[string]*onepdf.TagElement{}}
+	s := &tagScript{doc: doc, others: map[string]*onepdf.Document{}, text: map[string][]*text.PageText{}, elems: map[string]*tag.Element{}}
 	for name, b64 := range c.req.Inputs {
 		raw, err := base64.StdEncoding.DecodeString(b64)
 		if err != nil {
@@ -113,7 +114,7 @@ func opTagWork(c *call) result {
 // tagErrorAnswer names an error the way the suites' cases do.
 func tagErrorAnswer(err error) map[string]any {
 	e := map[string]any{"message": err.Error()}
-	var te *onepdf.TagError
+	var te *tag.Error
 	var ue *pdfua.Error
 	var pe *pdfa.Error
 	switch {
@@ -189,14 +190,14 @@ func (s *tagScript) structStep(kind string, step map[string]json.RawMessage, ans
 	case "is_tagged":
 		ans["is_tagged"] = s.doc.IsTagged()
 	case "tree":
-		s.tree = s.doc.Structure()
+		s.tree = tag.Structure(s.doc)
 		ans["tree"] = s.writeTree(false)
 	case "refresh":
 		old := s.tree
 		if old == nil {
-			old = s.doc.Structure()
+			old = tag.Structure(s.doc)
 		}
-		s.tree = s.doc.RefreshStructure()
+		s.tree = tag.Refresh(s.doc)
 		stale := old != nil && old.IsStale()
 		throws := false
 		if old != nil {
@@ -253,7 +254,7 @@ func (s *tagScript) structStep(kind string, step map[string]json.RawMessage, ans
 		if err != nil {
 			return err
 		}
-		var parent *onepdf.StructElem
+		var parent *tag.Elem
 		if hasKey(step, "to") {
 			var p []int
 			json.Unmarshal(step["to"], &p)
@@ -269,9 +270,9 @@ func (s *tagScript) structStep(kind string, step map[string]json.RawMessage, ans
 		if err != nil {
 			return err
 		}
-		mode := onepdf.StructUnwrap
+		mode := tag.Unwrap
 		if argString(step, "mode") == "ToArtifacts" {
-			mode = onepdf.StructToArtifacts
+			mode = tag.ToArtifacts
 		}
 		err = it.Remove(mode)
 		ans["is_removed_after"] = it.IsRemoved()
@@ -322,17 +323,17 @@ func (s *tagScript) removeTags(step map[string]json.RawMessage, ans map[string]a
 		RemoveArtifactMarks bool   `json:"remove_artifact_marks"`
 	}
 	json.Unmarshal(step["options"], &o)
-	var opts []onepdf.RemoveTagsOption
+	var opts []tag.RemoveOption
 	if o.DryRun {
-		opts = append(opts, onepdf.WithRemoveTagsDryRun())
+		opts = append(opts, tag.WithDryRun())
 	}
 	if o.RemoveArtifactMarks {
-		opts = append(opts, onepdf.WithRemoveArtifactMarks())
+		opts = append(opts, tag.WithArtifactMarks())
 	}
 	if o.MarkedContent == "ConvertToBmc" {
-		opts = append(opts, onepdf.WithMarkedContentRemoval(onepdf.ConvertSequencesToBMC))
+		opts = append(opts, tag.WithMarkedContent(tag.ConvertToBMC))
 	}
-	r, err := s.doc.RemoveTags(opts...)
+	r, err := tag.Remove(s.doc, opts...)
 	if err != nil {
 		return err
 	}
@@ -383,9 +384,9 @@ func attrValue(raw json.RawMessage) onepdf.Object {
 	return nil
 }
 
-func (s *tagScript) theTree() (*onepdf.StructTree, error) {
+func (s *tagScript) theTree() (*tag.Tree, error) {
 	if s.tree == nil {
-		s.tree = s.doc.Structure()
+		s.tree = tag.Structure(s.doc)
 	}
 	if s.tree == nil {
 		return nil, fmt.Errorf("%w: the document has no structure tree", onepdf.ErrNotEditable)
@@ -393,20 +394,20 @@ func (s *tagScript) theTree() (*onepdf.StructTree, error) {
 	return s.tree, nil
 }
 
-func (s *tagScript) walk(path []int) (onepdf.StructChild, error) {
+func (s *tagScript) walk(path []int) (tag.Node, error) {
 	t, err := s.theTree()
 	if err != nil {
-		return onepdf.StructChild{}, err
+		return tag.Node{}, err
 	}
 	cur := t.Children
-	var it onepdf.StructChild
+	var it tag.Node
 	for n, i := range path {
 		if i < 0 || i >= len(cur) {
 			return it, fmt.Errorf("%w: no entry at path %v", onepdf.ErrArgument, path[:n+1])
 		}
 		it = cur[i]
 		cur = nil
-		if it.Kind == onepdf.StructElement {
+		if it.Kind == tag.NodeElement {
 			cur = it.Elem.Children
 		}
 	}
@@ -416,24 +417,24 @@ func (s *tagScript) walk(path []int) (onepdf.StructChild, error) {
 	return it, nil
 }
 
-func (s *tagScript) item(step map[string]json.RawMessage) (onepdf.StructChild, error) {
+func (s *tagScript) item(step map[string]json.RawMessage) (tag.Node, error) {
 	var p []int
 	json.Unmarshal(step["path"], &p)
 	return s.walk(p)
 }
 
-func (s *tagScript) nodeAt(p []int) (*onepdf.StructElem, error) {
+func (s *tagScript) nodeAt(p []int) (*tag.Elem, error) {
 	it, err := s.walk(p)
 	if err != nil {
 		return nil, err
 	}
-	if it.Kind != onepdf.StructElement {
+	if it.Kind != tag.NodeElement {
 		return nil, fmt.Errorf("%w: the path names content, not an element", onepdf.ErrArgument)
 	}
 	return it.Elem, nil
 }
 
-func (s *tagScript) node(step map[string]json.RawMessage) (*onepdf.StructElem, error) {
+func (s *tagScript) node(step map[string]json.RawMessage) (*tag.Elem, error) {
 	var p []int
 	json.Unmarshal(step["path"], &p)
 	return s.nodeAt(p)
@@ -525,7 +526,7 @@ func (s *tagScript) writeTree(text bool) any {
 		"diagnostics": diags, "elements": elems, "children": kids}
 }
 
-func (s *tagScript) annotIndex(c onepdf.StructChild) int {
+func (s *tagScript) annotIndex(c tag.Node) int {
 	if c.Page < 0 || c.Page >= s.doc.PageCount() || c.Object == nil {
 		return -1
 	}
@@ -541,10 +542,10 @@ func (s *tagScript) annotIndex(c onepdf.StructChild) int {
 	return -1
 }
 
-func (s *tagScript) writeItem(c onepdf.StructChild, text bool) any {
+func (s *tagScript) writeItem(c tag.Node, text bool) any {
 	m := map[string]any{"index": c.Index(), "page_index": c.Page, "is_removed": c.IsRemoved(), "has_parent": c.Parent() != nil}
 	switch c.Kind {
-	case onepdf.StructElement:
+	case tag.NodeElement:
 		e := c.Elem
 		m["page_index"] = e.Page
 		m["kind"], m["type"], m["standard_type"] = "element", e.Type, nz(e.StandardType)
@@ -575,7 +576,7 @@ func (s *tagScript) writeItem(c onepdf.StructChild, text bool) any {
 			kids = append(kids, s.writeItem(k, text))
 		}
 		m["children"] = kids
-	case onepdf.StructContent:
+	case tag.NodeContent:
 		m["kind"], m["mcid"], m["stream"] = "mcr", c.MCID, streamNum(c.Stream)
 		form := false
 		if c.Stream != nil {
