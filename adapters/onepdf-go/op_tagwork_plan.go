@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/tag"
 	"recursiveai.org/go/onepdf/text"
 )
 
@@ -20,16 +21,16 @@ func (s *tagScript) tagStep(kind string, step map[string]json.RawMessage, ans ma
 		if d == nil {
 			return true, fmt.Errorf("%w: no document named %q", onepdf.ErrArgument, argString(step, "on"))
 		}
-		s.plan = d.NewTagPlan()
-		s.elems = map[string]*onepdf.TagElement{}
+		s.plan = tag.NewPlan(d)
+		s.elems = map[string]*tag.Element{}
 		s.plan.Title = argString(step, "title")
 		s.plan.Language = argString(step, "language")
 	case "plan_repeat":
-		role := onepdf.TagRole(argString(step, "role"))
+		role := roleOf(argString(step, "role"))
 		nested := flag(step, "nested", false)
-		var last *onepdf.TagElement
+		var last *tag.Element
 		for i := 0; i < int(argInt(step, "count", 0)); i++ {
-			var e *onepdf.TagElement
+			var e *tag.Element
 			var err error
 			if nested && last != nil {
 				e, err = last.Add(role)
@@ -63,7 +64,7 @@ func (s *tagScript) tagStep(kind string, step map[string]json.RawMessage, ans ma
 		s.plan.ArtifactHeadersAndFooters(s.text[strOr(step, "source", "main")])
 	case "plan_from_roles":
 		fn, asked := roleFunc(step)
-		plan, err := s.doc.PlanTags(s.text[strOr(step, "source", "main")], fn, s.tagOptions(step)...)
+		plan, err := tag.PlanBlocks(s.doc, s.text[strOr(step, "source", "main")], fn, s.tagOptions(step)...)
 		ans["asked"] = strs(*asked)
 		if err != nil {
 			return true, err
@@ -80,7 +81,7 @@ func (s *tagScript) tagStep(kind string, step map[string]json.RawMessage, ans ma
 			cancel()
 			ctx = c
 		}
-		r, err := s.doc.ApplyTagsContext(ctx, s.plan)
+		r, err := tag.ApplyContext(ctx, s.doc, s.plan)
 		if err != nil {
 			return true, err
 		}
@@ -90,9 +91,9 @@ func (s *tagScript) tagStep(kind string, step map[string]json.RawMessage, ans ma
 		var customized []string
 		opts := s.tagOptions(step)
 		if cust := s.customizer(step, &customized); cust != nil {
-			opts = append(opts, onepdf.WithTagCustomize(cust))
+			opts = append(opts, tag.WithCustomize(cust))
 		}
-		r, err := s.doc.Tag(s.text[strOr(step, "source", "main")], fn, opts...)
+		r, err := tag.Tag(s.doc, s.text[strOr(step, "source", "main")], fn, opts...)
 		ans["asked"], ans["customized"] = strs(*asked), strs(customized)
 		ans["label_calls"] = strs(s.labels)
 		s.labels = nil
@@ -111,7 +112,7 @@ func (s *tagScript) tagStep(kind string, step map[string]json.RawMessage, ans ma
 	return true, nil
 }
 
-func tagResultAnswer(r *onepdf.TagResult, ans map[string]any) {
+func tagResultAnswer(r *tag.Result, ans map[string]any) {
 	ans["annotations_made_indirect"] = r.AnnotationsMadeIndirect
 	ans["annotations_tagged"] = r.AnnotationsTagged
 	ans["artifact_sequences"] = r.ArtifactSequences
@@ -122,20 +123,20 @@ func tagResultAnswer(r *onepdf.TagResult, ans map[string]any) {
 	ans["warnings"] = strs(r.Warnings)
 }
 
-func artifactKind(s string) onepdf.TagArtifactKind {
+func artifactKind(s string) tag.ArtifactKind {
 	switch s {
 	case "Header":
-		return onepdf.TagArtifactHeader
+		return tag.ArtifactHeader
 	case "Footer":
-		return onepdf.TagArtifactFooter
+		return tag.ArtifactFooter
 	case "Watermark":
-		return onepdf.TagArtifactWatermark
+		return tag.ArtifactWatermark
 	case "Layout":
-		return onepdf.TagArtifactLayout
+		return tag.ArtifactLayout
 	case "Page":
-		return onepdf.TagArtifactPage
+		return tag.ArtifactPage
 	}
-	return onepdf.TagArtifactPlain
+	return tag.ArtifactPlain
 }
 
 func (s *tagScript) extract(step map[string]json.RawMessage, ans map[string]any) error {
@@ -179,12 +180,12 @@ func (s *tagScript) extract(step map[string]json.RawMessage, ans map[string]any)
 }
 
 func (s *tagScript) planAdd(step map[string]json.RawMessage) error {
-	role := onepdf.TagRole(argString(step, "role"))
+	role := roleOf(argString(step, "role"))
 	cs, err := s.contents(step["content"])
 	if err != nil {
 		return err
 	}
-	var e *onepdf.TagElement
+	var e *tag.Element
 	if hasKey(step, "parent") {
 		e, err = s.elems[argString(step, "parent")].Add(role, cs...)
 	} else {
@@ -194,7 +195,7 @@ func (s *tagScript) planAdd(step map[string]json.RawMessage) error {
 		return err
 	}
 	e.Alt, e.ActualText, e.Lang = argString(step, "alt"), argString(step, "actual_text"), argString(step, "lang")
-	e.Scope = onepdf.TagScope(argString(step, "scope"))
+	e.Scope = scopeOf(argString(step, "scope"))
 	e.RowSpan, e.ColSpan = int(argInt(step, "row_span", 0)), int(argInt(step, "col_span", 0))
 	if hasKey(step, "as") {
 		s.elems[argString(step, "as")] = e
@@ -202,10 +203,10 @@ func (s *tagScript) planAdd(step map[string]json.RawMessage) error {
 	return nil
 }
 
-func (s *tagScript) contents(raw json.RawMessage) ([]onepdf.TagContent, error) {
+func (s *tagScript) contents(raw json.RawMessage) ([]tag.Content, error) {
 	var list []map[string]json.RawMessage
 	json.Unmarshal(raw, &list)
-	var out []onepdf.TagContent
+	var out []tag.Content
 	for _, c := range list {
 		tc, err := s.content(c)
 		if err != nil {
@@ -216,7 +217,7 @@ func (s *tagScript) contents(raw json.RawMessage) ([]onepdf.TagContent, error) {
 	return out, nil
 }
 
-func (s *tagScript) content(c map[string]json.RawMessage) (onepdf.TagContent, error) {
+func (s *tagScript) content(c map[string]json.RawMessage) (tag.Content, error) {
 	src := strOr(c, "source", "main")
 	page := int(argInt(c, "page", 0))
 	pageText := func() (*text.PageText, error) {
@@ -231,54 +232,54 @@ func (s *tagScript) content(c map[string]json.RawMessage) (onepdf.TagContent, er
 	case "block", "block_object":
 		pt, err := pageText()
 		if err != nil {
-			return onepdf.TagContent{}, err
+			return tag.Content{}, err
 		}
-		return onepdf.TagBlock(pt, i("block")), nil
+		return tag.Block(pt, i("block")), nil
 	case "lines":
 		pt, err := pageText()
 		if err != nil {
-			return onepdf.TagContent{}, err
+			return tag.Content{}, err
 		}
-		return onepdf.TagLines(pt, i("block"), i("first"), i("count")), nil
+		return tag.Lines(pt, i("block"), i("first"), i("count")), nil
 	case "words":
 		pt, err := pageText()
 		if err != nil {
-			return onepdf.TagContent{}, err
+			return tag.Content{}, err
 		}
-		return onepdf.TagWords(pt, i("block"), i("line"), i("first"), i("count")), nil
+		return tag.Words(pt, i("block"), i("line"), i("first"), i("count")), nil
 	case "cell":
 		pt, err := pageText()
 		if err != nil {
-			return onepdf.TagContent{}, err
+			return tag.Content{}, err
 		}
-		return onepdf.TagCell(pt, i("block"), i("line"), i("cell")), nil
+		return tag.Cell(pt, i("block"), i("line"), i("cell")), nil
 	case "graphics":
 		r, _ := annotRect(c["rect"])
 		if flag(c, "with_page_text", false) {
 			pt, err := pageText()
 			if err != nil {
-				return onepdf.TagContent{}, err
+				return tag.Content{}, err
 			}
-			return onepdf.TagGraphicsOn(pt, r), nil
+			return tag.GraphicsOn(pt, r), nil
 		}
-		return onepdf.TagGraphics(page, r), nil
+		return tag.Graphics(page, r), nil
 	case "annotation":
 		d := s.docOf(src)
 		p, err := d.Page(page)
 		if err != nil {
-			return onepdf.TagContent{}, err
+			return tag.Content{}, err
 		}
 		as := p.Annotations()
 		if i("index") < 0 || i("index") >= len(as) {
-			return onepdf.TagContent{}, fmt.Errorf("%w: no annotation %d", onepdf.ErrArgument, i("index"))
+			return tag.Content{}, fmt.Errorf("%w: no annotation %d", onepdf.ErrArgument, i("index"))
 		}
-		return onepdf.TagAnnotation(as[i("index")]), nil
+		return tag.Annotation(as[i("index")]), nil
 	}
-	return onepdf.TagContent{}, errUnsupportedStep("content kind " + argString(c, "kind"))
+	return tag.Content{}, errUnsupportedStep("content kind " + argString(c, "kind"))
 }
 
 // roleFunc answers for every block from the step's `roles`: a default and a table "<page>:<block>".
-func roleFunc(step map[string]json.RawMessage) (func(onepdf.TagBlockInfo) onepdf.BlockRole, *[]string) {
+func roleFunc(step map[string]json.RawMessage) (func(tag.BlockInfo) tag.BlockRole, *[]string) {
 	var roles struct {
 		Default string            `json:"default"`
 		Blocks  map[string]string `json:"blocks"`
@@ -288,7 +289,7 @@ func roleFunc(step map[string]json.RawMessage) (func(onepdf.TagBlockInfo) onepdf
 		roles.Default = "P"
 	}
 	asked := &[]string{}
-	return func(b onepdf.TagBlockInfo) onepdf.BlockRole {
+	return func(b tag.BlockInfo) tag.BlockRole {
 		key := fmt.Sprintf("%d:%d", b.PageIndex, b.BlockIndex)
 		*asked = append(*asked, key)
 		spec := roles.Default
@@ -299,66 +300,66 @@ func roleFunc(step map[string]json.RawMessage) (func(onepdf.TagBlockInfo) onepdf
 	}, asked
 }
 
-func parseRole(spec string) onepdf.BlockRole {
+func parseRole(spec string) tag.BlockRole {
 	switch {
 	case spec == "NULL" || spec == "ARTIFACT" || spec == "DEFAULT":
-		return onepdf.BlockArtifact()
+		return tag.BlockArtifact()
 	case len(spec) > 7 && spec[:7] == "FIGURE:":
-		return onepdf.BlockFigure(spec[7:])
+		return tag.BlockFigure(spec[7:])
 	case len(spec) == 2 && spec[0] == 'H' && spec[1] >= '0' && spec[1] <= '9':
-		return onepdf.BlockHeading(int(spec[1] - '0'))
+		return tag.BlockHeading(int(spec[1] - '0'))
 	}
 	switch spec {
 	case "P":
-		return onepdf.BlockParagraph()
+		return tag.BlockParagraph()
 	case "LI":
-		return onepdf.BlockListItem()
+		return tag.BlockListItem()
 	case "TABLE":
-		return onepdf.BlockTable()
+		return tag.BlockTable()
 	case "TABLE+":
-		return onepdf.BlockTableContinued()
+		return tag.BlockTableContinued()
 	}
-	return onepdf.BlockArtifact()
+	return tag.BlockArtifact()
 }
 
-func (s *tagScript) tagOptions(step map[string]json.RawMessage) []onepdf.TagOption {
+func (s *tagScript) tagOptions(step map[string]json.RawMessage) []tag.Option {
 	var o map[string]json.RawMessage
 	json.Unmarshal(step["options"], &o)
-	var opts []onepdf.TagOption
+	var opts []tag.Option
 	if hasKey(o, "title") {
-		opts = append(opts, onepdf.WithTagTitle(argString(o, "title")))
+		opts = append(opts, tag.WithTitle(argString(o, "title")))
 	}
 	if hasKey(o, "language") {
-		opts = append(opts, onepdf.WithTagLanguage(argString(o, "language")))
+		opts = append(opts, tag.WithLanguage(argString(o, "language")))
 	}
 	if hasKey(o, "split_list_blocks") {
-		opts = append(opts, onepdf.WithTagSplitListBlocks(flag(o, "split_list_blocks", true)))
+		opts = append(opts, tag.WithSplitListBlocks(flag(o, "split_list_blocks", true)))
 	}
 	if hasKey(o, "split_list_labels") {
-		opts = append(opts, onepdf.WithTagSplitListLabels(flag(o, "split_list_labels", true)))
+		opts = append(opts, tag.WithSplitListLabels(flag(o, "split_list_labels", true)))
 	}
 	if hasKey(o, "tag_links") {
-		opts = append(opts, onepdf.WithTagLinks(flag(o, "tag_links", true)))
+		opts = append(opts, tag.WithLinks(flag(o, "tag_links", true)))
 	}
 	if hasKey(o, "tag_annotations") {
-		opts = append(opts, onepdf.WithTagAnnotations(flag(o, "tag_annotations", true)))
+		opts = append(opts, tag.WithAnnotations(flag(o, "tag_annotations", true)))
 	}
 	if hasKey(o, "keep_headers_and_footers") {
 		if flag(o, "keep_headers_and_footers", false) {
-			opts = append(opts, onepdf.WithTagKeepHeadersAndFooters())
+			opts = append(opts, tag.WithKeepHeadersAndFooters())
 		}
 	}
 	if hasKey(o, "table_header_rows") {
-		opts = append(opts, onepdf.WithTagTableHeaderRows(int(argInt(o, "table_header_rows", 1))))
+		opts = append(opts, tag.WithTableHeaderRows(int(argInt(o, "table_header_rows", 1))))
 	}
 	if hasKey(o, "table_header_columns") {
-		opts = append(opts, onepdf.WithTagTableHeaderColumns(int(argInt(o, "table_header_columns", 0))))
+		opts = append(opts, tag.WithTableHeaderColumns(int(argInt(o, "table_header_columns", 0))))
 	}
 	if hasKey(o, "header_row_scope") {
-		opts = append(opts, onepdf.WithTagHeaderRowScope(onepdf.TagScope(argString(o, "header_row_scope"))))
+		opts = append(opts, tag.WithHeaderRowScope(scopeOf(argString(o, "header_row_scope"))))
 	}
 	if hasKey(o, "header_column_scope") {
-		opts = append(opts, onepdf.WithTagHeaderColumnScope(onepdf.TagScope(argString(o, "header_column_scope"))))
+		opts = append(opts, tag.WithHeaderColumnScope(scopeOf(argString(o, "header_column_scope"))))
 	}
 	var figs []struct {
 		Page int             `json:"page"`
@@ -368,7 +369,7 @@ func (s *tagScript) tagOptions(step map[string]json.RawMessage) []onepdf.TagOpti
 	json.Unmarshal(o["figures"], &figs)
 	for _, f := range figs {
 		r, _ := annotRect(f.Rect)
-		opts = append(opts, onepdf.WithTagFigure(f.Page, r, f.Alt))
+		opts = append(opts, tag.WithFigure(f.Page, r, f.Alt))
 	}
 	var labels []string
 	if hasKey(o, "is_list_label") {
@@ -377,7 +378,7 @@ func (s *tagScript) tagOptions(step map[string]json.RawMessage) []onepdf.TagOpti
 		for _, l := range labels {
 			set[l] = true
 		}
-		opts = append(opts, onepdf.WithTagListLabel(func(w string) bool {
+		opts = append(opts, tag.WithListLabel(func(w string) bool {
 			s.labels = append(s.labels, w)
 			return set[w]
 		}))
@@ -399,7 +400,7 @@ type customRule struct {
 	hasRole, hasBlock bool
 }
 
-func (s *tagScript) customizer(step map[string]json.RawMessage, calls *[]string) func(*onepdf.TagElement, *onepdf.TagBlockInfo) {
+func (s *tagScript) customizer(step map[string]json.RawMessage, calls *[]string) func(*tag.Element, *tag.BlockInfo) {
 	var o map[string]json.RawMessage
 	json.Unmarshal(step["options"], &o)
 	raw, ok := o["customize"]
@@ -417,16 +418,16 @@ func (s *tagScript) customizer(step map[string]json.RawMessage, calls *[]string)
 		_, c.hasBlock = r["block"]
 		parsed = append(parsed, c)
 	}
-	return func(e *onepdf.TagElement, b *onepdf.TagBlockInfo) {
+	return func(e *tag.Element, b *tag.BlockInfo) {
 		key := ""
 		if b == nil {
-			*calls = append(*calls, string(e.Role)+"@-")
+			*calls = append(*calls, e.Role.String()+"@-")
 		} else {
 			key = fmt.Sprintf("%d:%d", b.PageIndex, b.BlockIndex)
-			*calls = append(*calls, string(e.Role)+"@"+key)
+			*calls = append(*calls, e.Role.String()+"@"+key)
 		}
 		for _, r := range parsed {
-			if r.hasRole && r.Role != string(e.Role) {
+			if r.hasRole && r.Role != e.Role.String() {
 				continue
 			}
 			if r.hasBlock && (b == nil || r.Block != key) {
@@ -442,7 +443,7 @@ func (s *tagScript) customizer(step map[string]json.RawMessage, calls *[]string)
 				e.Lang = *r.Set.Lang
 			}
 			if r.Set.Scope != nil {
-				e.Scope = onepdf.TagScope(*r.Set.Scope)
+				e.Scope = scopeOf(*r.Set.Scope)
 			}
 			if r.Set.RowSpan != nil {
 				e.RowSpan = *r.Set.RowSpan
@@ -455,7 +456,7 @@ func (s *tagScript) customizer(step map[string]json.RawMessage, calls *[]string)
 }
 
 func (s *tagScript) artifactGraphics(ans map[string]any) error {
-	r, err := s.doc.ArtifactUntaggedGraphics()
+	r, err := tag.ArtifactGraphics(s.doc)
 	if err != nil {
 		return err
 	}
