@@ -280,6 +280,9 @@ internal sealed class InspectOperation : IOperation
         w.WriteNumber("max_metadata_bytes", l.MaxMetadataBytes);
         w.WriteNumber("max_appearance_items", l.MaxAppearanceItems);
         w.WriteNumber("max_appearance_text", l.MaxAppearanceText);
+        w.WriteNumber("max_draw_calls_per_page", l.MaxDrawCallsPerPage);
+        w.WriteNumber("max_glyphs_per_page", l.MaxGlyphsPerPage);
+        w.WriteNumber("max_filter_chain_length", l.MaxFilterChainLength);
         w.WriteEndObject();
     }
 
@@ -336,6 +339,16 @@ internal sealed class InspectOperation : IOperation
         }
 
         w.WriteEndArray();
+        w.WriteStartArray("shadings");
+        foreach ((int type, bool flagged) in device.Shadings)
+        {
+            w.WriteStartObject();
+            w.WriteNumber("type", type);
+            w.WriteBoolean("function_limit_exceeded", flagged);
+            w.WriteEndObject();
+        }
+
+        w.WriteEndArray();
         w.WriteEndObject();
     }
 
@@ -344,6 +357,18 @@ internal sealed class InspectOperation : IOperation
         public int Fills, Strokes, Glyphs;
         public List<double[]> FillColors { get; } = new();
         public List<(int, int, string)> Images { get; } = new();
+        public List<(int, bool)> Shadings { get; } = new();
+
+        public override void PaintShading(PdfShading shading, in PdfGraphicsState state)
+        {
+            // A device evaluates the shading's function to paint it; the flag says whether that evaluation was stopped.
+            if (shading.HasFunction && shading.ParameterCount == 1)
+            {
+                shading.Evaluate(new[] { 0.5 }, new double[Math.Max(1, shading.ColorComponentCount)]);
+            }
+
+            Shadings.Add((shading.ShadingType, shading.FunctionLimitExceeded));
+        }
 
         public override void FillPath(in PdfPath path, bool evenOdd, in PdfGraphicsState state)
         {
@@ -445,6 +470,9 @@ internal static class InspectOpen
                 case "max_metadata_bytes": l = l with { MaxMetadataBytes = (int)v }; break;
                 case "max_appearance_items": l = l with { MaxAppearanceItems = (int)v }; break;
                 case "max_appearance_text": l = l with { MaxAppearanceText = (int)v }; break;
+                case "max_draw_calls_per_page": l = l with { MaxDrawCallsPerPage = v }; break;
+                case "max_glyphs_per_page": l = l with { MaxGlyphsPerPage = v }; break;
+                case "max_filter_chain_length": l = l with { MaxFilterChainLength = (int)v }; break;
                 default: throw new UnsupportedCase("limit " + p.Name);
             }
         }
