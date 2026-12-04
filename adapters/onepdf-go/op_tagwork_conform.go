@@ -7,6 +7,8 @@ import (
 	"fmt"
 
 	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/pdfa"
+	"recursiveai.org/go/onepdf/pdfua"
 )
 
 // The PDF/UA steps and saves of ua_work (docs/suite-pdfua.md) are rows of the tag_work table, so one engine
@@ -15,8 +17,8 @@ import (
 // uaError describes a refusal the way the suite reads it; the type names follow the families of refusal.
 func uaError(err error) map[string]any {
 	e := map[string]any{"message": truncate(err.Error(), 400)}
-	var ue *onepdf.PDFUAError
-	var pe *onepdf.PDFAError
+	var ue *pdfua.Error
+	var pe *pdfa.Error
 	switch {
 	case errors.As(err, &pe):
 		e["type"] = "PdfAException"
@@ -40,7 +42,7 @@ func truncate(s string, n int) string {
 	return s
 }
 
-func uaViolations(vs []onepdf.UAViolation) []any {
+func uaViolations(vs []pdfua.Violation) []any {
 	out := make([]any, 0, len(vs))
 	for _, v := range vs {
 		out = append(out, map[string]any{"part": v.Part, "checkpoint": v.Checkpoint, "clause": v.Clause,
@@ -49,26 +51,26 @@ func uaViolations(vs []onepdf.UAViolation) []any {
 	return out
 }
 
-func uaPart(n int) onepdf.PDFUAPart {
+func uaPart(n int) pdfua.Part {
 	if n == 2 {
-		return onepdf.PDFUA2
+		return pdfua.Part2
 	}
-	return onepdf.PDFUA1
+	return pdfua.Part1
 }
 
 // conformStep runs the steps that read or prepare conformance; ok is false for any other step.
 func (s *tagScript) conformStep(kind string, st map[string]json.RawMessage, r map[string]any) (ok bool, err error) {
 	switch kind {
 	case "check_ua":
-		part := onepdf.PDFUA1
+		part := pdfua.Part1
 		if _, has := st["part"]; has {
 			part = uaPart(int(argInt(st, "part", 1)))
 		}
-		r["violations"] = uaViolations(s.doc.CheckPDFUA(part))
+		r["violations"] = uaViolations(pdfua.Check(s.doc, part))
 	case "prepare_ua":
 		var o uaOptions
 		json.Unmarshal(st["options"], &o)
-		v, perr := s.doc.PreparePDFUA(o.library()...)
+		v, perr := pdfua.Prepare(s.doc, o.library()...)
 		if perr != nil {
 			return true, perr
 		}
@@ -105,16 +107,16 @@ type uaOptions struct {
 	RemoveInvisibleNotdef bool   `json:"remove_invisible_notdef"`
 }
 
-func (o uaOptions) library() []onepdf.PDFUAOption {
-	opts := []onepdf.PDFUAOption{onepdf.WithPDFUAPart(uaPart(o.Part)), onepdf.WithPDFUALanguage(o.Language)}
+func (o uaOptions) library() []pdfua.Option {
+	opts := []pdfua.Option{pdfua.WithPart(uaPart(o.Part)), pdfua.WithLanguage(o.Language)}
 	if o.EmbedLibraryFonts != nil && !*o.EmbedLibraryFonts {
-		opts = append(opts, onepdf.WithPDFUALibraryFonts(false))
+		opts = append(opts, pdfua.WithLibraryFonts(false))
 	}
 	if o.EmbedSubstituteFonts {
-		opts = append(opts, onepdf.WithPDFUASubstituteFonts())
+		opts = append(opts, pdfua.WithSubstituteFonts())
 	}
 	if o.RemoveInvisibleNotdef {
-		opts = append(opts, onepdf.WithPDFUARemoveInvisibleNotdef())
+		opts = append(opts, pdfua.WithRemoveInvisibleNotdef())
 	}
 	return opts
 }
@@ -141,10 +143,10 @@ func conformSaveOptions(raw json.RawMessage, compressByDefault bool) (opts []one
 	json.Unmarshal(raw, &sv)
 	mode = sv.Mode
 	if len(sv.Options.PDFA) > 0 && string(sv.Options.PDFA) != "null" {
-		opts = append(opts, onepdf.WithPDFA(pdfaOptions(map[string]json.RawMessage{"options": sv.Options.PDFA})...))
+		opts = append(opts, pdfa.WithPDFA(pdfaOptions(map[string]json.RawMessage{"options": sv.Options.PDFA})...))
 	}
 	if u := sv.Options.PDFUA; u != nil {
-		opts = append(opts, onepdf.WithPDFUA(u.library()...))
+		opts = append(opts, pdfua.WithPDFUA(u.library()...))
 	}
 	if n := sv.Options.NewEncryption; n != nil {
 		var perms onepdf.Permissions

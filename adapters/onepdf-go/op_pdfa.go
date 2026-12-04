@@ -10,6 +10,8 @@ import (
 
 	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/fonts"
+	"recursiveai.org/go/onepdf/pdfa"
+	"recursiveai.org/go/onepdf/pdfua"
 )
 
 func init() {
@@ -17,7 +19,7 @@ func init() {
 }
 
 // pdfaOptions reads the options of a step (docs/suite-pdfa.md).
-func pdfaOptions(step map[string]json.RawMessage) []onepdf.PDFAOption {
+func pdfaOptions(step map[string]json.RawMessage) []pdfa.Option {
 	var o struct {
 		Part         int    `json:"part"`
 		Conformance  string `json:"conformance"`
@@ -26,23 +28,23 @@ func pdfaOptions(step map[string]json.RawMessage) []onepdf.PDFAOption {
 		Language     string `json:"language"`
 	}
 	json.Unmarshal(step["options"], &o)
-	opts := []onepdf.PDFAOption{onepdf.WithPDFAPart(onepdf.PDFAPart(o.Part)), onepdf.WithPDFALanguage(o.Language)}
+	opts := []pdfa.Option{pdfa.WithPart(pdfa.Part(o.Part)), pdfa.WithLanguage(o.Language)}
 	if o.Substitute {
-		opts = append(opts, onepdf.WithPDFASubstituteFonts())
+		opts = append(opts, pdfa.WithSubstituteFonts(true))
 	}
 	switch o.Conformance {
 	case "U":
-		opts = append(opts, onepdf.WithPDFAConformance(onepdf.PDFAConformanceU))
+		opts = append(opts, pdfa.WithConformance(pdfa.ConformanceU))
 	case "A":
-		opts = append(opts, onepdf.WithPDFAConformance(onepdf.PDFAConformanceA))
+		opts = append(opts, pdfa.WithConformance(pdfa.ConformanceA))
 	}
 	if o.LibraryFonts != nil && !*o.LibraryFonts {
-		opts = append(opts, onepdf.WithPDFALibraryFonts(false))
+		opts = append(opts, pdfa.WithLibraryFonts(false))
 	}
 	return opts
 }
 
-func violationsJSON(vs []onepdf.PDFAViolation) []map[string]any {
+func violationsJSON(vs []pdfa.Violation) []map[string]any {
 	out := []map[string]any{}
 	for _, v := range vs {
 		out = append(out, map[string]any{"clause": v.Clause, "message": v.Message, "object": v.Object, "page": v.Page})
@@ -52,7 +54,7 @@ func violationsJSON(vs []onepdf.PDFAViolation) []map[string]any {
 
 // pdfaKind maps an error to the kit's failure kinds; ok is false for a defect.
 func pdfaKind(err error) (string, bool) {
-	var pe *onepdf.PDFAError
+	var pe *pdfa.Error
 	switch {
 	case errors.As(err, &pe):
 		return "pdfa", true
@@ -120,7 +122,7 @@ func opPDFAWork(c *call) result {
 			if errors.As(err, &un) {
 				return unsupported(un.Error())
 			}
-			var pe *onepdf.PDFAError
+			var pe *pdfa.Error
 			if errors.As(err, &pe) {
 				rep["refused"] = true
 				rep["violations"] = violationsJSON(pe.Violations)
@@ -189,15 +191,15 @@ func pdfaStep(c *call, doc *onepdf.Document, act string, step map[string]json.Ra
 		pc.Close()
 		return nil
 	case "check":
-		rep["violations"] = violationsJSON(doc.CheckPDFA(pdfaOptions(step)...))
+		rep["violations"] = violationsJSON(pdfa.Check(doc, pdfaOptions(step)...))
 	case "prepare":
-		vs, err := doc.PreparePDFA(pdfaOptions(step)...)
+		vs, err := pdfa.Prepare(doc, pdfaOptions(step)...)
 		if err != nil {
 			return err
 		}
 		rep["violations"] = violationsJSON(vs)
 	case "name":
-		rep["name"] = onepdf.PDFAName(pdfaOptions(step)...)
+		rep["name"] = pdfa.Name(pdfaOptions(step)...)
 	case "xmp":
 		x := doc.XMP()
 		rep["present"] = x != nil
@@ -220,10 +222,10 @@ func pdfaStep(c *call, doc *onepdf.Document, act string, step map[string]json.Ra
 			off = true
 		}
 		if !off {
-			so = append(so, onepdf.WithPDFA(pdfaOptions(step)...))
+			so = append(so, pdfa.WithPDFA(pdfaOptions(step)...))
 		}
 		if raw, ok := step["pdfua"]; ok && string(raw) == "true" {
-			so = append(so, onepdf.WithPDFUA(onepdf.WithPDFUAPart(onepdf.PDFUA1)))
+			so = append(so, pdfua.WithPDFUA(pdfua.WithPart(pdfua.Part1)))
 		}
 		switch pdfaStr(step, "encryption") {
 		case "remove":
