@@ -81,6 +81,11 @@
     synthetic gradient for this kit; CC0. The malformed JPEG cases cut and patch their bytes.
   - `suites/interpret/fonts/*`: the test fonts above, cut, flipped and patched.
   - `suites/decrypt/own/*/empty-user-password/input.pdf`: four encrypted files of this kit, cut and flipped.
+- `suites/safety/own/limits/` (CC0): written by `tools/gen/limits_cases.py`; each file is built to trip one bound that the case sets, so its
+  contents are known by construction and no other engine is consulted. The draw-call, glyph and filter-chain bounds and the Type 4
+  shading flag (library 1.26.0) are described in the library's public `docs/repair.md` (Limits) and its CHANGELOG. The filter-chain
+  inputs are chains of RunLength stages whose plain data the generator decodes again with the rule of ISO 32000-2 7.4.5 before writing
+  the case; the shading pages use ISO 32000-2 8.7.4.5.3 (axial) and 8.7.4.5.4 (radial) shadings with a Type 4 function (7.10.5).
 - `suites/safety/seed/repros/`: 28 cases written by `tools/record/safety_repros.py` (`--check` reports 0 differ) from the C#
   project's `testdata/repros/`: Recursive AI's own minimised reproductions of crashes and hangs, released here under CC0. A PDF
   is copied byte for byte; the content stream and the two font programs among them are wrapped in the smallest page that uses
@@ -103,7 +108,7 @@ unwitnessed in the generator and named in its suite page.
 
 ## Library under test
 
-`adapters/onepdf-csharp`: `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout`, `.Layout.Core` 1.25.2 from nuget.org.
+`adapters/onepdf-csharp`: `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout`, `.Layout.Core` 1.26.0 from nuget.org.
 
 ## write and pages suites
 

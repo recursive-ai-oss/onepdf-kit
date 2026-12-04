@@ -1,0 +1,51 @@
+{
+ "id": "own:safety/limits/glyphs/100-glyphs-past-the-limit",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfLimits.MaxGlyphsPerPage: the most glyphs one page may show; past it the page stops with an error diagnostic and keeps what came before"
+ ],
+ "tags": [
+  "feature:limits.glyphs",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:interpret",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "interpret": {
+    "page": 0
+   },
+   "open": {
+    "limits": {
+     "max_glyphs_per_page": 55
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "interpret": {
+   "status": [
+    "limit",
+    "ok"
+   ],
+   "glyphs_at_most": 55,
+   "glyphs_at_least": 1,
+   "diagnostic_if_ok": true
+  }
+ }
+}

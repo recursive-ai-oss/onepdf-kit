@@ -154,6 +154,18 @@ def _interpret(exp: dict, act) -> str | None:
     for k in ("fills", "strokes", "glyphs"):
         if f"{k}_at_most" in exp and act.get(k, 0) > exp[f"{k}_at_most"]:
             return f"interpret.{k}: expected at most {exp[k + '_at_most']}, got {act.get(k)}"
+    for k in ("fills", "strokes", "glyphs"):
+        if f"{k}_at_least" in exp and act.get(k, 0) < exp[f"{k}_at_least"]:
+            return f"interpret.{k}: expected at least {exp[k + '_at_least']}, got {act.get(k)}"
+    shadings = act.get("shadings", [])
+    if "shadings_min" in exp and len(shadings) < exp["shadings_min"]:
+        return f"interpret.shadings: expected at least {exp['shadings_min']} delivered, got {len(shadings)}"
+    # A shading whose calculator function ran past its budget may be withheld from the device, or delivered flagged so
+    # that the device knows its colours are unreliable; one delivered unflagged would pass wrong colours as right ones.
+    if "shadings_flagged" in exp:
+        for i, sh in enumerate(shadings):
+            if bool(sh.get("function_limit_exceeded")) != exp["shadings_flagged"]:
+                return f"interpret.shadings[{i}]: function_limit_exceeded expected {exp['shadings_flagged']}, got {sh.get('function_limit_exceeded')!r}"
     if exp.get("images_status_not") and any(i.get("status") == exp["images_status_not"] for i in act.get("images", [])):
         return f"interpret.images: an image over the bound was decoded: {act.get('images')}"
     if exp.get("images_status_not") and act.get("status") == "ok" and not act.get("images"):

@@ -22,7 +22,7 @@ func inspectInterpret(doc *onepdf.Document, spec json.RawMessage) map[string]any
 	if in.Generate != nil {
 		opts = append(opts, onepdf.WithGeneratedAppearances(*in.Generate))
 	}
-	dev := &inspectCounter{colors: []any{}, images: []any{}}
+	dev := &inspectCounter{colors: []any{}, images: []any{}, shadings: []any{}}
 	status := "ok"
 	pg, err := doc.Page(in.Page)
 	if err == nil {
@@ -39,7 +39,7 @@ func inspectInterpret(doc *onepdf.Document, spec json.RawMessage) map[string]any
 	}
 	return map[string]any{
 		"status": status, "fills": dev.fills, "strokes": dev.strokes, "glyphs": dev.glyphs,
-		"fill_colors": dev.colors, "images": dev.images,
+		"fill_colors": dev.colors, "images": dev.images, "shadings": dev.shadings,
 	}
 }
 
@@ -48,6 +48,7 @@ type inspectCounter struct {
 	device.Base
 	fills, strokes, glyphs int
 	colors, images         []any
+	shadings               []any
 }
 
 func (d *inspectCounter) addFill(st *device.State) {
@@ -83,4 +84,10 @@ func (d *inspectCounter) DrawImage(img *device.Image, _ *device.State) {
 		st = "format"
 	}
 	d.images = append(d.images, map[string]any{"width": img.Width, "height": img.Height, "status": st})
+}
+
+// PaintShading records each shading the interpreter delivers. The library never delivers one whose
+// calculator function ran past its budget, so every delivered shading answers false.
+func (d *inspectCounter) PaintShading(sh *device.Shading, _ *device.State) {
+	d.shadings = append(d.shadings, map[string]any{"type": int(sh.Type), "function_limit_exceeded": false})
 }

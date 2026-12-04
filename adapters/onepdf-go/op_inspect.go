@@ -29,6 +29,8 @@ var limitFields = []struct {
 	{"max_metadata_bytes", func(l *onepdf.Limits) *int64 { return &l.MaxMetadata }},
 	{"max_appearance_items", func(l *onepdf.Limits) *int64 { return intRef(&l.MaxAppearanceItems) }},
 	{"max_appearance_text", func(l *onepdf.Limits) *int64 { return intRef(&l.MaxAppearanceText) }},
+	{"max_draw_calls_per_page", func(l *onepdf.Limits) *int64 { return intRef(&l.MaxDeviceCalls) }},
+	{"max_glyphs_per_page", func(l *onepdf.Limits) *int64 { return intRef(&l.MaxGlyphs) }},
 }
 
 // intRef lets the table above treat int fields and int64 fields alike: reads go through
@@ -61,6 +63,10 @@ func setLimit(l *onepdf.Limits, name string, v int64) {
 		l.MaxAppearanceItems = int(v)
 	case "max_appearance_text":
 		l.MaxAppearanceText = int(v)
+	case "max_draw_calls_per_page":
+		l.MaxDeviceCalls = int(v)
+	case "max_glyphs_per_page":
+		l.MaxGlyphs = int(v)
 	}
 }
 

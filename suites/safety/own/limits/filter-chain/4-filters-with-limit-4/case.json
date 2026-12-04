@@ -1,0 +1,84 @@
+{
+ "id": "own:safety/limits/filter-chain/4-filters-with-limit-4",
+ "suite": "safety",
+ "origin": "own",
+ "refs": [
+  "onepdf-csharp docs/repair.md ('Limits checked while reading'); the documented starting values, caller-tunable and checked before allocating",
+  "onepdf-csharp PdfLimits.MaxFilterChainLength: the most filters a stream's /Filter array may list; a longer chain fails before any stage runs",
+  "ISO 32000-2 7.3.8.2"
+ ],
+ "tags": [
+  "feature:limits.filterchain",
+  "feature:open.limits"
+ ],
+ "requires": [
+  "inspect",
+  "inspect:diagnostics",
+  "inspect:limits"
+ ],
+ "provenance": {
+  "generator": "tools/gen/limits_cases.py: a small file built to trip one bound that the case sets; the file's contents are known by construction",
+  "witness": "construction; no other engine documents comparable bounds, so none is consulted"
+ },
+ "operation": {
+  "type": "inspect",
+  "input": {
+   "file": "input.pdf"
+  },
+  "args": {
+   "probe": [
+    30,
+    30
+   ],
+   "open": {
+    "limits": {
+     "max_filter_chain_length": 4
+    }
+   }
+  }
+ },
+ "expect": {
+  "status": "ok",
+  "objects": [
+   {
+    "number": 30,
+    "generation": 0,
+    "value": {
+     "stream": {
+      "dict": {
+       "Filter": [
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        },
+        {
+         "name": "RunLengthDecode"
+        }
+       ],
+       "Length": 20
+      },
+      "raw": {
+       "length": 20,
+       "sha256": "d746264cfa0526494324acf0538a3c890e1e17f9f02bfb116842df6992d6dea5"
+      },
+      "decoded": {
+       "length": 12,
+       "sha256": "61cceee5705fbf517d1d4f4d44ef1f90d230d245c5601613a49ddb5cb661dda1"
+      },
+      "filters": [
+       "RunLengthDecode",
+       "RunLengthDecode",
+       "RunLengthDecode",
+       "RunLengthDecode"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
