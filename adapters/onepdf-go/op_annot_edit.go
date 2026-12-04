@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/redact"
 	"recursiveai.org/go/onepdf/device"
 )
 
@@ -25,7 +26,7 @@ func init() {
 // shapes of the standard refusals: an argument, an operation the state forbids, a limit, a failed redaction.
 func annotErrorType(err error) (string, bool) {
 	switch {
-	case errors.Is(err, onepdf.ErrRedaction):
+	case errors.Is(err, redact.ErrRedaction):
 		return "PdfRedactionException", true
 	case errors.Is(err, onepdf.ErrNotEditable), errors.Is(err, onepdf.ErrBuilderState):
 		return "InvalidOperationException", true
@@ -45,7 +46,7 @@ func annotErrorAnswer(err error) (map[string]any, bool) {
 		return nil, false
 	}
 	e := map[string]any{"type": t, "message": err.Error()}
-	var re *onepdf.RedactError
+	var re *redact.Error
 	if errors.As(err, &re) {
 		e["page"] = re.Page
 	}
@@ -152,21 +153,21 @@ func annotStep(doc *onepdf.Document, step map[string]json.RawMessage, ans map[st
 			OverlayText string          `json:"overlay_text"`
 		}
 		json.Unmarshal(step["regions"], &regions)
-		var rs []onepdf.RedactRegion
+		var rs []redact.Region
 		for _, r := range regions {
 			rect, _ := annotRect(r.Rect)
-			rs = append(rs, onepdf.RedactRegion{Page: r.Page, Rect: rect, FillColor: r.FillColor, OverlayText: r.OverlayText})
+			rs = append(rs, redact.Region{Page: r.Page, Rect: rect, FillColor: r.FillColor, OverlayText: r.OverlayText})
 		}
-		res, err := doc.Redact(rs, annotRedactOptions(step)...)
+		res, err := redact.Apply(doc, rs, annotRedactOptions(step)...)
 		return annotResult(res, err, ans)
 	case "apply_redact":
-		res, err := doc.ApplyRedactAnnotations(annotRedactOptions(step)...)
+		res, err := redact.ApplyAnnotations(doc, annotRedactOptions(step)...)
 		return annotResult(res, err, ans)
 	}
 	return errUnsupportedStep(kind)
 }
 
-func annotResult(r *onepdf.RedactResult, err error, ans map[string]any) error {
+func annotResult(r *redact.Result, err error, ans map[string]any) error {
 	if err != nil {
 		return err
 	}
@@ -177,7 +178,7 @@ func annotResult(r *onepdf.RedactResult, err error, ans map[string]any) error {
 	ans["result"] = map[string]any{
 		"glyphs_removed": r.GlyphsRemoved, "paths_removed": r.PathsRemoved, "images_blanked": r.ImagesBlanked,
 		"images_removed": r.ImagesRemoved, "pages_processed": r.PagesProcessed,
-		"redact_annotations_applied": r.RedactAnnotationsApplied, "annotations_removed": r.AnnotationsRemoved,
+		"redact_annotations_applied": r.AnnotationsApplied, "annotations_removed": r.AnnotationsRemoved,
 		"fields_cleared": r.FieldsCleared, "alternate_texts_removed": r.AlternateTextsRemoved,
 		"metadata_cleared": r.MetadataCleared, "signatures_invalidated": r.SignaturesInvalidated,
 		"warnings": warnings,
@@ -198,7 +199,7 @@ func annotKitRaw(req *onepdf.ImageRequest) (*onepdf.DecodedImage, error) {
 	return &onepdf.DecodedImage{Width: w, Height: h, Components: c, BitsPerComponent: 8, Samples: b[3 : 3+w*h*c]}, nil
 }
 
-func annotRedactOptions(step map[string]json.RawMessage) []onepdf.RedactOption {
+func annotRedactOptions(step map[string]json.RawMessage) []redact.Option {
 	var o struct {
 		VectorMode     string `json:"vector_mode"`
 		FullyContained bool   `json:"fully_contained"`
@@ -215,35 +216,35 @@ func annotRedactOptions(step map[string]json.RawMessage) []onepdf.RedactOption {
 		Decoders            string   `json:"decoders"`
 	}
 	json.Unmarshal(step["options"], &o)
-	var opts []onepdf.RedactOption
+	var opts []redact.Option
 	if o.VectorMode == "clip_out" {
-		opts = append(opts, onepdf.WithRedactClipOut())
+		opts = append(opts, redact.WithClipOut())
 	}
 	if o.FullyContained {
-		opts = append(opts, onepdf.WithRedactFullyContainedOnly())
+		opts = append(opts, redact.WithFullyContainedOnly())
 	}
 	if o.Annotations == "keep" {
-		opts = append(opts, onepdf.WithRedactKeepAnnotations())
+		opts = append(opts, redact.WithKeepAnnotations())
 	}
 	if o.Overlay != nil {
-		opts = append(opts, onepdf.WithRedactOverlay(onepdf.RedactOverlay{Color: o.Overlay.Color, TextColor: o.Overlay.TextColor, TextSize: o.Overlay.TextSize}))
+		opts = append(opts, redact.WithOverlay(redact.Overlay{Color: o.Overlay.Color, TextColor: o.Overlay.TextColor, TextSize: o.Overlay.TextSize}))
 	}
 	if len(o.MetadataTerms) > 0 {
-		opts = append(opts, onepdf.WithRedactMetadataTerms(o.MetadataTerms...))
+		opts = append(opts, redact.WithMetadataTerms(o.MetadataTerms...))
 	}
 	if o.RemoveEmbeddedFiles {
-		opts = append(opts, onepdf.WithRedactRemoveEmbeddedFiles())
+		opts = append(opts, redact.WithRemoveEmbeddedFiles())
 	}
 	if o.RemoveJavaScript {
-		opts = append(opts, onepdf.WithRedactRemoveJavaScript())
+		opts = append(opts, redact.WithRemoveJavaScript())
 	}
 	if o.RemoveThumbnails {
-		opts = append(opts, onepdf.WithRedactRemoveThumbnails())
+		opts = append(opts, redact.WithRemoveThumbnails())
 	}
 	if o.Decoders == "kit_raw" {
 		set := onepdf.NewImageDecoders()
 		set.Register("DCTDecode", onepdf.ImageDecoderFunc(annotKitRaw))
-		opts = append(opts, onepdf.WithRedactDecoders(set))
+		opts = append(opts, redact.WithDecoders(set))
 	}
 	return opts
 }
