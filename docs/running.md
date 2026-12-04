@@ -37,3 +37,32 @@ signatures and with `pdftotext` when it is on the PATH; a missing qpdf fails tho
 The `pdfa` and `convert` suites validate every saved file with veraPDF (pinned release, installed by `tools/fetch-tools.sh`, needs a Java
 runtime on the PATH; `VERAPDF` may name another launcher). Results are cached under `$KIT_CACHE/verapdf-results`, so a rerun on the same bytes
 does not start the validator; a cold run of both suites starts it about 450 times.
+
+## Runs on a leased Linux node
+
+Full sweeps run on a leased machine. `tools/node/run-go.sh` and `tools/node/run-csharp.sh` build one adapter and run `bin/kit run --adapter ...`
+with the arguments they are given, from the job's workspace root, with every path relative to it: caches under `.cache`, results under
+`out-node` (`KIT_OUT` overrides). They write nothing outside the workspace.
+
+- **Go.** Go and the library's modules come from the node's toolchain and the public module proxy (the library requires only
+  `recursiveai.org/go/onefont`, so no other checkout is needed). The adapter's `build.sh` writes the `go.work` joining the adapter, the
+  library and its `fonts` module, with a `replace` line for the fonts module's `onepdf v0.0.0` requirement (without it the workspace
+  fails with `unrecognized import path`).
+- **C#.** .NET 10 at `~/dotnet10`; the NuGet cache is `.cache/nuget`; `RecursiveAI.OnePdf*` come from nuget.org at the exact version in
+  `adapters/onepdf-csharp/Versions.props`, restored locked to `packages.lock.json`.
+- **Witness tools.** `KIT_TOOLS=1` runs `tools/fetch-tools.sh` first (qpdf, veraPDF, pypdfium2; a Java runtime must be on the PATH for
+  veraPDF). Without it the suites that read output through qpdf fail with `witness: qpdf is not installed`.
+
+The library and the kit sit in two node workspaces, which a node names after the synced path and keeps side by side. Sync the library's
+checkout first, then run from the kit's workspace; the script finds the sibling workspace by name (or `ONEPDF_GO`, a path relative to the
+workspace):
+
+```
+node_job sync   path=<onepdf-go checkout>        # workspace recursive-ai-oss__onepdf__go__onepdf-go
+node_job run    path=<kit checkout>   cmd='KIT_TOOLS=1 tools/node/run-go.sh --suite syntax --suite layout'
+node_job run    path=<kit checkout>   cmd='KIT_TOOLS=1 tools/node/run-csharp.sh --suite syntax --suite layout'
+node_job pull   paths=[out-node/results/onepdf-go.md, ...]      # no dest: it lands at the same relative place
+```
+
+A run of the `interpret` shading cases on the C# adapter peaks near 2.4 GiB in the adapter process (`dotnet`) and 1.4 GiB in the runner
+(`python3`), so a limit under about 4 GiB kills the run; the runner's share is the display-list answers it holds while judging.
