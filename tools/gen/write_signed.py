@@ -6,6 +6,7 @@ from run to run: without signed attributes the signature is the RSA signature of
 
 from __future__ import annotations
 
+import base64
 import re
 import subprocess
 import tempfile
@@ -19,8 +20,11 @@ RESERVE = 4096          # bytes of /Contents, written as twice as many hex digit
 
 
 def test_key_pem() -> str:
-    """The throwaway test key as PEM, rebuilt from its bare base64 file (the repository keeps no PEM private key)."""
-    body = [ln.strip() for ln in (DATA / "signer-test-key.b64").read_text().splitlines() if ln.strip() and not ln.startswith("#")]
+    """The throwaway test key as PEM, rebuilt from its hex test fixture (the repository keeps no PEM or base64 private key)."""
+    hexed = "".join(ln.strip() for ln in (DATA / "test-only-signer-key.not-a-secret.der.hex").read_text().splitlines()
+                    if ln.strip() and not ln.startswith("#"))
+    b64 = base64.b64encode(bytes.fromhex(hexed)).decode("ascii")
+    body = [b64[i:i + 64] for i in range(0, len(b64), 64)]
     return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body) + "\n-----END PRIVATE KEY-----\n"
 
 

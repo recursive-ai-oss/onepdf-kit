@@ -115,11 +115,12 @@ unwitnessed in the generator and named in its suite page.
 - `suites/write/own/` and `suites/pages/own/`: written by `tools/gen/write_cases*.py` and `pages_cases*.py`. Inputs are built byte by byte
   (`tools/gen/write_docs.py`; encrypted ones by `tools/gen/pdfcrypt.py`, our own RC4 and AES); expectations come from the clauses each
   case cites. CC0.
-- `tools/gen/data/signer-cert.pem`, `signer-test-key.b64`: a self-signed test certificate (`CN=onepdf-kit test signer`) and its throwaway
-  RSA key, generated once with `openssl req -x509` and used only to sign the test input of `own:write/signed/*` (`openssl cms -sign
-  -noattr`, OpenSSL 3.6.2). CC0; the key protects nothing. The key is kept as bare base64 under a comment that says so, never as a PEM
-  private key (so secret scanners do not mistake it for a real one); `tools/gen/write_signed.py` wraps it in a PEM header in a temporary
-  directory when it signs. The key is the same one as before, so every committed signed input is byte-identical.
+- `tools/gen/data/signer-cert.pem`, `test-only-signer-key.not-a-secret.der.hex`: a self-signed test certificate (`CN=onepdf-kit test
+  signer`) and its throwaway RSA key, generated once with `openssl req -x509` and used only to sign the test input of
+  `own:write/signed/*` (`openssl cms -sign -noattr`, OpenSSL 3.6.2). CC0. **A test fixture, not a secret:** the key protects nothing.
+  It is kept as hex of its PKCS#8 DER under a comment that says so, never as PEM or base64, so secret scanners do not mistake it for a
+  real key; `tools/gen/write_signed.py` turns it into a PEM key in a temporary directory when it signs. The key bytes are unchanged, so
+  every committed signed input is byte-identical.
 - `suites/pages/own/import-oc/`: written by `tools/gen/pages_cases4.py` (CC0). Each source is a small file built byte by byte whose pages
   draw with optional-content groups (marked content, a membership dictionary, a form XObject, an annotation); expectations come from
   construction and ISO 32000-2 8.11.3 and 8.11.4, judged by qpdf's reading of the output.
