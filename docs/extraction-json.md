@@ -58,3 +58,7 @@ A list stated in `blocks`, `lines`, `words` or `glyphs` is compared in full: the
 member stated. Numbers follow docs/tolerance.md. `fontGroup` numbers fonts by first use: two glyphs of one group must have
 one `fontId` of at least 0, and two groups never share one. `span` is 0 for a glyph outside a span; inside spans the
 numbers are only required to be non-zero, equal within a span and different between spans.
+
+Geometry of a replaced `/ActualText` span (docs/text-layout.md of the C# project, clean-up 3): the first glyph carries the string and a box
+that covers the whole span; the later glyphs carry empty text and zero advance and keep the first glyph's origin (matrix translation), so a
+mark or a neighbouring part never opens a word gap and Arabic and Devanagari words stay whole. `actualtext/span-glyph-geometry` judges it.
