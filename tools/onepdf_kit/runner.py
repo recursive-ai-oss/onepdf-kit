@@ -24,6 +24,10 @@ PROGRESS_EVERY = 100
 # What the kit measured around isolated requests (an operation's `execute` adds `_kit` to the answer): the wall time and
 # the peak resident memory of the adapter process. Filled by `judge_case`, reported in the results file.
 MEASURED: list[dict] = []
+# Cases whose witness report was refused as a wrong password and which were asked for again (`witness_retries` in the results file).
+RETRIES: list[dict] = []
+WITNESS_RETRIES = 2
+_RETRY_PREFIX = "witness failure (veraPDF wrong password): "
 
 
 def build(manifest: dict, directory: Path) -> None:
@@ -39,6 +43,23 @@ def judge_case(case: Case, adapter: protocol.Adapter, handler, capabilities: set
     missing = [c for c in [case.op] + case.requires if c not in capabilities]
     if missing:
         return "unsupported", "adapter lacks " + ", ".join(missing)
+    # veraPDF 1.28.2 rejects about 2 % of valid AES-256 (R6) outputs as having an unknown or wrong password, and the
+    # output is different every time, so the case asks the adapter for it again, up to WITNESS_RETRIES more times.
+    attempts = 0
+    while True:
+        attempts += 1
+        status, why = _judge_once(case, adapter, handler)
+        if why is not None and why.startswith(_RETRY_PREFIX) and attempts <= WITNESS_RETRIES:
+            continue
+        break
+    if attempts > 1:
+        RETRIES.append({"id": case.id, "attempts": attempts, "outcome": "fail" if status == "fail" else "pass"})
+        if status == "fail" and why.startswith(_RETRY_PREFIX):
+            why = f"{why} (on all {attempts} attempts)"
+    return status, why
+
+
+def _judge_once(case: Case, adapter: protocol.Adapter, handler) -> tuple[str, str]:
     payload, args = handler.request(case)
     # An operation that must control how its request runs (the safety suite: a fresh process, a time and
     # memory bound) does so in `execute`.
@@ -59,6 +80,8 @@ def judge_case(case: Case, adapter: protocol.Adapter, handler, capabilities: set
         return "fail", f"crash: {resp.get('detail', '')}"[:600]
     try:
         why = handler.judge(case, resp)
+    except verapdf.WrongPassword as e:
+        why = f"{_RETRY_PREFIX}{e}"
     except verapdf.ReportError as e:
         why = f"witness failure: {e}"
     except (KeyError, TypeError, ValueError, AttributeError) as e:
@@ -94,6 +117,7 @@ def run(adapter_dir: Path, cases: list[Case], suites_run: list[str], full: bool,
     unsupported: dict[tuple, list[str]] = {}
     started = time.time()
     MEASURED.clear()
+    RETRIES.clear()
     try:
         for n, c in enumerate(cases, 1):
             if c.isolate:
@@ -142,6 +166,7 @@ def run(adapter_dir: Path, cases: list[Case], suites_run: list[str], full: bool,
         "features": features,
         "cases": listed,
         "measurements": list(MEASURED),
+        "witness_retries": list(RETRIES),
         "unsupported": [{"suite": s, "op": o, "reason": r, "count": len(ids), "cases": ids}
                         for (s, o, r), ids in sorted(unsupported.items())],
     }

@@ -168,6 +168,9 @@ pdftotext (poppler 26.01), pypdfium2 5.9.0, openssl.
 - **veraPDF 1.28.2** (greenfield, https://software.verapdf.org/rel/1.28/verapdf-greenfield-1.28.2-installer.zip, SHA-256
   `d1693a5f0bf0997180f6d97e8a5568b0cf39e27eee338d439c8adb58435c1e89`), installed by `tools/fetch-tools.sh` (needs a Java runtime) and read through
   `tools/onepdf_kit/verapdf.py`. GPL-3.0-or-later or MPL-2.0; run as a black box, never linked or vendored.
+  **Behaviour of 1.28.2:** it rejects about 2 % of valid AES-256 (revision 6, empty user password) files with "encrypted PDF with unknown or wrong password" and no
+  validation report. qpdf 12.4.2 accepts 400 of 400 such outputs, and so do the libraries, so the verdict is the tool's fault, not the file's. The runner asks the
+  adapter for the output again up to twice and records it (`docs/running.md`, *veraPDF and AES-256*); a case that is still refused fails with that reason.
 - `suites/pdfua/own/`, `suites/tagging/own/` and `suites/structure/own/`: written by `tools/gen/pdfua_cases*.py`, `tagging_cases*.py` and `structure_cases*.py`
   (CC0) with the document writer `tagging_pdf.py` (a monospaced CC0 TrueType font from `extract_ttf.py`). Every input byte is chosen by the generator; each
   broken input breaks one named clause of ISO 14289-1 or -2, witnessed on the input by veraPDF 1.28.2 where it has a rule. Expected trees are read from the

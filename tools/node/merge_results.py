@@ -13,7 +13,7 @@ import sys
 def merge(files: list[dict]) -> dict:
     first = files[0]
     out = {"format": first["format"], "adapter": first["adapter"], "suites": [], "started": min(f["started"] for f in files),
-           "seconds": 0.0, "counts": {}, "features": {}, "cases": [], "measurements": [], "unsupported": []}
+           "seconds": 0.0, "counts": {}, "features": {}, "cases": [], "measurements": [], "witness_retries": [], "unsupported": []}
     for f in files:
         a, b = f["adapter"], first["adapter"]
         if (a.get("name"), a.get("version")) != (b.get("name"), b.get("version")):
@@ -30,6 +30,7 @@ def merge(files: list[dict]) -> dict:
                 r[st] = r.get(st, 0) + n
         out["cases"] += f["cases"]
         out["measurements"] += f.get("measurements", [])
+        out["witness_retries"] += f.get("witness_retries", [])
         out["unsupported"] += f.get("unsupported", [])
     out["suites"].sort()
     return out

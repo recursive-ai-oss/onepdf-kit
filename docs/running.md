@@ -38,6 +38,15 @@ The `pdfa` and `convert` suites validate every saved file with veraPDF (pinned r
 runtime on the PATH; `VERAPDF` may name another launcher). Results are cached under `$KIT_CACHE/verapdf-results`, so a rerun on the same bytes
 does not start the validator; a cold run of both suites starts it about 450 times.
 
+### veraPDF and AES-256
+
+veraPDF 1.28.2 rejects about 2 % of valid AES-256 (revision 6, empty user password) files as "encrypted PDF with unknown or wrong password" and writes no
+validation report. The outputs are random on every save, so the same case passes on one run and meets a rejected file on the next. When the witness gives
+that answer for a file whose `/Encrypt` dictionary names revision 6, the runner asks the adapter for the output again, up to two more times (three
+attempts in all). A case that passed after a retry is listed in the results file under `witness_retries` (`id`, `attempts`, `outcome`); a case rejected on
+every attempt fails with `witness failure (veraPDF wrong password): ... (on all 3 attempts)`. A case is never skipped for this. Other witness failures
+are not retried.
+
 ## Runs on a leased Linux node
 
 Full sweeps run on a leased machine. `tools/node/run-go.sh` and `tools/node/run-csharp.sh` build one adapter and run `bin/kit run --adapter ...`
