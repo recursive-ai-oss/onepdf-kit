@@ -2,9 +2,8 @@ package main
 
 import (
 	"encoding/json"
-	"strings"
 
-	"recursiveai.org/go/onepdf"
+	"recursiveai.org/go/onepdf/text"
 )
 
 // pageList is the `pages` argument, or every page.
@@ -23,19 +22,14 @@ func pageList(args map[string]json.RawMessage, count int) []int {
 }
 
 // extractFromDocument reads pages from the input document in the way `via` says.
-func extractFromDocument(c *call, via string, opts []onepdf.TextOption, jsonOpts []onepdf.TextJSONOption, pages *[]*onepdf.PageText, count **int) result {
+func extractFromDocument(c *call, via string, opts []text.Option, jsonOpts []text.JSONOption, pages *[]*text.PageText, count **int) result {
 	args := c.req.Args
 	doc, closeDoc, err := openFrom(c.input, args)
 	if err != nil {
 		return fromError(err)
 	}
 	defer closeDoc()
-	fail := func(err error) result {
-		if strings.Contains(err.Error(), "needs the page interpreter") {
-			return unsupported("page text extraction needs the content interpreter")
-		}
-		return fromError(err)
-	}
+	fail := fromError
 	switch via {
 	case "page":
 		for _, i := range pageList(args, doc.PageCount()) {
@@ -43,23 +37,23 @@ func extractFromDocument(c *call, via string, opts []onepdf.TextOption, jsonOpts
 			if err != nil {
 				return fail(err)
 			}
-			pt, err := p.Text(opts...)
+			pt, err := text.Page(p, opts...)
 			if err != nil {
 				return fail(err)
 			}
 			*pages = append(*pages, pt)
 		}
 		if argBool(args, "flag") {
-			onepdf.FlagHeadersAndFooters(*pages)
+			text.FlagHeadersAndFooters(*pages)
 		}
 	case "document":
-		all, err := doc.Text(opts...)
+		all, err := text.Extract(doc, opts...)
 		if err != nil {
 			return fail(err)
 		}
 		*pages = all
 	case "extractor", "try-create", "extractor-document":
-		x, err := onepdf.NewTextExtractor(doc, opts...)
+		x, err := text.NewExtractor(doc, opts...)
 		if err != nil {
 			return fail(err)
 		}
