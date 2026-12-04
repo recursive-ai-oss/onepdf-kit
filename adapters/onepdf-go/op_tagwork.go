@@ -10,6 +10,8 @@ import (
 
 	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/fonts"
+	"recursiveai.org/go/onepdf/pdfa"
+	"recursiveai.org/go/onepdf/pdfua"
 )
 
 // tag_work and struct_work (docs/suite-tagging.md, docs/suite-structure.md): one script engine. The kit sends
@@ -111,8 +113,8 @@ func opTagWork(c *call) result {
 func tagErrorAnswer(err error) map[string]any {
 	e := map[string]any{"message": err.Error()}
 	var te *onepdf.TagError
-	var ue *onepdf.PDFUAError
-	var pe *onepdf.PDFAError
+	var ue *pdfua.Error
+	var pe *pdfa.Error
 	switch {
 	case errors.As(err, &pe):
 		e["type"] = "PdfAException"

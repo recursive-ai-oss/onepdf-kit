@@ -12,6 +12,8 @@ import (
 
 	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/layout"
+	"recursiveai.org/go/onepdf/pdfa"
+	"recursiveai.org/go/onepdf/pdfua"
 )
 
 func init() {
@@ -508,29 +510,29 @@ func lcSaveOptions(m map[string]any) []onepdf.SaveOption {
 		v := m[k]
 		switch k {
 		case "pdf_a":
-			var pa []onepdf.PDFAOption
+			var pa []pdfa.Option
 			if sm := lcObj(v); sm != nil {
 				if lcStr(sm["part"]) == "part3" {
-					pa = append(pa, onepdf.WithPDFAPart(onepdf.PDFAPart3))
+					pa = append(pa, pdfa.WithPart(pdfa.Part3))
 				}
 				switch lcStr(sm["conformance"]) {
 				case "u":
-					pa = append(pa, onepdf.WithPDFAConformance(onepdf.PDFAConformanceU))
+					pa = append(pa, pdfa.WithConformance(pdfa.ConformanceU))
 				case "a":
-					pa = append(pa, onepdf.WithPDFAConformance(onepdf.PDFAConformanceA))
+					pa = append(pa, pdfa.WithConformance(pdfa.ConformanceA))
 				}
-				pa = append(pa, onepdf.WithPDFALanguage(lcStr(sm["language"])))
+				pa = append(pa, pdfa.WithLanguage(lcStr(sm["language"])))
 			}
-			o = append(o, onepdf.WithPDFA(pa...))
+			o = append(o, pdfa.WithPDFA(pa...))
 		case "pdf_ua":
-			var ua []onepdf.PDFUAOption
+			var ua []pdfua.Option
 			if sm := lcObj(v); sm != nil {
 				if lcStr(sm["part"]) == "part2" {
-					ua = append(ua, onepdf.WithPDFUAPart(onepdf.PDFUA2))
+					ua = append(ua, pdfua.WithPart(pdfua.Part2))
 				}
-				ua = append(ua, onepdf.WithPDFUALanguage(lcStr(sm["language"])))
+				ua = append(ua, pdfua.WithLanguage(lcStr(sm["language"])))
 			}
-			o = append(o, onepdf.WithPDFUA(ua...))
+			o = append(o, pdfua.WithPDFUA(ua...))
 		case "compress_streams":
 			o = append(o, onepdf.WithCompressedStreams(lcBool(v)))
 		case "document_id":
