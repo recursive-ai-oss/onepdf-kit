@@ -7,6 +7,7 @@ import (
 	"recursiveai.org/go/onepdf"
 	"recursiveai.org/go/onepdf/device/displaylist"
 	"recursiveai.org/go/onepdf/sign"
+	"recursiveai.org/go/onepdf/text"
 )
 
 func init() {
@@ -107,7 +108,7 @@ func opSurvive(c *call) result {
 		an := p.Annotations()
 		annots += len(an)
 		_ = p.Links()
-		pt, err := p.Text()
+		pt, err := text.Page(p)
 		step(err)
 		if pt != nil {
 			textChars += len(pt.Text())
