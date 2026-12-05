@@ -29,8 +29,6 @@ every `bytes_absent` string occurs in the input, so no "absent" check is vacuous
 - Auto overlay text size is judged only as at most 12 pt.
 - The signature after redaction is judged by the flags the library returns, not by verifying the rewritten file.
 
-## Deviations on the C# adapter (library bugs)
+## Deviations on the C# adapter
 
-The rewrite glues tokens (`TdT*`, `'0 Tw`, `rgq`); a page with an undecodable content stream is emptied instead of failing;
-`IsRedacted` is true when nothing was applied; `FormRemoved` is false for a document without a form. See
-`adapters/onepdf-csharp/deviations.json`.
+None: every case passes on `onepdf-csharp` 1.26.1. The token gluing, emptied pages and wrong `IsRedacted`/`FormRemoved` answers of earlier versions are fixed.

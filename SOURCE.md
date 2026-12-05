@@ -108,7 +108,7 @@ unwitnessed in the generator and named in its suite page.
 
 ## Library under test
 
-`adapters/onepdf-csharp`: `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout`, `.Layout.Core` 1.26.0 from nuget.org.
+`adapters/onepdf-csharp`: `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout`, `.Layout.Core` 1.26.1 from nuget.org.
 
 ## write and pages suites
 

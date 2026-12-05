@@ -1,4 +1,4 @@
-# OnePdf.Layout 1.26.0.0
+# OnePdf.Layout 1.26.1.0
 T class OnePdf.Layout.Accumulate
   C ()
   P System.Decimal Amount { get; set; }

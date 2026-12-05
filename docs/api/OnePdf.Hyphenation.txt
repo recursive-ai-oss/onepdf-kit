@@ -1,4 +1,4 @@
-# OnePdf.Hyphenation 1.26.0.0
+# OnePdf.Hyphenation 1.26.1.0
 T class OnePdf.Hyphenation.HyphenationOptions
   C ()
   M OnePdf.Hyphenation.HyphenationOptions <Clone>$()
