@@ -1,7 +1,7 @@
 # Feature-to-suite map
 
 Every public feature of the published `RecursiveAI.OnePdf`, `.Fonts`, `.Hyphenation`, `.Layout` and `.Layout.Core`
-packages at version 1.26.0 has a row here, and every row says which suite covers it. The map is built from the
+packages at version 1.26.1 has a row here, and every row says which suite covers it. The map is built from the
 packages' published API listing ([api/](api/), written from the assemblies' metadata by `tools/features/apidump`),
 their XML documentation and the library's public documentation. It is never built from the library's source or
 from any expected output. `RecursiveAI.OneFont` and `RecursiveAI.OneImage.Pdf` have their own kits.

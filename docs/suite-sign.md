@@ -88,6 +88,6 @@ only the bytes inside the hole; and the library's own verifier run over its outp
 
 ## Deviations
 
-No case fails on `onepdf-csharp` 1.26.0. The four that failed on 1.25.2 (an unusable signer certificate, an indirect `/ByteRange` reported `Missing`
+No case fails on `onepdf-csharp` 1.26.1. The four that failed on 1.25.2 (an unusable signer certificate, an indirect `/ByteRange` reported `Missing`
 instead of `Malformed`, a time-stamp from an untrusted authority counted as valid, a wrong hole offset raising `ArgumentException`
 instead of `BadHole`) pass since 1.26.0 and their deviation entries are gone.

@@ -1,4 +1,4 @@
-# OnePdf 1.26.0.0
+# OnePdf 1.26.1.0
 T class OnePdf.DocumentInfo
   P OnePdf.PdfDictionary Dictionary { get; }
   P System.Collections.Generic.IReadOnlyDictionary<System.String,System.String> Entries { get; }
